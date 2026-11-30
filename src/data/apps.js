@@ -2004,6 +2004,25 @@ export const Showcases = [
     x: "DRepForum",
     maintainerPick: false,
   },
+  {
+    title: "1AM Wallet",
+    description:
+      "Non-custodial wallet for Midnight and Cardano. Hold and send ada, NIGHT, and other native tokens, connect to Cardano DApps (CIP-30), and register NIGHT to generate DUST.",
+    tagline: "Non-custodial wallet for Midnight and Cardano",
+    icon: "/img/app-icons/1am-wallet.svg",
+    website: "https://1am.xyz",
+    source: null,
+    category: "wallet",
+    properties: [],
+    maintainerPick: false,
+    x: "oneamxyz",
+    walletFeatures: {
+      platforms: ["ios", "android", "browser"],
+      custody: "non-custodial",
+      features: ["multi-asset", "dapp-connector", "multi-account"],
+      type: "light",
+    },
+  },
 ];
 
 export const TagList = Object.keys(Tags);
