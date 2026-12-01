@@ -12471,6 +12471,9 @@
   "roadmap.fork.dijkstra-2.note": {
     "message": "The [hard fork plan]({plan}) targets code completion for Q2 2027."
   },
+  "roadmap.era.euler.note": {
+    "message": "The ledger era planned after Dijkstra. It has no hard fork plan yet. The [Dijkstra hard fork plan]({plan}) names Euler as the target for some of the proposals it leaves out."
+  },
   "roadmap.change.leios.text": {
     "message": "A block producer can publish a second, larger block alongside the regular one. Its transactions enter the ledger after a committee of stake pools votes for it, so the network carries more transactions."
   },

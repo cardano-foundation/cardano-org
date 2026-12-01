@@ -51,6 +51,18 @@ Entries of a hard fork's `changes`, and of a list in `getCompletedChanges()`. Ea
 | `text` | yes | One or two sentences on what changes, written from the plan or from the abstract of the CIP. |
 | `source` | yes | `cip(number)` where a CIP exists, `hardForkPlan(section)` where it does not. For an enacted hard fork without a plan, a link to the public page that states the change. |
 
+## Fields of a later era
+
+Entries of `getLaterEras()`: ledger eras that a public source names and that have no hard fork plan yet. Each entry is one row under the upcoming hard forks, without a path and without changes.
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `key` | yes | Stable identifier, kebab-case. Also the anchor: `/roadmap#<key>`. |
+| `name` | yes | Name of the era, a plain string. |
+| `note` | yes | One or two sentences that say only what the linked source states. Links are written `[text]({name})`, with the addresses passed as values. Use `translate()` with the id `roadmap.era.<key>.note`. |
+
+When the era gets a hard fork plan, remove its entry and add its first hard fork to `getHardForks()`.
+
 ## Updating a hard fork
 
 When a hard fork reaches its next step, set its `stage` and update its `note`. The readiness page shows whether the hard fork action on Preview, Preprod, or the Cardano mainnet has gone through. The address of the minutes is `WORKING_GROUP_MINUTES_URL` at the top of the file. When the plan changes the scope, the target, or the protocol version, change those fields. Mention the source in the pull request.
