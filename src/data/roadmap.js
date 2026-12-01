@@ -183,6 +183,25 @@ export function getHardForks() {
   ];
 }
 
+// Ledger eras after the hard forks being built. Such an era has no hard fork
+// plan of its own yet, so it has no path and no changes: a name and a note.
+export function getLaterEras() {
+  return [
+    {
+      key: "euler",
+      name: "Euler",
+      note: translate(
+        {
+          id: "roadmap.era.euler.note",
+          message:
+            "The ledger era planned after Dijkstra. It has no hard fork plan yet. The [Dijkstra hard fork plan]({plan}) names Euler as the target for some of the proposals it leaves out.",
+        },
+        { plan: `${INTERSECT_PLAN_URL}#considered-but-not-included-in-this-era` },
+      ),
+    },
+  ];
+}
+
 // What each enacted hard fork changed, by major protocol version, in the same
 // shape as the changes of an upcoming hard fork. A hard fork without an entry
 // shows no grid.

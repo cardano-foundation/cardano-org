@@ -375,7 +375,8 @@
   scroll-margin-top: calc(var(--ifm-navbar-height) + var(--site-space-sm));
 }
 
-.explanation + .explanation {
+.explanation + .explanation,
+.fold + .explanation {
   border-top: 1px solid var(--ifm-color-emphasis-300);
 }
 

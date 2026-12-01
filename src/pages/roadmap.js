@@ -7,13 +7,14 @@ import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
 import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import LinkCardRow from "@site/src/components/Layout/LinkCardRow";
 import { CompletedHardFork, Explanation, HardFork, Section, VersionLine, openEntry, versionOf } from "@site/src/components/Roadmap";
-import { getCompletedChanges, getHardForks } from "@site/src/data/roadmap";
+import { getCompletedChanges, getHardForks, getLaterEras } from "@site/src/data/roadmap";
 import { getHardForkHistory } from "@site/src/data/hardforks";
 import useHashTarget from "@site/src/utils/useHashTarget";
 
 export default function Roadmap() {
   const history = getHardForkHistory();
   const forks = getHardForks();
+  const laterEras = getLaterEras();
   const completedChanges = getCompletedChanges();
   // A link to /roadmap#<id> opens the entry it points at.
   useHashTarget(openEntry);
@@ -41,6 +42,9 @@ export default function Roadmap() {
           <Section id="planned" title={translate({ id: "roadmap.section.planned", message: "Upcoming" })}>
             {forks.map((fork) => (
               <HardFork key={fork.key} fork={fork} />
+            ))}
+            {laterEras.map((era) => (
+              <Explanation key={era.key} id={era.key} name={era.name} text={era.note} />
             ))}
           </Section>
           <Section id="completed" title={translate({ id: "roadmap.section.completed", message: "Completed" })}>
