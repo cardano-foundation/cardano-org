@@ -2004,6 +2004,26 @@ export const Showcases = [
     x: "DRepForum",
     maintainerPick: false,
   },
+  {
+    title: "Vexo Wallet",
+    description:
+      "Free non-custodial wallet for stablecoins on 23 networks, with local key storage, gasless USDT and support for Cardano assets.",
+    tagline: "Stablecoin-first wallet with local keys",
+    preview: require("./app-screenshots/vexo-wallet.webp"),
+    icon: "/img/app-icons/vexo-wallet.svg",
+    website: "https://vexowallet.com",
+    source: null,
+    category: "wallet",
+    properties: [],
+    maintainerPick: false,
+    x: "vexowallet",
+    walletFeatures: {
+      platforms: ["ios", "android", "desktop"],
+      custody: "non-custodial",
+      features: ["multi-asset", "dex"],
+      type: "light",
+    },
+  },
 ];
 
 export const TagList = Object.keys(Tags);
