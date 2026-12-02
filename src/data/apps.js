@@ -2004,6 +2004,18 @@ export const Showcases = [
     x: "DRepForum",
     maintainerPick: false,
   },
+  {
+    title: "AllSwap Validator",
+    description:
+      "Pre-flight validation for Cardano Bech32 (addr1/stake1) and 46+ chain addresses, checksums, and exchange destination memos before cross-chain swaps.",
+    tagline: "Pre-flight Cardano & multi-chain address validation",
+    website: "https://allswap.io/tools/address-validator",
+    source: "https://github.com/mh185/multichain-memo-address-validator",
+    category: "other",
+    properties: ["opensource"],
+    x: "allswapio",
+    maintainerPick: false,
+  },
 ];
 
 export const TagList = Object.keys(Tags);
