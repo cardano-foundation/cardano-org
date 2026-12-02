@@ -1,6 +1,6 @@
 .detail {
   padding-top: 2.5rem;
-  padding-bottom: 2rem;
+  padding-bottom: var(--site-space-lg);
   max-width: 1200px;
 }
 
@@ -9,15 +9,15 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  gap: var(--site-space-xs);
+  margin-bottom: var(--site-space-sm);
 }
 
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   font-size: 0.95rem;
   color: var(--ifm-color-emphasis-600);
 }
@@ -44,8 +44,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: 999px;
+  padding: 0.4rem var(--site-space-xs);
+  border-radius: var(--site-radius-pill);
   border: 1px solid var(--ifm-color-emphasis-300);
   background: transparent;
   color: var(--ifm-color-emphasis-700);
@@ -97,13 +97,13 @@
   top: 5rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--site-space-sm);
 }
 
 @media (max-width: 960px) {
   .detailBody {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: var(--site-space-md);
   }
   .detailSidebar {
     position: static;
@@ -114,19 +114,19 @@
   display: flex;
   gap: 1.1rem;
   align-items: flex-start;
-  padding: 1.4rem 1.5rem;
+  padding: 1.4rem var(--site-space-md);
   border-radius: 14px;
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-200);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
-  margin: 0 0 2rem;
+  margin: 0 0 var(--site-space-lg);
 }
 
 .definitionIcon {
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -176,9 +176,9 @@
   align-items: flex-start;
   background: color-mix(in srgb, var(--term-color, var(--ifm-color-primary)) 8%, transparent);
   border-left: 3px solid var(--term-color, var(--ifm-color-primary));
-  padding: 1rem 1.1rem;
-  border-radius: 6px;
-  margin: 0 0 2rem;
+  padding: var(--site-space-sm) 1.1rem;
+  border-radius: var(--site-radius-sm);
+  margin: 0 0 var(--site-space-lg);
 }
 
 .mentalModelIcon {
@@ -188,12 +188,12 @@
 }
 
 .mentalModelLabel {
-  font-size: 0.75rem;
+  font-size: var(--site-fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--term-color, var(--ifm-color-primary));
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--site-space-3xs);
 }
 
 .mentalModelBody {
@@ -236,9 +236,9 @@
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-700);
-  margin: 0 0 1rem;
+  margin: 0 0 var(--site-space-sm);
 }
 
 .sources {
@@ -268,12 +268,12 @@
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--site-space-sm);
 }
 
 .sideRow {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   align-items: flex-start;
 }
 
@@ -281,7 +281,7 @@
   flex-shrink: 0;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -300,7 +300,7 @@
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-600);
 }
 
@@ -327,9 +327,9 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.15rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.02em;
   border: 1px solid transparent;
   line-height: 1.4;
@@ -337,25 +337,25 @@
 
 .level_beginner {
   background: rgba(45, 160, 106, 0.14);
-  background: color-mix(in srgb, #2da06a 14%, transparent);
+  background: color-mix(in srgb, var(--site-success) 14%, transparent);
   color: #248055;
-  color: color-mix(in srgb, #2da06a 80%, black);
+  color: color-mix(in srgb, var(--site-success) 80%, var(--site-black));
   border-color: rgba(45, 160, 106, 0.28);
-  border-color: color-mix(in srgb, #2da06a 28%, transparent);
+  border-color: color-mix(in srgb, var(--site-success) 28%, transparent);
 }
 
 .level_advanced {
   background: rgba(217, 119, 6, 0.14);
-  background: color-mix(in srgb, #d97706 14%, transparent);
+  background: color-mix(in srgb, var(--site-warning) 14%, transparent);
   color: #ae5f05;
-  color: color-mix(in srgb, #d97706 80%, black);
+  color: color-mix(in srgb, var(--site-warning) 80%, var(--site-black));
   border-color: rgba(217, 119, 6, 0.30);
-  border-color: color-mix(in srgb, #d97706 30%, transparent);
+  border-color: color-mix(in srgb, var(--site-warning) 30%, transparent);
 }
 
 [data-theme='dark'] .level_beginner {
   color: #75dba9;
-  color: color-mix(in srgb, #5dd49a 85%, white);
+  color: color-mix(in srgb, #5dd49a 85%, var(--site-white));
   background: rgba(45, 160, 106, 0.26);
   background: color-mix(in srgb, #2da06a 26%, transparent);
   border-color: rgba(45, 160, 106, 0.45);
@@ -364,7 +364,7 @@
 
 [data-theme='dark'] .level_advanced {
   color: #fbc77c;
-  color: color-mix(in srgb, #fbbf65 85%, white);
+  color: color-mix(in srgb, #fbbf65 85%, var(--site-white));
   background: rgba(217, 119, 6, 0.26);
   background: color-mix(in srgb, #d97706 26%, transparent);
   border-color: rgba(217, 119, 6, 0.45);
@@ -390,7 +390,7 @@
 }
 
 .sideCtaCopy {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--site-space-sm);
   font-size: 0.9rem;
   line-height: 1.45;
   color: var(--ifm-color-emphasis-700);
@@ -401,18 +401,18 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 0.65rem 1rem;
-  border-radius: 8px;
+  padding: 0.65rem var(--site-space-sm);
+  border-radius: var(--site-radius-md);
   background: var(--term-color, var(--ifm-color-primary));
-  color: #fff;
-  font-weight: 600;
+  color: var(--site-white);
+  font-weight: var(--site-fw-semibold);
   font-size: 0.92rem;
   text-decoration: none;
   transition: filter var(--site-duration-fast) ease, transform var(--site-duration-fast) ease;
 }
 
 .sideCtaBtn:hover {
-  color: #fff;
+  color: var(--site-white);
   text-decoration: none;
   filter: brightness(1.08);
   transform: translateY(var(--site-lift-xs));
@@ -427,13 +427,13 @@
  * inherits its accent from the term's category via the --card-color custom
  * property set inline in JSX. */
 .exploreNext {
-  margin-top: 3rem;
+  margin-top: var(--site-space-xl);
   padding-top: 2.5rem;
   border-top: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .exploreNextHeading {
-  margin: 0 0 1.5rem;
+  margin: 0 0 var(--site-space-md);
   font-size: clamp(1.3rem, 2.6vw, 1.7rem);
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -512,7 +512,7 @@
 
 .exploreCardCta {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--card-color, var(--ifm-color-primary));
   margin-top: auto;
 }
@@ -520,9 +520,9 @@
 /* "Can't find" footer: parallel to the index-page version so users land in
  * the same spot regardless of entry point. */
 .cantFind {
-  margin-top: 3rem;
+  margin-top: var(--site-space-xl);
   padding: 1.75rem;
-  border-radius: 16px;
+  border-radius: var(--site-radius-xl);
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-200);
   display: grid;
@@ -534,7 +534,7 @@
 .cantFindIcon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -572,9 +572,9 @@
   align-items: center;
   justify-content: center;
   padding: 0.65rem 1.1rem;
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-decoration: none;
   white-space: nowrap;
   transition: filter var(--site-duration-fast) ease, border-color var(--site-duration-fast) ease, background var(--site-duration-fast) ease, transform var(--site-duration-fast) ease;
@@ -582,11 +582,11 @@
 
 .cantFindPrimary {
   background: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 .cantFindPrimary:hover {
-  color: #fff;
+  color: var(--site-white);
   text-decoration: none;
   filter: brightness(1.08);
   transform: translateY(var(--site-lift-xs));

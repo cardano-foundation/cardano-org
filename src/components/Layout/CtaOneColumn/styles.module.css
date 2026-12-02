@@ -1,11 +1,11 @@
 .boxWrap {
   width: 100%;
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-top: var(--site-space-xl);
+  padding-bottom: var(--site-space-xl);
   display: flex;
   flex-direction: column; /* Stack children vertically */
   justify-content: center; /* Center children vertically within the container */
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .upperRow,
@@ -20,7 +20,7 @@
 .buttonWhite {
   margin-top: 20px;
   background-color: #fdfdfb;
-  color: #1c1e21;
+  color: var(--site-obsidian);
   border: none;
   font-weight: normal;
 }
@@ -28,7 +28,7 @@
 .buttonWhite:hover,
 .buttonWhite:focus-visible {
   background-color: #cbcbc9;
-  color: #1c1e21;
+  color: var(--site-obsidian);
   border: none;
   font-weight: normal;
 }

@@ -74,7 +74,7 @@ function MauticForm({ id }) {
     };
   }, [containerId]);
 
-  return <div id={containerId} style={{ marginTop: "2rem" }} />;
+  return <div id={containerId} style={{ marginTop: "var(--site-space-lg)" }} />;
 }
 
 export default MauticForm;

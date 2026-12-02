@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: 3.5rem 1fr;
   gap: 1.25rem;
-  padding: 1.5rem 1rem;
+  padding: var(--site-space-md) var(--site-space-sm);
   border-radius: var(--ifm-global-radius);
 }
 
@@ -34,13 +34,13 @@ html[data-theme="dark"] .icon {
 }
 
 .rowTitle {
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--site-space-3xs);
   font-size: 1.25rem;
 }
 
 .tagline {
-  margin: 0 0 0.5rem;
-  font-weight: 600;
+  margin: 0 0 var(--site-space-2xs);
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-primary);
 }
 
@@ -51,7 +51,7 @@ html[data-theme="dark"] .icon {
 .ctaRow {
   display: flex;
   justify-content: center;
-  margin-top: 2rem;
+  margin-top: var(--site-space-lg);
 }
 
 @media (max-width: 767px) {

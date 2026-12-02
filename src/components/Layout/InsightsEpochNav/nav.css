@@ -12,10 +12,10 @@
 .epochNavSticky nav {
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   padding: 6px 10px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-  margin-bottom: 8px;
+  margin-bottom: var(--site-space-2xs);
 }
 
 @media (max-width: 768px) {
@@ -31,30 +31,30 @@
 .epochNav {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .epochNavMain {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   width: 100%;
 }
 
 .epochNavLeft {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
 }
 
 /* Larger center label (desktop/tablet) */
 .epochNavLabel {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
-  padding: 6px 12px;
+  gap: var(--site-space-2xs);
+  padding: 6px var(--site-space-xs);
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   background: var(--ifm-background-surface-color);
   font-size: 1rem;
 }
@@ -75,21 +75,21 @@
 .epochJumpRow {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .epochJumpInput {
   width: 8ch;
   /* roomy for 4 digits */
   padding: 6px 10px;
-  border-radius: 6px;
+  border-radius: var(--site-radius-sm);
   border: 1px solid var(--ifm-color-emphasis-300);
   background: var(--ifm-background-surface-color);
   font-variant-numeric: tabular-nums;
 }
 
 .epochJumpGo {
-  padding-inline: 12px;
+  padding-inline: var(--site-space-xs);
 }
 
 .epochJumpCancel {
@@ -115,7 +115,7 @@
 /* -------- Mobile behavior -------- */
 @media (max-width: 768px) {
   .epochNav {
-    gap: 0.5rem;
+    gap: var(--site-space-2xs);
   }
 
   /* Keep Prev/Next tap-friendly */
@@ -133,8 +133,8 @@
     display: inline-flex;
     background: transparent;
     border: 1px dashed var(--ifm-color-emphasis-300);
-    border-radius: 999px;
-    padding: 4px 8px;
+    border-radius: var(--site-radius-pill);
+    padding: var(--site-space-3xs) var(--site-space-2xs);
     font-size: 0.9rem;
     margin-left: auto;
   }
@@ -153,19 +153,19 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 0.25rem;
+    gap: var(--site-space-3xs);
     width: 100%;
   }
 
   .epochNav.is-jump .epochJumpInput {
     width: 6ch;
     /* compact but fits 4 digits */
-    padding: 4px 8px;
+    padding: var(--site-space-3xs) var(--site-space-2xs);
     font-size: 0.95rem;
   }
 
   .epochNav.is-jump .epochJumpGo {
-    padding: 4px 10px;
+    padding: var(--site-space-3xs) 10px;
   }
 
   .epochNav.is-jump .epochJumpCancel {

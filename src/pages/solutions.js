@@ -48,7 +48,7 @@ export default function Solutions() {
                 translate({id: 'solutions.explore.description', message: "Looking for specific blockchain applications? Explore our comprehensive use case library covering identity, finance, supply chain, and more."}),
               ]}
             />
-            <p style={{ textAlign: "center", marginBottom: "2rem" }}>
+            <p style={{ textAlign: "center", marginBottom: "var(--site-space-lg)" }}>
               <Link
                 to="/use-cases"
                 className="button button--primary button--lg"

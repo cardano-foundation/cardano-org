@@ -4,13 +4,13 @@
 }
 
 .selectContainer {
-  margin-bottom: 2rem;
+  margin-bottom: var(--site-space-lg);
 }
 
 .selectLabel {
   font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
+  font-weight: var(--site-fw-semibold);
+  margin-bottom: var(--site-space-xs);
   display: block;
   color: var(--ifm-font-color-base);
 }
@@ -18,10 +18,10 @@
 .countrySelect {
   width: 100%;
   max-width: 400px;
-  padding: 0.75rem 1rem;
+  padding: var(--site-space-xs) var(--site-space-sm);
   font-size: 1rem;
   border: 2px solid var(--ifm-color-emphasis-300);
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   background-color: var(--ifm-background-color);
   color: var(--ifm-font-color-base);
   cursor: pointer;
@@ -41,8 +41,8 @@
 .notice {
   background-color: var(--ifm-color-warning-contrast-background);
   border-left: 4px solid var(--ifm-color-warning);
-  padding: 1rem 1.25rem;
-  margin-bottom: 1.5rem;
+  padding: var(--site-space-sm) 1.25rem;
+  margin-bottom: var(--site-space-md);
   border-radius: 4px;
   font-size: 0.9rem;
   line-height: 1.6;
@@ -52,7 +52,7 @@
 .resultsHeader {
   font-size: 1.5rem;
   font-weight: 700;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
   color: var(--ifm-font-color-base);
 }
 
@@ -63,12 +63,12 @@
 .exchangeCard {
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
-  padding: 1.5rem;
+  border-radius: var(--site-radius-lg);
+  padding: var(--site-space-md);
   transition: all var(--site-duration-base) ease;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   position: relative;
 }
 
@@ -81,7 +81,7 @@
 .exchangeHeader {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--site-space-sm);
 }
 
 /* LogoTile variables: square logo, or a letter on the brand gradient with
@@ -104,7 +104,7 @@
 
 .badgeContainer {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   flex-wrap: wrap;
 }
 
@@ -112,10 +112,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  padding: 0.35rem var(--site-space-xs);
+  border-radius: var(--site-radius-sm);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -155,7 +155,7 @@
 
 .exchangeLink {
   display: inline-block;
-  margin-top: 0.5rem;
+  margin-top: var(--site-space-2xs);
   color: var(--ifm-color-primary);
   text-decoration: none;
   font-size: 0.9rem;
@@ -170,7 +170,7 @@
 
 .noResults {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: var(--site-space-xl) var(--site-space-sm);
   color: var(--ifm-color-emphasis-600);
   font-size: 1.1rem;
 }
@@ -179,8 +179,8 @@
 .addExchangeCard {
   background: var(--ifm-background-surface-color);
   border: 2px dashed var(--ifm-color-emphasis-300);
-  border-radius: 12px;
-  padding: 1.5rem;
+  border-radius: var(--site-radius-lg);
+  padding: var(--site-space-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -207,14 +207,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
 }
 
 .addExchangeIcon {
   width: 48px;
   height: 48px;
   color: var(--ifm-color-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--site-space-2xs);
 }
 
 .addExchangeTitle {

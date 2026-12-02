@@ -18,7 +18,7 @@
 .tile {
   width: 52px;
   height: 52px;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   background-color: rgba(5, 56, 175, 0.1);
   color: var(--ifm-color-primary);
   display: flex;

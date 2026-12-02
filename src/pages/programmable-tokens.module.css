@@ -31,7 +31,7 @@
 
 .muted {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
@@ -75,7 +75,7 @@
 
 .introText p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
@@ -113,7 +113,7 @@
 
 .context p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
@@ -132,7 +132,7 @@
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: var(--site-radius-xl);
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
@@ -149,7 +149,7 @@
 .capabilitiesSection {
   position: relative;
   overflow: hidden;
-  background-color: #0033ad;
+  background-color: var(--site-cardano-blue);
   background-image:
     radial-gradient(circle closest-side, rgba(255, 255, 255, 0.16) 99.5%, transparent 100%),
     radial-gradient(circle closest-side, rgba(255, 255, 255, 0.12) 99.5%, transparent 100%),
@@ -163,7 +163,7 @@
     620px 620px,
     480px 480px,
     360px 360px;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .invertedTitle {
@@ -173,7 +173,7 @@
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .invertedIntro {
@@ -187,15 +187,15 @@
 .invertedIntro p,
 .invertedClosing {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: rgba(255, 255, 255, 0.82);
 }
 
 .invertedClosing {
   font-size: 16px;
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: var(--site-fw-semibold);
+  color: var(--site-white);
 }
 
 /* Closing line and "Create Your Module" button under the capability cards. */
@@ -230,7 +230,7 @@
   font-size: 18px;
   line-height: 25px;
   letter-spacing: 0;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .glassBody {
@@ -256,7 +256,7 @@
 
 .architectureText p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
@@ -272,14 +272,14 @@
 .regulatoryIntro p,
 .regulatoryConclusion p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
 
 /* Illustrative-purposes note above the jurisdiction tabs. */
 .regulatoryIntro .disclaimer {
-  font-size: 12px;
+  font-size: var(--site-fs-xs);
   line-height: 19px;
   font-style: italic;
 }

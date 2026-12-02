@@ -61,8 +61,8 @@
   background: var(--ifm-color-emphasis-100);
   color: var(--ifm-color-emphasis-700);
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
   line-height: 20px;
   text-align: left;
   transition:
@@ -85,7 +85,7 @@
 .pill .tab.tabSelected:hover {
   border-color: var(--ifm-color-primary);
   background: var(--ifm-color-primary);
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 /* The dark theme's primary is too light for white text, so the selected pill

@@ -11,10 +11,10 @@
   max-width: 320px;
   padding: var(--site-space-sm) 1.25rem;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-align: center;
   color: var(--ifm-font-color-base);
-  background-color: var(--ifm-background-surface-color, #fff);
+  background-color: var(--ifm-background-surface-color, var(--site-white));
   border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: var(--site-radius-lg);
   text-decoration: none;

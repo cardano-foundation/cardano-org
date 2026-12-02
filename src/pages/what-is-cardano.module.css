@@ -1,9 +1,9 @@
 .cardGrid {
-  margin: 1.5rem 0;
+  margin: var(--site-space-md) 0;
 }
 
 .cardLink {
   display: inline-block;
-  margin-top: 0.5rem;
-  font-weight: 600;
+  margin-top: var(--site-space-2xs);
+  font-weight: var(--site-fw-semibold);
 }

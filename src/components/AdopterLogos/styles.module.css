@@ -5,10 +5,10 @@
 }
 
 .title {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--site-space-sm);
   text-align: center;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ifm-color-emphasis-600);
@@ -23,7 +23,7 @@
   margin: 0 auto;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.25rem 1.5rem;
+  gap: 1.25rem var(--site-space-md);
   align-items: center;
   padding: 0;
   list-style: none;
@@ -94,7 +94,7 @@ html[data-theme="dark"] .logo {
   .list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
+    gap: var(--site-space-md) var(--site-space-sm);
     max-width: 36rem;
   }
 
@@ -108,7 +108,7 @@ html[data-theme="dark"] .logo {
    the optical balance between them stays intact. */
 @media (max-width: 600px) {
   .list {
-    gap: 1.25rem 0.75rem;
+    gap: 1.25rem var(--site-space-xs);
   }
 
   .logo {

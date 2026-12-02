@@ -3,16 +3,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: var(--site-space-sm);
+  margin-top: var(--site-space-md);
 }
 
 .pageInfo {
-  font-size: 0.875rem;
+  font-size: var(--site-fs-small);
   opacity: 0.8;
 }
 
 .noResults {
-  margin-top: 2rem;
+  margin-top: var(--site-space-lg);
   opacity: 0.7;
 }

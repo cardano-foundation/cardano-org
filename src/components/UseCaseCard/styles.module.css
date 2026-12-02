@@ -4,7 +4,7 @@
   align-items: center;
   text-align: center;
   padding: 1.25rem;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-card-background-color);
   border: 1px solid var(--ifm-color-emphasis-200);
   transition: transform var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease, border-color var(--site-duration-base) ease;
@@ -37,7 +37,7 @@
   justify-content: center;
   background: #f0f4ff;
   border-radius: 10px;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--site-space-xs);
 }
 
 .icon {
@@ -59,8 +59,8 @@ html[data-theme='dark'] .iconWrapper {
 
 .cardTitle {
   font-size: 1rem;
-  font-weight: 600;
-  margin: 0 0 0.25rem 0;
+  font-weight: var(--site-fw-semibold);
+  margin: 0 0 var(--site-space-3xs) 0;
   color: var(--ifm-heading-color);
 }
 

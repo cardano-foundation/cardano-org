@@ -3,9 +3,9 @@
 }
 
 .grid {
-  margin: 1rem 0;
+  margin: var(--site-space-sm) 0;
 }
 
 .donateClosed {
-  padding: 1rem 0 2rem;
+  padding: var(--site-space-sm) 0 var(--site-space-lg);
 }

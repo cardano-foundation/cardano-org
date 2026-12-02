@@ -549,7 +549,7 @@ function PageContent() {
         <Head>
           <meta name="robots" content="noindex" />
         </Head>
-        <div role="alert" style={{ border: '1px solid var(--ifm-color-emphasis-300)', padding: '1rem', borderRadius: 8 }}>
+        <div role="alert" style={{ border: '1px solid var(--ifm-color-emphasis-300)', padding: 'var(--site-space-sm)', borderRadius: 8 }}>
           <h3 style={{ marginTop: 0 }}>{errorInfo.title}</h3>
           <p>{errorInfo.message}</p>
         </div>
@@ -591,7 +591,7 @@ function PageContent() {
               </p>
             )}
             {!isLoading && Object.keys(allEpochData).length > 0 && (
-              <p style={{ margin: 0, fontSize: '0.85rem', color: '#666', marginTop: '0.5rem' }}>
+              <p style={{ margin: 0, fontSize: '0.85rem', color: '#666', marginTop: 'var(--site-space-2xs)' }}>
                 {translate({id: 'insightsSupplySummary.loading.loaded', message: 'Loaded {count} epochs. Adjust the slider to filter the range.'}, {count: Object.keys(allEpochData).length})}
               </p>
             )}
@@ -602,7 +602,7 @@ function PageContent() {
 
       {/* Table of Contents */}
       {epochData.length > 0 && (
-        <div style={{ margin: '2rem 0' }}>
+        <div style={{ margin: 'var(--site-space-lg) 0' }}>
           <Heading as="h2">{translate({id: 'insightsSupplySummary.toc.title', message: 'Contents'})}</Heading>
           <ul>
             <li><Link href="#reserves">{translate({id: 'insightsSupplySummary.toc.reserves', message: 'Reserves Evolution'})}</Link></li>
@@ -615,7 +615,7 @@ function PageContent() {
 
       {/* Reserves Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({id: 'insightsSupplySummary.reserves.divider', message: 'Reserves Evolution'})} id="reserves" />
           <p>
             The Cardano reserves represent the difference between the maximum supply (45 billion ada) and the total supply in circulation. 
@@ -627,7 +627,7 @@ function PageContent() {
           </p>
           {reservesChartData && <LineChartEcharts chartData={reservesChartData} title="Reserves" />}
           {reservesStats && epochData.length > 0 && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}){' '}
                 Reserves {reservesStats.delta < 0 ? 'decreased' : 'increased'} from <strong>{convertLovelacesToAda(reservesStats.first).toLocaleString()} ada</strong>{' '}
@@ -635,7 +635,7 @@ function PageContent() {
                 a change of <strong>{convertLovelacesToAda(Math.abs(reservesStats.delta)).toLocaleString()} ada</strong>{' '}
                 ({reservesStats.delta < 0 ? '-' : '+'}{Math.abs(parseFloat(reservesStats.percentChange))}%).
               </p>
-              <p style={{ marginTop: '1rem' }}>
+              <p style={{ marginTop: 'var(--site-space-sm)' }}>
                 <strong>Epoch 606:</strong> In January 2026 the Cardano Mainnet has distributed 50% of the reserves.
               </p>
             </div>
@@ -645,7 +645,7 @@ function PageContent() {
 
       {/* Rewards Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({id: 'insightsSupplySummary.rewards.divider', message: 'Distributed Rewards'})} id="rewards" />
           <p>
             Distributed rewards are composed of two sources: ada taken from the reserves and transaction fees paid by users. 
@@ -658,7 +658,7 @@ function PageContent() {
             <li><strong>c)</strong> A taxation portion that goes to the common treasury to support ecosystem development</li>
           </ul>
           {rewardsChartData && <LineChartEcharts chartData={rewardsChartData} title="Distributed Rewards" yAxisMin={0} yAxisMax={25000000} />}
-          <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: '#666' }}>
+          <p style={{ marginTop: 'var(--site-space-sm)', fontSize: '0.9rem', color: '#666' }}>
             <em>Note: Detailed breakdown of rewards distribution to users, SPOs, and treasury requires additional data queries.</em>
           </p>
         </div>
@@ -666,7 +666,7 @@ function PageContent() {
 
       {/* Treasury Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({id: 'insightsSupplySummary.treasury.divider', message: 'Treasury Evolution'})} id="treasury" />
           <p>
             The Cardano treasury grows from the taxation portion of each epoch's reward distribution. This cut ensures ongoing 
@@ -678,7 +678,7 @@ function PageContent() {
           </p>
           {treasuryChartData && <LineChartEcharts chartData={treasuryChartData} title="Treasury" hasSecondYAxis={true} />}
           {treasuryStats && epochData.length > 0 && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}){' '}
                 Treasury {treasuryStats.delta < 0 ? 'decreased' : 'increased'} from <strong>{convertLovelacesToAda(treasuryStats.first).toLocaleString()} ada</strong>{' '}
@@ -695,32 +695,32 @@ function PageContent() {
 
           {/* Treasury Withdrawals List */}
           {filteredWithdrawals.length > 0 && (
-            <div style={{ marginTop: '2rem' }}>
+            <div style={{ marginTop: 'var(--site-space-lg)' }}>
               <Divider text={translate({id: 'insightsSupplySummary.treasuryWithdrawals.divider', message: 'Treasury Withdrawals in Selected Range'})} id="treasury-withdrawals" />
-              <p style={{ marginBottom: '1rem' }}>
+              <p style={{ marginBottom: 'var(--site-space-sm)' }}>
                 Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}),{' '}
                 <strong>{filteredWithdrawals.length}</strong> Treasury Withdrawal{filteredWithdrawals.length !== 1 ? 's were' : ' was'} enacted and{' '}
                 <strong>{convertLovelacesToAda(filteredWithdrawals.reduce((sum, w) => sum + w.amount, 0)).toLocaleString()} ada</strong> was withdrawn.
               </p>
-              <div style={{ maxHeight: '400px', overflowY: 'auto', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px' }}>
+              <div style={{ maxHeight: '400px', overflowY: 'auto', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: 'var(--site-radius-md)' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', position: 'sticky', top: 0 }}>
-                      <th style={{ padding: '0.75rem', textAlign: 'left', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.epoch', message: 'Epoch'})}</th>
-                      <th style={{ padding: '0.75rem', textAlign: 'left', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.title', message: 'Title'})}</th>
-                      <th style={{ padding: '0.75rem', textAlign: 'right', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.amount', message: 'Amount (ada)'})}</th>
-                      <th style={{ padding: '0.75rem', textAlign: 'center', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.explorer', message: 'Explorer'})}</th>
+                      <th style={{ padding: 'var(--site-space-xs)', textAlign: 'left', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.epoch', message: 'Epoch'})}</th>
+                      <th style={{ padding: 'var(--site-space-xs)', textAlign: 'left', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.title', message: 'Title'})}</th>
+                      <th style={{ padding: 'var(--site-space-xs)', textAlign: 'right', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.amount', message: 'Amount (ada)'})}</th>
+                      <th style={{ padding: 'var(--site-space-xs)', textAlign: 'center', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.explorer', message: 'Explorer'})}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredWithdrawals.map((w, idx) => (
                       <tr key={`${w.proposal_id}-${idx}`} style={{ borderBottom: '1px solid var(--ifm-color-emphasis-200)' }}>
-                        <td style={{ padding: '0.75rem' }}>
+                        <td style={{ padding: 'var(--site-space-xs)' }}>
                           <Link to={`/insights/supply?epoch=${w.epoch}`}>{w.epoch}</Link>
                         </td>
-                        <td style={{ padding: '0.75rem' }}>{w.title}</td>
-                        <td style={{ padding: '0.75rem', textAlign: 'right' }}>{convertLovelacesToAda(w.amount).toLocaleString()}</td>
-                        <td style={{ padding: '0.75rem', textAlign: 'center' }}>
+                        <td style={{ padding: 'var(--site-space-xs)' }}>{w.title}</td>
+                        <td style={{ padding: 'var(--site-space-xs)', textAlign: 'right' }}>{convertLovelacesToAda(w.amount).toLocaleString()}</td>
+                        <td style={{ padding: 'var(--site-space-xs)', textAlign: 'center' }}>
                           <a
                             href={`https://explorer.cardano.org/governance-action/${w.proposal_id}`}
                             target="_blank"
@@ -741,7 +741,7 @@ function PageContent() {
 
       {/* Deposits Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({id: 'insightsSupplySummary.deposits.divider', message: 'Deposits'})} id="deposits" />
           <p>
             Cardano requires various types of deposits to ensure network security and governance participation. Users register 
@@ -758,7 +758,7 @@ function PageContent() {
           </p>
           {depositsChartData && <LineChartEcharts chartData={depositsChartData} title="Deposits" />}
           {depositsStats && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Current Total Deposits:</strong> <strong>{convertLovelacesToAda(depositsStats.total).toLocaleString()} ada</strong>
               </p>

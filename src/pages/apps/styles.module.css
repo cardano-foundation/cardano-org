@@ -1,9 +1,9 @@
 .controls {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   align-items: flex-start;
   margin-top: 1.25rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
   flex-wrap: wrap;
 }
 
@@ -16,8 +16,8 @@
 .searchInput {
   width: 100%;
   height: 40px;
-  padding: 0 1rem;
-  border-radius: 999px;
+  padding: 0 var(--site-space-sm);
+  border-radius: var(--site-radius-pill);
   border: 1px solid var(--ifm-color-emphasis-300);
   background: var(--ifm-background-surface-color);
   font-size: 0.95rem;
@@ -31,7 +31,7 @@
 
 .controlsRight {
   display: inline-flex;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   align-items: center;
   flex-wrap: wrap;
 }
@@ -43,9 +43,9 @@
 .sectionHeader {
   display: flex;
   align-items: baseline;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   flex-wrap: wrap;
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
 }
 
 .sectionTitle {
@@ -54,7 +54,7 @@
   font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .sectionSubtitle {
@@ -63,25 +63,25 @@
 }
 
 .sectionMuted {
-  margin-top: 3rem;
-  padding-top: 2rem;
+  margin-top: var(--site-space-xl);
+  padding-top: var(--site-space-lg);
   border-top: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .sectionTitleMuted {
   font-size: 1.15rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-800);
 }
 
 .allAppsReveal {
   display: flex;
   justify-content: center;
-  margin-top: 1.5rem;
+  margin-top: var(--site-space-md);
 }
 
 .showAllButton {
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .allAppsHeader {
@@ -90,7 +90,7 @@
 
 .countMuted {
   color: var(--ifm-color-emphasis-600);
-  font-weight: 400;
+  font-weight: var(--site-fw-regular);
 }
 
 .dot {
@@ -102,7 +102,7 @@
 }
 
 .leaderboardLink {
-  margin: -0.5rem 0 1rem;
+  margin: -0.5rem 0 var(--site-space-sm);
   font-size: 0.9rem;
   color: var(--ifm-color-emphasis-700);
 }
@@ -112,7 +112,7 @@
 }
 
 .sectionFooter {
-  margin-top: 1rem;
+  margin-top: var(--site-space-sm);
   display: flex;
   justify-content: flex-start;
 }
@@ -137,8 +137,8 @@
   gap: 1.25rem;
   flex-wrap: wrap;
   margin-bottom: 2.5rem;
-  padding: 1rem 1.25rem;
-  border-radius: 12px;
+  padding: var(--site-space-sm) 1.25rem;
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-color-emphasis-100);
 }
 
@@ -164,7 +164,7 @@
   padding: 0;
   margin: 0;
   display: flex;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
   flex-wrap: wrap;
 }
 
@@ -179,7 +179,7 @@
 .guidedPathChip::after {
   content: " →";
   display: inline-block;
-  margin-left: 0.25rem;
+  margin-left: var(--site-space-3xs);
   transition: transform var(--site-duration-fast) ease;
 }
 

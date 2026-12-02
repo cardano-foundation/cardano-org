@@ -490,7 +490,7 @@ function PageContent() {
         <Head>
           <meta name="robots" content="noindex" />
         </Head>
-        <div role="alert" style={{ border: '1px solid var(--ifm-color-emphasis-300)', padding: '1rem', borderRadius: 8 }}>
+        <div role="alert" style={{ border: '1px solid var(--ifm-color-emphasis-300)', padding: 'var(--site-space-sm)', borderRadius: 8 }}>
           <h3 style={{ marginTop: 0 }}>{errorInfo.title}</h3>
           <p>{errorInfo.message}</p>
         </div>
@@ -532,7 +532,7 @@ function PageContent() {
               </p>
             )}
             {!isLoading && Object.keys(allEpochData).length > 0 && (
-              <p style={{ margin: 0, fontSize: '0.85rem', color: '#666', marginTop: '0.5rem' }}>
+              <p style={{ margin: 0, fontSize: '0.85rem', color: '#666', marginTop: 'var(--site-space-2xs)' }}>
                 {translate({ id: 'insightsTransactions.loading.loaded', message: 'Loaded {count} epochs. Adjust the slider to filter the range.' }, { count: Object.keys(allEpochData).length })}
               </p>
             )}
@@ -544,19 +544,19 @@ function PageContent() {
       {/* Current Epoch Notice */}
       {epochData.length > 0 && endEpoch === currentEpochNo && (
         <div style={{
-          margin: '1rem 0',
-          padding: '1rem',
+          margin: 'var(--site-space-sm) 0',
+          padding: 'var(--site-space-sm)',
           backgroundColor: 'rgba(255, 165, 0, 0.1)',
           border: '1px solid #ffa500',
           borderRadius: 8,
           display: 'flex',
           alignItems: 'center',
-          gap: '0.75rem'
+          gap: 'var(--site-space-xs)'
         }}>
           <span style={{ fontSize: '1.5rem' }}>&#9888;</span>
           <div>
             <strong style={{ color: '#ffa500' }}>{translate({ id: 'insightsTransactions.notice.inProgressTitle', message: 'Current Epoch In Progress' })}</strong>
-            <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.9rem' }}>
+            <p style={{ margin: 'var(--site-space-3xs) 0 0 0', fontSize: '0.9rem' }}>
               {translate({ id: 'insightsTransactions.notice.inProgressDescription', message: 'Epoch {epoch} is currently in progress. Data for this epoch is incomplete and will appear lower than completed epochs. The final values will be available once the epoch ends. In-progress data points are marked with an orange indicator on the charts.' }, { epoch: currentEpochNo })}
             </p>
           </div>
@@ -565,7 +565,7 @@ function PageContent() {
 
       {/* Table of Contents */}
       {epochData.length > 0 && (
-        <div style={{ margin: '2rem 0' }}>
+        <div style={{ margin: 'var(--site-space-lg) 0' }}>
           <Heading as="h2">{translate({ id: 'insightsTransactions.toc.title', message: 'Contents' })}</Heading>
           <ul>
             <li><Link href="#transactions">{translate({ id: 'insightsTransactions.toc.transactions', message: 'Transaction Volume' })}</Link></li>
@@ -579,7 +579,7 @@ function PageContent() {
 
       {/* Transaction Count Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({ id: 'insightsTransactions.transactions.divider', message: 'Transaction Volume' })} id="transactions" />
           <p>
             Transaction volume measures the total number of transactions processed by the Cardano network each epoch.
@@ -588,7 +588,7 @@ function PageContent() {
           </p>
           {txCountChartData && <LineChartEcharts chartData={txCountChartData} title="Transactions" yAxisName="transactions" currentEpoch={currentEpochNo} />}
           {txStats && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}),{' '}
                 the network processed <strong>{txStats.totalTx.toLocaleString()}</strong> transactions in total.
@@ -605,7 +605,7 @@ function PageContent() {
 
       {/* Fees Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({ id: 'insightsTransactions.fees.divider', message: 'Transaction Fees' })} id="fees" />
           <p>
             Transaction fees are paid by users to have their transactions included in blocks. On Cardano, fees are
@@ -614,7 +614,7 @@ function PageContent() {
           </p>
           {feesChartData && <LineChartEcharts chartData={feesChartData} title="Fees" yAxisName="ada" currentEpoch={currentEpochNo} />}
           {feesStats && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}),{' '}
                 the network collected <strong>{convertLovelacesToAda(feesStats.totalFees).toLocaleString()} ada</strong> in transaction fees.
@@ -631,7 +631,7 @@ function PageContent() {
 
       {/* Average Fee per Transaction Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({ id: 'insightsTransactions.avgFee.divider', message: 'Average Fee per Transaction' })} id="avg-fee" />
           <p>
             The average fee per transaction shows how much users pay on average for each transaction.
@@ -641,7 +641,7 @@ function PageContent() {
           </p>
           {avgFeeChartData && <LineChartEcharts chartData={avgFeeChartData} title="Avg Fee" yAxisName="ada" currentEpoch={currentEpochNo} />}
           {avgFeeStats && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}),{' '}
                 the average fee per transaction was <strong>{(avgFeeStats.overallAvg / 1_000_000).toFixed(6)} ada</strong>.
@@ -657,7 +657,7 @@ function PageContent() {
 
       {/* Block Count Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({ id: 'insightsTransactions.blocks.divider', message: 'Block Production' })} id="blocks" />
           <p>
             Blocks are produced by stake pools every 20 seconds on average (one slot leader per slot). Each epoch
@@ -666,7 +666,7 @@ function PageContent() {
           </p>
           {blockCountChartData && <LineChartEcharts chartData={blockCountChartData} title="Blocks" yAxisName="blocks" currentEpoch={currentEpochNo} />}
           {blockStats && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}),{' '}
                 the network produced <strong>{blockStats.totalBlocks.toLocaleString()}</strong> blocks.
@@ -683,7 +683,7 @@ function PageContent() {
 
       {/* Combined Chart Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({ id: 'insightsTransactions.combined.divider', message: 'Transactions & Fees Combined' })} id="combined" />
           <p>
             This chart shows transaction volume and fees collected together, allowing you to observe the relationship

@@ -14,7 +14,7 @@
 
 [data-theme="dark"] {
   .backgroundSolidGrey {
-    background-color: #242526;
+    background-color: var(--site-surface-card);
   }
 }
 
@@ -42,9 +42,18 @@
   padding-bottom: 20px;
 }
 
+/* Dark mode draws the transparent light artwork under a veil of the page
+   color. Where there is no shape the veil matches the page, so the artwork
+   has no visible edge, and the shapes show through faintly. The gradient has
+   no size of its own, so it covers the artwork's full height. */
 [data-theme="dark"] {
   .backgroundZoom {
-    background-image: url("/img/hero-header-dots-dark.jpg");
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--site-surface-page) 94%, transparent),
+        color-mix(in srgb, var(--site-surface-page) 94%, transparent)
+      ),
+      url("/img/hero-header-dots.webp");
   }
 }
 

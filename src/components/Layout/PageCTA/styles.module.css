@@ -1,12 +1,12 @@
 .cta {
   padding: 2.5rem 0;
-  margin-top: 1rem;
+  margin-top: var(--site-space-sm);
   border-top: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .ctaPrimary {
   background: var(--ifm-color-emphasis-100);
-  padding: 3rem 0;
+  padding: var(--site-space-xl) 0;
   border-top: 0;
 }
 
@@ -17,7 +17,7 @@
 }
 
 .title {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--site-space-2xs);
   font-size: 1.5rem;
 }
 
@@ -33,13 +33,13 @@
 
 .ctaPrimary .description {
   font-size: 1.05rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
 }
 
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .buttonRow {

@@ -4,14 +4,14 @@
   font-size: 1.8rem;
   font-weight: 700;
   line-height: 1.4;
-  color: #FFFFFF;
+  color: var(--site-white);
   text-align: left;
 }
 
 @media (max-width: 768px) {
   .quote {
     font-size: 1.2rem;
-    padding: 1.5rem 0;
+    padding: var(--site-space-md) 0;
     max-width: 100%;
   }
 }

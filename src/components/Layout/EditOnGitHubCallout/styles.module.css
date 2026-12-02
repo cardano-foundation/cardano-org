@@ -1,7 +1,7 @@
 /* Closing callout that invites readers to fix the page on GitHub. */
 .callout {
-  margin-top: 4rem;
-  padding: 3rem 1.5rem;
+  margin-top: var(--site-space-2xl);
+  padding: var(--site-space-xl) var(--site-space-md);
   border-top: 1px solid var(--ifm-color-emphasis-200);
   text-align: center;
   display: flex;
@@ -18,7 +18,7 @@
   justify-content: center;
   background: var(--ifm-color-emphasis-100);
   color: var(--ifm-color-emphasis-900);
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
 }
 
 .heading {
@@ -40,13 +40,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.75rem 1.4rem;
-  border-radius: 999px;
+  padding: var(--site-space-xs) 1.4rem;
+  border-radius: var(--site-radius-pill);
   border: 1px solid var(--ifm-color-emphasis-400);
   background: transparent;
   color: var(--ifm-color-emphasis-900);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-decoration: none;
   transition: border-color var(--site-duration-fast) ease, background var(--site-duration-fast) ease, transform var(--site-duration-fast) ease;
 }

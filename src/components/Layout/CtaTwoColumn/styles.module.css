@@ -1,10 +1,10 @@
 .boxWrap {
   width: 100%;
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-top: var(--site-space-xl);
+  padding-bottom: var(--site-space-xl);
   display: flex;
   align-items: center;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .leftColumn {
@@ -25,7 +25,7 @@
 
 .buttonWhite {
   background-color: #fdfdfb;
-  color: #1c1e21;
+  color: var(--site-obsidian);
   border: none;
   font-weight: normal;
   max-width: fit-content;
@@ -34,7 +34,7 @@
 .buttonWhite:hover,
 .buttonWhite:focus-visible {
   background-color: #cbcbc9;
-  color: #1c1e21;
+  color: var(--site-obsidian);
   border: none;
   font-weight: normal;
 }

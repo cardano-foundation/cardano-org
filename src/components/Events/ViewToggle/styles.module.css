@@ -1,9 +1,9 @@
 .toggle {
   display: inline-flex;
-  gap: 0.25rem;
+  gap: var(--site-space-3xs);
   padding: 0.2rem;
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
 }
 
 .btn {
@@ -12,7 +12,7 @@
   gap: 0.4rem;
   padding: 0.4rem 0.9rem;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   background: transparent;
   color: var(--ifm-font-color-base);
   cursor: pointer;
@@ -26,11 +26,11 @@
 
 .active {
   background: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 .active:hover {
-  color: #fff;
+  color: var(--site-white);
 }
 
 /* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker

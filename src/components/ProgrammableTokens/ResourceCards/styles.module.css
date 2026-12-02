@@ -57,7 +57,7 @@
 
 .title {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   line-height: 22px;
   color: var(--ifm-color-emphasis-900);
 }
@@ -65,7 +65,7 @@
 .arrow {
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--site-fs-xs);
   line-height: 1;
   color: var(--ifm-color-primary);
 }

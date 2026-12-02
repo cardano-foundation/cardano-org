@@ -32,7 +32,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--site-space-3xs);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   font-size: 0.9375rem;
   color: var(--ifm-color-emphasis-800);
 }
@@ -57,7 +57,7 @@
 
 .progressSummary {
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-heading-color);
 }
 
@@ -71,7 +71,7 @@
   background: transparent;
   border: none;
   padding: 0;
-  font-size: 0.875rem;
+  font-size: var(--site-fs-small);
   color: var(--ifm-color-emphasis-600);
   text-decoration: underline;
   cursor: pointer;
@@ -143,7 +143,7 @@
   padding: var(--site-space-3xs) var(--site-space-2xs);
   border-radius: var(--site-radius-pill);
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   white-space: nowrap;
 }
 
@@ -183,8 +183,8 @@
   align-items: center;
   gap: var(--site-space-xs);
   margin: 0 0 var(--site-space-sm);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-800);
 }
 
@@ -231,7 +231,7 @@
   border: none;
   border-radius: var(--site-radius-md);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-align: center;
   cursor: pointer;
   transition: background var(--site-duration-base) var(--site-ease);

@@ -1,7 +1,7 @@
 .learnLink {
   margin: 0 0 var(--site-space-md);
   text-align: center;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .academyBanner {
@@ -17,7 +17,7 @@
 
 .academyBanner p {
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-heading-color);
 }
 
@@ -27,7 +27,7 @@
   border-radius: var(--site-radius-pill);
   background: var(--ifm-color-primary);
   color: var(--ifm-color-white);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-align: center;
   white-space: normal;
 }

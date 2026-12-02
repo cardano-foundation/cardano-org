@@ -5,10 +5,15 @@
   padding-bottom: 20px;
 }
 
+/* The label is a small uppercase line, whatever its heading level, so it
+   sets its own case and tracking instead of borrowing the h6 look. */
 .header .title {
   font-weight: 700;
   margin-bottom: 10px; /* Space between title and horizontalBar */
   font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
 }
 
 .horizontalBar {
@@ -19,7 +24,7 @@
  
 .header .title {
   color: #777778;
-  font-size: 12px;
+  font-size: var(--site-fs-xs);
 }
 .horizontalBar {
   background-color: #777778; /* Color of the bar */
@@ -28,21 +33,21 @@
 
 [data-theme="dark"] {
   .header .title {
-    color: #e3e3e3;
+    color: var(--site-text-primary);
   }
   .horizontalBar {
-    background-color: #e3e3e3; /* Color of the bar */
+    background-color: var(--site-text-primary); /* Color of the bar */
   }
 }
 
 /* White mode when used in darker BackgroundWrappers */
 
 .white .title {
-  color: #ffffff !important;  
+  color: var(--site-white) !important;  
 }
 
 .white .horizontalBar {
-  background-color: #ffffff !important; 
+  background-color: var(--site-white) !important; 
 }
 
 .header .title :global(.hash-link) {

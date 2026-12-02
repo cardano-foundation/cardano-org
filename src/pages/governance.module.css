@@ -5,10 +5,10 @@
   grid-template-areas:
     "top top"
     "left right";
-  gap: 40px 48px;
+  gap: 40px var(--site-space-xl);
   max-width: 1100px;
   margin: 0 auto;
-  padding: 32px 24px 48px;
+  padding: var(--site-space-lg) var(--site-space-md) var(--site-space-xl);
 }
 
 .areaDrep {
@@ -53,7 +53,7 @@
 }
 
 .connNode {
-  fill: #0033AD;
+  fill: var(--site-cardano-blue);
 }
 
 @media (min-width: 769px) {
@@ -68,7 +68,7 @@
 }
 
 [data-theme='dark'] .connNode {
-  fill: #8FB1FF;
+  fill: var(--site-role-drep);
 }
 
 .calloutWrap {
@@ -78,9 +78,9 @@
 
 .roleLink {
   display: inline-block;
-  margin-top: 0.25rem;
+  margin-top: var(--site-space-3xs);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--role-accent-solid);
 }
 
@@ -152,13 +152,13 @@
 .milestoneCard {
   position: relative;
   display: flex;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
   align-items: flex-start;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  background-color: var(--ifm-background-surface-color, #fff);
+  padding: var(--site-space-sm);
+  margin-bottom: var(--site-space-sm);
+  background-color: var(--ifm-background-surface-color, var(--site-white));
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   text-decoration: none;
   color: inherit;
@@ -181,7 +181,7 @@
   margin-top: -6px;
   border-radius: 50%;
   background-color: var(--ifm-color-primary);
-  box-shadow: 0 0 0 4px var(--ifm-background-color, #fff);
+  box-shadow: 0 0 0 4px var(--ifm-background-color, var(--site-white));
 }
 
 .milestoneBanner {
@@ -216,7 +216,7 @@
 }
 
 .milestoneContent h3 {
-  margin: 0.25rem 0 0.5rem 0;
+  margin: var(--site-space-3xs) 0 var(--site-space-2xs) 0;
   font-size: 1.1rem;
 }
 
@@ -236,7 +236,7 @@
   letter-spacing: 0.08em;
   color: var(--ifm-color-primary);
   background-color: rgba(5, 56, 175, 0.08);
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   white-space: nowrap;
 }
 
@@ -269,7 +269,7 @@
 
   .milestoneCard {
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--site-space-xs);
   }
 
   .milestoneBanner {
@@ -284,7 +284,7 @@
   .categoryPill {
     position: static;
     display: inline-block;
-    margin-top: 0.75rem;
+    margin-top: var(--site-space-xs);
   }
 }
 

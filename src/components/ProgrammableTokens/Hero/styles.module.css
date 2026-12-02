@@ -17,7 +17,7 @@
   min-height: 640px;
   padding: var(--site-space-3xl) 0;
   background-color: #0a1031;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 /* Grain overlay: the shared Layer 2 noise texture, drawn the same way as
@@ -67,7 +67,7 @@
   font-size: 48px;
   font-weight: 700;
   line-height: 56px;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .hero .subtitle {
@@ -75,13 +75,13 @@
   margin: 22px 0 0;
   font-size: 18px;
   line-height: 28px;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .hero .body {
   max-width: 720px;
-  margin: 32px 0 0;
-  font-size: 14px;
+  margin: var(--site-space-lg) 0 0;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: rgba(255, 255, 255, 0.78);
 }
@@ -90,9 +90,9 @@
    design. Scoped under .hero .inner so it outranks the shared variant regardless
    of the order the bundler emits them in. */
 .hero .inner .button {
-  margin-top: 32px;
+  margin-top: var(--site-space-lg);
   padding: 14px 36px;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
 }
 
 /* Responsive */

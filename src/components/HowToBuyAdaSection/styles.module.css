@@ -6,7 +6,7 @@
     rgb(91, 123, 202),
     rgb(10, 56, 166)
   );
-  color: #ffffff;
+  color: var(--site-white);
   min-height: 25rem;
 }
 
@@ -34,7 +34,7 @@
 .leftColumn {
   padding-top: 100px;
   padding-left: 100px;
-  color: #ffffff;
+  color: var(--site-white);
   background-size: cover;
   background-repeat: no-repeat;
   background-position: left;
@@ -43,11 +43,11 @@
 .rightColumn {
   padding-top: 100px;
   padding-right: 100px;
-  color: #ffffff;
+  color: var(--site-white);
   font-size: 18px;
 }
 
 .rightColumn a {
-  color: #ffffff;
+  color: var(--site-white);
   text-decoration-line: underline;
 }

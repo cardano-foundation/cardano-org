@@ -50,7 +50,7 @@
   text-align: left;
   font: inherit;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   line-height: 24px;
   color: var(--ifm-color-emphasis-900);
   transition:
@@ -83,7 +83,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   color: var(--ifm-color-primary);
 }
 
@@ -118,7 +118,7 @@
 .panelContent {
   max-width: 940px;
   padding: 0 0 22px;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }

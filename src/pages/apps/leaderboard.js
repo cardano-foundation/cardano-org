@@ -818,7 +818,7 @@ export default function LeaderboardPage() {
                 >
                   Transaction Rankings Guide
                 </Link>
-                <p style={{ marginTop: '1rem' }}>
+                <p style={{ marginTop: 'var(--site-space-sm)' }}>
                   You can also explore network-wide <Link to="/insights/transactions/">transaction trends</Link>.
                 </p>
               </div>

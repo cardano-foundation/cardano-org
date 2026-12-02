@@ -5,8 +5,8 @@
 
 .gridTitle {
   font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-weight: var(--site-fw-semibold);
+  margin-bottom: var(--site-space-2xs);
   color: var(--ifm-heading-color);
 }
 
@@ -17,12 +17,12 @@
 .appCard {
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
-  padding: 1.5rem;
+  border-radius: var(--site-radius-lg);
+  padding: var(--site-space-md);
   transition: all var(--site-duration-base) ease;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   position: relative;
   min-height: 280px;
 }
@@ -36,7 +36,7 @@
 .appHeader {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   flex-shrink: 0;
 }
 
@@ -70,10 +70,10 @@
 .statsContainer {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem;
+  gap: var(--site-space-xs);
+  padding: var(--site-space-xs);
   background: rgba(0, 51, 173, 0.05);
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   border: 1px solid rgba(0, 51, 173, 0.1);
   margin-top: auto;
   flex-shrink: 0;
@@ -99,11 +99,11 @@
 }
 
 .statsLabel {
-  font-size: 0.75rem;
+  font-size: var(--site-fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--ifm-color-emphasis-600);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .statsValue {
@@ -118,10 +118,10 @@
   justify-content: center;
   min-width: 32px;
   height: 32px;
-  padding: 0 0.5rem;
+  padding: 0 var(--site-space-2xs);
   background: var(--ifm-color-primary);
-  color: white;
-  border-radius: 6px;
+  color: var(--site-white);
+  border-radius: var(--site-radius-sm);
   font-size: 0.9rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -158,7 +158,7 @@
 
 .noData {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: var(--site-space-xl) var(--site-space-sm);
   color: var(--ifm-color-emphasis-600);
   font-size: 1.1rem;
 }
@@ -166,8 +166,8 @@
 .moreAppCard {
   background: var(--ifm-background-surface-color);
   border: 2px dashed var(--ifm-color-emphasis-300);
-  border-radius: 12px;
-  padding: 1.5rem;
+  border-radius: var(--site-radius-lg);
+  padding: var(--site-space-md);
   transition: all var(--site-duration-base) ease;
   display: flex;
   flex-direction: column;
@@ -192,7 +192,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   text-align: center;
 }
 
