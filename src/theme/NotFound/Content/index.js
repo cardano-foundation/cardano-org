@@ -20,7 +20,7 @@ export default function NotFoundContent({ className }) {
         justifyContent: "center",
         textAlign: "center",
         minHeight: "60vh",
-        padding: "2rem",
+        padding: "var(--site-space-lg)",
       }}
     >
       <img
@@ -30,7 +30,7 @@ export default function NotFoundContent({ className }) {
           width: 56,
           height: 56,
           opacity: 0.1,
-          marginBottom: "0.5rem",
+          marginBottom: "var(--site-space-2xs)",
         }}
       />
       <span
@@ -51,7 +51,7 @@ export default function NotFoundContent({ className }) {
           fontSize: "1.75rem",
           fontWeight: 700,
           marginTop: "-0.5rem",
-          marginBottom: "0.75rem",
+          marginBottom: "var(--site-space-xs)",
         }}
       >
         <Translate id="theme.NotFound.title" description="The title of the 404 page">
@@ -64,7 +64,7 @@ export default function NotFoundContent({ className }) {
           color: "var(--ifm-color-emphasis-700)",
           fontSize: "1.05rem",
           lineHeight: 1.6,
-          marginBottom: "0.5rem",
+          marginBottom: "var(--site-space-2xs)",
         }}
       >
         <Translate id="notFound.description" description="404 page description text">
@@ -75,7 +75,7 @@ export default function NotFoundContent({ className }) {
         style={{
           color: "var(--ifm-color-emphasis-500)",
           fontSize: "0.9rem",
-          marginBottom: "2rem",
+          marginBottom: "var(--site-space-lg)",
         }}
       >
         <Translate id="notFound.hint" description="404 page hint text">

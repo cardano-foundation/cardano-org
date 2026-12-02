@@ -5,7 +5,7 @@
 .overview {
   max-width: 900px;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }

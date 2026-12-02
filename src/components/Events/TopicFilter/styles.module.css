@@ -1,13 +1,13 @@
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .chip {
   padding: 0.45rem 0.95rem;
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   background: transparent;
   color: var(--ifm-font-color-base);
   cursor: pointer;
@@ -22,7 +22,7 @@
 .active {
   background: var(--ifm-color-primary);
   border-color: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 /* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker

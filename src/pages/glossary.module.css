@@ -1,6 +1,6 @@
 .page {
   padding-top: 2.5rem;
-  padding-bottom: 4rem;
+  padding-bottom: var(--site-space-2xl);
   max-width: 1080px;
 }
 
@@ -8,7 +8,7 @@
 
 .heroSearchWrap {
   position: relative;
-  margin-top: 0.5rem;
+  margin-top: var(--site-space-2xs);
   width: 100%;
   max-width: 560px;
 }
@@ -49,7 +49,7 @@
 
 .heroSearchInput:focus {
   outline: none;
-  border-color: #fff;
+  border-color: var(--site-white);
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35), 0 8px 30px rgba(0, 0, 0, 0.18);
 }
 
@@ -101,7 +101,7 @@
   grid-template-columns: 1fr;
   gap: 0.15rem;
   padding: 0.55rem 0.7rem;
-  border-radius: 6px;
+  border-radius: var(--site-radius-sm);
   cursor: pointer;
 }
 
@@ -111,7 +111,7 @@
 }
 
 .heroSearchOptionTitle {
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-900);
   line-height: 1.3;
 }
@@ -147,9 +147,9 @@
   align-items: center;
   padding: 0.3rem 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  color: var(--site-white);
   font-size: 0.85rem;
   text-decoration: none;
   transition: background-color var(--site-duration-fast) ease, border-color var(--site-duration-fast) ease;
@@ -158,7 +158,7 @@
 .heroPill:hover {
   background: rgba(255, 255, 255, 0.18);
   border-color: rgba(255, 255, 255, 0.7);
-  color: #fff;
+  color: var(--site-white);
   text-decoration: none;
 }
 
@@ -168,27 +168,27 @@
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-700);
-  margin: 0 0 1rem;
+  margin: 0 0 var(--site-space-sm);
 }
 
 /* === Categories ========================================================= */
 
 .categoriesSection {
-  margin-bottom: 2rem;
+  margin-bottom: var(--site-space-lg);
 }
 
 .chipRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   padding: 0.55rem 0.95rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   background: var(--ifm-background-surface-color);
@@ -206,7 +206,7 @@
 
 .chipActive,
 .chipActive:hover {
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-primary);
   border-color: var(--ifm-color-primary);
   background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
@@ -224,7 +224,7 @@
 .chipCount {
   color: var(--ifm-color-emphasis-600);
   font-size: 0.8rem;
-  font-weight: 400;
+  font-weight: var(--site-fw-regular);
 }
 
 /* === Learning paths ===================================================== */
@@ -232,7 +232,7 @@
 .pathsSection {
   margin: 2.5rem 0;
   padding: 1.4rem 1.4rem 1.6rem;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-color-emphasis-100);
 }
 
@@ -240,8 +240,8 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: var(--site-space-sm);
+  margin-bottom: var(--site-space-sm);
   flex-wrap: wrap;
 }
 
@@ -261,7 +261,7 @@
   flex-direction: column;
   gap: 1.25rem;
   padding: 1.4rem 1.4rem 1.2rem;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-200);
   text-decoration: none;
@@ -305,7 +305,7 @@
 .pathHeadText {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--site-space-3xs);
   min-width: 0;
 }
 
@@ -355,7 +355,7 @@
 
 .pathStepFilled {
   background: var(--path-color);
-  color: #fff;
+  color: var(--site-white);
   box-shadow: 0 4px 10px color-mix(in srgb, var(--path-color) 35%, transparent);
 }
 
@@ -387,7 +387,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   margin-top: auto;
 }
 
@@ -413,17 +413,17 @@
 /* === All terms (with A-Z sidebar) ======================================= */
 
 .results {
-  margin-top: 2rem;
+  margin-top: var(--site-space-lg);
 }
 
 .resultsHeader {
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
 }
 
 .allTermsLayout {
   display: grid;
   grid-template-columns: 36px 1fr;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   align-items: flex-start;
 }
 
@@ -453,8 +453,8 @@
   background: transparent;
   border: none;
   color: var(--ifm-color-emphasis-700);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-semibold);
   width: 28px;
   height: 22px;
   border-radius: 4px;
@@ -471,7 +471,7 @@
 
 .alphabetLetterActive {
   background: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 .alphabetLetterDisabled {
@@ -480,14 +480,14 @@
 }
 
 .letterGroup {
-  margin-bottom: 2rem;
+  margin-bottom: var(--site-space-lg);
   scroll-margin-top: 6rem;
 }
 
 .letterHeading {
   font-size: 1.4rem;
   font-weight: 700;
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--site-space-xs);
   color: var(--ifm-color-emphasis-900);
   letter-spacing: -0.01em;
 }
@@ -502,7 +502,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  padding: 1rem 1.1rem 0.85rem;
+  padding: var(--site-space-sm) 1.1rem 0.85rem;
   border-radius: 10px;
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-200);
@@ -522,11 +522,11 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .cardTitle {
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-900);
 }
 
@@ -552,36 +552,36 @@
 .cardLevel {
   flex-shrink: 0;
   font-size: 0.65rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 0.1rem 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   border: 1px solid transparent;
   line-height: 1.3;
 }
 
 .cardLevel_beginner {
   background: rgba(45, 160, 106, 0.14);
-  background: color-mix(in srgb, #2da06a 14%, transparent);
+  background: color-mix(in srgb, var(--site-success) 14%, transparent);
   color: #248055;
-  color: color-mix(in srgb, #2da06a 80%, black);
+  color: color-mix(in srgb, var(--site-success) 80%, var(--site-black));
   border-color: rgba(45, 160, 106, 0.28);
-  border-color: color-mix(in srgb, #2da06a 28%, transparent);
+  border-color: color-mix(in srgb, var(--site-success) 28%, transparent);
 }
 
 .cardLevel_advanced {
   background: rgba(217, 119, 6, 0.14);
-  background: color-mix(in srgb, #d97706 14%, transparent);
+  background: color-mix(in srgb, var(--site-warning) 14%, transparent);
   color: #ae5f05;
-  color: color-mix(in srgb, #d97706 80%, black);
+  color: color-mix(in srgb, var(--site-warning) 80%, var(--site-black));
   border-color: rgba(217, 119, 6, 0.30);
-  border-color: color-mix(in srgb, #d97706 30%, transparent);
+  border-color: color-mix(in srgb, var(--site-warning) 30%, transparent);
 }
 
 [data-theme='dark'] .cardLevel_beginner {
   color: #75dba9;
-  color: color-mix(in srgb, #5dd49a 85%, white);
+  color: color-mix(in srgb, #5dd49a 85%, var(--site-white));
   background: rgba(45, 160, 106, 0.26);
   background: color-mix(in srgb, #2da06a 26%, transparent);
   border-color: rgba(45, 160, 106, 0.45);
@@ -590,7 +590,7 @@
 
 [data-theme='dark'] .cardLevel_advanced {
   color: #fbc77c;
-  color: color-mix(in srgb, #fbbf65 85%, white);
+  color: color-mix(in srgb, #fbbf65 85%, var(--site-white));
   background: rgba(217, 119, 6, 0.26);
   background: color-mix(in srgb, #d97706 26%, transparent);
   border-color: rgba(217, 119, 6, 0.45);
@@ -610,27 +610,27 @@
 .empty {
   font-size: 1rem;
   color: var(--ifm-color-emphasis-700);
-  padding: 2rem 0;
+  padding: var(--site-space-lg) 0;
   text-align: center;
 }
 
 /* === Can't find footer CTA ============================================== */
 
 .cantFind {
-  margin-top: 3rem;
+  margin-top: var(--site-space-xl);
   padding: 1.4rem 1.6rem;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   background: color-mix(in srgb, var(--ifm-color-primary) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--ifm-color-primary) 20%, transparent);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 1.5rem;
+  gap: var(--site-space-sm) var(--site-space-md);
 }
 
 .cantFindTitle {
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--site-space-3xs);
   font-size: 1.1rem;
   color: var(--ifm-color-emphasis-900);
 }
@@ -650,8 +650,8 @@
 .cantFindPrimary {
   display: inline-flex;
   align-items: center;
-  padding: 0.55rem 1rem;
-  border-radius: 8px;
+  padding: 0.55rem var(--site-space-sm);
+  border-radius: var(--site-radius-md);
   font-weight: 500;
   font-size: 0.92rem;
   text-decoration: none;
@@ -660,12 +660,12 @@
 
 .cantFindPrimary {
   background: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 .cantFindPrimary:hover {
   background: var(--ifm-color-primary-dark);
-  color: #fff;
+  color: var(--site-white);
   text-decoration: none;
 }
 
@@ -680,9 +680,9 @@
     flex-direction: row;
     flex-wrap: wrap;
     gap: 2px;
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--site-space-2xs);
     border-bottom: 1px solid var(--ifm-color-emphasis-200);
-    padding-bottom: 0.5rem;
+    padding-bottom: var(--site-space-2xs);
   }
   .alphabetLetter {
     width: 26px;

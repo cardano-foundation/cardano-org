@@ -1,13 +1,13 @@
 .wrapper {
   width: 100%;
-  padding-top: 1rem;
-  padding-bottom: 2rem;
+  padding-top: var(--site-space-sm);
+  padding-bottom: var(--site-space-lg);
 }
 
 .tabs {
   background-color: rgba(5, 56, 175, 0.03);
-  border-radius: 16px;
-  padding: 2.5rem 2rem;
+  border-radius: var(--site-radius-xl);
+  padding: 2.5rem var(--site-space-lg);
   position: relative;
   overflow: hidden;
 }
@@ -46,7 +46,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--site-space-3xs);
 }
 
 .stepperLine {
@@ -63,9 +63,9 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 1rem 1.25rem;
+  padding: var(--site-space-sm) 1.25rem;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   transition: background-color var(--site-duration-base) ease;
   position: relative;
   z-index: 1;
@@ -97,7 +97,7 @@
 
 .stepCircleActive {
   background-color: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 
@@ -121,13 +121,13 @@
 }
 
 .tabSubtitle {
-  font-size: 0.875rem;
+  font-size: var(--site-fs-small);
   color: var(--ifm-color-emphasis-700);
   line-height: 1.35;
 }
 
 .panelContent {
-  padding: 0 1.5rem;
+  padding: 0 var(--site-space-md);
   width: 100%;
 }
 
@@ -138,7 +138,7 @@
 .panelTitle {
   font-size: 2rem;
   font-weight: 800;
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
   color: var(--ifm-color-emphasis-900);
   line-height: 1.15;
 }
@@ -147,24 +147,24 @@
   font-size: 1rem;
   line-height: 1.6;
   color: var(--ifm-color-emphasis-800);
-  margin-bottom: 2rem;
+  margin-bottom: var(--site-space-lg);
 }
 
 .buttonWrap {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   flex-wrap: wrap;
 }
 
 @media (max-width: 996px) {
   .tabs {
-    padding: 1.5rem;
+    padding: var(--site-space-md);
   }
   .tabs::after {
     display: none;
   }
   .rightColumn {
-    margin-top: 1.5rem;
+    margin-top: var(--site-space-md);
   }
   .panelContent {
     padding: 0;
@@ -174,13 +174,13 @@
 @media (max-width: 768px) {
   .tabs {
     padding: 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--site-radius-lg);
   }
   .panelTitle {
     font-size: 1.5rem;
   }
   .tab {
-    padding: 0.75rem 1rem;
+    padding: var(--site-space-xs) var(--site-space-sm);
   }
   .stepperLine {
     left: calc(1rem + 19px - 0.75px);

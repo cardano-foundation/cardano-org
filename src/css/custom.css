@@ -6,17 +6,48 @@
  * Details: https://docusaurus.io/docs/styling-layout
  */
 
-/* You can override the default Infima variables here. */
+/* ============================ Design tokens ============================
+ * Source of truth: the Cardano.org Design System file in Figma. It has two
+ * variable collections, and every variable names the CSS variable(s) it
+ * writes to here:
+ *   - "Cardano.org Tokens", modes Light and Dark. Light values live in :root,
+ *     Dark values in the html[data-theme="dark"] block below. That block
+ *     needs the html prefix to win over Infima's own html[data-theme='dark']
+ *     defaults for the neutral ramp and surfaces.
+ *   - "Viewport", modes Desktop and Mobile. Desktop values live in :root,
+ *     Mobile values in the max-width: 996px block below.
+ * Groups follow the Figma groups: base, semantic, type, dimension, effect,
+ * motion, product, component. Use semantic tokens first. Use base tokens
+ * only when a value must stay the same in both modes, such as artwork.
+ * Canonical breakpoints (docs only, CSS vars cannot be used in @media):
+ *   996px primary (navbar/sidebar collapse) · 768px tablet · 480px mobile
+ * Documentation: docs/get-involved/design-tokens.md
+ * ===================================================================== */
 :root {
-  /* DocSearch styling */
-  --docsearch-primary-color: var(--ifm-color-primary);
-  --docsearch-searchbox-background: var(--ifm-background-surface-color);
-  --docsearch-searchbox-focus-background: var(--ifm-background-surface-color);
-  --docsearch-muted-color: var(--ifm-color-secondary-darkest);
-  --docsearch-key-gradient: linear-gradient(-225deg, #d5dbe4, #f8f8f8);
-  --docsearch-key-shadow: inset 0 -2px 0 0 #cdcde6, inset 0 0 1px 1px #fff, 0 1px 2px 1px rgba(30, 35, 90, 0.4);
-  --ifm-color-primary: #0033AD;
-  /* Proper mono-hue ramp around the brand blue (darker for active/hover). */
+  /* ---- base/brand: brand guideline colors, fixed in both modes ---- */
+  --site-obsidian: #000629;
+  --site-clarity: #fffaf3;
+  --site-cardano-blue: #0033ad;
+  --site-photon: #ffb122;
+  --site-purple: #968cc3;
+  --site-white: #ffffff;
+  --site-black: #000000;
+  --ifm-color-white: var(--site-white);
+
+  /* ---- base/secondary: secondary brand colors, fixed in both modes ---- */
+  --site-deep-blue: #06187d; /* Pantone 2575 C */
+  --site-neutral-grey: #aca6a6; /* Pantone Cool Gray 4 */
+  --site-slate: #5f6b85; /* Pantone 7545 C */
+  --site-teal: #2fb7a8; /* Pantone 3262 C */
+  --site-pedal: #c7c2e6; /* Pantone 7443 C */
+  --site-obsidian-2: #0e1a40; /* lifted dark surface, not in the brand guide */
+
+  /* ---- base/site: colors the site needs that the guidelines don't list ---- */
+  --site-muted-on-dark: #a6b2ce; /* body text on Obsidian bands */
+  --site-tint-card: #e9ebf8; /* "In plain terms" card */
+
+  /* ---- base/primary-scale: brand blue ramp, lightens in dark mode ---- */
+  --ifm-color-primary: #0033ad;
   --ifm-color-primary-dark: #002a8e;
   --ifm-color-primary-darker: #00257d;
   --ifm-color-primary-darkest: #001f68;
@@ -25,39 +56,99 @@
   --ifm-color-primary-lightest: #0042e1;
   /* RGB triple for rgba() usage; Infima does not define this by default. */
   --ifm-color-primary-rgb: 0, 51, 173;
-  --ifm-code-font-size: 95%;
-  --ifm-footer-link-hover-color: #6684ce;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-  --ifm-navbar-link-color: #0033AD;
-  /* navbar in light mode */
-  /* Showcase component variables (carried over from the Docusaurus showcase). */
-  --site-color-tooltip: #ffffff;
-  --site-color-tooltip-background: #353738;
-  --site-color-checkbox-checked-bg: rgba(0, 51, 173, 0.08);
-  /* On-chain activity figures and live dots on app cards, 5.3:1 on its own 12% tint */
-  --site-activity: #1b6e4e;
-  --site-activity-rgb: 27, 110, 78;
 
-  /* ===================== Design tokens (Phase 1) =====================
-   * New site vocabulary. Categories Infima already owns (brand ramp,
-   * neutrals, surfaces) stay on --ifm-*; everything below is --site-*.
-   * Neutrals: use Infima's --ifm-color-emphasis-* and
-   * --ifm-background-surface-color, do NOT add a parallel grey scale.
-   * Canonical breakpoints (docs only, CSS vars cannot be used in @media):
-   *   996px primary (navbar/sidebar collapse) · 768px tablet · 480px mobile
-   * ================================================================== */
+  /* ---- base/neutral: grey ramp, mirrored in dark mode ---- */
+  --ifm-color-emphasis-100: #f7f3ed;
+  --ifm-color-emphasis-200: #ebe7e3;
+  --ifm-color-emphasis-300: #d9d5d5;
+  --ifm-color-emphasis-400: #b3b1b6;
+  --ifm-color-emphasis-500: #8c8c98;
+  --ifm-color-emphasis-600: #66687a;
+  --ifm-color-emphasis-700: #40435c;
+  --ifm-color-emphasis-800: #212643;
+  --ifm-color-emphasis-900: var(--site-obsidian);
+  --ifm-color-content: var(--site-text-primary);
 
-  /* Semantic status (dark-mode overrides in the [data-theme] block) */
+  /* ---- semantic/surface: backgrounds ---- */
+  --site-surface-page: var(--site-clarity);
+  --site-surface-raised: var(--site-tint-card);
+  --site-surface-inverse: var(--site-obsidian);
+  --site-surface-brand: var(--site-cardano-blue);
+  --site-surface-card: var(--site-white);
+  --ifm-color-emphasis-0: var(--site-surface-page);
+  --ifm-background-surface-color: var(--site-surface-card);
+  --ifm-card-background-color: var(--site-surface-card);
+
+  /* ---- semantic/text: each paired with the surface it sits on ---- */
+  --site-text-primary: var(--site-obsidian);
+  --site-text-secondary: var(--site-slate);
+  --site-text-on-inverse: var(--site-clarity);
+  --site-text-on-inverse-secondary: var(--site-muted-on-dark);
+  --site-text-on-brand: var(--site-clarity);
+  --site-text-accent: var(--ifm-color-primary);
+  --ifm-color-emphasis-1000: var(--site-text-primary);
+  --ifm-color-secondary-darkest: var(--site-text-secondary);
+
+  /* ---- semantic/border: hairlines and outlines ---- */
+  --site-border: var(--ifm-color-emphasis-300);
+  --site-border-on-inverse: rgba(255, 250, 243, 0.2);
+
+  /* ---- semantic/status ---- */
   --site-success: #2da06a;
   --site-warning: #d97706;
   --site-danger: #dc3545;
   --site-info: var(--ifm-color-primary);
+  --ifm-color-warning: var(--site-warning);
+  --ifm-color-danger: var(--site-danger);
 
-  /* Brand tints: translucent primary for soft fills and hovers */
+  /* ---- semantic/tint: translucent primary for soft fills and hovers ---- */
   --site-tint-weak: rgba(var(--ifm-color-primary-rgb), 0.06);
   --site-tint-strong: rgba(var(--ifm-color-primary-rgb), 0.12);
 
-  /* Spacing scale (8px base) */
+  /* ---- semantic/activity: on-chain activity figures and live dots on app
+     cards, 5.3:1 on its own 12% tint ---- */
+  --site-activity: #1b6e4e;
+  --site-activity-rgb: 27, 110, 78;
+
+  /* ---- type/weight (Chivo; the family is set on body and headings below) ---- */
+  --site-fw-light: 300;
+  --site-fw-regular: 400;
+  --site-fw-semibold: 600;
+
+  /* ---- type (Viewport collection, Desktop): size, line height as a
+     ratio, tracking in em. Tracking tokens exist only for the roles whose
+     tracking changes between Desktop and Mobile. ---- */
+  --site-fs-display: 6.875rem; /* 110px */
+  --site-fs-h1: 3.5rem; /* 56px */
+  --site-fs-h2: 2.25rem; /* 36px */
+  --site-fs-h3: 2.125rem; /* 34px */
+  --site-fs-h4: 1.625rem; /* 26px */
+  --site-fs-h5: 1.375rem; /* 22px */
+  --site-fs-eyebrow: 1.125rem; /* 18px */
+  --site-fs-stat: 6.25rem; /* 100px */
+  --site-fs-body: 1.125rem; /* 18px */
+  --site-fs-small: 0.875rem; /* 14px */
+  --site-fs-xs: 0.75rem; /* 12px */
+  --site-type-display-lh: 0.8;
+  --site-type-h1-lh: 1;
+  --site-type-h2-lh: 1;
+  --site-type-h3-lh: 1.2;
+  --site-type-h4-lh: 1.2;
+  --site-type-h5-lh: 1.5;
+  --site-type-eyebrow-lh: 1;
+  --site-type-utility-lh: 0.8;
+  --site-type-body-lh: 1.65;
+  --site-type-body-bold-lh: 1.65;
+  --site-type-small-lh: 1.65;
+  --site-type-small-bold-lh: 1.65;
+  --site-type-xs-lh: 1.4;
+  --site-type-display-ls: -0.02em;
+  --site-type-h1-ls: -0.015em;
+  --site-type-h2-ls: -0.02em;
+  --site-type-h3-ls: -0.02em;
+  --site-type-utility-ls: -0.04em;
+
+  /* ---- dimension/space: 4px-based spacing scale ---- */
   --site-space-3xs: 0.25rem;
   --site-space-2xs: 0.5rem;
   --site-space-xs: 0.75rem;
@@ -68,20 +159,33 @@
   --site-space-2xl: 4rem;
   --site-space-3xl: 6rem;
 
-  /* Corner radius */
+  /* ---- dimension/radius ---- */
   --site-radius-sm: 6px;
   --site-radius-md: 8px;
   --site-radius-lg: 12px;
   --site-radius-xl: 16px;
   --site-radius-pill: 999px;
 
-  /* Elevation (dark-mode overrides in the [data-theme] block) */
+  /* ---- dimension/layout ---- */
+  --site-content-max: 1280px;
+  --site-measure: 672px; /* readable line length for body text */
+  --site-section-space-sm: 2rem; /* 32px */
+  --site-section-space-md: 5rem; /* 80px */
+  --site-section-space-lg: 7.5rem; /* 120px */
+  /* Viewport collection: 80px on Desktop, 20px on Mobile. Fluid between
+     the two instead of switching at a breakpoint. */
+  --site-page-margin: clamp(1.25rem, 5.5vw, 5rem);
+
+  /* ---- effect/shadow (dark-mode values in the dark block) ---- */
   --site-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
   --site-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
   --site-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
   --site-shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.12);
 
-  /* Motion */
+  /* ---- effect/focus: box-shadow ring; the outline baseline is global below ---- */
+  --site-focus-ring: 0 0 0 2px rgba(var(--ifm-color-primary-rgb), 0.5);
+
+  /* ---- motion (all drop to zero with reduced motion, see below) ---- */
   --site-duration-fast: 150ms;
   --site-duration-base: 200ms;
   --site-duration-slow: 300ms;
@@ -92,34 +196,54 @@
   --site-lift-lg: -4px;
   --site-nudge: 3px;
 
-  /* Focus ring (box-shadow variant; outline baseline is global below) */
-  --site-focus-ring: 0 0 0 2px rgba(var(--ifm-color-primary-rgb), 0.5);
-
-  /* Quiz tier colors (bronze/silver/gold result badges) */
-  --site-tier-gold: #c9a227;
+  /* ---- product/tier: quiz result badges ---- */
+  --site-tier-gold: var(--site-photon);
   --site-tier-silver: #8e9aab;
   --site-tier-bronze: #c98b5e;
+  /* Tier fills are light in both themes, so the ink keeps the same dark
+     value in dark mode instead of inverting with the rest of the palette. */
   --site-tier-ink: #1b2333;
 
-  /* Governance roles. One accent per group that votes, used wherever the
-   * site tells the groups apart (charts, diagrams, legends). Hues and
-   * lightness are chosen so the four stay apart under protanopia,
-   * deuteranopia and tritanopia, and every value meets 4.5:1 on white, so
-   * small text can use them too. */
+  /* ---- product/role: one accent per group that votes, used wherever the
+     site tells the groups apart (charts, diagrams, legends). Hues and
+     lightness are chosen so the four stay apart under protanopia,
+     deuteranopia and tritanopia, and every value meets 4.5:1 on white, so
+     small text can use them too. ---- */
   --site-role-drep: #0033ad;
   --site-role-committee: #0077cc;
   --site-role-pool: #d6336c;
   --site-role-funding: #a16207;
 
-  /* Governance votes. Yes and No differ in lightness as well as hue, so
-   * they stay apart for red-green color blindness. Abstain is a neutral. */
+  /* ---- product/vote: Yes and No differ in lightness as well as hue, so
+     they stay apart for red-green color blindness. Abstain is a neutral. ---- */
   --site-vote-yes: #075e35;
   --site-vote-no: #d1440c;
   --site-vote-abstain: #6b7280;
+
+  /* ---- component/docsearch ---- */
+  --docsearch-primary-color: var(--ifm-color-primary);
+  --docsearch-searchbox-background: var(--ifm-background-surface-color);
+  --docsearch-searchbox-focus-background: var(--ifm-background-surface-color);
+  --docsearch-muted-color: var(--ifm-color-secondary-darkest);
+  --docsearch-key-gradient: linear-gradient(-225deg, #d5dbe4, #f8f8f8);
+  --docsearch-key-shadow: inset 0 -2px 0 0 #cdcde6, inset 0 0 1px 1px #fff, 0 1px 2px 1px rgba(30, 35, 90, 0.4);
+
+  /* ---- component/showcase (carried over from the Docusaurus showcase) ---- */
+  --site-color-tooltip: #ffffff;
+  --site-color-tooltip-background: #353738;
+  --site-color-checkbox-checked-bg: rgba(0, 51, 173, 0.08);
+
+  /* ---- component/misc ---- */
+  --ifm-code-font-size: 95%;
+  --ifm-footer-link-hover-color: #6684ce;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-navbar-link-color: #0033ad;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme="dark"] {
+/* Dark mode ("Cardano.org Tokens", Dark). Base brand and secondary colors
+   stay fixed, so artwork keeps its colors. */
+html[data-theme="dark"] {
+  /* base/primary-scale */
   --ifm-color-primary: #6684ce;
   --ifm-color-primary-dark: #3d63bf;
   --ifm-color-primary-darker: #3657a8;
@@ -128,33 +252,56 @@
   --ifm-color-primary-lighter: #89a0d9;
   --ifm-color-primary-lightest: #acbce4;
   --ifm-color-primary-rgb: 102, 132, 206;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-  --ifm-navbar-link-color: var(--ifm-font-color-base);
-  /* navbar in dark mode */
-  --site-color-tooltip: #1c1e21;
-  --site-color-tooltip-background: #f5f6f7;
-  --site-color-checkbox-checked-bg: rgba(102, 132, 206, 0.18);
-  --site-activity: #4cc38a;
-  --site-activity-rgb: 76, 195, 138;
 
-  /* Dark-mode token overrides */
+  /* base/neutral, mirrored */
+  --ifm-color-emphasis-100: var(--site-obsidian);
+  --ifm-color-emphasis-200: #212643;
+  --ifm-color-emphasis-300: #40435c;
+  --ifm-color-emphasis-400: #66687a;
+  --ifm-color-emphasis-500: #8c8c98;
+  --ifm-color-emphasis-600: #b3b1b6;
+  --ifm-color-emphasis-700: #d9d5d5;
+  --ifm-color-emphasis-800: #ebe7e3;
+  --ifm-color-emphasis-900: #f7f3ed;
+  --ifm-color-content: var(--site-text-primary);
+
+  /* semantic/surface */
+  --site-surface-page: var(--site-obsidian);
+  --site-surface-raised: var(--site-obsidian-2);
+  --site-surface-card: var(--site-obsidian-2);
+  --ifm-color-emphasis-0: var(--site-surface-page);
+  --ifm-background-surface-color: var(--site-surface-card);
+  --ifm-card-background-color: var(--site-surface-card);
+
+  /* semantic/text */
+  --site-text-primary: var(--site-clarity);
+  --site-text-secondary: var(--site-muted-on-dark);
+  --site-text-accent: var(--site-photon);
+  --ifm-color-emphasis-1000: var(--site-text-primary);
+  --ifm-color-secondary-darkest: var(--site-text-secondary);
+
+  /* semantic/border */
+  --site-border: rgba(255, 250, 243, 0.2);
+
+  /* semantic/status */
   --site-success: #46b883;
   --site-warning: #e0932a;
   --site-danger: #e5686d;
+
+  /* semantic/activity */
+  --site-activity: #4cc38a;
+  --site-activity-rgb: 76, 195, 138;
+
+  /* effect/shadow */
   --site-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
   --site-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
   --site-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
   --site-shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.55);
 
-  /* Quiz tier colors, brighter for dark backgrounds */
-  --site-tier-gold: #d9b345;
+  /* product/tier, brighter for dark backgrounds */
   --site-tier-silver: #a3aebf;
-  --site-tier-bronze: #c98b5e;
-  /* Tier fills are light in both themes, so the ink stays the same dark
-     value here instead of inverting with the rest of the dark palette. */
-  --site-tier-ink: #1b2333;
 
-  /* Governance roles and votes, lifted for dark backgrounds */
+  /* product/role and product/vote, lifted for dark backgrounds */
   --site-role-drep: #8fb1ff;
   --site-role-committee: #089667;
   --site-role-pool: #ff8fb8;
@@ -162,6 +309,42 @@
   --site-vote-yes: #8ff0b8;
   --site-vote-no: #e5683d;
   --site-vote-abstain: #9aa1ad;
+
+  /* component/showcase */
+  --site-color-tooltip: #1c1e21;
+  --site-color-tooltip-background: #f5f6f7;
+  --site-color-checkbox-checked-bg: rgba(102, 132, 206, 0.18);
+
+  /* component/misc */
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-navbar-link-color: var(--ifm-font-color-base);
+}
+
+/* Mobile ("Viewport", Mobile). Type switches at the primary breakpoint. */
+@media (max-width: 996px) {
+  :root {
+    --site-fs-display: 3.5rem; /* 56px */
+    --site-fs-h1: 2.25rem; /* 36px */
+    --site-fs-h2: 1.75rem; /* 28px */
+    --site-fs-h3: 1.625rem; /* 26px */
+    --site-fs-h4: 1.125rem; /* 18px */
+    --site-fs-eyebrow: 1rem; /* 16px */
+    --site-fs-stat: 3.75rem; /* 60px */
+    --site-fs-body: 1rem; /* 16px */
+    --site-type-display-lh: 0.85;
+    --site-type-h3-lh: 0.9;
+    --site-type-h4-lh: 0.9;
+    --site-type-eyebrow-lh: 1.4;
+    --site-type-body-lh: 1.6;
+    --site-type-body-bold-lh: 1.6;
+    --site-type-small-lh: 1.6;
+    --site-type-small-bold-lh: 1.6;
+    --site-type-display-ls: -0.025em;
+    --site-type-h1-ls: -0.02em;
+    --site-type-h2-ls: -0.015em;
+    --site-type-h3-ls: -0.015em;
+    --site-type-utility-ls: -0.01em;
+  }
 }
 
 .header-discord-link:before {
@@ -213,7 +396,7 @@ html {
 /* buttons */
 .button {
   border-radius: 30px;
-  font-weight: 400;
+  font-weight: var(--site-fw-regular);
 }
 
 /* Infima keeps button labels on one line. Long labels, especially translated
@@ -239,14 +422,14 @@ html {
    size and type, so combine it with .button only:
    className="button button--pill-white". */
 .button.button--pill-white {
-  --ifm-button-background-color: #ffffff;
-  --ifm-button-border-color: #ffffff;
+  --ifm-button-background-color: var(--site-white);
+  --ifm-button-border-color: var(--site-white);
   --ifm-button-border-width: 0;
-  --ifm-button-color: #0033ad;
+  --ifm-button-color: var(--site-cardano-blue);
   padding: var(--site-space-sm) 40px;
   border-radius: var(--site-radius-pill);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   line-height: normal;
   white-space: normal;
 }
@@ -271,7 +454,7 @@ html {
 
 /* The brand-blue focus ring is invisible on blue and navy bands. */
 .button.button--pill-white:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--site-white);
   outline-offset: 2px;
 }
 
@@ -281,9 +464,9 @@ html {
 
 .mauticform-button {
   background-color: var(--ifm-color-primary) !important;
-  color: white !important;
+  color: var(--site-white) !important;
   border-radius: 30px !important;
-  font-weight: 400 !important;
+  font-weight: var(--site-fw-regular) !important;
 }
 
 :is(.mautic-form-container, div[id^="mautic-form-container-"]) {
@@ -355,43 +538,67 @@ body:not(:has([id^="mautic-form-container-"], .hs-form)) .grecaptcha-badge {
 /* Cardano Brand */
 body {
   font-family: Chivo, sans-serif;
-  /* Replace with your font name */
 }
 
 /*
- * NOTE: h1-h5 intentionally carry no font-size here. The previous values
- * (font-size: 3.4 etc.) were unit-less and therefore invalid, so headings
- * already fall back to the Infima defaults. A real typographic scale should
- * be introduced as design tokens rather than reinstated ad hoc.
+ * Headings follow the Figma text styles (Chivo Light): h1 to h4 are
+ * Headline 1 to 4, h5 and h6 share Headline 5+6. Sizes, line heights and
+ * tracking come from the type tokens, which switch to their Mobile values at
+ * 996px and below. Infima's own heading size variables point at the same
+ * tokens, for components that read them.
  */
-h1 {
+:root {
+  --ifm-h1-font-size: var(--site-fs-h1);
+  --ifm-h2-font-size: var(--site-fs-h2);
+  --ifm-h3-font-size: var(--site-fs-h3);
+  --ifm-h4-font-size: var(--site-fs-h4);
+  --ifm-h5-font-size: var(--site-fs-h5);
+  --ifm-h6-font-size: var(--site-fs-h5);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0;
+  font-weight: var(--site-fw-light);
+}
+
+h1 {
+  font-size: var(--site-fs-h1);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
   margin: 2.75rem 0 1.05rem;
 }
 
 h2 {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.05rem;
+  font-size: var(--site-fs-h2);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
   margin: 2.75rem 0 1.05rem;
 }
 
 h3 {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.05rem;
+  font-size: var(--site-fs-h3);
+  line-height: var(--site-type-h3-lh);
+  letter-spacing: var(--site-type-h3-ls);
   margin: 2.75rem 0 1.05rem;
 }
 
 h4 {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--site-fs-h4);
+  line-height: var(--site-type-h4-lh);
+  letter-spacing: 0;
+}
+
+h5,
+h6 {
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
+  margin: 2.75rem 0 1.05rem;
 }
 
 /* Long compound words in large headings, common in German, are wider than a
@@ -400,39 +607,25 @@ h4 {
 @media (max-width: 996px) {
   h1,
   h2,
-  h3 {
+  h3,
+  .hero__title {
     hyphens: auto;
     hyphenate-limit-chars: 12 4 4; /* only long words, where supported */
     overflow-wrap: break-word;
   }
 }
 
-h5 {
+/* Page hero titles use the Display Hero text style, also when SiteHero
+   renders the title without heading semantics (headingLevel 0). */
+.hero__title {
   font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.15rem;
-  text-transform: uppercase;
-  margin: 2.75rem 0 1.05rem;
+  font-size: var(--site-fs-display);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-display-lh);
+  letter-spacing: var(--site-type-display-ls);
 }
 
-h6 {
-  font-family: Chivo, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.1rem;
-  text-transform: uppercase;
-  margin: 2.75rem 0 1.05rem;
-}
-
-/* SiteHero title rendered without heading semantics (headingLevel 0) keeps
-   the h1 typography. */
 .hero__title--text {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0;
   margin: 2.75rem 0 1.05rem;
 }
 
@@ -446,46 +639,42 @@ h6 {
 .heading-look-h4,
 .heading-look-h6 {
   font-family: Chivo, sans-serif;
-  font-weight: 700;
+  font-weight: var(--site-fw-light);
+  text-transform: none;
 }
 
 .heading-look-h1 {
-  font-size: var(--ifm-h1-font-size);
-  line-height: 1.1;
-  letter-spacing: 0;
-  text-transform: none;
-  margin: 2.75rem 0 1.05rem;
-}
-
-.heading-look-h2,
-.heading-look-h3 {
-  line-height: 1.2;
-  letter-spacing: 0.05rem;
-  text-transform: none;
+  font-size: var(--site-fs-h1);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
   margin: 2.75rem 0 1.05rem;
 }
 
 .heading-look-h2 {
-  font-size: var(--ifm-h2-font-size);
+  font-size: var(--site-fs-h2);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
+  margin: 2.75rem 0 1.05rem;
 }
 
 .heading-look-h3 {
-  font-size: var(--ifm-h3-font-size);
+  font-size: var(--site-fs-h3);
+  line-height: var(--site-type-h3-lh);
+  letter-spacing: var(--site-type-h3-ls);
+  margin: 2.75rem 0 1.05rem;
 }
 
 .heading-look-h4 {
-  font-size: var(--ifm-h4-font-size);
-  line-height: 1.2;
-  letter-spacing: normal;
-  text-transform: none;
+  font-size: var(--site-fs-h4);
+  line-height: var(--site-type-h4-lh);
+  letter-spacing: 0;
   margin: var(--ifm-heading-margin-top) 0 var(--ifm-heading-margin-bottom);
 }
 
 .heading-look-h6 {
-  font-size: 0.7rem;
-  line-height: 1.4;
-  letter-spacing: 0.1rem;
-  text-transform: uppercase;
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
   margin: 2.75rem 0 1.05rem;
 }
 
@@ -533,7 +722,7 @@ img {
 }
 
 .white-text {
-  color: #FFFFFF;
+  color: var(--site-white);
 }
 
 .slight-text {
@@ -547,7 +736,7 @@ img {
 
 .headingDot {
   position: relative;
-  padding-top: 1rem;
+  padding-top: var(--site-space-sm);
 }
 
 .headingDot::before {
@@ -564,8 +753,8 @@ img {
 /* FIXME: no longer used */
 .box {
   width: 100%;
-  padding-left: 4rem;
-  padding-right: 1rem;
+  padding-left: var(--site-space-2xl);
+  padding-right: var(--site-space-sm);
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -578,7 +767,7 @@ img {
 /* tabs (like partners, benefits) */
 
 .tabIcon {
-  margin-right: 8px;
+  margin-right: var(--site-space-2xs);
   /* Add some space between the icon and the text */
   color: var(--ifm-color-primary);
 }
@@ -605,18 +794,18 @@ img {
   align-items: center;
   color: var(--ifm-navbar-link-color);
   font-size: var(--ifm-font-size-base);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-decoration: none;
 }
 
 .navbar__link {
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .megaMenuTrigger::after {
   content: '';
   display: inline-block;
-  margin-left: 8px;
+  margin-left: var(--site-space-2xs);
   width: 0;
   height: 0;
   border-left: 6px solid transparent;
@@ -716,7 +905,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 48px 14px 14px;
+  padding: var(--site-space-xl) 14px 14px;
   background: linear-gradient(
     180deg,
     rgba(var(--mega-scrim-rgb), 0) 0%,
@@ -727,7 +916,7 @@ img {
 
 .megaMenuFeaturedTitle {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-white);
 }
 
@@ -740,8 +929,8 @@ img {
 .megaMenuFeaturedCta {
   margin-top: 6px;
   align-self: flex-start;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-semibold);
   text-transform: uppercase;
   letter-spacing: 0.02em;
   padding: 6px 14px;
@@ -757,9 +946,9 @@ img {
 
 .megaMenuColumnTitle {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: var(--site-space-2xs);
   opacity: 0.7;
   display: flex;
   align-items: center;
@@ -769,13 +958,13 @@ img {
 .megaMenuItemLink {
   display: flex;
   align-items: center;
-  padding: 8px 12px;
+  padding: var(--site-space-2xs) var(--site-space-xs);
   margin: 0 -12px;
   border-radius: 4px;
   transition: background-color var(--site-duration-fast) ease;
   text-decoration: none;
   color: inherit;
-  gap: 12px;
+  gap: var(--site-space-xs);
 }
 
 .megaMenuItemLink:hover {
@@ -793,7 +982,7 @@ img {
 .megaMenuItemContent {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--site-space-3xs);
 }
 
 .megaMenuItemDescription {
@@ -847,30 +1036,29 @@ img {
   }
 }
 
-/* section caret */
+/* section caret: the notch under a hero takes the page color, so it reads
+   as part of the page below. */
 
 :root {
-  --section-caret-fill-color: #ffffff;
+  --section-caret-fill-color: var(--site-surface-page);
 }
 
-[data-theme="dark"] {
-  --section-caret-fill-color: #1b1b1d;
+/* Page background: --site-surface-page in both themes. Infima leaves the
+   light page background transparent, and some embedded browsers paint their
+   own canvas grey, so the color is set on html. --ifm-background-color stays
+   transparent in light mode, because components use it as "transparent" on
+   purpose. Infima sets it to an opaque grey in dark mode, so there it points
+   at the page surface instead. */
+html {
+  background-color: var(--site-surface-page);
 }
 
-/* Infima leaves the light page background transparent, so the browser's own
-   canvas colour shows through (some embedded browsers paint it grey). Pin the
-   page to white so it matches the white section caret. Only the page itself:
-   components use --ifm-background-color as "transparent" on purpose. */
-html[data-theme="light"] {
-  background-color: #ffffff;
+html[data-theme="dark"] {
+  --ifm-background-color: var(--site-surface-page);
 }
 
 .sectionCaret polygon {
-  fill: #ffffff;
-}
-
-[data-theme="dark"] .sectionCaret polygon {
-  fill: #1b1b1d;
+  fill: var(--site-surface-page);
 }
 
 .sectionCaret {
@@ -889,11 +1077,6 @@ html[data-theme="light"] {
 
 /* screen size changes */
 @media screen and (max-width: 576px) {
-  .hero h1,
-  .hero .hero__title--text {
-    font-size: 32px;
-  }
-
   .hero p {
     font-size: 18px;
   }
@@ -912,11 +1095,6 @@ html[data-theme="light"] {
 }
 
 @media screen and (min-width: 1950px) {
-  .hero h1,
-  .hero .hero__title--text {
-    font-size: 48px;
-  }
-
   .hero p {
     font-size: 24px;
   }
@@ -931,7 +1109,7 @@ html[data-theme="light"] {
 /* DocSearch button styling - rounded corners */
 .DocSearch-Button {
   border-radius: 30px !important;
-  padding: 0 16px !important;
+  padding: 0 var(--site-space-sm) !important;
   height: 36px !important;
   border: 1px solid var(--ifm-color-emphasis-300) !important;
   background: var(--ifm-background-surface-color) !important;
@@ -953,23 +1131,23 @@ html[data-theme="light"] {
 
 /* DocSearch modal styling */
 .DocSearch-Modal {
-  border-radius: 12px !important;
+  border-radius: var(--site-radius-lg) !important;
 }
 
 .DocSearch-SearchBar {
-  border-radius: 8px !important;
+  border-radius: var(--site-radius-md) !important;
 }
 
 .DocSearch-Form {
-  border-radius: 8px !important;
+  border-radius: var(--site-radius-md) !important;
 }
 
 .DocSearch-Hit {
-  border-radius: 8px !important;
+  border-radius: var(--site-radius-md) !important;
 }
 
 .DocSearch-Hit a {
-  border-radius: 8px !important;
+  border-radius: var(--site-radius-md) !important;
 }
 
 /* Hide Algolia attribution (paid plan without attribution requirement) */

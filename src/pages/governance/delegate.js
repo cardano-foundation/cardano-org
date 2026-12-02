@@ -39,7 +39,7 @@ function DelegateHero() {
 }
 
 const loadingFallback = (
-  <div style={{ textAlign: "center", padding: "3rem 0" }}>
+  <div style={{ textAlign: "center", padding: "var(--site-space-xl) 0" }}>
     {translate({ id: "governance.delegate.loading", message: "Loading delegation tool…" })}
   </div>
 );

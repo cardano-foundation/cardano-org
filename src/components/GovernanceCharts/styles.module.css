@@ -13,7 +13,7 @@
 .searchInputContainer {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--site-space-2xs);
   width: 100%;
 }
 
@@ -42,7 +42,7 @@
 
 .parametersButton {
   background-color: var(--ifm-color-primary);
-  color: white;
+  color: var(--site-white);
   border: none;
   border-radius: 4px;
   padding: 10px 15px;
@@ -90,7 +90,7 @@
 }
 
 .parameterItem {
-  padding: 8px 15px;
+  padding: var(--site-space-2xs) 15px;
   cursor: pointer;
   border-radius: 3px;
   transition: background-color var(--site-duration-base);
@@ -112,7 +112,7 @@
 .selectedTagsContainer {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--site-space-2xs);
   margin-top: 15px;
 }
 
@@ -121,8 +121,8 @@
   align-items: center;
   gap: 6px;
   background-color: var(--ifm-color-primary-lightest);
-  border-radius: 16px;
-  padding: 4px 12px;
+  border-radius: var(--site-radius-xl);
+  padding: var(--site-space-3xs) var(--site-space-xs);
   font-size: 0.85rem;
   color: var(--ifm-button-color);
 }
@@ -145,12 +145,12 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
 }
 
 .clearTagsButton {
   font-size: 0.8rem;
-  padding: 3px 8px;
+  padding: 3px var(--site-space-2xs);
   background-color: var(--ifm-color-emphasis-200);
   color: var(--ifm-font-color-base);
   border: none;
@@ -199,12 +199,12 @@
 .categoryButtons {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--site-space-xs);
   margin-bottom: 20px;
 }
 
 .categoryButton {
-  margin-bottom: 8px;
+  margin-bottom: var(--site-space-2xs);
 }
 
 .categoryButton.active {
@@ -216,7 +216,7 @@
 }
 
 .graphList {
-  border-radius: 6px;
+  border-radius: var(--site-radius-sm);
   overflow: hidden;
 }
 
@@ -246,7 +246,7 @@
   font-size: 1rem;
   font-weight: bold;
   text-align: left;
-  padding: 1rem;
+  padding: var(--site-space-sm);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -289,7 +289,7 @@
 
 .graphContent {
   margin-top: 15px;
-  padding: 0 1rem 1rem 1rem;
+  padding: 0 var(--site-space-sm) var(--site-space-sm) var(--site-space-sm);
 }
 
 .graphDescription {
@@ -358,15 +358,15 @@
 }
 
 .parameterDetails {
-  margin-bottom: 24px;
-  padding: 16px;
-  border-radius: 8px;
+  margin-bottom: var(--site-space-md);
+  padding: var(--site-space-sm);
+  border-radius: var(--site-radius-md);
   background-color: var(--ifm-color-emphasis-100);
 }
 
 .parameterDetails h4 {
   margin-top: 0;
-  margin-bottom: 16px;
+  margin-bottom: var(--site-space-sm);
   color: var(--ifm-color-primary);
 }
 
@@ -376,18 +376,18 @@
 
 .parameterDetails :global(h2) {
   font-size: 1.3rem;
-  margin-top: 16px;
-  margin-bottom: 8px;
-  font-weight: 600;
+  margin-top: var(--site-space-sm);
+  margin-bottom: var(--site-space-2xs);
+  font-weight: var(--site-fw-semibold);
 }
 
 .parameterDetails :global(ul) {
   padding-left: 20px;
-  margin-bottom: 16px;
+  margin-bottom: var(--site-space-sm);
 }
 
 .parameterDetails :global(li) {
-  margin-bottom: 4px;
+  margin-bottom: var(--site-space-3xs);
 }
 
 /* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker

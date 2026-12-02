@@ -3,7 +3,7 @@
   transform: translate(-50%, 0);
   width: 240px;
   max-width: calc(100% - 2rem);
-  padding: 0.9rem 1rem 0.85rem;
+  padding: 0.9rem var(--site-space-sm) 0.85rem;
   background: rgba(255, 255, 255, 0.97);
   border-radius: 14px;
   box-shadow: 0 18px 40px rgba(7, 18, 64, 0.4);
@@ -34,7 +34,7 @@
   height: 22px;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--site-radius-sm);
   background: transparent;
   color: #94a3b8;
   font-size: 0.95rem;
@@ -86,14 +86,14 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--site-white);
   object-fit: cover;
-  background: #ffffff;
+  background: var(--site-white);
 }
 
 .meta {
   min-width: 0;
-  padding-right: 1rem;
+  padding-right: var(--site-space-sm);
 }
 
 .name {
@@ -107,7 +107,7 @@
 }
 
 .role {
-  font-size: 0.75rem;
+  font-size: var(--site-fs-xs);
   color: #64748b;
   margin-top: 0.1rem;
 }
@@ -136,9 +136,9 @@
 
 .tag {
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   padding: 0.12rem 0.45rem;
-  border-radius: 6px;
+  border-radius: var(--site-radius-sm);
   background: rgba(58, 95, 214, 0.12);
   color: #3a5fd6;
 }
@@ -154,7 +154,7 @@
 .viewLink:hover {
   display: inline-block;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: #3a5fd6;
   text-decoration: none;
 }
@@ -169,7 +169,7 @@
     transform: none;
     width: 100%;
     max-width: 320px;
-    margin: 1rem auto 0;
+    margin: var(--site-space-sm) auto 0;
     box-shadow: 0 10px 22px rgba(7, 18, 64, 0.25);
   }
 }

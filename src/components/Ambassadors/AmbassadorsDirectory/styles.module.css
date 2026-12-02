@@ -1,8 +1,8 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.5rem 0 1rem;
+  gap: var(--site-space-xs);
+  margin: var(--site-space-md) 0 var(--site-space-sm);
 }
 
 .searchField {
@@ -25,9 +25,9 @@
   width: 100%;
   padding: 0.6rem 0.85rem 0.6rem 2.25rem;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   font-size: 0.92rem;
-  background: #ffffff;
+  background: var(--site-white);
   color: #0f172a;
   transition: border-color var(--site-duration-fast) ease, box-shadow var(--site-duration-fast) ease;
 }
@@ -39,10 +39,10 @@
 }
 
 .select {
-  padding: 0.6rem 2rem 0.6rem 0.85rem;
+  padding: 0.6rem var(--site-space-lg) 0.6rem 0.85rem;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background-color: #ffffff;
+  border-radius: var(--site-radius-md);
+  background-color: var(--site-white);
   color: #0f172a;
   font-size: 0.92rem;
   min-width: 180px;
@@ -63,26 +63,26 @@
 .resultMeta {
   font-size: 0.85rem;
   color: #64748b;
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
 }
 
 .empty {
   text-align: center;
-  padding: 2.5rem 1rem;
+  padding: 2.5rem var(--site-space-sm);
   background: #f8fafc;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   color: #475569;
 }
 
 .clearButton,
 .clearButton:hover {
-  margin-top: 0.75rem;
-  padding: 0.5rem 1rem;
+  margin-top: var(--site-space-xs);
+  padding: var(--site-space-2xs) var(--site-space-sm);
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: #ffffff;
+  border-radius: var(--site-radius-md);
+  background: var(--site-white);
   color: #0f172a;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   cursor: pointer;
 }
 
@@ -94,24 +94,24 @@
 .loadMoreWrap {
   display: flex;
   justify-content: center;
-  margin-top: 1.5rem;
+  margin-top: var(--site-space-md);
 }
 
 .loadMore,
 .loadMore:hover {
-  padding: 0.7rem 1.5rem;
+  padding: 0.7rem var(--site-space-md);
   border: 1px solid #3a5fd6;
-  border-radius: 8px;
-  background: #ffffff;
+  border-radius: var(--site-radius-md);
+  background: var(--site-white);
   color: #3a5fd6;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   cursor: pointer;
   transition: background var(--site-duration-fast) ease, color var(--site-duration-fast) ease;
 }
 
 .loadMore:hover {
   background: #3a5fd6;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 [data-theme="dark"] .searchInput,

@@ -41,7 +41,7 @@
 }
 
 :where(.form) :global(.input) {
-  margin: 1rem 0;
+  margin: var(--site-space-sm) 0;
   max-width: 280px;
 }
 
@@ -58,14 +58,14 @@
   border: 1px solid #dcdcdc;
   border-radius: 4px;
   margin-bottom: 15px;
-  padding: 0.5rem;
+  padding: var(--site-space-2xs);
   -webkit-appearance: none;
   transition: border-color var(--site-duration-slow), box-shadow var(--site-duration-slow);
 }
 
 :where(.form) :global(.hs-input:focus) {
-  border-color: #0033ad;
-  box-shadow: 0 0 0 1px #0033ad;
+  border-color: var(--site-cardano-blue);
+  box-shadow: 0 0 0 1px var(--site-cardano-blue);
   background: rgba(90, 83, 83, 0.1);
 }
 

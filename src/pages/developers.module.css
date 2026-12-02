@@ -1,8 +1,8 @@
 /* Single showcase card, the heart of the page */
 .showcaseCard {
   background: var(--ifm-background-surface-color);
-  border-radius: 12px;
-  padding: 3rem;
+  border-radius: var(--site-radius-lg);
+  padding: var(--site-space-xl);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   max-width: 1000px;
   margin: 0 auto;
@@ -17,16 +17,16 @@
 .portalHero img {
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   border: 1px solid var(--ifm-color-emphasis-200);
   display: block;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
 }
 
 .portalHero h2 {
   font-size: 2rem;
   color: var(--ifm-heading-color);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--site-space-2xs);
 }
 
 .portalHero p {
@@ -34,7 +34,7 @@
   color: var(--ifm-color-emphasis-700);
   line-height: 1.6;
   max-width: 600px;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto var(--site-space-md);
 }
 
 /* Thin divider inside the card */
@@ -46,24 +46,24 @@
 
 /* Feature section label */
 .sectionLabel {
-  font-size: 0.75rem;
+  font-size: var(--site-fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--ifm-color-primary);
-  margin-bottom: 2rem;
+  margin-bottom: var(--site-space-lg);
 }
 
 /* Feature rows: screenshot + text flowing vertically */
 .featureRow {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: var(--site-space-lg);
   margin-bottom: 2.5rem;
   text-decoration: none !important;
   color: inherit !important;
-  border-radius: 8px;
-  padding: 1rem;
+  border-radius: var(--site-radius-md);
+  padding: var(--site-space-sm);
   margin-left: -1rem;
   margin-right: -1rem;
   transition: transform var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease;
@@ -91,7 +91,7 @@
 
 .featureScreenshot img {
   width: 100%;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   border: 1px solid var(--ifm-color-emphasis-200);
   display: block;
 }
@@ -103,19 +103,19 @@
 .featureText h3 {
   font-size: 1.5rem;
   color: var(--ifm-heading-color);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--site-space-2xs);
 }
 
 .featureText p {
   font-size: 1.05rem;
   color: var(--ifm-color-emphasis-700);
   line-height: 1.6;
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
 }
 
 .featureLink {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-primary);
 }
 
@@ -123,13 +123,13 @@
 .toolsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  gap: var(--site-space-sm);
 }
 
 .toolTile {
   display: flex;
   flex-direction: column;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   border: 1px solid var(--ifm-color-emphasis-200);
   overflow: hidden;
   text-decoration: none !important;
@@ -152,8 +152,8 @@
 .toolTileContent {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
+  gap: var(--site-space-xs);
+  padding: var(--site-space-sm) 1.25rem;
 }
 
 .toolTile:hover {
@@ -199,9 +199,9 @@
 .inCardLink {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-primary);
   text-decoration: none;
   transition: color var(--site-duration-base) ease;
@@ -221,7 +221,7 @@
 /* Responsive */
 @media (max-width: 768px) {
   .showcaseCard {
-    padding: 2rem 1.5rem;
+    padding: var(--site-space-lg) var(--site-space-md);
   }
 
   .portalHero h2 {

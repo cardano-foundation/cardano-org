@@ -3,9 +3,9 @@
 }
 
 .card {
-  background-color: var(--ifm-background-surface-color, #fff);
+  background-color: var(--ifm-background-surface-color, var(--site-white));
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 16px;
+  border-radius: var(--site-radius-xl);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
   overflow: hidden;
 }
@@ -14,10 +14,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.5rem;
+  gap: var(--site-space-sm);
+  padding: var(--site-space-sm) var(--site-space-md);
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
-  font-size: 0.75rem;
+  font-size: var(--site-fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -27,7 +27,7 @@
 .topBarTagline {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   color: var(--ifm-color-emphasis-700);
   font-weight: 500;
   text-transform: none;
@@ -42,7 +42,7 @@
 }
 
 .stepperCol {
-  padding: 1.5rem;
+  padding: var(--site-space-md);
   border-right: 1px solid var(--ifm-color-emphasis-200);
   background-color: rgba(5, 56, 175, 0.015);
 }
@@ -54,7 +54,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--site-space-3xs);
 }
 
 .stepperLine {
@@ -72,8 +72,8 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem;
+  gap: var(--site-space-xs);
+  padding: var(--site-space-xs);
   border: none;
   background: transparent;
   border-radius: 10px;
@@ -117,12 +117,12 @@
 
 .stepCircleCurrent {
   background-color: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 .stepCircleDone {
   background-color: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 .stepIcon {
@@ -151,7 +151,7 @@
 
 .stepperItemUpcoming .stepLabel {
   color: var(--ifm-color-emphasis-700);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .stepperItemCurrent .stepLabel {
@@ -167,8 +167,8 @@
 .resetButton {
   background: none;
   border: none;
-  padding: 0.5rem 0.25rem;
-  margin-top: 1rem;
+  padding: var(--site-space-2xs) var(--site-space-3xs);
+  margin-top: var(--site-space-sm);
   color: var(--ifm-color-emphasis-700);
   font-size: 0.8rem;
   cursor: pointer;
@@ -187,7 +187,7 @@
 }
 
 .panelContent {
-  padding: 2rem 2rem 1.5rem;
+  padding: var(--site-space-lg) var(--site-space-lg) var(--site-space-md);
   position: relative;
   flex: 1;
   animation: panelIn 0.3s ease;
@@ -202,7 +202,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
   margin-bottom: 1.25rem;
 }
 
@@ -218,7 +218,7 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--ifm-color-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--site-space-2xs);
 }
 
 .panelTitle {
@@ -226,7 +226,7 @@
   font-weight: 800;
   line-height: 1.15;
   color: var(--ifm-color-emphasis-900);
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 var(--site-space-2xs) 0;
 }
 
 .panelDescription {
@@ -244,20 +244,20 @@
 .walletChips {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
+  gap: var(--site-space-xs);
+  margin-bottom: var(--site-space-xs);
 }
 
 .walletChip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
+  gap: var(--site-space-xs);
+  padding: var(--site-space-xs) var(--site-space-sm);
   min-height: 52px;
-  background-color: var(--ifm-background-surface-color, #fff);
+  background-color: var(--ifm-background-surface-color, var(--site-white));
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   color: var(--ifm-color-emphasis-900);
   text-decoration: none;
   transition: transform var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease, border-color var(--site-duration-base) ease;
@@ -280,7 +280,7 @@
 
 .walletChipName {
   flex: 1;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   font-size: 0.95rem;
   color: var(--ifm-color-emphasis-900);
 }
@@ -292,7 +292,7 @@
   gap: 0.4rem;
   font-size: 0.9rem;
   color: var(--ifm-color-primary);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-decoration: none;
 }
 
@@ -303,8 +303,8 @@
 .featureTile {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
+  gap: var(--site-space-sm);
+  padding: var(--site-space-sm) 1.25rem;
   background-color: rgba(5, 56, 175, 0.05);
   border: 1px solid rgba(5, 56, 175, 0.12);
   border-radius: 14px;
@@ -375,8 +375,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: var(--site-space-sm);
+  margin-top: var(--site-space-sm);
 }
 
 .doneCheck {
@@ -396,7 +396,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.75rem 1rem;
+  padding: var(--site-space-xs) var(--site-space-sm);
   background-color: rgba(39, 174, 96, 0.08);
   border: 1px solid rgba(39, 174, 96, 0.2);
   border-radius: 10px;
@@ -407,18 +407,18 @@
 
 .doneCtas {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   flex-wrap: wrap;
-  margin-top: 0.25rem;
+  margin-top: var(--site-space-3xs);
 }
 
 .actionBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   flex-wrap: wrap;
-  padding: 1rem 2rem 1.25rem;
+  padding: var(--site-space-sm) var(--site-space-lg) 1.25rem;
   border-top: 1px solid var(--ifm-color-emphasis-200);
 }
 
@@ -427,7 +427,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.55rem 0.9rem;
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   background-color: var(--ifm-color-emphasis-100);
   border: 1px solid var(--ifm-color-emphasis-200);
   cursor: pointer;
@@ -459,7 +459,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background-color: #fff;
+  background-color: var(--site-white);
   border: 1.5px solid var(--ifm-color-emphasis-400);
   color: transparent;
   font-size: 0.7rem;
@@ -469,18 +469,18 @@
 .checkboxToggleChecked .checkboxMark {
   background-color: #27ae60;
   border-color: #27ae60;
-  color: #fff;
+  color: var(--site-white);
 }
 
 .continueButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   padding: 0.6rem 1.2rem;
   background-color: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
@@ -502,8 +502,8 @@
   justify-content: center;
   gap: 0.6rem;
   flex-wrap: wrap;
-  margin-top: 0.75rem;
-  padding: 0.75rem 1rem;
+  margin-top: var(--site-space-xs);
+  padding: var(--site-space-xs) var(--site-space-sm);
   font-size: 0.85rem;
   color: var(--ifm-color-emphasis-700);
 }
@@ -514,7 +514,7 @@
 
 .footerStrip a {
   color: var(--ifm-color-primary);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-decoration: none;
 }
 
@@ -567,7 +567,7 @@
   .stepperCol {
     border-right: none;
     border-bottom: 1px solid var(--ifm-color-emphasis-200);
-    padding: 1rem 1.25rem;
+    padding: var(--site-space-sm) 1.25rem;
   }
 
   .stepperList {
@@ -589,7 +589,7 @@
     flex: 1;
     flex-direction: column;
     gap: 0.4rem;
-    padding: 0.5rem 0.25rem;
+    padding: var(--site-space-2xs) var(--site-space-3xs);
     text-align: center;
   }
 
@@ -620,19 +620,19 @@
 
 @media (max-width: 768px) {
   .topBar {
-    padding: 0.75rem 1rem;
+    padding: var(--site-space-xs) var(--site-space-sm);
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.25rem;
+    gap: var(--site-space-3xs);
   }
 
   .panelContent {
-    padding: 1.5rem 1.25rem 1rem;
+    padding: var(--site-space-md) 1.25rem var(--site-space-sm);
   }
 
   .panelHeader {
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--site-space-sm);
   }
 
   .panelTitle {
@@ -644,7 +644,7 @@
   }
 
   .actionBar {
-    padding: 1rem 1.25rem 1.25rem;
+    padding: var(--site-space-sm) 1.25rem 1.25rem;
     flex-direction: column;
     align-items: stretch;
   }

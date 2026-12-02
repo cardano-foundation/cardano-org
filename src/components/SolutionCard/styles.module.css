@@ -1,8 +1,8 @@
 .solutionCard {
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
-  border-radius: 12px;
+  padding: var(--site-space-md);
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-card-background-color);
   border: 1px solid var(--ifm-color-emphasis-200);
   text-decoration: none;
@@ -27,7 +27,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
 }
 
 .iconWrapper {
@@ -50,11 +50,11 @@ html[data-theme='dark'] .icon {
 }
 
 .categoryBadge {
-  font-size: 0.75rem;
+  font-size: var(--site-fs-xs);
   font-weight: 500;
-  padding: 0.25rem 0.75rem;
+  padding: var(--site-space-3xs) var(--site-space-xs);
   background: var(--ifm-color-emphasis-100);
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   color: var(--ifm-color-emphasis-700);
 }
 
@@ -64,29 +64,29 @@ html[data-theme='dark'] .icon {
 
 .cardTitle {
   font-size: 1.125rem;
-  font-weight: 600;
-  margin: 0 0 0.5rem 0;
+  font-weight: var(--site-fw-semibold);
+  margin: 0 0 var(--site-space-2xs) 0;
   color: var(--ifm-heading-color);
 }
 
 .cardDescription {
-  font-size: 0.875rem;
+  font-size: var(--site-fs-small);
   line-height: 1.5;
   color: var(--ifm-color-emphasis-700);
   margin: 0;
 }
 
 .cardFooter {
-  margin-top: 1rem;
-  padding-top: 1rem;
+  margin-top: var(--site-space-sm);
+  padding-top: var(--site-space-sm);
   border-top: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .learnMore {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
+  gap: var(--site-space-2xs);
+  font-size: var(--site-fs-small);
   font-weight: 500;
   color: var(--ifm-color-primary);
 }

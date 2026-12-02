@@ -3,9 +3,9 @@
   flex-direction: column;
   justify-content: space-between;
   height: 100%;
-  gap: 1rem;
-  padding: 24px;
-  border-radius: 16px;
+  gap: var(--site-space-sm);
+  padding: var(--site-space-md);
+  border-radius: var(--site-radius-xl);
   background: var(--ifm-card-background-color);
   border: 1px solid var(--ifm-color-emphasis-200);
   color: inherit;
@@ -44,7 +44,7 @@ html[data-theme="dark"] .linkCard:hover {
 .nameRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--site-space-xs);
 }
 
 /* LogoTile variables: a 28px logo inset in a 40px tile. */
@@ -93,10 +93,10 @@ html[data-theme="dark"] .logoTile {
   align-items: center;
   gap: 6px;
   align-self: flex-start;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--site-space-3xs) 10px;
+  border-radius: var(--site-radius-pill);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.5px;
   text-transform: uppercase;
   white-space: nowrap;
@@ -111,7 +111,7 @@ html[data-theme="dark"] .logoTile {
 
 .statusBlue {
   background: #e0f0ff;
-  color: #0033ad;
+  color: var(--site-cardano-blue);
 }
 
 .statusGreen {
@@ -171,8 +171,8 @@ html[data-theme="dark"] .statusGrey {
 .cta {
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-primary);
 }
 

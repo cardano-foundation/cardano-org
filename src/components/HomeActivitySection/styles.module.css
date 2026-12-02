@@ -1,5 +1,5 @@
 .section {
-  padding-top: 2rem;
+  padding-top: var(--site-space-lg);
 }
 
 /* Figures read value first, label below, although the dl keeps the label
@@ -7,7 +7,7 @@
 .figures {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 1.5rem 0 0.75rem;
+  margin: var(--site-space-md) 0 var(--site-space-xs);
 }
 
 /* Thin dividers between the figures instead of filled boxes. */
@@ -15,7 +15,7 @@
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
-  padding: 0.25rem 1.5rem;
+  padding: var(--site-space-3xs) var(--site-space-md);
   border-left: 1px solid var(--ifm-color-emphasis-300);
 }
 
@@ -44,12 +44,12 @@ html[data-theme="dark"] .figureValue {
 
 .figuresNote {
   margin: 0 0 2.5rem;
-  font-size: 0.875rem;
+  font-size: var(--site-fs-small);
   color: var(--ifm-color-emphasis-600);
 }
 
 .carouselNote {
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--site-space-xs);
   color: var(--ifm-color-emphasis-700);
 }
 
@@ -57,7 +57,7 @@ html[data-theme="dark"] .figureValue {
 .unlisted {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--site-space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -76,13 +76,13 @@ html[data-theme="dark"] .figureValue {
 /* Slim tiles for tracked projects without an app entry: logo, name,
    category and transactions in one line, visibly lighter than the app cards. */
 .unlistedNote {
-  margin: 1.5rem 0 0.6rem;
-  font-size: 0.875rem;
+  margin: var(--site-space-md) 0 0.6rem;
+  font-size: var(--site-fs-small);
   color: var(--ifm-color-emphasis-700);
 }
 
 .unlisted {
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
 }
 
 /* Border, hover and focus follow the AppTile card. */
@@ -93,7 +93,7 @@ html[data-theme="dark"] .figureValue {
   align-items: center;
   gap: 0.6rem;
   min-width: 0;
-  padding: 0.5rem 0.75rem;
+  padding: var(--site-space-2xs) var(--site-space-xs);
   border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: 10px;
   text-decoration: none;
@@ -121,22 +121,22 @@ html[data-theme="dark"] .figureValue {
 .unlistedName {
   overflow: hidden;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .unlistedMeta {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   margin-left: auto;
   flex-shrink: 0;
-  font-size: 0.75rem;
+  font-size: var(--site-fs-xs);
   color: var(--ifm-color-emphasis-600);
 }
 
 .unlistedTx {
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--site-activity);
 }
 
@@ -150,7 +150,7 @@ html[data-theme="dark"] .figureValue {
 }
 
 .ctaRow {
-  margin-top: 1.5rem;
+  margin-top: var(--site-space-md);
 }
 
 /* Below desktop width the figures form a two by two grid with a cross of
@@ -184,8 +184,8 @@ html[data-theme="dark"] .figureValue {
 
 @media (max-width: 480px) {
   .figure {
-    padding-right: 0.75rem;
-    padding-left: 0.75rem;
+    padding-right: var(--site-space-xs);
+    padding-left: var(--site-space-xs);
   }
 
   .figureValue {

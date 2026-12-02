@@ -6,16 +6,16 @@
 
 .quizHeader {
   text-align: center;
-  margin-bottom: 1.5rem;
-  padding: 1.5rem;
+  margin-bottom: var(--site-space-md);
+  padding: var(--site-space-md);
   background: var(--ifm-color-emphasis-100);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
 }
 
 .quizTitle {
   font-size: 1.5rem;
   font-weight: 700;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--site-space-2xs);
   color: var(--ifm-heading-color);
 }
 
@@ -32,8 +32,8 @@ html[data-theme='dark'] .quizHeader {
 .questionCard {
   background: var(--ifm-background-surface-color);
   border: 2px solid var(--ifm-color-emphasis-200);
-  border-radius: 16px;
-  padding: 2rem;
+  border-radius: var(--site-radius-xl);
+  padding: var(--site-space-lg);
   position: relative;
   transition: all var(--site-duration-slow) ease;
 }
@@ -62,12 +62,12 @@ html[data-theme='dark'] .quizHeader {
 
 .questionCard.correct .statusIcon {
   background: var(--site-success);
-  color: white;
+  color: var(--site-white);
 }
 
 .questionCard.incorrect .statusIcon {
   background: var(--site-danger);
-  color: white;
+  color: var(--site-white);
 }
 
 .statusIcon svg {
@@ -79,10 +79,10 @@ html[data-theme='dark'] .quizHeader {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 1.5rem;
+  font-weight: var(--site-fw-semibold);
+  margin-bottom: var(--site-space-md);
 }
 
 .questionCard.correct .statusMessage {
@@ -98,8 +98,8 @@ html[data-theme='dark'] .quizHeader {
 
 .progressBar {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: var(--site-space-2xs);
+  margin-bottom: var(--site-space-md);
 }
 
 .progressSegment {
@@ -124,8 +124,8 @@ html[data-theme='dark'] .quizHeader {
 
 .questionText {
   font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 1.5rem;
+  font-weight: var(--site-fw-semibold);
+  margin-bottom: var(--site-space-md);
   color: var(--ifm-heading-color);
   line-height: 1.5;
 }
@@ -133,18 +133,18 @@ html[data-theme='dark'] .quizHeader {
 .optionsContainer {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  gap: var(--site-space-xs);
+  margin-bottom: var(--site-space-md);
 }
 
 .optionButton {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
+  gap: var(--site-space-sm);
+  padding: var(--site-space-sm) 1.25rem;
   background: var(--ifm-background-surface-color);
   border: 2px solid var(--ifm-color-emphasis-300);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   font-size: 1rem;
   text-align: left;
   cursor: pointer;
@@ -155,13 +155,13 @@ html[data-theme='dark'] .quizHeader {
 .optionButton:hover:not(:disabled) {
   border-color: var(--ifm-color-primary);
   background: var(--ifm-color-primary);
-  color: white;
+  color: var(--site-white);
 }
 
 html[data-theme='dark'] .optionButton:hover:not(:disabled) {
   border-color: var(--ifm-color-primary);
   background: var(--ifm-color-primary);
-  color: white;
+  color: var(--site-white);
 }
 
 .optionButton:disabled {
@@ -171,13 +171,13 @@ html[data-theme='dark'] .optionButton:hover:not(:disabled) {
 .optionButton.selected {
   border-color: var(--ifm-color-primary);
   background: var(--ifm-color-primary);
-  color: white;
+  color: var(--site-white);
 }
 
 html[data-theme='dark'] .optionButton.selected {
   background: var(--ifm-color-primary);
   border-color: var(--ifm-color-primary);
-  color: white;
+  color: var(--site-white);
 }
 
 .optionButton.correctOption {
@@ -207,7 +207,7 @@ html[data-theme='dark'] .optionButton.incorrectOption {
   border-radius: 50%;
   background: var(--ifm-color-emphasis-200);
   color: var(--ifm-color-emphasis-800);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   flex-shrink: 0;
   transition: all var(--site-duration-base) ease;
 }
@@ -224,12 +224,12 @@ html[data-theme='dark'] .optionButton.incorrectOption {
 
 .optionButton.correctOption .optionLabel {
   background: var(--site-success);
-  color: white;
+  color: var(--site-white);
 }
 
 .optionButton.incorrectOption .optionLabel {
   background: var(--site-danger);
-  color: white;
+  color: var(--site-white);
 }
 
 .optionText {
@@ -239,9 +239,9 @@ html[data-theme='dark'] .optionButton.incorrectOption {
 
 .explanation {
   background: var(--ifm-color-emphasis-100);
-  border-radius: 8px;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1.5rem;
+  border-radius: var(--site-radius-md);
+  padding: var(--site-space-sm) 1.25rem;
+  margin-bottom: var(--site-space-md);
 }
 
 html[data-theme='dark'] .explanation {
@@ -249,11 +249,11 @@ html[data-theme='dark'] .explanation {
 }
 
 .explanationTitle {
-  font-size: 0.875rem;
+  font-size: var(--site-fs-small);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--site-space-2xs);
   color: var(--ifm-color-emphasis-700);
 }
 
@@ -266,7 +266,7 @@ html[data-theme='dark'] .explanation {
 
 .actionButtons {
   display: flex;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -281,11 +281,11 @@ html[data-theme='dark'] .explanation {
      buttons (Check answer, Next question/Finish quiz, Try again, and the
      review-mistakes button), which otherwise land a couple pixels short. */
   min-height: 44px;
-  padding: 0.75rem 2rem;
+  padding: var(--site-space-xs) var(--site-space-lg);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   cursor: pointer;
   transition: all var(--site-duration-base) ease;
 }
@@ -306,7 +306,7 @@ html[data-theme='dark'] .explanation {
 
 .primaryButton {
   background: var(--ifm-color-primary);
-  color: white;
+  color: var(--site-white);
 }
 
 .primaryButton:hover {
@@ -328,8 +328,8 @@ html[data-theme='dark'] .explanation {
 /* Results */
 .resultCard {
   text-align: center;
-  padding: 3rem 2rem;
-  border-radius: 16px;
+  padding: var(--site-space-xl) var(--site-space-lg);
+  border-radius: var(--site-radius-xl);
   /* The state classes only set border-color, so the surface has to live
      here: it used to come from the success/failure tint that was removed. */
   background: var(--ifm-background-surface-color);
@@ -354,18 +354,18 @@ html[data-theme='dark'] .explanation {
   justify-content: center;
   width: 80px;
   height: 80px;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto var(--site-space-md);
   border-radius: 50%;
 }
 
 .resultCard.success .resultIcon {
   background: var(--site-success);
-  color: white;
+  color: var(--site-white);
 }
 
 .resultCard.failure .resultIcon {
   background: var(--site-danger);
-  color: white;
+  color: var(--site-white);
 }
 
 .resultIcon svg {
@@ -376,15 +376,15 @@ html[data-theme='dark'] .explanation {
 .resultTitle {
   font-size: 2rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
   color: var(--ifm-heading-color);
 }
 
 .scoreDisplay {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
+  gap: var(--site-space-2xs);
+  margin-bottom: var(--site-space-lg);
 }
 
 .scoreNumber {
@@ -407,7 +407,7 @@ html[data-theme='dark'] .explanation {
 
 .noData {
   text-align: center;
-  padding: 2rem;
+  padding: var(--site-space-lg);
   color: var(--ifm-color-emphasis-600);
 }
 
@@ -418,12 +418,12 @@ html[data-theme='dark'] .explanation {
   }
 
   .questionCard {
-    padding: 1rem;
+    padding: var(--site-space-sm);
   }
 
   .statusMessage {
     font-size: 1.25rem;
-    margin-bottom: 1rem;
+    margin-bottom: var(--site-space-sm);
   }
 
   .statusIcon {
@@ -437,7 +437,7 @@ html[data-theme='dark'] .explanation {
   }
 
   .progressBar {
-    margin-bottom: 1rem;
+    margin-bottom: var(--site-space-sm);
   }
 
   .quizTitle {
@@ -446,53 +446,53 @@ html[data-theme='dark'] .explanation {
 
   .questionText {
     font-size: 1.125rem;
-    margin-bottom: 1rem;
+    margin-bottom: var(--site-space-sm);
   }
 
   .optionsContainer {
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: var(--site-space-2xs);
+    margin-bottom: var(--site-space-sm);
   }
 
   .optionButton {
-    padding: 0.75rem 1rem;
+    padding: var(--site-space-xs) var(--site-space-sm);
     font-size: 0.95rem;
   }
 
   .optionLabel {
     width: 28px;
     height: 28px;
-    font-size: 0.875rem;
+    font-size: var(--site-fs-small);
   }
 
   .explanation {
-    padding: 0.75rem 1rem;
-    margin-bottom: 1rem;
+    padding: var(--site-space-xs) var(--site-space-sm);
+    margin-bottom: var(--site-space-sm);
   }
 
   .explanationTitle {
-    font-size: 0.75rem;
+    font-size: var(--site-fs-xs);
     margin-bottom: 0.375rem;
   }
 
   .explanationText {
-    font-size: 0.875rem;
+    font-size: var(--site-fs-small);
     line-height: 1.5;
   }
 
   .actionButtons {
-    gap: 0.5rem;
-    margin-top: 1rem;
+    gap: var(--site-space-2xs);
+    margin-top: var(--site-space-sm);
   }
 
   .primaryButton,
   .secondaryButton {
-    padding: 0.75rem 1.5rem;
+    padding: var(--site-space-xs) var(--site-space-md);
     font-size: 0.95rem;
   }
 
   .resultCard {
-    padding: 2rem 1.5rem;
+    padding: var(--site-space-lg) var(--site-space-md);
   }
 
   .scoreNumber {
@@ -561,13 +561,13 @@ html[data-theme='dark'] .explanation {
 .sourceLink {
   display: inline-block;
   margin-top: var(--site-space-3xs);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .academyCta {
   display: inline-block;
   margin-top: var(--site-space-sm);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 /* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker

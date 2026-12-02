@@ -1,11 +1,11 @@
 .cardGrid {
-  margin: 1.5rem 0;
+  margin: var(--site-space-md) 0;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   padding: 1.25rem;
   border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: var(--ifm-global-radius);
@@ -47,21 +47,21 @@
 }
 
 [data-theme='dark'] .cardIcon {
-  color: #8fb1ff;
+  color: var(--site-role-drep);
   background: rgba(119, 161, 255, 0.18);
 }
 
 [data-theme='dark'] .cardTitle {
-  color: #8fb1ff;
+  color: var(--site-role-drep);
 }
 
 .stageMeta {
   display: inline-block;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--site-space-xs);
   padding: 0.2rem 0.7rem;
   border-radius: var(--site-radius-pill);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ifm-color-primary);
@@ -69,6 +69,6 @@
 }
 
 [data-theme='dark'] .stageMeta {
-  color: #8fb1ff;
+  color: var(--site-role-drep);
   background: rgba(119, 161, 255, 0.18);
 }

@@ -2,10 +2,10 @@
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 2rem 5rem;
-  background-color: #FFFFFF;
-  border-radius: 16px;
+  gap: var(--site-space-md);
+  padding: var(--site-space-lg) 5rem;
+  background-color: var(--site-white);
+  border-radius: var(--site-radius-xl);
   box-shadow: 0 8px 32px rgba(0, 51, 173, 0.18);
   margin-top: 80px;
 }
@@ -20,7 +20,7 @@
 }
 
 .label {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 var(--site-space-2xs) 0;
   font-size: 1rem;
   color: #1d1e21;
 }
@@ -29,14 +29,14 @@
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
-  color: #0033AD;
+  color: var(--site-cardano-blue);
   line-height: 1.1;
 }
 
 .divider {
   flex-shrink: 0;
   width: 1px;
-  margin: 0.5rem 0;
+  margin: var(--site-space-2xs) 0;
   background-color: #d1d5db;
 }
 
@@ -55,8 +55,8 @@
 @media (max-width: 768px) {
   .bar {
     flex-direction: column;
-    padding: 1.5rem;
-    gap: 1rem;
+    padding: var(--site-space-md);
+    gap: var(--site-space-sm);
   }
 
   .divider {

@@ -1,5 +1,5 @@
 .ctaContainer {
   display: flex;
   justify-content: center;
-  margin: 2rem 0;
+  margin: var(--site-space-lg) 0;
 }

@@ -1,5 +1,5 @@
 .twoColIntro {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
 }
 
 .twoColIntroRight {
@@ -10,12 +10,12 @@
 
 .lead {
   font-size: 1.25rem;
-  font-weight: 600;
-  margin: 0 0 1rem 0;
+  font-weight: var(--site-fw-semibold);
+  margin: 0 0 var(--site-space-sm) 0;
 }
 
 .centeredHeader {
-  margin: 0 auto 3rem auto;
+  margin: 0 auto var(--site-space-xl) auto;
   text-align: center;
 }
 
@@ -25,28 +25,28 @@
 
 .pullQuoteBox {
   position: relative;
-  background-color: #0033AD;
+  background-color: var(--site-cardano-blue);
   background-image: url("/img/hero-dots-decoration.svg");
   background-repeat: no-repeat;
   background-position: right 0rem top;
   background-size: 160px auto;
-  border-radius: 16px;
+  border-radius: var(--site-radius-xl);
   overflow: hidden;
-  padding: 3rem;
-  margin: 2rem 0;
+  padding: var(--site-space-xl);
+  margin: var(--site-space-lg) 0;
 }
 
 @media (max-width: 768px) {
   .pullQuoteBox {
     background-size: 100px auto;
     background-position: right 1rem center;
-    padding: 2rem 1.5rem;
+    padding: var(--site-space-lg) var(--site-space-md);
   }
 }
 
 
 .getStartedHeader h2 {
-  color: #0033AD;
+  color: var(--site-cardano-blue);
 }
 
 .getStartedHeader p {
@@ -65,14 +65,14 @@
 }
 
 .centeredHeader h2 {
-  margin: 0 0 1rem 0;
+  margin: 0 0 var(--site-space-sm) 0;
   font-size: 2.25rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .threeTypesTitle {
-  margin: 0 0 2rem 0;
+  margin: 0 0 var(--site-space-lg) 0;
   font-size: 2rem;
   font-weight: 700;
   color: var(--ifm-color-emphasis-900);
@@ -83,13 +83,13 @@
   max-width: 560px;
   margin: 0 auto;
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 16px;
-  padding: 2rem;
+  border-radius: var(--site-radius-xl);
+  padding: var(--site-space-lg);
   background-color: var(--ifm-background-surface-color);
 }
 
 .bridgesQTitle {
-  margin: 0 0 0.75rem 0;
+  margin: 0 0 var(--site-space-xs) 0;
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--ifm-color-emphasis-900);
@@ -105,7 +105,7 @@
 
 @media (max-width: 768px) {
   .bridgesQBox {
-    padding: 1.5rem;
+    padding: var(--site-space-md);
   }
 
   .bridgesQTitle {
@@ -115,7 +115,7 @@
 
 .twoColExplainer {
   align-items: stretch;
-  margin: 1.5rem 0;
+  margin: var(--site-space-md) 0;
 }
 
 .explainerImageCol {
@@ -132,15 +132,15 @@
 }
 
 .subhead {
-  margin-top: 2rem;
-  margin-bottom: 0.25rem;
+  margin-top: var(--site-space-lg);
+  margin-bottom: var(--site-space-3xs);
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--ifm-color-emphasis-900);
 }
 
 .eyebrow {
-  margin: 0 0 0.75rem 0;
+  margin: 0 0 var(--site-space-xs) 0;
   font-size: 0.95rem;
   font-style: italic;
   color: var(--ifm-color-emphasis-700);
@@ -149,20 +149,20 @@
 @media (max-width: 996px) {
   .twoColIntroRight {
     padding-top: 0;
-    margin-top: 1rem;
+    margin-top: var(--site-space-sm);
   }
 
   .explainerImageCol {
-    margin-top: 1.5rem;
+    margin-top: var(--site-space-md);
   }
 }
 
 .whyCardano {
-  padding: 1rem 0px;
+  padding: var(--site-space-sm) 0px;
 }
 
 .dataAttribution {
-  margin: 3rem auto 1.5rem auto;
+  margin: var(--site-space-xl) auto var(--site-space-md) auto;
   text-align: center;
   font-size: 0.85rem;
   line-height: 1.5;
@@ -182,7 +182,7 @@
 }
 
 .dataAttributionFresh {
-  margin-top: 0.25rem;
+  margin-top: var(--site-space-3xs);
   font-size: 0.8rem;
   color: var(--ifm-color-emphasis-500);
 }

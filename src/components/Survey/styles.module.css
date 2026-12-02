@@ -7,14 +7,14 @@
 .questionCard {
   background: var(--ifm-background-surface-color);
   border: 2px solid var(--ifm-color-emphasis-200);
-  border-radius: 16px;
-  padding: 2rem;
+  border-radius: var(--site-radius-xl);
+  padding: var(--site-space-lg);
 }
 
 .progressBar {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: var(--site-space-2xs);
+  margin-bottom: var(--site-space-md);
 }
 
 .progressSegment {
@@ -36,8 +36,8 @@
 
 .questionText {
   font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 1.5rem;
+  font-weight: var(--site-fw-semibold);
+  margin-bottom: var(--site-space-md);
   color: var(--ifm-heading-color);
   line-height: 1.5;
 }
@@ -45,18 +45,18 @@
 .optionsContainer {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  gap: var(--site-space-xs);
+  margin-bottom: var(--site-space-md);
 }
 
 .optionButton {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
+  gap: var(--site-space-sm);
+  padding: var(--site-space-sm) 1.25rem;
   background: var(--ifm-background-surface-color);
   border: 2px solid var(--ifm-color-emphasis-300);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   font-size: 1rem;
   text-align: left;
   cursor: pointer;
@@ -67,22 +67,22 @@
 .optionButton:hover {
   border-color: var(--ifm-color-primary);
   background: var(--ifm-color-primary);
-  color: white;
+  color: var(--site-white);
 }
 
 .optionButton:hover .optionLabel {
-  background: white;
+  background: var(--site-white);
   color: var(--ifm-color-primary);
 }
 
 .optionButton.selected {
   border-color: var(--ifm-color-primary);
   background: var(--ifm-color-primary);
-  color: white;
+  color: var(--site-white);
 }
 
 .optionButton.selected .optionLabel {
-  background: white;
+  background: var(--site-white);
   color: var(--ifm-color-primary);
 }
 
@@ -95,7 +95,7 @@
   border-radius: 50%;
   background: var(--ifm-color-emphasis-200);
   color: var(--ifm-color-emphasis-800);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   flex-shrink: 0;
   transition: all var(--site-duration-base) ease;
 }
@@ -111,15 +111,15 @@
 }
 
 .nextButton {
-  padding: 0.75rem 2rem;
+  padding: var(--site-space-xs) var(--site-space-lg);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   cursor: pointer;
   transition: all var(--site-duration-base) ease;
   background: var(--ifm-color-primary);
-  color: white;
+  color: var(--site-white);
 }
 
 .nextButton:hover:not(:disabled) {
@@ -135,8 +135,8 @@
 /* Result */
 .resultCard {
   text-align: center;
-  padding: 3rem 2rem;
-  border-radius: 16px;
+  padding: var(--site-space-xl) var(--site-space-lg);
+  border-radius: var(--site-radius-xl);
   border: 2px solid var(--ifm-color-primary);
   background: var(--ifm-background-surface-color);
 }
@@ -144,7 +144,7 @@
 .resultTitle {
   font-size: 1.75rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
   color: var(--ifm-color-primary);
 }
 
@@ -152,7 +152,7 @@
   font-size: 1.05rem;
   line-height: 1.6;
   color: var(--ifm-color-emphasis-700);
-  margin-bottom: 2rem;
+  margin-bottom: var(--site-space-lg);
   max-width: 540px;
   margin-left: auto;
   margin-right: auto;
@@ -162,13 +162,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: var(--site-space-sm);
 }
 
 .restartButton {
-  padding: 0.5rem 1.5rem;
+  padding: var(--site-space-2xs) var(--site-space-md);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   font-size: 0.9rem;
   cursor: pointer;
   background: transparent;
@@ -182,32 +182,32 @@
 
 @media (max-width: 768px) {
   .questionCard {
-    padding: 1rem;
+    padding: var(--site-space-sm);
   }
 
   .questionText {
     font-size: 1.125rem;
-    margin-bottom: 1rem;
+    margin-bottom: var(--site-space-sm);
   }
 
   .optionsContainer {
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: var(--site-space-2xs);
+    margin-bottom: var(--site-space-sm);
   }
 
   .optionButton {
-    padding: 0.75rem 1rem;
+    padding: var(--site-space-xs) var(--site-space-sm);
     font-size: 0.95rem;
   }
 
   .optionLabel {
     width: 28px;
     height: 28px;
-    font-size: 0.875rem;
+    font-size: var(--site-fs-small);
   }
 
   .resultCard {
-    padding: 2rem 1.5rem;
+    padding: var(--site-space-lg) var(--site-space-md);
   }
 
   .nextButton {

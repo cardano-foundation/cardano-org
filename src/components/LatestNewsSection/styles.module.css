@@ -1,5 +1,5 @@
 .newsSection {
-  padding: 1rem 0 3rem;
+  padding: var(--site-space-sm) 0 var(--site-space-xl);
 }
 
 .cardsGrid {
@@ -15,8 +15,8 @@
 .newsCard {
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
-  border-radius: 12px;
+  padding: var(--site-space-md);
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-card-background-color);
   border: 1px solid var(--ifm-color-emphasis-200);
   text-decoration: none;
@@ -44,19 +44,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  gap: var(--site-space-2xs);
+  margin-bottom: var(--site-space-xs);
 }
 
 .categoryBadge {
   flex-shrink: 0;
-  padding: 0.2rem 0.5rem;
-  border-radius: 999px;
+  padding: 0.2rem var(--site-space-2xs);
+  border-radius: var(--site-radius-pill);
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--site-white);
   background: var(--ifm-color-primary);
 }
 
@@ -83,17 +83,17 @@
 
 .cardTitle {
   font-size: 1.125rem;
-  font-weight: 600;
-  margin: 0 0 0.75rem 0;
+  font-weight: var(--site-fw-semibold);
+  margin: 0 0 var(--site-space-xs) 0;
   color: var(--ifm-heading-color);
   line-height: 1.4;
 }
 
 .cardDescription {
-  font-size: 0.875rem;
+  font-size: var(--site-fs-small);
   line-height: 1.6;
   color: var(--ifm-color-emphasis-700);
-  margin: 0 0 1rem 0;
+  margin: 0 0 var(--site-space-sm) 0;
   flex: 1;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -106,14 +106,14 @@
   align-items: center;
   justify-content: space-between;
   margin-top: auto;
-  padding-top: 1rem;
+  padding-top: var(--site-space-sm);
   border-top: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .authorInfo {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .authorAvatar {
@@ -129,7 +129,7 @@
 }
 
 .readMore {
-  font-size: 0.875rem;
+  font-size: var(--site-fs-small);
   font-weight: 500;
   color: var(--ifm-color-primary);
   white-space: nowrap;
@@ -147,7 +147,7 @@ html[data-theme='dark'] .newsCard:hover {
 /* Responsive */
 @media (max-width: 768px) {
   .newsSection {
-    padding: 1rem 0 2rem;
+    padding: var(--site-space-sm) 0 var(--site-space-lg);
   }
 
   .cardsGrid {

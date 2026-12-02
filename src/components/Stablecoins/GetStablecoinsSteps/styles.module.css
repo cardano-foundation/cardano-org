@@ -1,17 +1,17 @@
 .row {
-  margin: 1.5rem 0;
+  margin: var(--site-space-md) 0;
 }
 
 .leftCol,
 .rightCol {
-  padding: 1rem;
+  padding: var(--site-space-sm);
 }
 
 .colHeading {
   margin: 0 0 1.2rem 0;
   font-size: 1.4rem;
   font-weight: 500;
-  color: #0033AD;
+  color: var(--site-cardano-blue);
 }
 
 [data-theme='dark'] .colHeading {
@@ -25,12 +25,12 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
 }
 
 .step {
   display: flex;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   align-items: flex-start;
 }
 
@@ -38,9 +38,9 @@
   flex-shrink: 0;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  background-color: #0033AD;
-  color: #FFFFFF;
+  border-radius: var(--site-radius-md);
+  background-color: var(--site-cardano-blue);
+  color: var(--site-white);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -70,8 +70,8 @@
 
 .panel {
   background-color: var(--ifm-color-emphasis-100);
-  border-radius: 16px;
-  padding: 2rem;
+  border-radius: var(--site-radius-xl);
+  padding: var(--site-space-lg);
   height: 100%;
 }
 
@@ -80,7 +80,7 @@
 }
 
 .panelLead {
-  margin: -1rem 0 1.5rem 0;
+  margin: -1rem 0 var(--site-space-md) 0;
   font-weight: 700;
   font-size: 0.95rem;
   color: var(--ifm-color-emphasis-900);
@@ -98,13 +98,13 @@
 .directItem {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--site-space-3xs);
 }
 
 .directTitle {
   font-size: 1.1rem;
   font-weight: 500;
-  color: #0033AD;
+  color: var(--site-cardano-blue);
   text-decoration: none;
 }
 
@@ -127,10 +127,10 @@
 @media (max-width: 768px) {
   .leftCol,
   .rightCol {
-    padding: 0.5rem;
+    padding: var(--site-space-2xs);
   }
 
   .panel {
-    padding: 1.5rem;
+    padding: var(--site-space-md);
   }
 }

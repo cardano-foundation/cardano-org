@@ -44,7 +44,7 @@
   color: var(--ifm-font-color-base); text-decoration: none;
 }
 .railStep:hover, .railStep:focus-visible { background: var(--site-tint-weak); text-decoration: none; }
-.railStepNext { background: var(--site-tint-weak); font-weight: 600; }
+.railStepNext { background: var(--site-tint-weak); font-weight: var(--site-fw-semibold); }
 .railDot {
   width: 1.5rem; height: 1.5rem; border-radius: var(--site-radius-pill); display: inline-flex; align-items: center; justify-content: center;
   font-size: 0.8rem; background: var(--ifm-color-emphasis-200); color: var(--ifm-color-emphasis-800);
@@ -57,7 +57,7 @@
   display: inline-flex; gap: var(--site-space-3xs); align-items: baseline; padding: var(--site-space-3xs) var(--site-space-xs);
   border-radius: var(--site-radius-pill); font-size: 0.85rem; border: 1px solid var(--ifm-color-emphasis-300);
 }
-.chipLabel { font-weight: 600; }
+.chipLabel { font-weight: var(--site-fw-semibold); }
 .chipState { color: var(--ifm-color-emphasis-700); }
 .chipTrue { border-color: var(--site-success); color: var(--site-success); }
 .chipTrue .chipState { color: inherit; }
@@ -80,7 +80,7 @@
 /* Tabs look like tabs, not like buttons: underline for the selected one, muted text for the other. */
 .tabs { display: flex; gap: var(--site-space-md); margin: 0 0 var(--site-space-md); padding: 0; border-bottom: 1px solid var(--ifm-color-emphasis-200); }
 .tab {
-  font: inherit; font-weight: 600; padding: var(--site-space-2xs) 0 var(--site-space-xs); margin-bottom: -1px;
+  font: inherit; font-weight: var(--site-fw-semibold); padding: var(--site-space-2xs) 0 var(--site-space-xs); margin-bottom: -1px;
   border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--ifm-color-emphasis-600); cursor: pointer;
 }
 .tab:hover { color: var(--ifm-font-color-base); }
@@ -130,7 +130,7 @@
 .optionWrong { border-color: var(--site-danger); }
 .optionLabel {
   flex: 0 0 auto; width: 1.75rem; height: 1.75rem; border-radius: var(--site-radius-pill); display: inline-flex; align-items: center; justify-content: center;
-  font-size: 0.85rem; font-weight: 600; background: var(--ifm-color-emphasis-200);
+  font-size: 0.85rem; font-weight: var(--site-fw-semibold); background: var(--ifm-color-emphasis-200);
 }
 .explanation { margin-top: var(--site-space-sm); padding: var(--site-space-sm); border-radius: var(--site-radius-md); background: var(--ifm-background-surface-color); border: 1px solid var(--ifm-color-emphasis-200); }
 .explanation p { margin-bottom: var(--site-space-2xs); }

@@ -27,7 +27,7 @@
 /** heroBannerZoom **/
 
 .heroBannerZoom {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -47,7 +47,7 @@ html[data-theme="dark"] .heroBannerZoom {
 /** heroBannerZoomRedWhite **/
 
 .heroBannerZoomRedWhite {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -56,7 +56,7 @@ html[data-theme="dark"] .heroBannerZoom {
   background-position: right;
   height: 410px;
   background-color: #ccd6ee;
-  color: #0033ad;
+  color: var(--site-cardano-blue);
 }
 
 .heroBannerZoomRedWhite .subtitle {
@@ -74,7 +74,7 @@ html[data-theme="dark"] .heroBannerZoomRedWhite {
 /** heroBannerZoomRedWhiteDark **/
 
 .heroBannerZoomRedWhiteDark {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -82,7 +82,7 @@ html[data-theme="dark"] .heroBannerZoomRedWhite {
   background-repeat: no-repeat;
   background-position: right;
   height: 410px;
-  background-color: #0033AD;
+  background-color: var(--site-cardano-blue);
 }
 
 html[data-theme="light"] .heroBannerZoomRedWhiteDark {
@@ -96,7 +96,7 @@ html[data-theme="dark"] .heroBannerZoomRedWhiteDark {
 /** heroBannerZoomBlueRed **/
 
 .heroBannerZoomBlueRed {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -104,7 +104,7 @@ html[data-theme="dark"] .heroBannerZoomRedWhiteDark {
   background-repeat: no-repeat;
   background-position: calc(100% + 220px) center;  
   height: 410px;
-  background-color: #0033AD;
+  background-color: var(--site-cardano-blue);
   background-image: url(/img/hero-header-zoom-blue-red.svg);
 }
 
@@ -113,7 +113,7 @@ html[data-theme="dark"] .heroBannerZoomRedWhiteDark {
 /** heroBannerAda **/
 
 .heroBannerAda {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -126,7 +126,7 @@ html[data-theme="dark"] .heroBannerZoomRedWhiteDark {
 
 html[data-theme="light"] .heroBannerAda {
   background-image: url(/img/hero-header-ada.webp);
-  background-color: #0033AD;
+  background-color: var(--site-cardano-blue);
 }
 
 html[data-theme="dark"] .heroBannerAda {
@@ -138,7 +138,7 @@ html[data-theme="dark"] .heroBannerAda {
 
 .heroBannerDots {
   /* fixme: this is actually a zoom variant */
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -170,7 +170,7 @@ html[data-theme="dark"] .heroBannerDots {
 
 .heroBannerFluidBlue,
 .heroBannerFluidRed {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -203,7 +203,7 @@ html[data-theme="dark"] .heroBannerFluidRed {
 .heroBannerFluidRed:has(.heroChildren) {
   height: auto;
   min-height: 410px;
-  padding-bottom: 3rem;
+  padding-bottom: var(--site-space-xl);
 }
 
 @media (max-width: 768px) {
@@ -211,8 +211,8 @@ html[data-theme="dark"] .heroBannerFluidRed {
   .heroBannerFluidRed:has(.heroChildren) {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-top: var(--site-space-lg);
+    padding-bottom: var(--site-space-lg);
   }
 }
 
@@ -237,7 +237,7 @@ html[data-theme="dark"] .heroBannerFluidRed {
 /** heroBannerOverlap **/
 
 .heroBannerOverlap {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -259,7 +259,7 @@ html[data-theme="dark"] .heroBannerOverlap {
 /** heroBannerWaves **/
 
 .heroBannerWaves {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -272,7 +272,7 @@ html[data-theme="dark"] .heroBannerOverlap {
 
 html[data-theme="light"] .heroBannerWaves {
 
-  background-color: #0033AD;
+  background-color: var(--site-cardano-blue);
 }
 
 html[data-theme="dark"] .heroBannerWaves {
@@ -282,7 +282,7 @@ html[data-theme="dark"] .heroBannerWaves {
 /** heroBannerStarbust **/
 
 .heroBannerStarburst {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -303,7 +303,7 @@ html[data-theme="dark"] .heroBannerWaves {
 .heroBannerStarburst:has(.heroChildren) {
   height: auto;
   min-height: 410px;
-  padding-bottom: 3rem;
+  padding-bottom: var(--site-space-xl);
   overflow: visible;
   z-index: 10;
 }
@@ -334,7 +334,7 @@ html[data-theme="dark"] .heroBannerStarburst::before {
 /** heroBannerBraidBlue **/
 
 .heroBannerBraidBlue {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -359,7 +359,7 @@ html[data-theme="dark"] .heroBannerStarburst::before {
 /** heroBannerBraidRedBlue **/
 
 .heroBannerBraidRedBlue {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -384,7 +384,7 @@ html[data-theme="dark"] .heroBannerStarburst::before {
 /** heroBannerBraidBlack **/
 
 .heroBannerBraidBlack {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -413,7 +413,7 @@ html[data-theme="dark"] .heroBannerBraidBlack::before {
 /** heroBannerDocs - Same as BraidBlack but with z-index for docs pages **/
 
 .heroBannerDocs {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -442,7 +442,7 @@ html[data-theme="dark"] .heroBannerDocs::before {
 
 /** heroBannerOuroboros **/
 .heroBannerOuroboros {
-  padding: 4rem 2rem;
+  padding: var(--site-space-2xl) var(--site-space-lg);
   text-align: left;
   position: relative;
   overflow: hidden;
@@ -465,66 +465,66 @@ html[data-theme="dark"] .heroBannerDocs::before {
 }
 
 .ouroborosLogo {
-  color: #ffffff;
+  color: var(--site-white);
   max-width: 30rem;
 }
 
 /** Dark mode text color overrides for colored backgrounds **/
 
 html[data-theme="dark"] .heroBannerDots {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerFluidBlue {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerFluidRed {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerOverlap {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerWaves {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerStarburst {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerBraidBlue {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerBraidRedBlue {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerBraidBlack {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerDocs {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerOuroboros {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerZoom {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerZoomBlueRed {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 html[data-theme="dark"] .heroBannerZoomRedWhiteDark {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 /* screen size changes */
@@ -543,7 +543,7 @@ html[data-theme="dark"] .heroBannerZoomRedWhiteDark {
   .heroBannerStarburst,
   .heroBannerBraidBlue,
   .heroBannerBraidRedBlue {
-    padding: 2rem 1rem; /* Reduced padding */
+    padding: var(--site-space-lg) var(--site-space-sm); /* Reduced padding */
     height: auto; /* Adjust height dynamically */
   }
   .backgroundBox {
@@ -560,30 +560,30 @@ html[data-theme="dark"] .heroBannerZoomRedWhiteDark {
     width: 100%;
   }
   .heroBannerZoom {
-    padding: 4rem;
+    padding: var(--site-space-2xl);
   }
   .heroBannerZoomRedWhite {
-    padding: 4rem;
+    padding: var(--site-space-2xl);
     background-size: cover;
     background-position: 50% 50%;
   }
   .heroBannerAda {
-    padding: 4rem;
+    padding: var(--site-space-2xl);
     background-size: 100%;
     background-position: top right;
   }
   .heroBannerDots {
-    padding: 4rem;
+    padding: var(--site-space-2xl);
   }
   .heroBannerFluidBlue,
   .heroBannerFluidRed {
-    padding: 4rem;
+    padding: var(--site-space-2xl);
   }
   .heroBannerOverlap {
-    padding: 4rem;
+    padding: var(--site-space-2xl);
   }
   .heroBannerWaves {
-    padding: 4rem;
+    padding: var(--site-space-2xl);
      
   }
   .heroBannerZoomBlueRed {
@@ -614,7 +614,7 @@ html[data-theme="dark"] .heroBannerZoomRedWhiteDark {
     background-position: 34% 50%;
   }
   .heroBannerWaves {
-    padding: 4rem 2rem;
+    padding: var(--site-space-2xl) var(--site-space-lg);
     background-size: 4000px;
   }
 }
@@ -655,7 +655,7 @@ html[data-theme="dark"] .heroBannerZoomRedWhiteDark {
 /** heroChildren: optional slot rendered after the subtitle (used e.g. by /stablecoins for the CTA group). **/
 
 .heroChildren {
-  margin-top: 1.5rem;
+  margin-top: var(--site-space-md);
   display: flex;
   flex-direction: column;
 }

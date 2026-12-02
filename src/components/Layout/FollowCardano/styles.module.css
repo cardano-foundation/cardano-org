@@ -30,11 +30,11 @@
 }
 
 html[data-theme="light"] .iconWrapper {
-  color: var(--icon-fg-color, #ffffff); /* Default light theme color */
+  color: var(--icon-fg-color, var(--site-white)); /* Default light theme color */
 }
 
 html[data-theme="dark"] .iconWrapper {
-  color: var(--icon-fg-color, #000000); /* Override for dark theme */
+  color: var(--icon-fg-color, var(--site-black)); /* Override for dark theme */
 }
 
 .iconWrapper::before {

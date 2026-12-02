@@ -326,7 +326,7 @@ export default function Events() {
               </figure>
             </a>
           </div>
-          <p style={{ textAlign: "center", marginTop: "2rem" }}>
+          <p style={{ textAlign: "center", marginTop: "var(--site-space-lg)" }}>
             <strong>
               {translate({
                 id: "events.submit.title",

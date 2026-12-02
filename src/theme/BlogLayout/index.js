@@ -41,7 +41,7 @@ export default function BlogLayout(props) {
             itemScope
             itemType="https://schema.org/Blog">
             {children}
-            <div className="add-news-link" style={{ textAlign: 'center', marginTop: '2rem' }}>
+            <div className="add-news-link" style={{ textAlign: 'center', marginTop: 'var(--site-space-lg)' }}>
               <Link to="/docs/get-involved/create-a-news-article">add news article</Link>
             </div>
           </main>

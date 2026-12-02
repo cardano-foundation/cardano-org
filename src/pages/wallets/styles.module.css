@@ -1,37 +1,37 @@
 .walletGrid {
-  margin-top: 1rem;
+  margin-top: var(--site-space-sm);
   width: 100%;
 }
 
 .noResults {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: var(--site-space-xl) var(--site-space-sm);
   color: var(--ifm-color-emphasis-600);
   font-size: 1.1rem;
 }
 
 .noResultsTitle {
   font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-weight: var(--site-fw-semibold);
+  margin-bottom: var(--site-space-2xs);
 }
 
 /* Mode selector */
 .modeSelector {
   display: flex;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
   justify-content: center;
-  padding: 2rem 0;
+  padding: var(--site-space-lg) 0;
 }
 
 .modeCard {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  padding: 1.5rem 2.5rem;
+  gap: var(--site-space-2xs);
+  padding: var(--site-space-md) 2.5rem;
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-background-surface-color);
   cursor: pointer;
   transition: all var(--site-duration-base) ease;
@@ -47,7 +47,7 @@
 
 .modeCardTitle {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-font-color-base);
   margin: 0;
 }
@@ -60,20 +60,20 @@
 
 /* Beginner filter */
 .beginnerFilter {
-  padding: 1.5rem 0;
+  padding: var(--site-space-md) 0;
 }
 
 .beginnerLabel {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-font-color-base);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--site-space-xs);
   display: block;
 }
 
 .beginnerOptions {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   align-items: center;
   flex-wrap: wrap;
 }
@@ -82,7 +82,7 @@
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--site-radius-sm);
   padding: 0.45rem 1.25rem;
   font-size: 0.95rem;
   transition: all var(--site-duration-base) ease-out;
@@ -122,9 +122,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   text-align: center;
-  padding: 2rem 0;
+  padding: var(--site-space-lg) 0;
 }
 
 .learnTeaserText {

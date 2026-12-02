@@ -2,10 +2,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.25rem 0.65rem;
+  padding: var(--site-space-3xs) 0.65rem;
   border-radius: var(--site-radius-pill);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -28,12 +28,12 @@
 }
 
 .success {
-  color: color-mix(in srgb, var(--site-success) 72%, black);
+  color: color-mix(in srgb, var(--site-success) 72%, var(--site-black));
   background: color-mix(in srgb, var(--site-success) 14%, transparent);
 }
 
 .warning {
-  color: color-mix(in srgb, var(--site-warning) 72%, black);
+  color: color-mix(in srgb, var(--site-warning) 72%, var(--site-black));
   background: color-mix(in srgb, var(--site-warning) 14%, transparent);
 }
 

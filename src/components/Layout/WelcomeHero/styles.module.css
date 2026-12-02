@@ -89,23 +89,23 @@ html[data-theme="light"] .overlay {
 }
 
 .heroTitle {
-  color: white;
+  color: var(--site-white);
   text-shadow: #0a38a6 0px 0px 2.4rem;
 }
 
 .heroSubtitle {
-  color: white;
+  color: var(--site-white);
   text-shadow: #0a38a6 0px 0px 2.4rem;
 }
 
 .cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--site-space-sm);
 }
 
 .cta .button {
-  margin-right: 1rem;
+  margin-right: var(--site-space-sm);
   width: 240px;
   font-weight: normal;
   z-index: 2;
@@ -129,7 +129,7 @@ html[data-theme="dark"] .button {
 
 .taglineContainer {
   width: 50%;
-  margin-bottom: 3rem;
+  margin-bottom: var(--site-space-xl);
 }
 
 @media screen and (max-width: 996px) {
@@ -143,7 +143,7 @@ html[data-theme="dark"] .button {
     pointer-events: auto;
   }
   .cta .button {
-    margin-bottom: 1rem;
+    margin-bottom: var(--site-space-sm);
   }
   .taglineContainer {
     width: 100%;
@@ -174,7 +174,7 @@ html[data-theme="dark"] .heroBanner {
 /* CTA Buttons */
 
 .heroCtaButton {
-  background-color: white !important;
+  background-color: var(--site-white) !important;
   color: var(--ifm-color-primary) !important;
   border: 1px solid var(--ifm-color-primary) !important;
   transition: background-color var(--site-duration-slow) ease;
@@ -203,7 +203,7 @@ html[data-theme='dark'] .heroCtaButton:hover {
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   pointer-events: none;
 }
 
@@ -234,7 +234,7 @@ html[data-theme='dark'] .heroCtaButton:hover {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.3rem 0.5rem;
+  padding: 0.3rem var(--site-space-2xs);
   transition: color var(--site-duration-base) ease;
 }
 
@@ -252,7 +252,7 @@ html[data-theme='dark'] .heroCtaButton:hover {
 }
 
 .vizPopover p {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 var(--site-space-2xs) 0;
 }
 
 .vizPopover p:last-of-type {

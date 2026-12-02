@@ -2,7 +2,7 @@
   display: flex;
   align-items: flex-start;
   padding: 20px;
-  gap: 24px;
+  gap: var(--site-space-md);
 }
 
 .imageWrap {

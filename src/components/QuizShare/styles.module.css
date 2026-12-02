@@ -14,7 +14,7 @@
   border: 1px solid var(--ifm-color-primary);
   background: transparent;
   color: var(--ifm-color-primary);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   cursor: pointer;
 }
 

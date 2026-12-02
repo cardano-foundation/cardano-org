@@ -42,15 +42,15 @@
 .label {
   flex: 1;
   min-width: 0;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
   line-height: 20px;
 }
 
 .arrow {
   display: inline-flex;
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: var(--site-fs-xs);
   color: var(--ifm-color-primary);
 }
 

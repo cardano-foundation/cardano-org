@@ -3,9 +3,9 @@
   grid-template-columns: auto 1fr auto;
   gap: 0.85rem;
   align-items: center;
-  padding: 0.85rem 1rem;
+  padding: 0.85rem var(--site-space-sm);
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-background-surface-color);
   text-decoration: none;
   color: inherit;
@@ -35,10 +35,10 @@
 .title {
   margin: 0 0 0.15rem;
   font-size: 0.98rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -86,17 +86,17 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.25rem;
+  gap: var(--site-space-3xs);
   flex-shrink: 0;
 }
 
 .activity {
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   background: rgba(var(--site-activity-rgb), 0.12);
   color: var(--site-activity);
-  padding: 1px 8px;
-  border-radius: 999px;
+  padding: 1px var(--site-space-2xs);
+  border-radius: var(--site-radius-pill);
 }
 
 .category {

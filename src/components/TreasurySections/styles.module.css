@@ -4,14 +4,14 @@
 }
 
 .flowGrid {
-  padding: 1rem 0 0.5rem;
+  padding: var(--site-space-sm) 0 var(--site-space-2xs);
   /* Five figures share one row, a smaller size keeps "-230.0M ada" on one line. */
   --stat-value-size: 1.6rem;
   --stat-value-size-mobile: 1.4rem;
 }
 
 .fundingGrid {
-  padding: 1rem 0 0.5rem;
+  padding: var(--site-space-sm) 0 var(--site-space-2xs);
 }
 
 /* Reserves its line so the sentence appearing after load does not shift the page. */
@@ -24,19 +24,19 @@
 .fundedList {
   list-style: none;
   padding: 0;
-  margin: 1rem 0;
+  margin: var(--site-space-sm) 0;
 }
 
 .fundedItem {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  padding: 0.75rem 0;
+  padding: var(--site-space-xs) 0;
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .fundedTitle {
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .fundedMeta {
@@ -46,8 +46,8 @@
 
 .toggle {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  gap: var(--site-space-2xs);
+  margin-bottom: var(--site-space-sm);
 }
 
 .toggleButton,
@@ -68,11 +68,11 @@
 }
 
 .outlookGrid {
-  margin-top: 1rem;
+  margin-top: var(--site-space-sm);
 }
 
 .subTitle {
-  margin: 1.5rem 0 0.25rem;
+  margin: var(--site-space-md) 0 var(--site-space-3xs);
   font-size: 1rem;
 }
 
@@ -84,8 +84,8 @@
 .errorBox {
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: var(--ifm-global-radius);
-  padding: 1rem;
-  margin: 1.5rem 0;
+  padding: var(--site-space-sm);
+  margin: var(--site-space-md) 0;
 }
 
 /* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker

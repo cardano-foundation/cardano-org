@@ -1,16 +1,16 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-  gap: 2rem;
+  gap: var(--site-space-lg);
   align-items: start;
-  margin-top: 1.5rem;
+  margin-top: var(--site-space-md);
 }
 
 .intro {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  padding-top: 0.5rem;
+  padding-top: var(--site-space-2xs);
 }
 
 .title {
@@ -32,8 +32,8 @@
 .learnMore:hover {
   align-self: flex-start;
   font-size: 0.9rem;
-  font-weight: 600;
-  color: #0033ad;
+  font-weight: var(--site-fw-semibold);
+  color: var(--site-cardano-blue);
   text-decoration: underline;
 }
 
@@ -42,13 +42,13 @@
 }
 
 .tilesCard {
-  background: #ffffff;
+  background: var(--site-white);
   border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 1.5rem 1rem;
+  border-radius: var(--site-radius-xl);
+  padding: var(--site-space-md) var(--site-space-sm);
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.25rem;
+  gap: var(--site-space-3xs);
   box-shadow: 0 4px 16px rgba(0, 51, 173, 0.06);
 }
 
@@ -100,7 +100,7 @@
 @media (max-width: 1080px) {
   .tilesCard {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem 0.4rem;
+    gap: var(--site-space-2xs) 0.4rem;
   }
 }
 
@@ -114,7 +114,7 @@
 @media (max-width: 640px) {
   .tilesCard {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 1rem 0.5rem;
+    padding: var(--site-space-sm) var(--site-space-2xs);
   }
 }
 
@@ -126,5 +126,5 @@
 }
 [data-theme="dark"] .tileTitle   { color: var(--ifm-color-emphasis-900); }
 [data-theme="dark"] .tileDesc    { color: var(--ifm-color-emphasis-600); }
-[data-theme="dark"] .learnMore { color: #6684ce; }
+[data-theme="dark"] .learnMore { color: var(--ifm-color-primary); }
 [data-theme="dark"] .learnMore:hover { color: #b4c4ff; }

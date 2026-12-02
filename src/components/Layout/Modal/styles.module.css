@@ -1,18 +1,18 @@
 .startButton {
   background: var(--ifm-color-primary);
-  color: white;
+  color: var(--site-white);
   border: none;
-  padding: 1rem 2rem;
+  padding: var(--site-space-sm) var(--site-space-lg);
   font-size: 1.125rem;
-  font-weight: 600;
-  border-radius: 12px;
+  font-weight: var(--site-fw-semibold);
+  border-radius: var(--site-radius-lg);
   cursor: pointer;
   transition: all var(--site-duration-base) ease;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  margin: 2rem 0;
+  margin: var(--site-space-lg) 0;
 }
 
 .startButton:hover {
@@ -35,7 +35,7 @@
   align-items: center;
   justify-content: center;
   z-index: 9999;
-  padding: 1rem;
+  padding: var(--site-space-sm);
   overflow-y: auto;
   backdrop-filter: blur(4px);
   animation: fadeIn 0.2s ease;
@@ -101,7 +101,7 @@
   z-index: 10;
   float: right;
   /* Keeps the rotated button inside the dialog while it animates. */
-  margin-right: 1rem;
+  margin-right: var(--site-space-sm);
   /* Must match the button's rendered height (44px) so the float trick
      below doesn't leave a gap or overlap the content that follows. */
   margin-bottom: -44px;
@@ -115,11 +115,11 @@
 .closeButton svg {
   width: 24px;
   height: 24px;
-  color: white;
+  color: var(--site-white);
 }
 
 .wrapper {
-  padding: 1rem;
+  padding: var(--site-space-sm);
   clear: both;
 }
 
@@ -127,12 +127,12 @@
 @media (max-width: 768px) {
   .modalContent {
     max-height: 95vh;
-    border-radius: 16px 16px 0 0;
+    border-radius: var(--site-radius-xl) var(--site-radius-xl) 0 0;
     margin-top: auto;
   }
 
   .wrapper {
-    padding: 0.5rem;
+    padding: var(--site-space-2xs);
   }
 }
 

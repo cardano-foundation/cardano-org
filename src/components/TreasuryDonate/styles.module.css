@@ -1,13 +1,13 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
 }
 
 .intro {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--site-space-sm);
 }
 
 .introCopy {
@@ -21,7 +21,7 @@
   flex-direction: column;
   gap: 0.2rem;
   align-self: flex-start;
-  padding: 0.75rem 1rem;
+  padding: var(--site-space-xs) var(--site-space-sm);
   background: var(--ifm-color-emphasis-100);
   border-radius: 10px;
 }
@@ -35,13 +35,13 @@
 
 .factValue {
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-900);
 }
 
 .sectionHeading {
   font-size: 1.1rem;
-  margin: 0 0 0.75rem 0;
+  margin: 0 0 var(--site-space-xs) 0;
   color: var(--ifm-color-emphasis-900);
 }
 
@@ -49,12 +49,12 @@
 .donateSection {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
 }
 
 .donateRow {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   flex-wrap: wrap;
   align-items: stretch;
 }
@@ -65,7 +65,7 @@
   flex: 1 1 240px;
   min-width: 0;
   border: 1px solid var(--ifm-color-emphasis-400);
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   background: var(--ifm-background-surface-color);
   padding-right: 0.85rem;
 }
@@ -81,7 +81,7 @@
   padding: 0.6rem 0.85rem;
   font-size: 1rem;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   background: transparent;
   color: var(--ifm-color-emphasis-900);
 }
@@ -92,7 +92,7 @@
 
 .amountUnit {
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-700);
 }
 
@@ -111,19 +111,19 @@
 
 .walletPicker {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   flex-wrap: wrap;
 }
 
 .walletButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.85rem;
+  gap: var(--site-space-2xs);
+  padding: var(--site-space-2xs) 0.85rem;
   font-size: 0.9rem;
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-400);
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   cursor: pointer;
   color: var(--ifm-color-emphasis-900);
   text-transform: capitalize;
@@ -158,12 +158,12 @@
 .walletStatus {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   align-items: center;
   justify-content: space-between;
   padding: 0.6rem 0.85rem;
   background: var(--ifm-color-emphasis-100);
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   font-size: 0.9rem;
 }
 
@@ -190,7 +190,7 @@
 .disconnectButton {
   background: transparent;
   border: 1px solid var(--ifm-color-emphasis-400);
-  border-radius: 6px;
+  border-radius: var(--site-radius-sm);
   padding: 0.3rem 0.7rem;
   cursor: pointer;
   font-size: 0.85rem;
@@ -202,12 +202,12 @@
 }
 
 .banner {
-  padding: 0.85rem 1rem;
-  border-radius: 8px;
+  padding: 0.85rem var(--site-space-sm);
+  border-radius: var(--site-radius-md);
   font-size: 0.95rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   align-items: center;
 }
 

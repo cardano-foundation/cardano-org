@@ -3,7 +3,7 @@
 .appIconRow {
   --logo-bg: var(--ifm-color-emphasis-100);
   --logo-fit: cover;
-  --logo-fallback-color: #fff;
+  --logo-fallback-color: var(--site-white);
   --logo-fallback-spacing: -0.02em;
 }
 
