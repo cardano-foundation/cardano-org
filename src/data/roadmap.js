@@ -183,6 +183,30 @@ export function getHardForks() {
   ];
 }
 
+// Work that no hard fork plan includes yet, only problem statements and
+// proposals. Once a plan schedules one, it moves into that hard fork's changes.
+export function getResearch() {
+  return [
+    {
+      key: "post-quantum",
+      name: translate({ id: "roadmap.research.post-quantum.name", message: "Post-quantum cryptography" }),
+      text: translate(
+        {
+          id: "roadmap.research.post-quantum.text",
+          message:
+            "A large enough quantum computer could one day break the elliptic curve cryptography that blockchains rely on, Cardano included. Other ecosystems are preparing too: Ethereum and the XRP Ledger are planning migrations, Algorand has shipped some post-quantum features, and Bitcoin has proposals under discussion. [Post-quantum cryptography](/glossary/post-quantum-cryptography) uses schemes designed to withstand such a computer. For Cardano, two open problem statements describe the work, and neither selects a scheme yet: a [quantum-secure settlement layer]({settlement}) for the signatures, VRF and KES keys of the base layer, and [post-quantum signatures]({signatures}) that smart contracts can verify. A separate [candidate proposal]({candidate}) would add ML-DSA and SLH-DSA verification to Plutus. The [hard fork plan]({plan}) lists quantum-secure signature schemes for future consideration, not yet assigned to a scheduled hard fork.",
+        },
+        {
+          settlement: "https://cips.cardano.org/cps/CPS-0030",
+          signatures: "https://cips.cardano.org/cps/CPS-0027",
+          candidate: "https://github.com/cardano-foundation/CIPs/pull/1300",
+          plan: `${INTERSECT_PLAN_URL}#wishlist--future-consideration`,
+        },
+      ),
+    },
+  ];
+}
+
 // What each enacted hard fork changed, by major protocol version, in the same
 // shape as the changes of an upcoming hard fork. A hard fork without an entry
 // shows no grid.
