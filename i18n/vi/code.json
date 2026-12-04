@@ -12991,5 +12991,233 @@
   "mauticForm.recaptchaError": {
     "message": "We couldn't confirm you're human. Please click Submit again. If it still fails, reload the page and try once more.",
     "description": "Error below a sign-up form when the spam check (reCAPTCHA) rejects a submission"
+  },
+  "navbar.mega.label.Node Diversity": {
+    "message": "Node Diversity"
+  },
+  "navbar.mega.description.Node Diversity": {
+    "message": "Independent node implementations for Cardano"
+  },
+  "nodeDiversity.divider.why": {
+    "message": "Resilience"
+  },
+  "nodeDiversity.why.title": {
+    "message": "What independent nodes add"
+  },
+  "nodeDiversity.why.intro": {
+    "message": "A node is the software that keeps a copy of the chain and checks every block and transaction against the protocol rules. Stake pools also use it to produce new blocks."
+  },
+  "nodeDiversity.why.failures": {
+    "message": "**Fewer shared points of failure.** When every pool runs the same software, a bug in it reaches the whole network at once. With several implementations, fewer pools depend on the same code. A bug in the software most pools run, or in a specification or library they all share, still affects the network."
+  },
+  "nodeDiversity.why.specs": {
+    "message": "**Clearer specifications.** Teams that implement the same rules independently find gaps and ambiguities in the specifications and get them fixed."
+  },
+  "nodeDiversity.why.teams": {
+    "message": "**More teams, languages and funding sources.** Development no longer rests on one team and one programming language."
+  },
+  "nodeDiversity.divider.agree": {
+    "message": "Shared rules"
+  },
+  "nodeDiversity.agree.title": {
+    "message": "How several nodes can agree"
+  },
+  "nodeDiversity.agree.p1": {
+    "message": "All implementations follow the same written rules: the Ouroboros Praos consensus protocol, the formal ledger specification, the network mini-protocols that nodes use to talk to each other, and the CDDL definitions of the binary formats."
+  },
+  "nodeDiversity.agree.p2": {
+    "message": "A shared [conformance suite](https://github.com/pragma-org/node-diversity-conformance) tests every implementation against the same cases, from decoding blocks to evaluating Plutus scripts. Each team uploads its own [results](https://pragma-org.github.io/node-diversity-conformance), which change with every build."
+  },
+  "nodeDiversity.card.repo": {
+    "message": "Repository"
+  },
+  "nodeDiversity.card.website": {
+    "message": "Website"
+  },
+  "nodeDiversity.implementations.blockProducers": {
+    "message": "Block-producing nodes"
+  },
+  "nodeDiversity.implementations.relays": {
+    "message": "Relays and data nodes"
+  },
+  "nodeDiversity.divider.implementations": {
+    "message": "Implementations"
+  },
+  "nodeDiversity.implementations.title": {
+    "message": "The implementations"
+  },
+  "nodeDiversity.implementations.intro": {
+    "message": "Block-producing nodes can run a stake pool. Relays and data nodes follow the chain and pass it on, without producing blocks on public networks. The label on each card shows the furthest stage a project has reached. It says nothing about whether the project considers itself ready for production."
+  },
+  "nodeDiversity.implementations.stages": {
+    "message": "**Mainnet blocks** means that Kleio has seen mainnet blocks carrying the project's CIP-0203 tag. **Testnet blocks** means blocks on preview or preprod only."
+  },
+  "nodeDiversity.implementations.lastReviewed": {
+    "message": "Last reviewed: {date}"
+  },
+  "nodeDiversity.implementations.contribute": {
+    "message": "Missing a node or found an outdated entry? [Suggest a change on GitHub]({url})."
+  },
+  "nodeDiversity.divider.signal": {
+    "message": "Block signals"
+  },
+  "nodeDiversity.signal.title": {
+    "message": "Which software produced this block?"
+  },
+  "nodeDiversity.signal.p1": {
+    "message": "[CIP-0203](https://github.com/cardano-foundation/CIPs/blob/master/CIP-0203/README.md) lets block producers mark their blocks with a short tag in the block header that names the node software. The tag is voluntary and set by the software itself, so counts based on it are an estimate. Nobody can prove which software produced a given block."
+  },
+  "nodeDiversity.signal.p2": {
+    "message": "In epoch 670, which ended on 30 November 2026, about 99 in 100 mainnet blocks came from cardano-node. Most of the rest came from Amaru, almost all of them through the two Cardano Foundation pools CF1 and CF2, and a few from Dingo through the OTG pool."
+  },
+  "nodeDiversity.signal.button": {
+    "message": "See the current split on Kleio"
+  },
+  "nodeDiversity.divider.involved": {
+    "message": "Get involved"
+  },
+  "nodeDiversity.involved.title": {
+    "message": "How you can help"
+  },
+  "nodeDiversity.involved.spo.title": {
+    "message": "For stake pool operators"
+  },
+  "nodeDiversity.involved.spo.testnet": {
+    "message": "Try an alternative node on preview or preprod first."
+  },
+  "nodeDiversity.involved.spo.relay": {
+    "message": "Run it as an additional relay next to cardano-node before you consider block production."
+  },
+  "nodeDiversity.involved.spo.report": {
+    "message": "Read each project's README for its current limits and report problems to the team."
+  },
+  "nodeDiversity.involved.spo.start": {
+    "message": "New to running a pool? Start with [stake pool operation](/stake-pool-operation)."
+  },
+  "nodeDiversity.involved.dev.title": {
+    "message": "For developers"
+  },
+  "nodeDiversity.involved.dev.conformance": {
+    "message": "Test your implementation with the [conformance suite](https://github.com/pragma-org/node-diversity-conformance) and compare the [published results](https://pragma-org.github.io/node-diversity-conformance)."
+  },
+  "nodeDiversity.involved.dev.contribute": {
+    "message": "Contribute to one of the projects listed above."
+  },
+  "nodeDiversity.involved.dev.workshop": {
+    "message": "Read about the latest [node diversity workshop](https://hackmd.io/@Amaru/NodeDiversityLondon)."
+  },
+  "nodeDiversity.involved.dev.funding": {
+    "message": "Look for funding on [grants and funding](/grants-funding)."
+  },
+  "nodeDiversity.meta.title": {
+    "message": "Cardano Node Diversity"
+  },
+  "nodeDiversity.meta.description": {
+    "message": "Cardano runs on several independent node implementations. Why that matters, which nodes exist, and how to see which software produces mainnet blocks."
+  },
+  "nodeDiversity.hero.title": {
+    "message": "Node Diversity"
+  },
+  "nodeDiversity.hero.description": {
+    "message": "Cardano no longer depends on a single piece of software. Several independent teams build nodes that follow the same protocol rules."
+  },
+  "nodeDiversity.cta.title": {
+    "message": "Run a stake pool and help secure the network."
+  },
+  "nodeDiversity.cta.button": {
+    "message": "Stake pool operation"
+  },
+  "nodeDiversity.stage.reference": {
+    "message": "Reference node"
+  },
+  "nodeDiversity.stage.mainnet-blocks": {
+    "message": "Mainnet blocks"
+  },
+  "nodeDiversity.stage.testnet-blocks": {
+    "message": "Testnet blocks"
+  },
+  "nodeDiversity.stage.follower": {
+    "message": "Follows the chain"
+  },
+  "nodeDiversity.license.none": {
+    "message": "No license published"
+  },
+  "nodeDiversity.license.source-available": {
+    "message": "Source-available license"
+  },
+  "nodeDiversity.license.not-public": {
+    "message": "Source not public"
+  },
+  "nodeDiversity.data.cardano-node.description": {
+    "message": "The reference implementation of the Cardano node, maintained under Intersect. Most stake pools and relays on mainnet run it today."
+  },
+  "nodeDiversity.data.amaru.description": {
+    "message": "A Cardano node in Rust, developed by the PRAGMA association with funding from the Cardano treasury. Its README describes the project as still in an exploratory phase."
+  },
+  "nodeDiversity.data.bean.description": {
+    "message": "An experiment by zw3rk: a full node in Java, written with LLM tools from the published specifications and tested against cardano-node as a black box. The source code is not public."
+  },
+  "nodeDiversity.data.dingo.description": {
+    "message": "A Cardano node in Go by Blink Labs. Its README still advises against using it for block production on mainnet with real funds."
+  },
+  "nodeDiversity.data.scarab.description": {
+    "message": "A block-producing node in Scala 3, written to be easy to read and reason about. It is a pre-release meant for testnets, devnets and following mainnet, not for production stake pools."
+  },
+  "nodeDiversity.data.tsunagi.description": {
+    "message": "An experimental block producer in Zig that forges blocks on the preview testnet. Its README marks it as preview only, not for mainnet."
+  },
+  "nodeDiversity.data.acropolis.description": {
+    "message": "A modular node in Rust, built from parts that can be combined into clients, services and APIs. Today it follows the chain as a data node, the goal is a full block-producing node."
+  },
+  "nodeDiversity.data.gerolamo.description": {
+    "message": "A lightweight node and relay in TypeScript that runs on Bun. It follows mainnet, preprod or preview. Block production is outside its scope."
+  },
+  "nodeDiversity.data.turbo.description": {
+    "message": "A C++ implementation focused on fast synchronization and validation, for example for wallets. It follows mainnet peers and can serve the chain to other nodes."
+  },
+  "nodeDiversity.data.yano.description": {
+    "message": "A data node in Java built on the Yaci libraries. It runs as a preprod relay and as a local devnet block producer for testing. Pre-release."
+  },
+  "nodeDiversity.faq.safe.q": {
+    "message": "Is it safe to run an alternative node on mainnet?"
+  },
+  "nodeDiversity.faq.safe.a": {
+    "message": "Most alternative nodes are marked as pre-release by their own teams, and some advise against producing mainnet blocks with real funds. Take the notes in each README seriously, start on preview or preprod, and run an alternative node as a relay before you let it produce blocks."
+  },
+  "nodeDiversity.faq.disagree.q": {
+    "message": "What happens if two implementations disagree?"
+  },
+  "nodeDiversity.faq.disagree.a": {
+    "message": "Nodes that judge a block or a transaction differently can end up following different chains until the bug is fixed. How much of the network is affected depends on how much stake runs the diverging software. That is why a broad spread across implementations and a shared test base both matter."
+  },
+  "nodeDiversity.faq.disagree.example": {
+    "message": "This happened in November 2025 between two versions of cardano-node: a bug in one version range accepted a transaction that the others rejected, and the chain split for about 14.5 hours until fixed releases were rolled out. [Read the summary of the incident](/news/2025-11-23-cardano-mainnet-incident/)."
+  },
+  "nodeDiversity.faq.rules.q": {
+    "message": "Who defines the rules?"
+  },
+  "nodeDiversity.faq.rules.a": {
+    "message": "The rules are written down in the protocol specifications and in Cardano Improvement Proposals (CIPs), which every implementation follows. Changes to the protocol go through Cardano's on-chain [governance](/governance)."
+  },
+  "nodeDiversity.faq.delegate.q": {
+    "message": "Do I need a different node to delegate my ada?"
+  },
+  "nodeDiversity.faq.delegate.a": {
+    "message": "No. Delegation works the same whichever software your stake pool runs. Wallets and delegators do not need to change anything."
+  },
+  "nodeDiversity.faq.which.q": {
+    "message": "How do I know which software a pool runs?"
+  },
+  "nodeDiversity.faq.which.a": {
+    "message": "Pools can signal it with a CIP-0203 tag in the headers of the blocks they produce. The tag is voluntary and set by the pool's own software, so it is an indication that nobody can verify. [Kleio](https://kleioscan.com/#/mainnet/nodes) lists the tags per pool and epoch."
+  },
+  "stakePoolOperation.whatIsStakePool.nodeDiversity": {
+    "message": "Most pools run cardano-node, the reference implementation. Several independent implementations exist as well, see [node diversity](/node-diversity)."
+  },
+  "howCardanoWorks.faq.otherNodes.q": {
+    "message": "Is there only one Cardano node?"
+  },
+  "howCardanoWorks.faq.otherNodes.a": {
+    "message": "No. cardano-node is the reference implementation and runs most stake pools, but several independent teams build nodes in other languages, such as Rust, Go and Java, that follow the same protocol rules. Some of them already produce blocks on mainnet. See [node diversity](/node-diversity) for the full list."
   }
 }

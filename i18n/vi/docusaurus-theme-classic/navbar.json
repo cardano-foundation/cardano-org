@@ -182,5 +182,9 @@
   "item.label.Community": {
     "message": "Community",
     "description": "Navbar item with label Community"
+  },
+  "item.label.Node Diversity": {
+    "message": "Node Diversity",
+    "description": "Navbar item with label Node Diversity"
   }
 }
