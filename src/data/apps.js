@@ -1687,7 +1687,7 @@ export const Showcases = [
     source: "https://github.com/nomos-guild/cgov",
     category: "governance",
     properties: ["opensource"],
-    maintainerPick: true,
+    maintainerPick: false,
   },
   {
     title: "Sundae Treasury Dashboard",
@@ -2002,6 +2002,34 @@ export const Showcases = [
     category: "governance",
     properties: ["drepdelegation"],
     x: "DRepForum",
+    maintainerPick: false,
+  },
+  {
+    title: "SteelSwap",
+    description:
+      "Cardano aggregator that routes and splits each swap across pools on the major Cardano DEXes for a better total output, with price charts and order tracking.",
+    tagline: "Cardano aggregator with multi-DEX split routing",
+    preview: require("./app-screenshots/steelswap.webp"),
+    icon: "/img/app-icons/steelswap.png",
+    statsLabel: "steelswap",
+    website: "https://steelswap.io",
+    source: null,
+    category: "dex",
+    properties: [],
+    maintainerPick: false,
+    x: "SteelSwap",
+  },
+  {
+    title: "1694.io",
+    description:
+      "DRep campaign platform on Cardano where DReps build profiles, share updates, and connect with delegators, with live voting history and CIP-1694 resources.",
+    tagline: "DRep campaign profiles and delegator connection hub",
+    preview: require("./app-screenshots/1694-io.webp"),
+    icon: "/img/app-icons/1694-io.png",
+    website: "https://www.1694.io",
+    source: "https://github.com/lidonation/www.1694.io",
+    category: "governance",
+    properties: ["opensource", "drepdelegation"],
     maintainerPick: false,
   },
   {
