@@ -46,7 +46,7 @@ function checkEntries(entries, { stages, licenseKinds }) {
       errors.push(`${at} stage "${e.stage}" needs role "${STAGE_ROLE[e.stage]}"`);
     }
 
-    const license = e.license || {};
+    const { license } = e;
     const hasSpdx = typeof license.spdx === 'string' && license.spdx !== '';
     const hasKind = license.kind !== undefined;
     if (hasSpdx === hasKind) {
@@ -77,26 +77,18 @@ function checkEntries(entries, { stages, licenseKinds }) {
     }
   }
 
-  if (references !== 1 && !errors.some((msg) => msg.includes('reference'))) {
-    errors.push(`exactly one entry needs stage reference, found ${references}`);
-  }
+  // A second reference entry is already reported above, since only cardano-node may use it.
+  if (references === 0) errors.push('exactly one entry needs stage reference, found 0');
 
-  // Per role: cardano-node first, then alphabetical by name.
-  for (const role of ROLES) {
-    const names = entries.filter((e) => e.role === role && e.name).map((e) => e.name);
-    const expected = [...names].sort((a, b) => {
-      if (a === 'cardano-node') return -1;
-      if (b === 'cardano-node') return 1;
-      return a.localeCompare(b, 'en', { sensitivity: 'base' });
-    });
-    const firstRole = entries.findIndex((e) => e.role === role);
-    const lastRole = entries.map((e) => e.role).lastIndexOf(role);
-    const grouped = entries.slice(firstRole, lastRole + 1).every((e) => e.role === role);
-    if (names.join('|') !== expected.join('|')) {
-      errors.push(`${role}: wrong order, expected ${expected.join(', ')}`);
-    } else if (firstRole !== -1 && !grouped) {
-      errors.push(`${role}: entries of a role must stay together, wrong order`);
-    }
+  // Roles stay grouped, and per role cardano-node comes first, then alphabetical by name.
+  const rank = (e) => [ROLES.indexOf(e.role), e.id === 'cardano-node' ? 0 : 1];
+  const expected = [...entries].sort((a, b) => {
+    const [ra, ca] = rank(a);
+    const [rb, cb] = rank(b);
+    return ra - rb || ca - cb || (a.name || '').localeCompare(b.name || '', 'en', { sensitivity: 'base' });
+  });
+  if (expected.some((e, i) => e !== entries[i])) {
+    errors.push(`wrong order, expected ${expected.map((e) => e.name).join(', ')}`);
   }
 
   return errors;
@@ -141,8 +133,9 @@ function readData(source) {
 
   traverse(ast, {
     VariableDeclarator(p) {
-      if (p.parentPath.parentPath.isProgram() || p.parentPath.parentPath.isExportNamedDeclaration()) {
-        consts[p.node.id.name] = literalValue(p.node.init);
+      const name = p.node.id.name;
+      if ((name === 'STAGES' || name === 'LICENSE_KINDS') && p.scope.parent === undefined) {
+        consts[name] = literalValue(p.node.init);
       }
     },
     FunctionDeclaration(p) {

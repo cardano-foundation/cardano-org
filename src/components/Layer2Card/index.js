@@ -66,9 +66,6 @@ function StatusPill({ status, pill }) {
   );
 }
 
-const isExternalHref = (href) => /^https?:\/\//.test(href);
-const externalProps = (href) => (isExternalHref(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
-
 /**
  * Layer 2 project card with logo tile, name, status pill, description and optional link.
  *
@@ -136,7 +133,7 @@ export default function Layer2Card({
       {footerLinks.length > 0 && (
         <div className={styles.links}>
           {footerLinks.map((link) => (
-            <Link key={link.href} to={link.href} className={styles.link} {...externalProps(link.href)}>
+            <Link key={link.href} to={link.href} className={styles.link}>
               {link.label}
             </Link>
           ))}
@@ -150,7 +147,6 @@ export default function Layer2Card({
       <Link
         to={cta.href}
         className={clsx(styles.card, styles.linkCard, className)}
-        {...externalProps(cta.href)}
       >
         {content}
       </Link>

@@ -250,7 +250,7 @@ function InvolvedSection() {
                 }),
                 translate({
                   id: "nodeDiversity.involved.dev.workshop",
-                  message: "Read the notes of the latest [node diversity workshop](https://hackmd.io/@Amaru/NodeDiversityLondon).",
+                  message: "Read about the latest [node diversity workshop](https://hackmd.io/@Amaru/NodeDiversityLondon).",
                 }),
                 translate({
                   id: "nodeDiversity.involved.dev.funding",
