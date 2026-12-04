@@ -153,6 +153,7 @@ function getNavbarItems() {
             {to: '/events', label: 'Cardano Events', description: 'Join Cardano community events'},
             {to: '/docs/get-involved', label: 'Get involved in cardano.org', description: 'If you\'d like to participate, this will get you started'},
             {to: '/stake-pool-operation', label: 'Run a Stake Pool', description: 'Operate a pool and help secure the network'},
+            {to: '/node-diversity', label: 'Node Diversity', description: 'Independent node implementations for Cardano'},
           ],
         },
         {
