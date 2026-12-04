@@ -7,7 +7,7 @@ import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
 import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import LinkCardRow from "@site/src/components/Layout/LinkCardRow";
 import { CompletedHardFork, Explanation, HardFork, Section, VersionLine, openEntry, versionOf } from "@site/src/components/Roadmap";
-import { getCompletedChanges, getHardForks } from "@site/src/data/roadmap";
+import { getCompletedChanges, getHardForks, getResearch } from "@site/src/data/roadmap";
 import { getHardForkHistory } from "@site/src/data/hardforks";
 import useHashTarget from "@site/src/utils/useHashTarget";
 
@@ -15,6 +15,7 @@ export default function Roadmap() {
   const history = getHardForkHistory();
   const forks = getHardForks();
   const completedChanges = getCompletedChanges();
+  const research = getResearch();
   // A link to /roadmap#<id> opens the entry it points at.
   useHashTarget(openEntry);
   return (
@@ -23,7 +24,7 @@ export default function Roadmap() {
       description={translate({
         id: "roadmap.meta.description",
         message:
-          "What the next Cardano hard fork changes, how far along it is, and every protocol version so far.",
+          "What the next Cardano hard fork changes, how far along it is, every protocol version so far, and the research toward post-quantum cryptography.",
       })}
     >
       <OpenGraphInfo pageName="hard-forks" />
@@ -41,6 +42,11 @@ export default function Roadmap() {
           <Section id="planned" title={translate({ id: "roadmap.section.planned", message: "Upcoming" })}>
             {forks.map((fork) => (
               <HardFork key={fork.key} fork={fork} />
+            ))}
+          </Section>
+          <Section id="research" title={translate({ id: "roadmap.section.research", message: "In research" })}>
+            {research.map((item) => (
+              <Explanation key={item.key} id={item.key} name={item.name} text={item.text} />
             ))}
           </Section>
           <Section id="completed" title={translate({ id: "roadmap.section.completed", message: "Completed" })}>

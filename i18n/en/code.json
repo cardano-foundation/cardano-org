@@ -12550,7 +12550,7 @@
     "message": "Cardano Network Upgrades"
   },
   "roadmap.meta.description": {
-    "message": "What the next Cardano hard fork changes, how far along it is, and every protocol version so far."
+    "message": "What the next Cardano hard fork changes, how far along it is, every protocol version so far, and the research toward post-quantum cryptography."
   },
   "roadmap.hero.title": {
     "message": "Cardano network upgrades"
@@ -12560,6 +12560,15 @@
   },
   "roadmap.section.planned": {
     "message": "Upcoming"
+  },
+  "roadmap.section.research": {
+    "message": "In research"
+  },
+  "roadmap.research.post-quantum.name": {
+    "message": "Post-quantum cryptography"
+  },
+  "roadmap.research.post-quantum.text": {
+    "message": "A large enough quantum computer could one day break the elliptic curve cryptography that blockchains rely on, Cardano included. Other ecosystems are preparing too: Ethereum and the XRP Ledger are planning migrations, Algorand has shipped some post-quantum features, and Bitcoin has proposals under discussion. [Post-quantum cryptography](/glossary/post-quantum-cryptography) uses schemes designed to withstand such a computer. For Cardano, two open problem statements describe the work, and neither selects a scheme yet: a [quantum-secure settlement layer]({settlement}) for the signatures, VRF and KES keys of the base layer, and [post-quantum signatures]({signatures}) that smart contracts can verify. A separate [candidate proposal]({candidate}) would add ML-DSA and SLH-DSA verification to Plutus. The [hard fork plan]({plan}) lists quantum-secure signature schemes for future consideration, not yet assigned to a scheduled hard fork."
   },
   "roadmap.section.completed": {
     "message": "Completed"

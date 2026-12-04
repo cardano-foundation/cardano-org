@@ -5,7 +5,7 @@ title: Update the roadmap
 description: How to keep the network upgrades page at /roadmap accurate when a hard fork reaches its next step, changes scope, or is enacted.
 ---
 
-The [network upgrades page](/roadmap) shows the hard forks being built and every hard fork so far. An upcoming hard fork comes from one entry in `src/data/roadmap.js`, an enacted one from `src/data/hardforks.js`. The changes of an enacted hard fork are in `getCompletedChanges()` in `src/data/roadmap.js`. The page makes no network request, so it changes only through a pull request. This page explains the fields and the rules.
+The [network upgrades page](/roadmap) shows the hard forks being built, research that no hard fork includes yet, and every hard fork so far. An upcoming hard fork comes from one entry in `src/data/roadmap.js`, an enacted one from `src/data/hardforks.js`. The changes of an enacted hard fork are in `getCompletedChanges()` in `src/data/roadmap.js`. The page makes no network request, so it changes only through a pull request. This page explains the fields and the rules.
 
 ## Rules
 
@@ -50,6 +50,10 @@ Entries of a hard fork's `changes`, and of a list in `getCompletedChanges()`. Ea
 | `name` | yes | Name of the change, as the plan or the CIP calls it. Proper names are plain strings, descriptive names go through `translate()`. |
 | `text` | yes | One or two sentences on what changes, written from the plan or from the abstract of the CIP. |
 | `source` | yes | `cip(number)` where a CIP exists, `hardForkPlan(section)` where it does not. For an enacted hard fork without a plan, a link to the public page that states the change. |
+
+## Research
+
+The section "In research" lists work that no hard fork plan includes yet, from `getResearch()` in `src/data/roadmap.js`. An entry belongs there only while an open CPS, a candidate CIP, or the wishlist of the hard fork plan backs it, and its text links to them. Each entry has a `key`, which is also its anchor, a `name`, and a `text` of one short paragraph. Use `translate()` with ids prefixed `roadmap.research.<key>.`. Once a hard fork plan schedules the work, move it into that hard fork's `changes` and remove the entry.
 
 ## Updating a hard fork
 
