@@ -43,8 +43,18 @@ const STATUSES = {
   },
 };
 
-function StatusPill({ status }) {
-  const variant = STATUSES[status];
+// Tones for a caller-provided pill, same names as Layout/StatusPill.
+const TONES = {
+  info: styles.statusBlue,
+  success: styles.statusGreen,
+  warning: styles.statusAmber,
+  neutral: styles.statusGrey,
+};
+
+function StatusPill({ status, pill }) {
+  const variant = pill?.label
+    ? { label: pill.label, className: TONES[pill.tone] || TONES.neutral }
+    : STATUSES[status];
   if (!variant) {
     return null;
   }
@@ -56,13 +66,19 @@ function StatusPill({ status }) {
   );
 }
 
+const isExternalHref = (href) => /^https?:\/\//.test(href);
+const externalProps = (href) => (isExternalHref(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
+
 /**
  * Layer 2 project card with logo tile, name, status pill, description and optional link.
  *
  * @param {object} props
  * @param {string} props.name Project name (brand name, not translated).
- * @param {string} props.status Key of STATUSES, drives the pill color and label. Unknown keys hide the pill.
+ * @param {string} [props.status] Key of STATUSES, drives the pill color and label. Unknown keys hide the pill. Required unless pill is set.
  * @param {string} props.description Short paragraph describing the project.
+ * @param {string} [props.meta] Small meta line below the name, for example "Rust · PRAGMA · Apache-2.0".
+ * @param {{label: string, tone: string}} [props.pill] Pill with a caller-provided, already translated label. Tone is "info", "success", "warning" or "neutral". Takes precedence over status.
+ * @param {Array<{label: string, href: string}>} [props.links] Link row at the bottom of the card. With links the card itself never becomes a link, even when cta.href is set.
  * @param {string} [props.logo] Path to a logo image. Falls back to a monogram.
  * @param {string} [props.monogram] Letter shown when no logo is given. Falls back to the first letter of name.
  * @param {string} [props.logoBackground] CSS color of the logo tile.
@@ -74,7 +90,10 @@ function StatusPill({ status }) {
 export default function Layer2Card({
   name,
   status,
+  pill,
+  meta,
   description,
+  links,
   logo,
   monogram,
   logoBackground,
@@ -84,7 +103,7 @@ export default function Layer2Card({
   className,
 }) {
   const { Tag, lookClassName } = getHeading(headingLevel, 3);
-  const isExternal = cta?.href && /^https?:\/\//.test(cta.href);
+  const footerLinks = (links || []).filter((link) => link?.href && link?.label);
   const tileStyle = {
     ...(logoBackground && { "--logo-bg": logoBackground }),
     ...(logoColor && { "--logo-fallback-color": logoColor }),
@@ -104,7 +123,8 @@ export default function Layer2Card({
           />
           <Tag className={clsx(styles.name, lookClassName)}>{name}</Tag>
         </div>
-        <StatusPill status={status} />
+        {meta && <p className={styles.meta}>{meta}</p>}
+        <StatusPill status={status} pill={pill} />
         <p className={styles.description}>{description}</p>
       </div>
       {cta?.label && (
@@ -113,15 +133,24 @@ export default function Layer2Card({
           <span aria-hidden="true"> →</span>
         </span>
       )}
+      {footerLinks.length > 0 && (
+        <div className={styles.links}>
+          {footerLinks.map((link) => (
+            <Link key={link.href} to={link.href} className={styles.link} {...externalProps(link.href)}>
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      )}
     </>
   );
 
-  if (cta?.href) {
+  if (cta?.href && footerLinks.length === 0) {
     return (
       <Link
         to={cta.href}
         className={clsx(styles.card, styles.linkCard, className)}
-        {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...externalProps(cta.href)}
       >
         {content}
       </Link>

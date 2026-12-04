@@ -12,6 +12,7 @@ The `Layer2Card` component displays a single ecosystem project as a card: a logo
 - **Colour-coded status pill** - one accent colour per project status
 - **Logo tile with monogram fallback** - shows a logo image, or the project's first letter when no logo is provided
 - **Optional call-to-action** - when a `cta` is set, the whole card becomes a link; external URLs open in a new tab
+- **Meta line, custom pill and link row** - `meta` adds a small line below the name, `pill` shows a status with your own label and tone, `links` adds several footer links. With `links` the card itself is never a link
 - **Dark mode support** - card surface, text, and status tints adapt to the active theme
 - **Equal-height cards** - designed to sit in a CSS grid with the CTA pinned to the bottom
 
@@ -35,8 +36,11 @@ To render a grid of cards, map over your data and wrap the cards in a grid conta
 | Prop | Type | Required | Description |
 |------|------|----------|-------------|
 | `name` | string | Yes | Project name. Brand names are not translated. |
-| `status` | string | Yes | One of the status keys below. Drives the pill colour and label. |
+| `status` | string | Yes, unless `pill` is set | One of the status keys below. Drives the pill colour and label. |
 | `description` | string | Yes | Short paragraph describing the project. |
+| `meta` | string | No | Small meta line below the name, for example language, team and license. |
+| `pill` | object | No | `{ label, tone }` for a pill with your own translated label. `tone` is `info` (blue), `success` (green), `warning` (amber) or `neutral` (grey). Takes precedence over `status`. |
+| `links` | array | No | `[{ label, href }]` rendered as a link row at the bottom. External URLs open in a new tab. Do not combine with `cta`. |
 | `cta` | object | No | `{ label, href }` for the footer link. When set, the whole card links to `href`. |
 | `logo` | string | No | Path to a logo image (resolved with `useBaseUrl`). Rendered inside the logo tile. |
 | `monogram` | string | No | Letter shown when no `logo` is given. Defaults to the first letter of `name`. |
@@ -60,6 +64,23 @@ Pass one of these keys as `status`. Each maps to a fixed colour and label:
 | `status-tbc` | STATUS TBC | Grey |
 
 An unrecognised `status` renders no pill.
+
+## Custom pill, meta line and links
+
+Use `pill` when the status vocabulary of `status` does not fit, and `links` when a project has more than one destination:
+
+```jsx
+<Layer2Card
+  name="Amaru"
+  meta="Rust · PRAGMA · Apache-2.0"
+  pill={{ label: "Mainnet blocks", tone: "success" }}
+  description="A Cardano node written in Rust."
+  links={[
+    { label: "Repository", href: "https://github.com/pragma-org/amaru" },
+    { label: "Website", href: "https://amaru.global" },
+  ]}
+/>
+```
 
 ## Live Demo
 
@@ -95,8 +116,10 @@ The component uses CSS modules. Override styles by targeting these classes:
 - `.name` - the project name
 - `.statusPill` / `.statusDot` - the status pill and its dot
 - `.statusBlue`, `.statusGreen`, `.statusPurple`, `.statusAmber`, `.statusGrey` - per-status colours
+- `.meta` - the meta line below the name
 - `.description` - the description paragraph
 - `.cta` - the footer call-to-action text
+- `.links` - the footer link row
 
 ## Notes
 
