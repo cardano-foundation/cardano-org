@@ -1687,7 +1687,7 @@ export const Showcases = [
     source: "https://github.com/nomos-guild/cgov",
     category: "governance",
     properties: ["opensource"],
-    maintainerPick: true,
+    maintainerPick: false,
   },
   {
     title: "Sundae Treasury Dashboard",
@@ -2003,6 +2003,21 @@ export const Showcases = [
     properties: ["drepdelegation"],
     x: "DRepForum",
     maintainerPick: false,
+  },
+  {
+    title: "SteelSwap",
+    description:
+      "Cardano aggregator that routes and splits each swap across pools on the major Cardano DEXes for a better total output, with price charts and order tracking.",
+    tagline: "Cardano aggregator with multi-DEX split routing",
+    preview: require("./app-screenshots/steelswap.webp"),
+    icon: "/img/app-icons/steelswap.png",
+    statsLabel: "steelswap",
+    website: "https://steelswap.io",
+    source: null,
+    category: "dex",
+    properties: [],
+    maintainerPick: false,
+    x: "SteelSwap",
   },
   {
     title: "1694.io",
