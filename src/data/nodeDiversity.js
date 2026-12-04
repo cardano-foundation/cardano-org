@@ -89,6 +89,8 @@ export function getNodeImplementations() {
           "The reference implementation of the Cardano node, maintained under Intersect. Most stake pools and relays on mainnet run it today.",
       }),
       repo: "https://github.com/IntersectMBO/cardano-node",
+      // Haskell logo (Thompson-Wheeler, public domain), cardano-node has no logo of its own.
+      logo: "/img/node-diversity/cardano-node.svg",
     },
     {
       id: "amaru",
@@ -140,6 +142,8 @@ export function getNodeImplementations() {
           "A Cardano node in Go by Blink Labs. Its README still advises against using it for block production on mainnet with real funds.",
       }),
       repo: "https://github.com/blinklabs-io/dingo",
+      website: "https://docs.blinklabs.io/guides/dingo/001-dingo/",
+      logo: "/img/node-diversity/dingo.png",
     },
     {
       id: "scarab",
