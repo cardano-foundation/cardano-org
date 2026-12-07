@@ -38,8 +38,13 @@ export const STAGES = {
   follower: "neutral",
 };
 
-// License kinds for code without an SPDX license. Labels come from getLicenseLabel().
+// License kinds for code without an open source license. Labels come from getLicenseLabel().
 export const LICENSE_KINDS = ["none", "source-available", "not-public"];
+
+// OSI-approved licenses in use. An entry with `spdx` must use one of these and
+// counts as open source. Code that is public under any other terms uses kind
+// "source-available", so a repository link alone never reads as open source.
+export const OPEN_SOURCE_SPDX = ["Apache-2.0", "MIT"];
 
 /**
  * Translated pill label and tone for a stage.
@@ -71,6 +76,18 @@ export function getLicenseLabel(license) {
     "not-public": translate({ id: "nodeDiversity.license.not-public", message: "Source not public" }),
   };
   return labels[license?.kind] || "";
+}
+
+/**
+ * Translated pill that says whether an implementation is open source.
+ *
+ * @param {{spdx?: string, kind?: string}} license License field of an implementation.
+ * @returns {{label: string, tone: string, dot: boolean}}
+ */
+export function getOpenSourceInfo(license) {
+  return OPEN_SOURCE_SPDX.includes(license?.spdx)
+    ? { label: translate({ id: "nodeDiversity.openSource.yes", message: "Open source" }), tone: "success", dot: false }
+    : { label: translate({ id: "nodeDiversity.openSource.no", message: "Not open source" }), tone: "warning", dot: false };
 }
 
 export function getNodeImplementations() {

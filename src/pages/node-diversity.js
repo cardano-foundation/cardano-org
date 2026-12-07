@@ -12,6 +12,7 @@ import {
   getNodeImplementations,
   getStageInfo,
   getLicenseLabel,
+  getOpenSourceInfo,
 } from "@site/src/data/nodeDiversity";
 import { getNodeDiversityFAQ } from "@site/src/data/nodeDiversityFAQ";
 
@@ -92,7 +93,7 @@ function toCard(impl) {
       key={impl.id}
       name={impl.name}
       meta={[impl.language, impl.team, getLicenseLabel(impl.license)].join(" · ")}
-      pill={getStageInfo(impl.stage)}
+      pill={[getStageInfo(impl.stage), getOpenSourceInfo(impl.license)]}
       description={impl.description}
       logo={impl.logo}
       links={links}
@@ -130,12 +131,17 @@ function ImplementationsSection() {
           translate({
             id: "nodeDiversity.implementations.intro",
             message:
-              "Block-producing nodes can run a stake pool. Relays and data nodes follow the chain and pass it on, without producing blocks on public networks. The label on each card shows the furthest stage a project has reached. It says nothing about whether the project considers itself ready for production.",
+              "Block-producing nodes can run a stake pool. Relays and data nodes follow the chain and pass it on, without producing blocks on public networks. The first label on each card shows the furthest stage a project has reached. It says nothing about whether the project considers itself ready for production.",
           }),
           translate({
             id: "nodeDiversity.implementations.stages",
             message:
               "**Mainnet blocks** means that Kleio has seen mainnet blocks carrying the project's CIP-0203 tag. **Testnet blocks** means blocks on preview or preprod only.",
+          }),
+          translate({
+            id: "nodeDiversity.implementations.openSource",
+            message:
+              "The second label says whether a project is **open source**, meaning its code is published under a license approved by the Open Source Initiative. A public repository alone does not count. Some projects publish their code without a license or under terms that limit reuse.",
           }),
         ]}
         headingDot={true}

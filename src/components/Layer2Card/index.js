@@ -60,9 +60,26 @@ function StatusPill({ status, pill }) {
   }
   return (
     <span className={clsx(styles.statusPill, variant.className)}>
-      <span className={styles.statusDot} aria-hidden="true" />
+      {pill?.dot !== false && <span className={styles.statusDot} aria-hidden="true" />}
       {variant.label}
     </span>
+  );
+}
+
+function Pills({ status, pill }) {
+  if (!Array.isArray(pill)) {
+    return <Pills status={status} pill={pill} />;
+  }
+  const pills = pill.filter((p) => p?.label);
+  if (pills.length === 0) {
+    return null;
+  }
+  return (
+    <div className={styles.pills}>
+      {pills.map((p) => (
+        <StatusPill key={p.label} pill={p} />
+      ))}
+    </div>
   );
 }
 
@@ -74,7 +91,7 @@ function StatusPill({ status, pill }) {
  * @param {string} [props.status] Key of STATUSES, drives the pill color and label. Unknown keys hide the pill. Required unless pill is set.
  * @param {string} props.description Short paragraph describing the project.
  * @param {string} [props.meta] Small meta line below the name, for example "Rust · PRAGMA · Apache-2.0".
- * @param {{label: string, tone: string}} [props.pill] Pill with a caller-provided, already translated label. Tone is "info", "success", "warning" or "neutral". Takes precedence over status.
+ * @param {{label: string, tone: string, dot?: boolean} | Array<{label: string, tone: string, dot?: boolean}>} [props.pill] Pill with a caller-provided, already translated label, or several in a row. Tone is "info", "success", "warning" or "neutral". `dot: false` hides the dot. Takes precedence over status.
  * @param {Array<{label: string, href: string}>} [props.links] Link row at the bottom of the card. With links the card itself never becomes a link, even when cta.href is set.
  * @param {string} [props.logo] Path to a logo image. Falls back to a monogram.
  * @param {string} [props.monogram] Letter shown when no logo is given. Falls back to the first letter of name.
@@ -121,7 +138,7 @@ export default function Layer2Card({
           <Tag className={clsx(styles.name, lookClassName)}>{name}</Tag>
         </div>
         {meta && <p className={styles.meta}>{meta}</p>}
-        <StatusPill status={status} pill={pill} />
+        <Pills status={status} pill={pill} />
         <p className={styles.description}>{description}</p>
       </div>
       {cta?.label && (

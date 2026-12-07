@@ -39,7 +39,7 @@ To render a grid of cards, map over your data and wrap the cards in a grid conta
 | `status` | string | Yes, unless `pill` is set | One of the status keys below. Drives the pill colour and label. |
 | `description` | string | Yes | Short paragraph describing the project. |
 | `meta` | string | No | Small meta line below the name, for example language, team and license. |
-| `pill` | object | No | `{ label, tone }` for a pill with your own translated label. `tone` is `info` (blue), `success` (green), `warning` (amber) or `neutral` (grey). Takes precedence over `status`. |
+| `pill` | object or array | No | `{ label, tone, dot }` for a pill with your own translated label, or an array of them for several pills in a row. `tone` is `info` (blue), `success` (green), `warning` (amber) or `neutral` (grey). `dot: false` hides the dot. Takes precedence over `status`. |
 | `links` | array | No | `[{ label, href }]` rendered as a link row at the bottom. External URLs open in a new tab. Do not combine with `cta`. |
 | `cta` | object | No | `{ label, href }` for the footer link. When set, the whole card links to `href`. |
 | `logo` | string | No | Path to a logo image (resolved with `useBaseUrl`). Rendered inside the logo tile. |
@@ -114,6 +114,7 @@ The component uses CSS modules. Override styles by targeting these classes:
 - `.linkCard` - added when the card is a link (hover elevation)
 - `.logoTile` - the logo tile, a [Logo Tile](./logo-tile.md) whose CSS variables set the size, inset, background, and monogram color
 - `.name` - the project name
+- `.pills` - the row around several pills
 - `.statusPill` / `.statusDot` - the status pill and its dot
 - `.statusBlue`, `.statusGreen`, `.statusPurple`, `.statusAmber`, `.statusGrey` - per-status colours
 - `.meta` - the meta line below the name

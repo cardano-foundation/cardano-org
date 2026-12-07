@@ -8,6 +8,7 @@ const { checkEntries } = require('./check-node-diversity.js');
 const rules = {
   stages: { reference: 'info', 'mainnet-blocks': 'success', 'testnet-blocks': 'neutral', follower: 'neutral' },
   licenseKinds: ['none', 'source-available', 'not-public'],
+  openSourceSpdx: ['Apache-2.0', 'MIT'],
 };
 
 function entry(id, name, fields) {
@@ -69,6 +70,10 @@ test('missing required field fails', () => {
 
 test('unknown license kind fails', () => {
   assertOneError(errorsAfter(2, (e) => ({ ...e, license: { kind: 'proprietary' } })), 'yano', 'license');
+});
+
+test('spdx outside the open source list fails', () => {
+  assertOneError(errorsAfter(2, (e) => ({ ...e, license: { spdx: 'BUSL-1.1' } })), 'yano', 'OPEN_SOURCE_SPDX');
 });
 
 test('license with spdx and kind fails', () => {
