@@ -194,6 +194,13 @@ function getNavbarItems() {
             {to: '/use-cases#supply-chain', label: 'Supply Chain', description: 'Traceability and provenance'},
           ],
         },
+        {
+          title: 'Finance',
+          items: [
+            {to: '/stablecoins', label: 'Stablecoins', description: 'Dollar-pegged assets native to Cardano'},
+            {to: '/programmable-tokens', label: 'Programmable Tokens', description: 'Compliant tokens for regulated assets'},
+          ],
+        },
       ],
     }),
   ];
