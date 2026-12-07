@@ -13025,10 +13025,13 @@
     "message": "The implementations"
   },
   "nodeDiversity.implementations.intro": {
-    "message": "Block-producing nodes can run a stake pool. Relays and data nodes follow the chain and pass it on, without producing blocks on public networks. The label on each card shows the furthest stage a project has reached. It says nothing about whether the project considers itself ready for production."
+    "message": "Block-producing nodes can run a stake pool. Relays and data nodes follow the chain and pass it on, without producing blocks on public networks. The first label on each card shows the furthest stage a project has reached. It says nothing about whether the project considers itself ready for production."
   },
   "nodeDiversity.implementations.stages": {
     "message": "**Mainnet blocks** means that Kleio has seen mainnet blocks carrying the project's CIP-0203 tag. **Testnet blocks** means blocks on preview or preprod only."
+  },
+  "nodeDiversity.implementations.openSource": {
+    "message": "The second label says whether a project is **open source**, meaning its code is published under a license approved by the Open Source Initiative. A public repository alone does not count. Some projects publish their code without a license or under terms that limit reuse."
   },
   "nodeDiversity.implementations.lastReviewed": {
     "message": "Last reviewed: {date}"
@@ -13125,6 +13128,12 @@
   },
   "nodeDiversity.license.not-public": {
     "message": "Source not public"
+  },
+  "nodeDiversity.openSource.yes": {
+    "message": "Open source"
+  },
+  "nodeDiversity.openSource.no": {
+    "message": "Not open source"
   },
   "nodeDiversity.data.cardano-node.description": {
     "message": "The reference implementation of the Cardano node, maintained under Intersect. Most stake pools and relays on mainnet run it today."

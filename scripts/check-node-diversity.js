@@ -17,10 +17,10 @@ const STAGE_ROLE = { 'mainnet-blocks': 'block-producer', 'testnet-blocks': 'bloc
  * Validates the entries in their display order.
  *
  * @param {Array<object>} entries Entries with plain fields, `description` replaced by `descriptionId`.
- * @param {{stages: object, licenseKinds: string[]}} rules Allowed stage keys and license kinds.
+ * @param {{stages: object, licenseKinds: string[], openSourceSpdx: string[]}} rules Allowed stage keys, license kinds and open source licenses.
  * @returns {string[]} One message per problem, empty when the list is valid.
  */
-function checkEntries(entries, { stages, licenseKinds }) {
+function checkEntries(entries, { stages, licenseKinds, openSourceSpdx }) {
   const errors = [];
   const seenIds = new Set();
   const seenCip = new Map();
@@ -53,6 +53,8 @@ function checkEntries(entries, { stages, licenseKinds }) {
       errors.push(`${at} license needs exactly one of spdx and kind`);
     } else if (hasKind && !licenseKinds.includes(license.kind)) {
       errors.push(`${at} unknown license kind "${license.kind}"`);
+    } else if (hasSpdx && !openSourceSpdx.includes(license.spdx)) {
+      errors.push(`${at} spdx "${license.spdx}" is not in OPEN_SOURCE_SPDX, add it if OSI-approved, otherwise use kind "source-available"`);
     }
 
     if (!e.repo && !e.website) errors.push(`${at} needs a repo or a website`);
@@ -134,7 +136,7 @@ function readData(source) {
   traverse(ast, {
     VariableDeclarator(p) {
       const name = p.node.id.name;
-      if ((name === 'STAGES' || name === 'LICENSE_KINDS') && p.scope.parent === undefined) {
+      if (['STAGES', 'LICENSE_KINDS', 'OPEN_SOURCE_SPDX'].includes(name) && p.scope.parent === undefined) {
         consts[name] = literalValue(p.node.init);
       }
     },
@@ -161,7 +163,13 @@ function readData(source) {
         return { ...rest, descriptionId: description?.translateId };
       })
     : undefined;
-  return { stages: consts.STAGES, licenseKinds: consts.LICENSE_KINDS, entries, translateIds };
+  return {
+    stages: consts.STAGES,
+    licenseKinds: consts.LICENSE_KINDS,
+    openSourceSpdx: consts.OPEN_SOURCE_SPDX,
+    entries,
+    translateIds,
+  };
 }
 
 function main() {
@@ -170,13 +178,13 @@ function main() {
     console.error(`check-node-diversity: ${DATA_FILE} not found`);
     process.exit(1);
   }
-  const { stages, licenseKinds, entries, translateIds } = readData(fs.readFileSync(file, 'utf8'));
-  if (!entries || !stages || !licenseKinds) {
-    console.error(`check-node-diversity: ${DATA_FILE} needs STAGES, LICENSE_KINDS and getNodeImplementations() returning an array literal`);
+  const { stages, licenseKinds, openSourceSpdx, entries, translateIds } = readData(fs.readFileSync(file, 'utf8'));
+  if (!entries || !stages || !licenseKinds || !openSourceSpdx) {
+    console.error(`check-node-diversity: ${DATA_FILE} needs STAGES, LICENSE_KINDS, OPEN_SOURCE_SPDX and getNodeImplementations() returning an array literal`);
     process.exit(1);
   }
 
-  const errors = checkEntries(entries, { stages, licenseKinds });
+  const errors = checkEntries(entries, { stages, licenseKinds, openSourceSpdx });
   for (const e of entries) {
     if (e.logo === undefined) continue;
     if (typeof e.logo !== 'string' || !e.logo.startsWith('/img/node-diversity/')) {

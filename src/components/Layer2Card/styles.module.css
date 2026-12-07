@@ -82,6 +82,12 @@ html[data-theme="dark"] .logoTile {
 
 /* Status pill */
 
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .statusPill {
   display: inline-flex;
   align-items: center;
