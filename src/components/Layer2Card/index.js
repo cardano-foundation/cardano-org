@@ -68,7 +68,7 @@ function StatusPill({ status, pill }) {
 
 function Pills({ status, pill }) {
   if (!Array.isArray(pill)) {
-    return <Pills status={status} pill={pill} />;
+    return <StatusPill status={status} pill={pill} />;
   }
   const pills = pill.filter((p) => p?.label);
   if (pills.length === 0) {
