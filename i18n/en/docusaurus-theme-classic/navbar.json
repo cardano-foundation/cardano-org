@@ -186,5 +186,9 @@
   "item.label.Node Diversity": {
     "message": "Node Diversity",
     "description": "Navbar item with label Node Diversity"
+  },
+  "item.label.Why build on Cardano?": {
+    "message": "Why build on Cardano?",
+    "description": "Navbar item with label Why build on Cardano?"
   }
 }

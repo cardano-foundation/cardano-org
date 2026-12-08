@@ -1458,6 +1458,10 @@
     "message": "Cardano Constitution",
     "description": "Mega menu item label"
   },
+  "navbar.mega.label.Why build on Cardano?": {
+    "message": "Why build on Cardano?",
+    "description": "Mega menu item label"
+  },
   "navbar.mega.label.Start building on Cardano": {
     "message": "Start building on Cardano",
     "description": "Mega menu item label"
@@ -1547,6 +1551,10 @@
   },
   "navbar.mega.description.Cardano Constitution": {
     "message": "The ratified Cardano Constitution",
+    "description": "Mega menu item description"
+  },
+  "navbar.mega.description.Why build on Cardano?": {
+    "message": "What changes for developers and where to start",
     "description": "Mega menu item description"
   },
   "navbar.mega.description.Start building on Cardano": {
@@ -6618,6 +6626,12 @@
   "learn.item.academy.text": {
     "message": "Free, self-paced courses with certificates."
   },
+  "learn.item.whyBuild.title": {
+    "message": "Why build on Cardano?"
+  },
+  "learn.item.whyBuild.text": {
+    "message": "What changes for developers coming from other chains."
+  },
   "learn.item.developers.title": {
     "message": "Developer portal"
   },
@@ -9895,6 +9909,12 @@
   },
   "funding.faq.decides.a": {
     "message": "It depends on the program. Catalyst rounds are decided by ada-holder vote or, as in the current pilot, by a panel of community experts. Treasury proposals go to DReps and the Constitutional Committee under the [constitution](/constitution). Accelerators, funds, and Intersect committees have their own selection processes, described on their pages."
+  },
+  "developers.whyBuild.text": {
+    "message": "Comparing chains? See what changes when you build on Cardano, including the trade-offs."
+  },
+  "developers.whyBuild.link": {
+    "message": "Why build on Cardano?"
   },
   "developers.funding.text": {
     "message": "Looking for funding? Grants, accelerators, and venture funding for Cardano builders are listed in one place."
@@ -13206,5 +13226,209 @@
   },
   "howCardanoWorks.faq.otherNodes.a": {
     "message": "No. cardano-node is the reference implementation and runs most stake pools, but several independent teams build nodes in other languages, such as Rust, Go and Java, that follow the same protocol rules. Some of them already produce blocks on mainnet. See [node diversity](/node-diversity) for the full list."
+  },
+  "whyBuild.divider.model": {
+    "message": "The model"
+  },
+  "whyBuild.model.title": {
+    "message": "What is different about building on Cardano?"
+  },
+  "whyBuild.model.p1": {
+    "message": "Cardano keeps value and application state in unspent transaction outputs, the [eUTXO](/glossary/eutxo) model. A smart contract is a [validator](/glossary/validator): a script that approves or rejects a transaction. It has no storage of its own and it never calls another contract. State lives in a [datum](/glossary/datum) attached to an output, and changing it means spending that output and creating a new one."
+  },
+  "whyBuild.model.p2": {
+    "message": "Your application builds the whole transaction off chain, with every input and output, and the validator only checks it. Because the script sees nothing but that transaction, you can run it locally and know the result and the fee before anyone signs. A transaction can still be rejected if one of its inputs was spent first, and in that case no fee is charged."
+  },
+  "whyBuild.model.p3": {
+    "message": "One transaction can spend from several scripts and mint under several policies at once. Each validator runs independently, all of them must pass, and the transaction succeeds or fails as a whole."
+  },
+  "whyBuild.model.button": {
+    "message": "How smart contracts work"
+  },
+  "whyBuild.divider.builtIn": {
+    "message": "Built in"
+  },
+  "whyBuild.builtIn.title": {
+    "message": "What do you not need a contract for?"
+  },
+  "whyBuild.builtIn.intro": {
+    "message": "Several things that take a contract on many other chains are functions of the Cardano ledger."
+  },
+  "whyBuild.builtIn.tokens.title": {
+    "message": "Tokens"
+  },
+  "whyBuild.builtIn.tokens.text": {
+    "message": "Tokens are native to the ledger. A [native token](/glossary/native-token) travels in the same outputs as ada, and sending it is an ordinary transaction with no contract call and no approval step. Minting and burning are controlled by a policy, which can be a simple script or a full validator."
+  },
+  "whyBuild.builtIn.scripts.title": {
+    "message": "Multi-signature and time locks"
+  },
+  "whyBuild.builtIn.scripts.text": {
+    "message": "Native scripts cover required signatures, m-of-n rules, and time locks without any Plutus code. That is enough for shared wallets and for tokens whose minting closes after a deadline."
+  },
+  "whyBuild.builtIn.batch.title": {
+    "message": "Many payments in one transaction"
+  },
+  "whyBuild.builtIn.batch.text": {
+    "message": "A transaction can have many inputs and outputs, so paying a list of recipients or moving several tokens at once takes one transaction and one fee."
+  },
+  "whyBuild.builtIn.outro": {
+    "message": "Staking is a ledger feature as well. Delegated ada stays in the wallet and stays spendable, with no lock-up period and no slashing. See [staking and delegation](/stake-pool-delegation)."
+  },
+  "whyBuild.divider.tradeOffs": {
+    "message": "Trade-offs"
+  },
+  "whyBuild.tradeOffs.title": {
+    "message": "What is harder than on an account-based chain?"
+  },
+  "whyBuild.tradeOffs.intro": {
+    "message": "The model has costs, and it helps to know them before you commit."
+  },
+  "whyBuild.tradeOffs.state": {
+    "message": "**Shared state needs design.** If many users have to update the same output, for example one global pool, their transactions compete for it. One succeeds and the others have to be rebuilt. Protocols avoid this with one output per user, state split across several outputs, or batching, where users place orders and many of them are settled in one transaction. Each pattern has its own trade-offs."
+  },
+  "whyBuild.tradeOffs.offChain": {
+    "message": "**More work happens off chain.** The validator checks a state transition and your code has to construct it. A typical DApp needs transaction building, UTXO selection, and usually an indexer to find its own outputs. Client SDKs take over much of this, and there is still more off-chain code than most EVM developers expect."
+  },
+  "whyBuild.tradeOffs.habits": {
+    "message": "**Solidity habits do not carry over.** There is no contract storage, no mapping type, no call from one contract into another, and no block timestamp inside a script. Time rules use the transaction's validity interval. Existing EVM code needs a redesign around outputs before it runs here."
+  },
+  "whyBuild.tradeOffs.limits": {
+    "message": "**Scripts run within fixed limits.** Protocol parameters cap the size of a transaction and the memory and CPU steps its scripts may use, and each block has a budget of its own. A large computation has to be split across transactions, or done off chain and only verified on chain."
+  },
+  "whyBuild.tradeOffs.button": {
+    "message": "Ethereum developer guide"
+  },
+  "whyBuild.divider.tools": {
+    "message": "Languages and tools"
+  },
+  "whyBuild.tools.title": {
+    "message": "Which languages and tools will I use?"
+  },
+  "whyBuild.tools.p1": {
+    "message": "On-chain code is written in a high-level language and compiled to Untyped Plutus Core, the bytecode every node executes. [Aiken](/glossary/aiken) was built for Cardano and is the usual starting point: more than 75% of respondents in the [2025 developer ecosystem survey](https://cardanofoundation.org/blog/2025-developer-ecosystem-survey-results) reported using it. Plinth suits Haskell teams, Plutarch is used where execution cost matters most, OpShin brings a subset of Python, and Scalus brings Scala."
+  },
+  "whyBuild.tools.p2": {
+    "message": "Off-chain code can stay in the language your team already uses. Mesh and Evolution SDK cover TypeScript, PyCardano covers Python, and there are libraries for Rust, Go, Java, .NET, Swift, and more."
+  },
+  "whyBuild.tools.p3": {
+    "message": "You develop against a local devnet or the public testnets, Preview and Preprod, with free test ada from a faucet. Real ada is only needed once you launch on mainnet."
+  },
+  "whyBuild.tools.button": {
+    "message": "Browse builder tools"
+  },
+  "whyBuild.divider.cost": {
+    "message": "Cost"
+  },
+  "whyBuild.cost.title": {
+    "message": "What will it cost to run?"
+  },
+  "whyBuild.cost.p1": {
+    "message": "Fees follow a formula set by protocol parameters: a fixed part, a part per byte of the transaction, a charge for the size of any reference scripts it uses, and a price per unit of memory and CPU steps for Plutus scripts. There is no fee auction. The fee your code calculates is the fee the user pays, and under heavy load a transaction may wait longer while its fee stays the same."
+  },
+  "whyBuild.cost.p2": {
+    "message": "Two costs surprise newcomers. Every output has to carry a minimum amount of ada that grows with its size, so data stored in datums ties up ada until the output is spent. A transaction that runs a Plutus script also has to put up [collateral](/glossary/collateral), which is taken only if the script fails on chain. Evaluating the script before submitting makes that rare."
+  },
+  "whyBuild.cost.button": {
+    "message": "How fees work"
+  },
+  "whyBuild.ecosystem.title": {
+    "message": "Who else is building, and how is work funded?"
+  },
+  "whyBuild.divider.ecosystem": {
+    "message": "Ecosystem"
+  },
+  "whyBuild.ecosystem.carouselLabel": {
+    "message": "Example applications by category"
+  },
+  "whyBuild.ecosystem.p1": {
+    "message": "The [app showcase](/apps) lists more than a hundred applications. These are a few examples by category, ranked by on-chain activity where that data exists."
+  },
+  "whyBuild.ecosystem.p2": {
+    "message": "The node, the contract languages, and the SDKs named on this page are open source. The Cardano Foundation runs a yearly developer survey and publishes the results. In the [2025 edition](https://cardanofoundation.org/blog/2025-developer-ecosystem-survey-results) 109 developers responded, almost 45% of them had worked in other blockchain ecosystems, and they named higher throughput and better documentation as the most pressing technical priorities."
+  },
+  "whyBuild.ecosystem.p3": {
+    "message": "Funding comes from several directions: Project Catalyst grants, withdrawals from the on-chain treasury, and accelerator and venture programs. Hackathons are listed on the [developer portal](https://developers.cardano.org/hackathons/)."
+  },
+  "whyBuild.ecosystem.button": {
+    "message": "Grants and funding"
+  },
+  "whyBuild.divider.start": {
+    "message": "Next steps"
+  },
+  "whyBuild.start.title": {
+    "message": "Where do I start?"
+  },
+  "whyBuild.start.text": {
+    "message": "Pick the entry point that fits where you come from."
+  },
+  "whyBuild.start.curriculum": {
+    "message": "Developer curriculum"
+  },
+  "whyBuild.start.ethereum": {
+    "message": "Coming from Ethereum?"
+  },
+  "whyBuild.start.officeHours": {
+    "message": "Weekly office hours"
+  },
+  "whyBuild.start.resources": {
+    "message": "All developer resources"
+  },
+  "whyBuild.meta.title": {
+    "message": "Why Build on Cardano? What Changes for Developers"
+  },
+  "whyBuild.meta.description": {
+    "message": "How building on Cardano differs from account-based chains: the eUTXO model, built-in ledger features, trade-offs, tools, costs, and where to start."
+  },
+  "whyBuild.hero.title": {
+    "message": "Why build on Cardano?"
+  },
+  "whyBuild.hero.description": {
+    "message": "What changes for a developer, what gets easier, what gets harder, and where to start."
+  },
+  "whyBuild.cta.title": {
+    "message": "Ready to write your first transaction?"
+  },
+  "whyBuild.cta.button": {
+    "message": "Developer portal"
+  },
+  "whyBuild.intro.callout": {
+    "message": "This page is for developers who already know another blockchain and want to judge whether Cardano fits their project. It explains how building here differs. Tutorials and tooling are on the developer portal."
+  },
+  "whyBuild.faq.evm.q": {
+    "message": "Can I reuse Solidity or EVM code?"
+  },
+  "whyBuild.faq.evm.a": {
+    "message": "Not directly. Cardano does not run EVM bytecode, and the account model that Solidity assumes does not exist here. The business logic carries over, while the contract structure has to be redesigned around outputs. The developer portal has a [guide for Ethereum developers](https://developers.cardano.org/docs/developers/cardano-for-ethereum-developers/) that maps Solidity habits to their Cardano counterparts."
+  },
+  "whyBuild.faq.haskell.q": {
+    "message": "Do I need to learn Haskell?"
+  },
+  "whyBuild.faq.haskell.a": {
+    "message": "No. Aiken, the usual starting point, borrows its syntax from Rust, Elm, and Gleam, and OpShin and Scalus let Python and Scala teams stay in their language. Off-chain code can be TypeScript, Python, or another language with an SDK. Haskell is only needed for Plinth and Plutarch."
+  },
+  "whyBuild.faq.concurrency.q": {
+    "message": "How do DApps handle many users at once?"
+  },
+  "whyBuild.faq.concurrency.a": {
+    "message": "They avoid sending everyone through a single output. Common designs give each user an output of their own, split shared state across several outputs, or collect orders and settle many of them in one batch transaction. Transactions that touch different outputs do not block each other."
+  },
+  "whyBuild.faq.failure.q": {
+    "message": "What does a failed transaction cost?"
+  },
+  "whyBuild.faq.failure.a": {
+    "message": "A transaction that is already invalid when it reaches a node, for example because an input was spent in the meantime, is rejected and costs nothing. If a Plutus script fails during on-chain validation, the collateral is taken in place of the fee. Evaluating the script before signing makes that rare."
+  },
+  "whyBuild.faq.upgrade.q": {
+    "message": "Can a deployed contract be upgraded?"
+  },
+  "whyBuild.faq.upgrade.a": {
+    "message": "A script is identified by the hash of its code, so the code behind an address never changes. Projects upgrade by publishing a new script and moving funds under rules the old one allows. The [smart contracts page](/smart-contracts) covers this in more detail."
+  },
+  "whyBuild.faq.testnet.q": {
+    "message": "Is there a testnet?"
+  },
+  "whyBuild.faq.testnet.a": {
+    "message": "Yes. Preview and Preprod are public testnets with free test ada from a faucet, and a local devnet runs the same node software on your own machine. The developer portal recommends Preprod as the default for development."
   }
 }
