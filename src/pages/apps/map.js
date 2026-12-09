@@ -34,8 +34,7 @@ const EPOCH = appStats.metadata?.chainEpoch;
 // Images rendered by scripts/generate-ecosystem-map.js, which writes their paths into
 // ecosystem-map-meta.json. A path is null when no image exists yet. An image may lag behind
 // the page by a few epochs, its caption names the epoch it shows.
-const SHARE = mapMeta.share;
-const OG = mapMeta.og;
+const { share: SHARE, og: OG } = mapMeta;
 
 function MapTile({ app }) {
   return (

@@ -197,7 +197,7 @@ const config = {
           lastmod: 'date',
           changefreq: 'weekly',
           priority: 0.5,
-          ignorePatterns: ['**/tags/**', '**/news/tags/**', '**/news/page/**', '**/insights/template/**', '**/apps/map', '**/apps/map/'],
+          ignorePatterns: ['**/tags/**', '**/news/tags/**', '**/news/page/**', '**/insights/template/**'],
           // Hook implementation lives in scripts/sitemap-hreflang.js so it can be
           // unit-tested without spinning up a Docusaurus build. See the JSDoc there.
           createSitemapItems: createSitemapItemsHook({ projectRoot: __dirname }),

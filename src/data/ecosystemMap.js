@@ -5,25 +5,28 @@
 // categories do not stand alone. This file has no imports, so the page and the image
 // script (scripts/generate-ecosystem-map.js) both load it and get the same order.
 
-// Group ids, English labels (the page translates them by id) and the categories they hold,
-// in display order. A category that is missing here is appended to the last group, so a
+// Group ids, English labels (the page translates them by id), short names for the ring
+// around the core of the map image, and the categories they hold, in display order. A category that is missing here is appended to the last group, so a
 // new category never drops off the map.
 export const MapGroups = [
-  { id: "wallets", label: "Wallets", categories: ["wallet"] },
-  { id: "defi", label: "DeFi", categories: ["dex", "lending", "bridge"] },
+  { id: "wallets", label: "Wallets", short: "WALLETS", categories: ["wallet"] },
+  { id: "defi", label: "DeFi", short: "DEFI", categories: ["dex", "lending", "bridge"] },
   {
     id: "markets",
     label: "Marketplaces, NFTs, and Games",
+    short: "MARKETS & GAMES",
     categories: ["marketplace", "minting", "game", "distribution"],
   },
   {
     id: "governance",
     label: "Governance, Identity, and Proof",
+    short: "GOVERNANCE & IDENTITY",
     categories: ["governance", "identity", "notary"],
   },
   {
     id: "tools",
     label: "Tools, Data, and More",
+    short: "TOOLS & DATA",
     categories: ["explorer", "analytics", "pooltool", "ecosystem", "education", "other"],
   },
 ];
@@ -43,7 +46,7 @@ const picksFirst = (a, b) =>
  * @param {Array<object>} showcases Entries with `title`, `category` and `maintainerPick`.
  * @param {object} categories `Categories` from apps.js.
  * @param {(app: object) => number} getTxCount Transactions attributed to an app, 0 when unknown.
- * @returns {Array<{id: string, label: string, count: number, blocks: Array<object>}>}
+ * @returns {Array<{id: string, label: string, short: string, count: number, blocks: Array<object>}>}
  */
 export function buildEcosystemMap(showcases, categories, getTxCount) {
   const assigned = new Set(MapGroups.flatMap((group) => group.categories));
@@ -63,6 +66,6 @@ export function buildEcosystemMap(showcases, categories, getTxCount) {
       })
       .filter((block) => block.apps.length > 0);
     const count = blocks.reduce((sum, block) => sum + block.apps.length, 0);
-    return { id: group.id, label: group.label, count, blocks };
+    return { id: group.id, label: group.label, short: group.short, count, blocks };
   });
 }

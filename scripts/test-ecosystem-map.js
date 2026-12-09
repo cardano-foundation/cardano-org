@@ -14,8 +14,8 @@ const { spawnSync } = require('child_process');
 const { buildEcosystemMap, MapGroups } = require('../src/data/ecosystemMap.js');
 const { createTxLookup, normalizeTitle } = require('../src/data/appStatsCore.js');
 const L = require('./lib/ecosystem-map-layout.js');
-const { ensureEcosystemMap, variantHash, parseCategories, loadMap, fileName } = require('./generate-ecosystem-map.js');
-const { parseShowcases } = require('./lib/parse-apps.cjs');
+const { ensureEcosystemMap, variantHash, loadMap, fileName } = require('./generate-ecosystem-map.js');
+const { parseShowcases, parseCategories } = require('./lib/parse-apps.cjs');
 const { findChrome } = require('./lib/app-og-cards.js');
 const { fixtureApps } = require('./ecosystem-map/fixture.js');
 
@@ -173,7 +173,7 @@ test('6: image life cycle', async () => {
   }
 });
 
-test('7: hash covers what the image shows', async () => {
+test('7: hash covers what the image shows', () => {
   const variant = L.VARIANTS.share;
   const iconApps = realApps.filter((app) => app.icon).slice(0, 2);
   const cats = {
@@ -184,19 +184,19 @@ test('7: hash covers what the image shows', async () => {
     { ...iconApps[1], category: 'dex', maintainerPick: false },
   ];
   const build = (list, c = cats, tx = {}) => buildEcosystemMap(list, c, (app) => tx[app.title] || 0);
-  const base = await variantHash('share', variant, build(apps));
+  const base = variantHash('share', variant, build(apps));
 
-  assert.notStrictEqual(await variantHash('share', variant, build(apps, { dex: { ...cats.dex, label: 'Exchanges' } })), base, 'label');
+  assert.notStrictEqual(variantHash('share', variant, build(apps, { dex: { ...cats.dex, label: 'Exchanges' } })), base, 'label');
   // Order: more transactions for the one app, then for the other.
   const first = build(apps, cats, { [apps[0].title]: 5 });
   const second = build(apps, cats, { [apps[1].title]: 5 });
-  assert.notStrictEqual(await variantHash('share', variant, first), await variantHash('share', variant, second), 'order');
+  assert.notStrictEqual(variantHash('share', variant, first), variantHash('share', variant, second), 'order');
   const otherIcon = realApps.find((app) => app.icon && app.icon !== apps[0].icon && app.icon !== apps[1].icon).icon;
-  assert.notStrictEqual(await variantHash('share', variant, build([{ ...apps[0], icon: otherIcon }, apps[1]])), base, 'icon');
-  assert.notStrictEqual(await variantHash('share', variant, build(apps), 999), base, 'layout version');
+  assert.notStrictEqual(variantHash('share', variant, build([{ ...apps[0], icon: otherIcon }, apps[1]])), base, 'icon');
+  assert.notStrictEqual(variantHash('share', variant, build(apps), 999), base, 'layout version');
   // Neither the category color nor new counts of a new epoch that keep the order change it.
-  assert.strictEqual(await variantHash('share', variant, build(apps, { dex: { ...cats.dex, color: '#f00' } })), base, 'color');
-  assert.strictEqual(await variantHash('share', variant, first), await variantHash('share', variant, build(apps, cats, { [apps[0].title]: 9 })), 'epoch');
+  assert.strictEqual(variantHash('share', variant, build(apps, { dex: { ...cats.dex, color: '#f00' } })), base, 'color');
+  assert.strictEqual(variantHash('share', variant, first), variantHash('share', variant, build(apps, cats, { [apps[0].title]: 9 })), 'epoch');
 });
 
 // Conditions every layout must meet, with or without collisions: one slot per app, one
@@ -280,16 +280,18 @@ test('12: estimated text widths are not smaller than in Chrome', { skip: process
     .sort((a, b) => b.length - a.length)
     .slice(0, 15);
   const labels = realMap.flatMap((group) => group.blocks.map((block) => L.labelText(block)));
-  const groups = Object.values(L.GROUP_NAMES);
+  const groups = MapGroups.map(L.groupName);
   const font = path.join(siteDir, 'static/fonts/Chivo-VariableFont_wght.ttf');
+  // Group names take their size from the variant, the largest one is checked.
+  const size = (kind) => (kind === 'group' ? L.VARIANTS.share.groupFont : undefined);
   const spans = [
-    ...titles.map((t) => ['name', t, 'font-size:10px;font-weight:600']),
-    ...labels.map((t) => ['label', t, 'font-size:10.5px;font-weight:800;letter-spacing:0.06em']),
-    ...groups.map((t) => ['group', t, 'font-size:11px;font-weight:800;letter-spacing:0.14em']),
+    ...titles.map((t) => ['name', t]),
+    ...labels.map((t) => ['label', t]),
+    ...groups.map((t) => ['group', t]),
   ];
   const html = `<html><head><style>@font-face{font-family:Chivo;src:url(file://${font});font-weight:100 900}
 span{font-family:Chivo;white-space:nowrap}</style></head><body>
-${spans.map(([, text, style], i) => `<span id="s${i}" style="${style}">${text.replace(/&/g, '&amp;')}</span><br>`).join('')}
+${spans.map(([kind, text], i) => `<span id="s${i}" style="${L.textCss(L.TEXT[kind], size(kind))}">${text.replace(/&/g, '&amp;')}</span><br>`).join('')}
 <pre id="out"></pre><script>document.fonts.ready.then(() => {
   out.textContent = JSON.stringify([...document.querySelectorAll('span')].map((s) => s.getBoundingClientRect().width));
 });</script></body></html>`;
@@ -303,7 +305,7 @@ ${spans.map(([, text, style], i) => `<span id="s${i}" style="${style}">${text.re
     );
     const widths = JSON.parse(result.stdout.match(/<pre id="out">([^<]*)<\/pre>/)[1]);
     spans.forEach(([kind, text], i) => {
-      const estimate = L.textWidth(text, L.TEXT[kind], kind === 'group' ? 11 : undefined);
+      const estimate = L.textWidth(text, L.TEXT[kind], size(kind));
       assert.ok(estimate >= widths[i], `${kind} "${text}": estimated ${estimate.toFixed(1)}, Chrome ${widths[i].toFixed(1)}`);
     });
   } finally {

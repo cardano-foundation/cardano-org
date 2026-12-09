@@ -20,17 +20,16 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const vm = require('vm');
 const crypto = require('crypto');
-const { spawnSync } = require('child_process');
 const sharp = require('sharp');
-const { parseShowcases, assertEntryCountMatches } = require('./lib/parse-apps.cjs');
-const { findChrome, escapeHtml, iconStyle } = require('./lib/app-og-cards.js');
+const { parseShowcases, parseCategories, assertEntryCountMatches } = require('./lib/parse-apps.cjs');
+const { findLocalChrome, screenshot, escapeHtml, iconStyle } = require('./lib/app-og-cards.js');
 const L = require('./lib/ecosystem-map-layout.js');
 const { buildEcosystemMap } = require('../src/data/ecosystemMap.js');
 const { createTxLookup } = require('../src/data/appStatsCore.js');
 
-// Bump after every change to the look or the spacing, so every image is rendered again.
+// Bump after every change to the look, the spacing or the icon style detection
+// (iconStyle in app-og-cards.js), so every image is rendered again.
 const LAYOUT_VERSION = 1;
 
 const siteDir = path.join(__dirname, '..');
@@ -55,13 +54,6 @@ const BRAND = {
 const fileName = (variant, hash) => `cardano-ecosystem-map-${variant}-${hash}.jpg`;
 const filePattern = (variant) => new RegExp(`^cardano-ecosystem-map-${variant}-[0-9a-f]{8}\\.jpg$`);
 
-/** Categories literal from apps.js, which cannot be imported in Node. */
-function parseCategories(source) {
-  const match = source.match(/export const Categories = (\{[\s\S]*?\n\});/);
-  if (!match) throw new Error('Cannot find Categories in apps.js');
-  return vm.runInNewContext(`(${match[1]})`);
-}
-
 /** The map from the apps directory and the current transaction stats. */
 function loadMap() {
   const source = fs.readFileSync(path.join(siteDir, 'src/data/apps.js'), 'utf8');
@@ -73,40 +65,46 @@ function loadMap() {
   return { map, stats };
 }
 
-// Icon file, content hash and drawing style per app. Apps without an icon file get a letter.
+// Icon file and content hash per app, apps without an icon file get a letter. The hash
+// covers the drawing style too, because iconStyle derives it from the same bytes.
 const iconCache = new Map();
-async function iconInfo(app) {
+function iconInfo(app) {
   const key = app.icon || `letter:${app.title}`;
-  if (iconCache.has(key)) return iconCache.get(key);
-  const file = app.icon && path.join(siteDir, 'static', app.icon);
-  let info = { file: null, sha: 'letter', style: 'letter' };
-  if (file && fs.existsSync(file)) {
-    let style = 'tile';
-    try {
-      style = (await iconStyle(file)).style;
-    } catch {
-      // Formats sharp cannot read keep the white disc.
-    }
-    info = { file, sha: crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'), style };
+  if (!iconCache.has(key)) {
+    const file = app.icon && path.join(siteDir, 'static', app.icon);
+    iconCache.set(
+      key,
+      file && fs.existsSync(file)
+        ? { file, sha: crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') }
+        : { file: null, sha: 'letter' }
+    );
   }
-  iconCache.set(key, info);
-  return info;
+  return iconCache.get(key);
+}
+
+// Background behind an icon: dark for a white mark on transparent ground, else white.
+async function iconBackground(file) {
+  try {
+    return (await iconStyle(file)).style === 'tile-dark' ? BRAND.blueDarkest : BRAND.white;
+  } catch {
+    // Formats sharp cannot read keep the white disc.
+    return BRAND.white;
+  }
 }
 
 /**
  * Hash of everything a variant shows. The epoch is left out: a new epoch that keeps the
  * order keeps the image, and its stamp keeps naming the epoch it was rendered from.
  */
-async function variantHash(name, variant, map, version = LAYOUT_VERSION) {
+function variantHash(name, variant, map, version = LAYOUT_VERSION) {
   const hash = crypto.createHash('sha256');
-  hash.update(`v${version}\0${name}\0${JSON.stringify(variant)}\0${JSON.stringify(L.GROUP_NAMES)}\0`);
+  hash.update(`v${version}\0${name}\0${JSON.stringify(variant)}\0`);
   for (const group of map) {
-    hash.update(`group\0${group.id}\0`);
+    hash.update(`group\0${group.id}\0${L.groupName(group)}\0`);
     for (const block of group.blocks) {
       hash.update(`block\0${block.label}\0`);
       for (const { app } of block.apps) {
-        const icon = await iconInfo(app);
-        hash.update(`app\0${app.title}\0${icon.sha}\0${icon.style}\0`);
+        hash.update(`app\0${app.title}\0${iconInfo(app).sha}\0`);
       }
     }
   }
@@ -210,10 +208,10 @@ function sectorPath(g, from, to, inner, outer) {
 
 async function iconSvg(g, app, slot, icon, index) {
   const r = icon / 2;
-  const info = await iconInfo(app);
+  const info = iconInfo(app);
   let inner;
   if (info.file) {
-    const background = info.style === 'tile-dark' ? BRAND.blueDarkest : BRAND.white;
+    const background = await iconBackground(info.file);
     inner =
       `<circle cx="${slot.x}" cy="${slot.y}" r="${r}" fill="${background}"/>` +
       `<image href="file://${info.file}" x="${slot.x - r}" y="${slot.y - r}" width="${icon}" height="${icon}" ` +
@@ -224,13 +222,13 @@ async function iconSvg(g, app, slot, icon, index) {
       `<text x="${slot.x}" y="${slot.y + icon * 0.14}" text-anchor="middle" font-size="${icon * 0.42}" font-weight="700" fill="#fff">` +
       `${escapeHtml(app.title.charAt(0).toUpperCase())}</text>`;
   }
-  const lines = g.names ? L.wrapName(app.title) : [];
-  const name = lines
-    .map((line, i) => {
-      const y = slot.above ? slot.y - r - 8 - (lines.length - 1 - i) * 11.5 : slot.y + r + 15 + i * 11.5;
-      return `<text class="name" x="${slot.x}" y="${y}" text-anchor="middle">${escapeHtml(line)}</text>`;
-    })
-    .join('');
+  let name = '';
+  if (g.names) {
+    const { lines, baseline } = L.nameBox(app, slot, icon);
+    name = lines
+      .map((line, i) => `<text class="name" x="${slot.x}" y="${baseline + i * L.NAME_LINE}" text-anchor="middle">${escapeHtml(line)}</text>`)
+      .join('');
+  }
   return {
     icon:
       `<clipPath id="clip${index}"><circle cx="${slot.x}" cy="${slot.y}" r="${r}"/></clipPath>` +
@@ -299,7 +297,7 @@ async function buildSvg(g, map, { icon, sectors }) {
       `<circle cx="${g.center.x}" cy="${g.center.y}" r="${g.core - 4}" fill="${BRAND.blue}"/>` +
       `<image href="file://${symbolPath}" x="${g.center.x - symbol / 2}" y="${g.center.y - symbol / 2}" width="${symbol}" height="${symbol}"/>`
   );
-  const ringRadius = g.core + 3;
+  const ringRadius = L.groupRingRadius(g);
   sectors.forEach((sector, i) => {
     const mid = (sector.from + sector.to) / 2;
     // On the lower half the text runs counterclockwise so it stays upright.
@@ -308,7 +306,7 @@ async function buildSvg(g, map, { icon, sectors }) {
     const a = L.pointAt(g, mid - Math.PI / 2, r);
     const b = L.pointAt(g, mid + Math.PI / 2, r);
     const d = lower ? `M${b.x},${b.y} A${r},${r} 0 0 0 ${a.x},${a.y}` : `M${a.x},${a.y} A${r},${r} 0 0 1 ${b.x},${b.y}`;
-    const text = L.GROUP_NAMES[sector.group.id] || sector.group.label.toUpperCase();
+    const text = L.groupName(sector.group);
     parts.push(
       `<path id="group${i}" d="${d}" fill="none"/>` +
         `<text class="group"><textPath href="#group${i}" startOffset="50%" text-anchor="middle">${escapeHtml(text)}</textPath></text>`
@@ -328,10 +326,9 @@ function stampText(stats) {
   return `Epoch ${stats.metadata.chainEpoch}, ${date}`;
 }
 
-/** Renders one variant with Chrome into `outFile`. */
-async function renderVariant(chrome, variant, map, stats, outFile) {
+/** Renders one variant with Chrome into `outFile`, from the layout `solved` for it. */
+async function renderVariant(chrome, variant, map, solved, stats, outFile) {
   const g = L.geometry(variant);
-  const solved = L.solve(g, map);
   if (solved.hits.length) console.warn(`⚠️  ${solved.hits.length} collisions on the map: ${solved.hits.join(', ')}`);
   const svg = await buildSvg(g, map, solved);
   const f = variant.footer;
@@ -341,9 +338,9 @@ html, body { margin: 0; }
 .card { position: relative; width: ${variant.width}px; height: ${variant.height}px; overflow: hidden; font-family: Chivo, sans-serif;
   background: radial-gradient(circle at ${g.center.x}px ${g.center.y}px, ${BRAND.blueLightest} 0%, ${BRAND.blue} 45%, ${BRAND.blueDarkest} 100%); }
 svg { position: absolute; left: 0; top: 0; }
-.name { font-size: 10px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: rgba(0,31,104,0.8); stroke-width: 2.5px; stroke-linejoin: round; }
-.label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; fill: #fff; }
-.group { font-size: ${variant.groupFont}px; font-weight: 800; letter-spacing: 0.14em; fill: #fff; }
+.name { ${L.textCss(L.TEXT.name)} fill: #fff; paint-order: stroke; stroke: rgba(0,31,104,0.8); stroke-width: 2.5px; stroke-linejoin: round; }
+.label { ${L.textCss(L.TEXT.label)} fill: #fff; }
+.group { ${L.textCss(L.TEXT.group, variant.groupFont)} fill: #fff; }
 .footer { position: absolute; left: 0; right: 0; bottom: 0; height: ${f.height}px; background: ${BRAND.blueDarkest}; color: #fff;
   display: flex; align-items: center; padding: 0 ${f.pad}px; box-sizing: border-box; }
 .footer .logo { height: ${f.logo}px; }
@@ -362,23 +359,7 @@ svg { position: absolute; left: 0; top: 0; }
     const htmlFile = path.join(workDir, 'map.html');
     const pngFile = path.join(workDir, 'map.png');
     fs.writeFileSync(htmlFile, html);
-    const result = spawnSync(
-      chrome,
-      [
-        '--headless',
-        '--disable-gpu',
-        '--hide-scrollbars',
-        '--force-device-scale-factor=2',
-        `--window-size=${variant.width},${variant.height}`,
-        // Lets fonts and icons settle before the capture.
-        '--virtual-time-budget=8000',
-        `--user-data-dir=${path.join(workDir, 'profile')}`,
-        `--screenshot=${pngFile}`,
-        `file://${htmlFile}`,
-      ],
-      { encoding: 'utf8' }
-    );
-    if (result.status !== 0 || !fs.existsSync(pngFile)) throw new Error(result.stderr || `Chrome exited with ${result.status}`);
+    screenshot(chrome, htmlFile, pngFile, { width: variant.width, height: variant.height, scale: 2, budget: 8000 });
     let image = sharp(pngFile);
     if (variant.resize) image = image.resize(variant.resize.width, variant.resize.height);
     await image.jpeg({ quality: 88, mozjpeg: true }).toFile(outFile);
@@ -412,12 +393,12 @@ async function main() {
   }
 
   // Layout first, so a map that no longer fits fails the build even when the images exist.
-  for (const variant of Object.values(L.VARIANTS)) L.solve(L.geometry(variant), map);
+  const solved = {};
+  for (const [name, variant] of Object.entries(L.VARIANTS)) solved[name] = L.solve(L.geometry(variant), map);
 
-  const jobs = [];
-  for (const [name, variant] of Object.entries(L.VARIANTS)) jobs.push({ name, hash: await variantHash(name, variant, map) });
-  const chrome = process.env.CI || process.env.NETLIFY ? null : findChrome();
-  const render = chrome ? (name, file) => renderVariant(chrome, L.VARIANTS[name], map, stats, file) : null;
+  const jobs = Object.entries(L.VARIANTS).map(([name, variant]) => ({ name, hash: variantHash(name, variant, map) }));
+  const chrome = findLocalChrome();
+  const render = chrome ? (name, file) => renderVariant(chrome, L.VARIANTS[name], map, solved[name], stats, file) : null;
   await ensureEcosystemMap({
     jobs,
     outDir: OUT_DIR,
@@ -427,7 +408,7 @@ async function main() {
   });
 }
 
-module.exports = { ensureEcosystemMap, variantHash, parseCategories, loadMap, fileName, LAYOUT_VERSION };
+module.exports = { ensureEcosystemMap, variantHash, loadMap, fileName };
 
 if (require.main === module) {
   main().catch((err) => {
