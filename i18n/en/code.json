@@ -13450,5 +13450,56 @@
   },
   "whyBuild.faq.testnet.a": {
     "message": "Yes. Preview and Preprod are public testnets with free test ada from a faucet, and a local devnet runs the same node software on your own machine. The developer portal recommends Preprod as the default for development."
+  },
+  "apps.map.seo.title": {
+    "message": "Cardano Ecosystem Map"
+  },
+  "apps.map.seo.description": {
+    "message": "The {count} apps listed on cardano.org on one map, grouped by what they do: wallets, DeFi, marketplaces, governance, and tools."
+  },
+  "apps.map.hero.title": {
+    "message": "Cardano Ecosystem Map"
+  },
+  "apps.map.hero.description": {
+    "message": "The {count} apps listed on cardano.org, on one map."
+  },
+  "apps.map.note": {
+    "message": "Generated from the apps directory. Where on-chain transactions can be attributed, a category lists its most active apps first (last 30 days, epoch {epoch}). Everywhere else maintainer picks come first, then the alphabet."
+  },
+  "apps.map.note.leaderboard": {
+    "message": "See the transaction leaderboard"
+  },
+  "apps.map.group.wallets": {
+    "message": "Wallets"
+  },
+  "apps.map.group.defi": {
+    "message": "DeFi"
+  },
+  "apps.map.group.markets": {
+    "message": "Marketplaces, NFTs, and Games"
+  },
+  "apps.map.group.governance": {
+    "message": "Governance, Identity, and Proof"
+  },
+  "apps.map.group.tools": {
+    "message": "Tools, Data, and More"
+  },
+  "apps.map.image.alt": {
+    "message": "Cardano ecosystem map: the {count} apps listed on cardano.org arranged in rings around the Cardano logo, grouped into wallets, DeFi, markets and games, governance and identity, and tools and data. Every app is listed below."
+  },
+  "apps.map.image.caption": {
+    "message": "The map shows the apps listed on cardano.org, a curated selection of what is built on Cardano. Free to share."
+  },
+  "apps.map.image.download": {
+    "message": "Download image"
+  },
+  "apps.map.list.title": {
+    "message": "Every app on the map"
+  },
+  "apps.map.image.epoch": {
+    "message": "The image shows the state of epoch {epoch}."
+  },
+  "apps.map.note.directory": {
+    "message": "Browse the apps directory"
   }
 }
