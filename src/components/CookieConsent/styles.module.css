@@ -1,0 +1,53 @@
+/* Fixed to the bottom of the viewport, above page content and the navbar,
+   below the Modal overlay (z-index 9999). */
+.banner {
+  position: fixed;
+  right: var(--site-space-sm);
+  bottom: var(--site-space-sm);
+  left: var(--site-space-sm);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-md);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--site-space-md);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--site-radius-lg);
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--site-shadow-lg);
+  color: var(--ifm-font-color-base);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 var(--site-space-3xs);
+  font-size: 1rem;
+}
+
+.body {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* Accept and Reject share one style on purpose: neither choice is nudged. */
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--site-space-2xs);
+}
+
+@media (max-width: 768px) {
+  .banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions > * {
+    flex: 1;
+  }
+}

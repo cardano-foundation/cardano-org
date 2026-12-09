@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useHistory, useLocation } from '@docusaurus/router';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import CookieConsent from '@site/src/components/CookieConsent';
 
 // Redirects deep-links from the old single-page glossary
 // (/docs/glossary#<anchor>) to the new per-term URLs (/glossary/<slug>).
@@ -50,6 +51,7 @@ export default function Root({ children }) {
   return (
     <>
       <GlossaryHashRedirect />
+      <CookieConsent />
       {children}
     </>
   );
