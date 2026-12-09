@@ -41,15 +41,6 @@ const VARIANTS = {
   },
 };
 
-// Short group names for the ring around the core.
-const GROUP_NAMES = {
-  wallets: 'WALLETS',
-  defi: 'DEFI',
-  markets: 'MARKETS & GAMES',
-  governance: 'GOVERNANCE & IDENTITY',
-  tools: 'TOOLS & DATA',
-};
-
 // Distance kept free from the image edges.
 const MARGIN = 14;
 // Advance widths of Chivo in em for the printable ASCII characters (space to tilde),
@@ -73,11 +64,22 @@ const CHIVO_800 = [
   0.396, 0.594, 0.598, 0.302, 0.31, 0.594, 0.29, 0.871, 0.598, 0.609, 0.605, 0.606, 0.504, 0.555,
   0.409, 0.626, 0.552, 0.849, 0.576, 0.547, 0.493, 0.333, 0.234, 0.333, 0.654,
 ];
+// Text styles of the image. The renderer builds its CSS from these, so the estimate and
+// the drawn text use the same numbers. Group names take their size from the variant.
 const TEXT = {
-  name: { widths: CHIVO_600, size: 10, spacing: 0 },
-  label: { widths: CHIVO_800, size: 10.5, spacing: 0.06 },
-  group: { widths: CHIVO_800, spacing: 0.14 },
+  name: { widths: CHIVO_600, weight: 600, size: 10, spacing: 0 },
+  label: { widths: CHIVO_800, weight: 800, size: 10.5, spacing: 0.06 },
+  group: { widths: CHIVO_800, weight: 800, spacing: 0.14 },
 };
+
+/** CSS font declarations of a text style. */
+const textCss = (style, size = style.size) =>
+  `font-size: ${size}px; font-weight: ${style.weight}; letter-spacing: ${style.spacing}em;`;
+
+// Name lines: line height, baseline below the top of the name box, room between icon and name.
+const NAME_LINE = 11.5;
+const NAME_BASELINE = 9;
+const NAME_GAP = { below: 6, above: 8 };
 
 /** Width of a text in px, on the generous side. Characters outside ASCII count as 0.75 em. */
 function textWidth(text, style, size = style.size) {
@@ -93,17 +95,13 @@ class FitError extends Error {}
 /** Sizes of one variant, as the layout functions read them. */
 function geometry(variant) {
   const mapHeight = variant.height - variant.footer.height;
-  return {
-    width: variant.width,
-    mapHeight,
-    center: { x: variant.width / 2, y: mapHeight / 2 },
-    core: variant.core,
-    gap: variant.gap,
-    names: variant.names,
-    icons: variant.icons,
-    groupFont: variant.groupFont,
-  };
+  return { ...variant, mapHeight, center: { x: variant.width / 2, y: mapHeight / 2 } };
 }
+
+/** Group name on the core ring, the short form from MapGroups. */
+const groupName = (group) => group.short || group.label.toUpperCase();
+/** Radius of the ring that carries the group names. */
+const groupRingRadius = (g) => g.core + 3;
 
 // Angles are measured clockwise from the top, 0 to TAU.
 const pointAt = (g, angle, radius) => ({
@@ -227,13 +225,16 @@ function wrapName(title) {
 const appsOf = (sectors) => sectors.flatMap((sector) => sector.items.filter((item) => item.type === 'app'));
 const labelsOf = (sectors) => sectors.flatMap((sector) => sector.items.filter((item) => item.type === 'label'));
 
-/** Box of an app name, below its icon or above it when `slot.above` is set. */
+/**
+ * Box of an app name, below its icon or above it when `slot.above` is set. `baseline` is
+ * the y of the first line, the renderer draws each further line NAME_LINE lower.
+ */
 function nameBox(app, slot, icon) {
   const lines = wrapName(app.title);
   const half = Math.max(...lines.map((line) => textWidth(line, TEXT.name))) / 2 + 2;
-  const height = 12 + (lines.length - 1) * 11.5;
-  const y0 = slot.above ? slot.y - icon / 2 - 8 - height : slot.y + icon / 2 + 6;
-  return { x0: slot.x - half, x1: slot.x + half, y0, y1: y0 + height };
+  const height = 12 + (lines.length - 1) * NAME_LINE;
+  const y0 = slot.above ? slot.y - icon / 2 - NAME_GAP.above - height : slot.y + icon / 2 + NAME_GAP.below;
+  return { lines, x0: slot.x - half, x1: slot.x + half, y0, y1: y0 + height, baseline: y0 + NAME_BASELINE };
 }
 
 /** Corners of a category label, a rectangle turned along its ring. */
@@ -296,9 +297,9 @@ const boxCorners = (box) => [
 
 // Angular extent of each group name on the ring around the core, for the overlap check.
 function groupNameExtents(g, sectors) {
-  const radius = g.core + 3;
+  const radius = groupRingRadius(g);
   return sectors.map((sector) => {
-    const text = GROUP_NAMES[sector.group.id] || sector.group.label.toUpperCase();
+    const text = groupName(sector.group);
     const half = textWidth(text, TEXT.group, g.groupFont) / radius / 2;
     const mid = (sector.from + sector.to) / 2;
     return { id: sector.group.id, from: mid - half, to: mid + half };
@@ -353,7 +354,7 @@ function collisions(g, sectors, icon) {
   // Group names follow the core ring, each centered on its sector. A name may reach into
   // the neighboring sectors as long as it keeps clear of the neighboring names.
   const extents = groupNameExtents(g, sectors);
-  const gap = 8 / (g.core + 3);
+  const gap = 8 / groupRingRadius(g);
   extents.forEach((extent, i) => {
     if (extent.to - extent.from > Math.PI) hits.push(`group ${extent.id} / too long`);
     const next = extents[(i + 1) % extents.length];
@@ -392,35 +393,37 @@ function settleNames(g, sectors, icon) {
  */
 function solve(g, map) {
   const [largest, smallest] = g.icons;
+  let first = null;
   let best = null;
-  for (let size = largest; size >= smallest && !(best && (best.hits.length === 0 || size < best.first - 8)); size -= 1) {
-    const candidate = layout(g, map, size);
-    if (!candidate) continue;
-    const found = settleNames(g, candidate, size);
-    if (!best) best = { first: size, hits: null };
-    if (!best.hits || found.length < best.hits.length) Object.assign(best, { icon: size, sectors: candidate, hits: found });
+  for (let size = largest; size >= smallest; size -= 1) {
+    if (first !== null && size < first - 8) break;
+    const sectors = layout(g, map, size);
+    if (!sectors) continue;
+    if (first === null) first = size;
+    const hits = settleNames(g, sectors, size);
+    if (!best || hits.length < best.hits.length) best = { icon: size, sectors, hits };
+    if (hits.length === 0) break;
   }
   if (!best) throw new FitError(`The apps do not fit the map, even at ${smallest} px icons`);
-  return { icon: best.icon, sectors: best.sectors, hits: best.hits };
+  return best;
 }
 
 module.exports = {
   VARIANTS,
-  GROUP_NAMES,
   TEXT,
-  textWidth,
+  NAME_LINE,
   FitError,
+  textWidth,
+  textCss,
   geometry,
+  groupName,
+  groupRingRadius,
   pointAt,
-  sectorSlots,
   labelText,
   labelWidth,
-  labelCorners,
   nameBox,
-  layout,
   wrapName,
   collisions,
-  settleNames,
   solve,
   appsOf,
   labelsOf,

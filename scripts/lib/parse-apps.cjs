@@ -3,6 +3,8 @@
 // the Showcases array without invoking the React/webpack module system.
 //
 
+const vm = require('vm');
+
 function parseStringValue(s) {
   if (s === 'null') return null;
   return s.replace(/^"|"$/g, '').replace(/\\"/g, '"').replace(/\\n/g, ' ');
@@ -96,4 +98,14 @@ function assertEntryCountMatches(apps, block) {
   }
 }
 
-module.exports = { parseShowcases, assertEntryCountMatches };
+/**
+ * Reads the Categories literal from apps.js. apps.js cannot be imported in Node because of
+ * its screenshot require() calls, so the object literal is cut out and evaluated on its own.
+ */
+function parseCategories(source) {
+  const match = source.match(/export const Categories = (\{[\s\S]*?\n\});/);
+  if (!match) throw new Error('Cannot find Categories in apps.js');
+  return vm.runInNewContext(`(${match[1]})`);
+}
+
+module.exports = { parseShowcases, parseCategories, assertEntryCountMatches };
