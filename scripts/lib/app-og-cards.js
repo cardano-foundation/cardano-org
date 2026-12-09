@@ -44,6 +44,36 @@ function findChrome() {
   return null;
 }
 
+// Images are only rendered on a local machine, never on CI or Netlify.
+function findLocalChrome() {
+  return process.env.CI || process.env.NETLIFY ? null : findChrome();
+}
+
+/**
+ * Captures an HTML file with headless Chrome into a PNG. Throws when Chrome fails.
+ * `budget` is virtual time that lets fonts, images and scripts settle before the capture.
+ */
+function screenshot(chrome, htmlFile, pngFile, { width, height, scale = 1, budget = 5000 }) {
+  const result = spawnSync(
+    chrome,
+    [
+      '--headless',
+      '--disable-gpu',
+      '--hide-scrollbars',
+      `--force-device-scale-factor=${scale}`,
+      `--window-size=${width},${height}`,
+      `--virtual-time-budget=${budget}`,
+      `--user-data-dir=${path.join(path.dirname(pngFile), 'profile')}`,
+      `--screenshot=${pngFile}`,
+      `file://${htmlFile}`,
+    ],
+    { encoding: 'utf8' }
+  );
+  if (result.status !== 0 || !fs.existsSync(pngFile)) {
+    throw new Error(result.stderr || `Chrome exited with ${result.status}`);
+  }
+}
+
 function escapeHtml(text) {
   return text
     .replace(/&/g, '&amp;')
@@ -213,31 +243,13 @@ async function renderCard(chrome, job, workDir) {
   const htmlFile = path.join(workDir, `${app.slug}.html`);
   const pngFile = path.join(workDir, `${app.slug}.png`);
   fs.writeFileSync(htmlFile, template.replace(/\{\{(\w+)\}\}/g, (_, key) => vars[key]));
-  const result = spawnSync(
-    chrome,
-    [
-      '--headless',
-      '--disable-gpu',
-      '--hide-scrollbars',
-      '--force-device-scale-factor=1',
-      '--window-size=1200,630',
-      // Lets fonts, images and the text fitting script settle before the capture.
-      '--virtual-time-budget=5000',
-      `--user-data-dir=${path.join(workDir, 'profile')}`,
-      `--screenshot=${pngFile}`,
-      `file://${htmlFile}`,
-    ],
-    { encoding: 'utf8' }
-  );
-  if (result.status !== 0 || !fs.existsSync(pngFile)) {
-    throw new Error(result.stderr || `Chrome exited with ${result.status}`);
-  }
+  screenshot(chrome, htmlFile, pngFile, { width: 1200, height: 630 });
   return sharp(pngFile).jpeg({ quality: 85, mozjpeg: true }).toFile(path.join(cardsDir, fileName));
 }
 
 async function renderMissing(missing, cards) {
   if (missing.length === 0) return;
-  const chrome = process.env.CI || process.env.NETLIFY ? null : findChrome();
+  const chrome = findLocalChrome();
   if (!chrome) {
     console.warn(
       `⚠️  ${missing.length} app OG card(s) missing, run yarn build-apps-meta locally with Chrome installed: ` +
@@ -300,4 +312,4 @@ async function ensureAppOgCards(apps) {
   return cards;
 }
 
-module.exports = { ensureAppOgCards };
+module.exports = { ensureAppOgCards, findChrome, findLocalChrome, screenshot, escapeHtml, iconStyle };

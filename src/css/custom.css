@@ -286,30 +286,44 @@ html {
   font-weight: 400 !important;
 }
 
-.mautic-form-container {
-  display: flex;
-  justify-content: left;
-  /* centers the form horizontally */
-}
-
-.mautic-form-container .mauticform_wrapper {
-  width: 100%;
-  max-width: 400px;
-  margin: 0;
-  /* nicht auto */
-  box-sizing: border-box;
-}
-
-div[id^="mautic-form-container-"] {
+:is(.mautic-form-container, div[id^="mautic-form-container-"]) {
   display: flex;
   justify-content: left;
 }
 
-div[id^="mautic-form-container-"] .mauticform_wrapper {
+/* Override Mautic's 600px/auto wrapper so labels and consent text span the
+   parent container width; keep text inputs capped below. */
+:is(.mautic-form-container, div[id^="mautic-form-container-"]) .mauticform_wrapper {
   width: 100%;
-  max-width: 400px;
+  max-width: none;
   margin: 0;
   box-sizing: border-box;
+}
+
+/* Mautic's own CSS hardcodes a white field background while the text color
+   inherits from the theme, which makes typed text invisible in dark mode. */
+:is(.mautic-form-container, div[id^="mautic-form-container-"]) :is(.mauticform-input, .mauticform-selectbox, .mauticform-textarea) {
+  max-width: 400px;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+:is(.mautic-form-container, div[id^="mautic-form-container-"]) .mauticform-checkboxgrp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+:is(.mautic-form-container, div[id^="mautic-form-container-"]) .mauticform-checkboxgrp-checkbox {
+  flex-shrink: 0;
+  margin: 0.35em 0 0;
+}
+
+/* Google attaches the reCAPTCHA badge to body and leaves it there after a
+   client-side navigation. Show it only while a form that uses it is on the page. */
+body:not(:has([id^="mautic-form-container-"], .hs-form)) .grecaptcha-badge {
+  visibility: hidden;
 }
 
 /* The navbar needs a little space so that the Cardano logo can breathe */

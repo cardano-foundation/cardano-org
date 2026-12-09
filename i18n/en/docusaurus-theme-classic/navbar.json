@@ -39,17 +39,9 @@
     "message": "Cardano Insights",
     "description": "Navbar item with label Cardano Insights"
   },
-  "item.label.Online Communities": {
-    "message": "Online Communities",
-    "description": "Navbar item with label Online Communities"
-  },
   "item.label.Cardano Events": {
     "message": "Cardano Events",
     "description": "Navbar item with label Cardano Events"
-  },
-  "item.label.Cardano Forum": {
-    "message": "Cardano Forum",
-    "description": "Navbar item with label Cardano Forum"
   },
   "item.label.Get involved in cardano.org": {
     "message": "Get involved in cardano.org",
@@ -186,5 +178,25 @@
   "item.label.The Cardano Treasury": {
     "message": "The Cardano Treasury",
     "description": "Navbar item with label The Cardano Treasury"
+  },
+  "item.label.Community": {
+    "message": "Community",
+    "description": "Navbar item with label Community"
+  },
+  "item.label.Node Diversity": {
+    "message": "Node Diversity",
+    "description": "Navbar item with label Node Diversity"
+  },
+  "item.label.Why build on Cardano?": {
+    "message": "Why build on Cardano?",
+    "description": "Navbar item with label Why build on Cardano?"
+  },
+  "item.label.Stablecoins": {
+    "message": "Stablecoins",
+    "description": "Navbar item with label Stablecoins"
+  },
+  "item.label.Programmable Tokens": {
+    "message": "Programmable Tokens",
+    "description": "Navbar item with label Programmable Tokens"
   }
 }

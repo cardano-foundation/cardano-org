@@ -5,7 +5,7 @@ import {
   FaSearch, FaShoppingCart, FaShieldAlt, FaHandshake, FaLayerGroup, FaThLarge,
   FaCog, FaProjectDiagram, FaBalanceScale, FaCodeBranch, FaBook,
   FaVoteYea, FaUsers, FaPiggyBank, FaScroll, FaServer, FaCalculator,
-  FaFlask, FaChartLine, FaHistory, FaBuilding, FaGraduationCap, FaCode, FaFileContract,
+  FaFlask, FaChartLine, FaHistory, FaBuilding, FaGraduationCap, FaCode, FaFileContract, FaCompass,
 } from "react-icons/fa";
 
 // The Cardano Academy item in the go-deeper stage and the bottom-of-page CTA
@@ -62,7 +62,7 @@ export function getLearningPath() {
         { key: "stablecoins", href: "/stablecoins", icon: <FaBalanceScale />, title: translate({ id: "learn.item.stablecoins.title", message: "Stablecoins" }), text: translate({ id: "learn.item.stablecoins.text", message: "Stable value on Cardano: how the main stablecoins work and where to use them." }) },
         { key: "ouroboros", href: "/ouroboros", icon: <FaCog />, title: translate({ id: "learn.item.ouroboros.title", message: "Ouroboros" }), text: translate({ id: "learn.item.ouroboros.text", message: "The proof-of-stake protocol behind every block." }) },
         { key: "layer-2", href: "/layer-2", icon: <FaLayerGroup />, title: translate({ id: "learn.item.layer2.title", message: "Layer 2" }), text: translate({ id: "learn.item.layer2.text", message: "Hydra, Midnight and the other networks that extend Cardano." }) },
-        { key: "hardforks", href: "/hardforks", icon: <FaCodeBranch />, title: translate({ id: "learn.item.hardforks.title", message: "Hard forks" }), text: translate({ id: "learn.item.hardforks.text", message: "Every protocol upgrade since launch, and how upgrades happen." }) },
+        { key: "hardforks", href: "/roadmap", icon: <FaCodeBranch />, title: translate({ id: "learn.item.hardforks.title", message: "Hard forks" }), text: translate({ id: "learn.item.hardforks.text", message: "Every protocol upgrade since launch, and how upgrades happen." }) },
         { key: "glossary", href: "/glossary", icon: <FaBook />, title: translate({ id: "learn.item.glossary.title", message: "Glossary" }), text: translate({ id: "learn.item.glossary.text", message: "Every Cardano term, explained in plain language, with mental models where they help." }) },
       ],
     },
@@ -94,6 +94,7 @@ export function getLearningPath() {
         { key: "genesis", href: "/genesis", icon: <FaHistory />, title: translate({ id: "learn.item.genesis.title", message: "Genesis" }), text: translate({ id: "learn.item.genesis.text", message: "The genesis distribution: how ada was first allocated." }) },
         { key: "entities", href: "/entities", icon: <FaBuilding />, title: translate({ id: "learn.item.entities.title", message: "Entities" }), text: translate({ id: "learn.item.entities.text", message: "Organizations building on Cardano today." }) },
         { key: "academy", href: ACADEMY_CARD_URL, icon: <FaGraduationCap />, title: translate({ id: "learn.item.academy.title", message: "Cardano Academy" }), text: translate({ id: "learn.item.academy.text", message: "Free, self-paced courses with certificates." }) },
+        { key: "whyBuild", href: "/why-build-on-cardano", icon: <FaCompass />, title: translate({ id: "learn.item.whyBuild.title", message: "Why build on Cardano?" }), text: translate({ id: "learn.item.whyBuild.text", message: "What changes for developers coming from other chains." }) },
         { key: "developers", href: "https://developers.cardano.org", icon: <FaCode />, title: translate({ id: "learn.item.developers.title", message: "Developer portal" }), text: translate({ id: "learn.item.developers.text", message: "Build on Cardano, from first transaction to smart contracts." }) },
       ],
     },

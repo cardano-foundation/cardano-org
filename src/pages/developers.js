@@ -6,7 +6,7 @@ import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
 import BackgroundWrapper from "@site/src/components/Layout/BackgroundWrapper";
 import CtaOneColumn from "@site/src/components/Layout/CtaOneColumn";
 import HighlightCallout from "@site/src/components/Layout/HighlightCallout";
-import { FaCoins } from "react-icons/fa";
+import { FaCoins, FaCompass } from "react-icons/fa";
 import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import OpenGraphInfo from "@site/src/components/Layout/OpenGraphInfo";
 import Link from "@docusaurus/Link";
@@ -291,7 +291,7 @@ function DeveloperShowcase() {
 
       {/* Bottom links */}
       <div className={styles.inCardLinks}>
-        <Link to="/docs/communities/" className={styles.inCardLink}>
+        <Link to="/community" className={styles.inCardLink}>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
           </svg>
@@ -332,6 +332,16 @@ export default function Home() {
 
       <BackgroundWrapper backgroundType={"zoom"}>
         <BoundaryBox>
+          <SpacerBox size="small" />
+          <HighlightCallout icon={<FaCompass />}>
+            {translate({
+              id: "developers.whyBuild.text",
+              message: "Comparing chains? See what changes when you build on Cardano, including the trade-offs.",
+            })}{" "}
+            <Link to="/why-build-on-cardano">
+              {translate({ id: "developers.whyBuild.link", message: "Why build on Cardano?" })}
+            </Link>
+          </HighlightCallout>
           <SpacerBox size="small" />
           <DeveloperShowcase />
           <SpacerBox size="small" />
