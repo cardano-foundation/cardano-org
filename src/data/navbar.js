@@ -113,6 +113,7 @@ function getNavbarItems() {
         {
           title: 'Get started',
           items: [
+            {to: '/why-build-on-cardano', label: 'Why build on Cardano?', description: 'What changes for developers and where to start'},
             {to: '/developers', label: 'Start building on Cardano', description: 'Developer resources and tooling'},
             {to: '/exchanges', label: 'Integrate Cardano', description: 'Exchange and integration guides'},
           ],
