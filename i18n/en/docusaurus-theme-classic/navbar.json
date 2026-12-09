@@ -190,5 +190,13 @@
   "item.label.Why build on Cardano?": {
     "message": "Why build on Cardano?",
     "description": "Navbar item with label Why build on Cardano?"
+  },
+  "item.label.Stablecoins": {
+    "message": "Stablecoins",
+    "description": "Navbar item with label Stablecoins"
+  },
+  "item.label.Programmable Tokens": {
+    "message": "Programmable Tokens",
+    "description": "Navbar item with label Programmable Tokens"
   }
 }
