@@ -300,4 +300,4 @@ async function ensureAppOgCards(apps) {
   return cards;
 }
 
-module.exports = { ensureAppOgCards };
+module.exports = { ensureAppOgCards, findChrome, escapeHtml, iconStyle };
