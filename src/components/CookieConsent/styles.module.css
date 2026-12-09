@@ -1,5 +1,6 @@
 /* Fixed to the bottom of the viewport, above page content and the navbar,
-   below the Modal overlay (z-index 9999). */
+   below the Modal overlay (z-index 9999). Text on top, buttons below on the
+   right, like the cookie banner on cardanofoundation.org. */
 .banner {
   position: fixed;
   right: var(--site-space-sm);
@@ -7,47 +8,39 @@
   left: var(--site-space-sm);
   z-index: 9000;
   display: flex;
-  align-items: center;
-  gap: var(--site-space-md);
+  flex-direction: column;
+  gap: var(--site-space-sm);
   max-width: 60rem;
+  max-height: calc(100vh - 2 * var(--site-space-sm));
   margin: 0 auto;
   padding: var(--site-space-md);
+  overflow-y: auto;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: var(--site-radius-lg);
   background: var(--ifm-background-surface-color);
   box-shadow: var(--site-shadow-lg);
   color: var(--ifm-font-color-base);
-}
-
-.text {
-  flex: 1;
-  min-width: 0;
-}
-
-.title {
-  margin: 0 0 var(--site-space-3xs);
-  font-size: 1rem;
-}
-
-.body {
-  margin: 0;
   font-size: 0.875rem;
+}
+
+.text p {
+  margin: 0 0 var(--site-space-2xs);
+}
+
+.text p:last-child {
+  margin-bottom: 0;
 }
 
 /* Accept and Reject share one style on purpose: neither choice is nudged. */
 .actions {
   display: flex;
-  flex-shrink: 0;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: var(--site-space-2xs);
 }
 
 @media (max-width: 768px) {
-  .banner {
+  .actions {
     flex-direction: column;
-    align-items: stretch;
-  }
-
-  .actions > * {
-    flex: 1;
   }
 }

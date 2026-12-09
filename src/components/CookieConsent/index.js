@@ -8,9 +8,7 @@ import {
 } from '@site/src/utils/cookieConsent';
 import styles from './styles.module.css';
 
-// PLACEHOLDER COPY: the banner text and button labels below are placeholders
-// until the final copy arrives. Their translation keys are not in
-// i18n/en/code.json yet; add them with the final copy.
+// The copy matches the cookie banner on cardanofoundation.org.
 
 const PRIVACY_POLICY_URL = 'https://cardanofoundation.org/en/privacy';
 
@@ -62,30 +60,34 @@ export default function CookieConsent() {
     <section
       ref={regionRef}
       className={styles.banner}
-      aria-labelledby="cookie-consent-title"
+      aria-label={translate({
+        id: 'cookieConsent.label',
+        message: 'Cookie consent',
+        description: 'Accessible name of the cookie banner, read by screen readers',
+      })}
       tabIndex={-1}
     >
       <div className={styles.text}>
-        <h2 id="cookie-consent-title" className={styles.title}>
-          <Translate id="cookieConsent.title" description="Heading of the cookie banner">
-            Cookies on cardano.org
-          </Translate>
-        </h2>
-        <p className={styles.body}>
+        <p>
           <Translate
             id="cookieConsent.body"
-            description="Text of the cookie banner. {privacyLink} is a link to the privacy policy"
+            description="First paragraph of the cookie banner. {privacyLink} is a link to the privacy policy"
             values={{
               privacyLink: (
                 <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer">
                   <Translate id="cookieConsent.privacyLink" description="Link text to the privacy policy in the cookie banner">
-                    privacy policy
+                    Privacy Policy
                   </Translate>
                 </a>
               ),
             }}
           >
-            {'Placeholder text: we would like to use analytics cookies to understand how the site is used. They are only set if you accept. Read more in the {privacyLink}.'}
+            {'This website stores cookies on your computer. These cookies are used to collect information about how you interact with our website and to improve your experience. Functional cookies are necessary for the site to work and cannot be switched off. We also use optional cookies to understand how you use our website and to improve our services. To find out more about the cookies we use, see our {privacyLink}'}
+          </Translate>
+        </p>
+        <p>
+          <Translate id="cookieConsent.decline" description="Second paragraph of the cookie banner">
+            If you decline, non-essential cookies will not be collected from you.
           </Translate>
         </p>
       </div>
@@ -93,23 +95,23 @@ export default function CookieConsent() {
         <button
           type="button"
           className="button button--primary"
-          onClick={() => choose('denied')}
+          onClick={() => choose('granted')}
         >
           {translate({
-            id: 'cookieConsent.reject',
-            message: 'Reject',
-            description: 'Cookie banner button that declines analytics cookies',
+            id: 'cookieConsent.accept',
+            message: 'Accept all cookies',
+            description: 'Cookie banner button that allows analytics cookies',
           })}
         </button>
         <button
           type="button"
           className="button button--primary"
-          onClick={() => choose('granted')}
+          onClick={() => choose('denied')}
         >
           {translate({
-            id: 'cookieConsent.accept',
-            message: 'Accept',
-            description: 'Cookie banner button that allows analytics cookies',
+            id: 'cookieConsent.reject',
+            message: 'Reject non-essential cookies',
+            description: 'Cookie banner button that declines analytics cookies',
           })}
         </button>
       </div>

@@ -5,7 +5,7 @@ description: The site-wide cookie banner on cardano.org that asks visitors befor
 
 ## CookieConsent
 
-The cookie banner. It sits at the bottom of the viewport with a short text, a link to the privacy policy, and two buttons of equal weight, Reject and Accept. Until the visitor accepts, Google Analytics is not loaded: no request goes to Google and no cookie is set.
+The cookie banner. It sits at the bottom of the viewport with two paragraphs, a link to the privacy policy, and two buttons of equal weight, Accept all cookies and Reject non-essential cookies. The copy matches the cookie banner on cardanofoundation.org. Until the visitor accepts, Google Analytics is not loaded: no request goes to Google and no cookie is set.
 
 The banner is mounted once in `src/theme/Root.js` and appears on every page. Pages do not import it.
 
@@ -45,20 +45,20 @@ There is no live preview, because the banner is site-wide. Open it on this page 
 
 ## Accessibility
 
-- The banner is a `<section>` labeled by its `<h2>` heading. It is not modal: it traps no focus and the page stays usable behind it.
+- The banner is a `<section>` with the accessible name "Cookie consent". It has no visible heading, like the banner on cardanofoundation.org. It is not modal: it traps no focus and the page stays usable behind it.
 - On a first visit focus stays where it is. When the banner is opened from a `#cookie-settings` link, focus moves to it.
 - Both buttons are native `<button>` elements with the global focus ring.
 
 ## Translation
 
-- The component translates its own strings, with the IDs `cookieConsent.title`, `cookieConsent.body`, `cookieConsent.privacyLink`, `cookieConsent.reject`, and `cookieConsent.accept`.
+- The component translates its own strings, with the IDs `cookieConsent.label`, `cookieConsent.body`, `cookieConsent.privacyLink`, `cookieConsent.decline`, `cookieConsent.accept`, and `cookieConsent.reject`.
 - The footer link label comes from the footer config and is translated in `docusaurus-theme-classic/footer.json`.
 
 ## Styling
 
 - Styles live in `src/components/CookieConsent/styles.module.css` and use the spacing, radius, and shadow tokens with the Infima surface and font colors, so dark mode follows the theme.
 - It sits at `z-index: 9000`, above the navbar and below the [Modal](./modal.md) overlay.
-- Below 768px the text and buttons stack and the buttons share the width.
+- The text sits above the buttons, which are right-aligned. Below 768px the buttons stack and take the full width.
 
 ## Related components
 
