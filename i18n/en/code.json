@@ -1407,6 +1407,10 @@
     "message": "Use Cases",
     "description": "Mega menu column title"
   },
+  "navbar.mega.column.Finance": {
+    "message": "Finance",
+    "description": "Mega menu column title"
+  },
   "navbar.mega.label.Where to get ada?": {
     "message": "Where to get ada?",
     "description": "Mega menu item label"
@@ -1497,6 +1501,22 @@
   "navbar.mega.label.Supply Chain": {
     "message": "Supply Chain",
     "description": "Mega menu item label"
+  },
+  "navbar.mega.label.Stablecoins": {
+    "message": "Stablecoins",
+    "description": "Mega menu item label"
+  },
+  "navbar.mega.description.Stablecoins": {
+    "message": "Dollar-pegged assets native to Cardano",
+    "description": "Mega menu item description"
+  },
+  "navbar.mega.label.Programmable Tokens": {
+    "message": "Programmable Tokens",
+    "description": "Mega menu item label"
+  },
+  "navbar.mega.description.Programmable Tokens": {
+    "message": "Compliant tokens for regulated assets",
+    "description": "Mega menu item description"
   },
   "navbar.mega.description.Where to get ada?": {
     "message": "Obtain ada to use Cardano",
