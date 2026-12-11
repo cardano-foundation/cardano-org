@@ -1407,6 +1407,10 @@
     "message": "ユースケース",
     "description": "Mega menu column title"
   },
+  "navbar.mega.column.Finance": {
+    "message": "Finance",
+    "description": "Mega menu column title"
+  },
   "navbar.mega.label.Where to get ada?": {
     "message": "ADAの入手方法",
     "description": "Mega menu item label"
@@ -1458,6 +1462,10 @@
     "message": "Cardano憲法",
     "description": "Mega menu item label"
   },
+  "navbar.mega.label.Why build on Cardano?": {
+    "message": "Why build on Cardano?",
+    "description": "Mega menu item label"
+  },
   "navbar.mega.label.Start building on Cardano": {
     "message": "Cardanoで開発を始める",
     "description": "Mega menu item label"
@@ -1497,6 +1505,22 @@
   "navbar.mega.label.Supply Chain": {
     "message": "サプライチェーン",
     "description": "Mega menu item label"
+  },
+  "navbar.mega.label.Stablecoins": {
+    "message": "Stablecoins",
+    "description": "Mega menu item label"
+  },
+  "navbar.mega.description.Stablecoins": {
+    "message": "Dollar-pegged assets native to Cardano",
+    "description": "Mega menu item description"
+  },
+  "navbar.mega.label.Programmable Tokens": {
+    "message": "Programmable Tokens",
+    "description": "Mega menu item label"
+  },
+  "navbar.mega.description.Programmable Tokens": {
+    "message": "Compliant tokens for regulated assets",
+    "description": "Mega menu item description"
   },
   "navbar.mega.description.Where to get ada?": {
     "message": "ADAを入手してCardanoを利用する",
@@ -1547,6 +1571,10 @@
   },
   "navbar.mega.description.Cardano Constitution": {
     "message": "批准されたCardano憲法",
+    "description": "Mega menu item description"
+  },
+  "navbar.mega.description.Why build on Cardano?": {
+    "message": "What changes for developers and where to start",
     "description": "Mega menu item description"
   },
   "navbar.mega.description.Start building on Cardano": {
@@ -6618,6 +6646,12 @@
   "learn.item.academy.text": {
     "message": "修了証付きの、自分のペースで学べる無料コース。"
   },
+  "learn.item.whyBuild.title": {
+    "message": "Why build on Cardano?"
+  },
+  "learn.item.whyBuild.text": {
+    "message": "What changes for developers coming from other chains."
+  },
   "learn.item.developers.title": {
     "message": "開発者ポータル"
   },
@@ -9918,6 +9952,12 @@
   "funding.faq.decides.a": {
     "message": "プログラムによって異なります。Catalystのラウンドは、ADA保有者の投票、または現在のパイロットのようにコミュニティの専門家パネルによって決まります。トレジャリー提案は、[憲法](/constitution)に基づいてDRepと憲法委員会が判断します。アクセラレーター、ファンド、Intersectの委員会にはそれぞれ独自の選考プロセスがあり、各ページで説明されています。"
   },
+  "developers.whyBuild.text": {
+    "message": "Comparing chains? See what changes when you build on Cardano, including the trade-offs."
+  },
+  "developers.whyBuild.link": {
+    "message": "Why build on Cardano?"
+  },
   "developers.funding.text": {
     "message": "資金をお探しですか？Cardanoのビルダー向けの助成金、アクセラレーター、ベンチャー資金を1か所にまとめています。"
   },
@@ -12590,7 +12630,7 @@
     "message": "Post-quantum cryptography"
   },
   "roadmap.research.post-quantum.text": {
-    "message": "A large enough quantum computer could one day break the elliptic curve cryptography that blockchains rely on, Cardano included. Other ecosystems are preparing too: Ethereum and the XRP Ledger are planning migrations, Algorand has shipped some post-quantum features, and Bitcoin has proposals under discussion. [Post-quantum cryptography](/glossary/post-quantum-cryptography) uses schemes designed to withstand such a computer. For Cardano, two open problem statements describe the work, and neither selects a scheme yet: a [quantum-secure settlement layer]({settlement}) for the signatures, VRF and KES keys of the base layer, and [post-quantum signatures]({signatures}) that smart contracts can verify. A separate [candidate proposal]({candidate}) would add ML-DSA and SLH-DSA verification to Plutus. The [hard fork plan]({plan}) lists quantum-secure signature schemes for future consideration, not yet assigned to a scheduled hard fork."
+    "message": "A large enough quantum computer could one day break the elliptic curve cryptography that blockchains rely on, Cardano included. Other ecosystems are preparing too: Ethereum and the XRP Ledger are planning migrations, Algorand has shipped some post-quantum features, and Bitcoin has proposals under discussion. [Post-quantum cryptography](/glossary/post-quantum-cryptography) uses schemes designed to withstand such a computer. For Cardano, two open problem statements describe the work, and neither selects a scheme yet: a [quantum-secure settlement layer]({settlement}) for the signatures, VRF and KES keys of the base layer, and [post-quantum signatures]({signatures}) that smart contracts can verify. In answer to the second, [CIP-0206]({candidate}) proposes ML-DSA and SLH-DSA verification for Plutus and is not implemented yet. The [hard fork plan]({plan}) lists quantum-secure signature schemes for future consideration, not yet assigned to a scheduled hard fork."
   },
   "roadmap.section.completed": {
     "message": "Completed"
@@ -12991,5 +13031,497 @@
   "mauticForm.recaptchaError": {
     "message": "We couldn't confirm you're human. Please click Submit again. If it still fails, reload the page and try once more.",
     "description": "Error below a sign-up form when the spam check (reCAPTCHA) rejects a submission"
+  },
+  "navbar.mega.label.Node Diversity": {
+    "message": "Node Diversity"
+  },
+  "navbar.mega.description.Node Diversity": {
+    "message": "Independent node implementations for Cardano"
+  },
+  "nodeDiversity.divider.why": {
+    "message": "Resilience"
+  },
+  "nodeDiversity.why.title": {
+    "message": "What independent nodes add"
+  },
+  "nodeDiversity.why.intro": {
+    "message": "A node is the software that keeps a copy of the chain and checks every block and transaction against the protocol rules. Stake pools also use it to produce new blocks."
+  },
+  "nodeDiversity.why.failures": {
+    "message": "**Fewer shared points of failure.** When every pool runs the same software, a bug in it reaches the whole network at once. With several implementations, fewer pools depend on the same code. A bug in the software most pools run, or in a specification or library they all share, still affects the network."
+  },
+  "nodeDiversity.why.specs": {
+    "message": "**Clearer specifications.** Teams that implement the same rules independently find gaps and ambiguities in the specifications and get them fixed."
+  },
+  "nodeDiversity.why.teams": {
+    "message": "**More teams, languages and funding sources.** Development no longer rests on one team and one programming language."
+  },
+  "nodeDiversity.divider.agree": {
+    "message": "Shared rules"
+  },
+  "nodeDiversity.agree.title": {
+    "message": "How several nodes can agree"
+  },
+  "nodeDiversity.agree.p1": {
+    "message": "All implementations follow the same written rules: the Ouroboros Praos consensus protocol, the formal ledger specification, the network mini-protocols that nodes use to talk to each other, and the CDDL definitions of the binary formats."
+  },
+  "nodeDiversity.agree.p2": {
+    "message": "A shared [conformance suite](https://github.com/pragma-org/node-diversity-conformance) tests every implementation against the same cases, from decoding blocks to evaluating Plutus scripts. Each team uploads its own [results](https://pragma-org.github.io/node-diversity-conformance), which change with every build."
+  },
+  "nodeDiversity.card.repo": {
+    "message": "Repository"
+  },
+  "nodeDiversity.card.website": {
+    "message": "Website"
+  },
+  "nodeDiversity.implementations.blockProducers": {
+    "message": "Block-producing nodes"
+  },
+  "nodeDiversity.implementations.relays": {
+    "message": "Relays and data nodes"
+  },
+  "nodeDiversity.divider.implementations": {
+    "message": "Implementations"
+  },
+  "nodeDiversity.implementations.title": {
+    "message": "The implementations"
+  },
+  "nodeDiversity.implementations.intro": {
+    "message": "Block-producing nodes can run a stake pool. Relays and data nodes follow the chain and pass it on, without producing blocks on public networks. The first label on each card shows the furthest stage a project has reached. It says nothing about whether the project considers itself ready for production."
+  },
+  "nodeDiversity.implementations.stages": {
+    "message": "**Mainnet blocks** means that Kleio has seen mainnet blocks carrying the project's CIP-0203 tag. **Testnet blocks** means blocks on preview or preprod only."
+  },
+  "nodeDiversity.implementations.openSource": {
+    "message": "The second label says whether a project is **open source**, meaning its code is published under a license approved by the Open Source Initiative. A public repository alone does not count. Some projects publish their code without a license or under terms that limit reuse."
+  },
+  "nodeDiversity.implementations.lastReviewed": {
+    "message": "Last reviewed: {date}"
+  },
+  "nodeDiversity.implementations.contribute": {
+    "message": "Missing a node or found an outdated entry? [Suggest a change on GitHub]({url})."
+  },
+  "nodeDiversity.divider.signal": {
+    "message": "Block signals"
+  },
+  "nodeDiversity.signal.title": {
+    "message": "Which software produced this block?"
+  },
+  "nodeDiversity.signal.p1": {
+    "message": "[CIP-0203](https://github.com/cardano-foundation/CIPs/blob/master/CIP-0203/README.md) lets block producers mark their blocks with a short tag in the block header that names the node software. The tag is voluntary and set by the software itself, so counts based on it are an estimate. Nobody can prove which software produced a given block."
+  },
+  "nodeDiversity.signal.p2": {
+    "message": "In epoch 670, which ended on 30 November 2026, about 99 in 100 mainnet blocks came from cardano-node. Most of the rest came from Amaru, almost all of them through the two Cardano Foundation pools CF1 and CF2, and a few from Dingo through the OTG pool."
+  },
+  "nodeDiversity.signal.button": {
+    "message": "See the current split on Kleio"
+  },
+  "nodeDiversity.divider.involved": {
+    "message": "Get involved"
+  },
+  "nodeDiversity.involved.title": {
+    "message": "How you can help"
+  },
+  "nodeDiversity.involved.spo.title": {
+    "message": "For stake pool operators"
+  },
+  "nodeDiversity.involved.spo.testnet": {
+    "message": "Try an alternative node on preview or preprod first."
+  },
+  "nodeDiversity.involved.spo.relay": {
+    "message": "Run it as an additional relay next to cardano-node before you consider block production."
+  },
+  "nodeDiversity.involved.spo.report": {
+    "message": "Read each project's README for its current limits and report problems to the team."
+  },
+  "nodeDiversity.involved.spo.start": {
+    "message": "New to running a pool? Start with [stake pool operation](/stake-pool-operation)."
+  },
+  "nodeDiversity.involved.dev.title": {
+    "message": "For developers"
+  },
+  "nodeDiversity.involved.dev.conformance": {
+    "message": "Test your implementation with the [conformance suite](https://github.com/pragma-org/node-diversity-conformance) and compare the [published results](https://pragma-org.github.io/node-diversity-conformance)."
+  },
+  "nodeDiversity.involved.dev.contribute": {
+    "message": "Contribute to one of the projects listed above."
+  },
+  "nodeDiversity.involved.dev.workshop": {
+    "message": "Read about the latest [node diversity workshop](https://hackmd.io/@Amaru/NodeDiversityLondon)."
+  },
+  "nodeDiversity.involved.dev.funding": {
+    "message": "Look for funding on [grants and funding](/grants-funding)."
+  },
+  "nodeDiversity.meta.title": {
+    "message": "Cardano Node Diversity"
+  },
+  "nodeDiversity.meta.description": {
+    "message": "Cardano runs on several independent node implementations. Why that matters, which nodes exist, and how to see which software produces mainnet blocks."
+  },
+  "nodeDiversity.hero.title": {
+    "message": "Node Diversity"
+  },
+  "nodeDiversity.hero.description": {
+    "message": "Cardano no longer depends on a single piece of software. Several independent teams build nodes that follow the same protocol rules."
+  },
+  "nodeDiversity.cta.title": {
+    "message": "Run a stake pool and help secure the network."
+  },
+  "nodeDiversity.cta.button": {
+    "message": "Stake pool operation"
+  },
+  "nodeDiversity.stage.reference": {
+    "message": "Reference node"
+  },
+  "nodeDiversity.stage.mainnet-blocks": {
+    "message": "Mainnet blocks"
+  },
+  "nodeDiversity.stage.testnet-blocks": {
+    "message": "Testnet blocks"
+  },
+  "nodeDiversity.stage.follower": {
+    "message": "Follows the chain"
+  },
+  "nodeDiversity.license.none": {
+    "message": "No license published"
+  },
+  "nodeDiversity.license.source-available": {
+    "message": "Source-available license"
+  },
+  "nodeDiversity.license.not-public": {
+    "message": "Source not public"
+  },
+  "nodeDiversity.openSource.yes": {
+    "message": "Open source"
+  },
+  "nodeDiversity.openSource.no": {
+    "message": "Not open source"
+  },
+  "nodeDiversity.data.cardano-node.description": {
+    "message": "The reference implementation of the Cardano node, maintained under Intersect. Most stake pools and relays on mainnet run it today."
+  },
+  "nodeDiversity.data.amaru.description": {
+    "message": "A Cardano node in Rust, developed by the PRAGMA association with funding from the Cardano treasury. Its README describes the project as still in an exploratory phase."
+  },
+  "nodeDiversity.data.bean.description": {
+    "message": "An experiment by zw3rk: a full node in Java, written with LLM tools from the published specifications and tested against cardano-node as a black box. The source code is not public."
+  },
+  "nodeDiversity.data.dingo.description": {
+    "message": "A Cardano node in Go by Blink Labs. Its README still advises against using it for block production on mainnet with real funds."
+  },
+  "nodeDiversity.data.scarab.description": {
+    "message": "A block-producing node in Scala 3, written to be easy to read and reason about. It is a pre-release meant for testnets, devnets and following mainnet, not for production stake pools."
+  },
+  "nodeDiversity.data.tsunagi.description": {
+    "message": "An experimental block producer in Zig that forges blocks on the preview testnet. Its README marks it as preview only, not for mainnet."
+  },
+  "nodeDiversity.data.acropolis.description": {
+    "message": "A modular node in Rust, built from parts that can be combined into clients, services and APIs. Today it follows the chain as a data node, the goal is a full block-producing node."
+  },
+  "nodeDiversity.data.gerolamo.description": {
+    "message": "A lightweight node and relay in TypeScript that runs on Bun. It follows mainnet, preprod or preview. Block production is outside its scope."
+  },
+  "nodeDiversity.data.turbo.description": {
+    "message": "A C++ implementation focused on fast synchronization and validation, for example for wallets. It follows mainnet peers and can serve the chain to other nodes."
+  },
+  "nodeDiversity.data.yano.description": {
+    "message": "A data node in Java built on the Yaci libraries. It runs as a preprod relay and as a local devnet block producer for testing. Pre-release."
+  },
+  "nodeDiversity.faq.safe.q": {
+    "message": "Is it safe to run an alternative node on mainnet?"
+  },
+  "nodeDiversity.faq.safe.a": {
+    "message": "Most alternative nodes are marked as pre-release by their own teams, and some advise against producing mainnet blocks with real funds. Take the notes in each README seriously, start on preview or preprod, and run an alternative node as a relay before you let it produce blocks."
+  },
+  "nodeDiversity.faq.disagree.q": {
+    "message": "What happens if two implementations disagree?"
+  },
+  "nodeDiversity.faq.disagree.a": {
+    "message": "Nodes that judge a block or a transaction differently can end up following different chains until the bug is fixed. How much of the network is affected depends on how much stake runs the diverging software. That is why a broad spread across implementations and a shared test base both matter."
+  },
+  "nodeDiversity.faq.disagree.example": {
+    "message": "This happened in November 2025 between two versions of cardano-node: a bug in one version range accepted a transaction that the others rejected, and the chain split for about 14.5 hours until fixed releases were rolled out. [Read the summary of the incident](/news/2025-11-23-cardano-mainnet-incident/)."
+  },
+  "nodeDiversity.faq.rules.q": {
+    "message": "Who defines the rules?"
+  },
+  "nodeDiversity.faq.rules.a": {
+    "message": "The rules are written down in the protocol specifications and in Cardano Improvement Proposals (CIPs), which every implementation follows. Changes to the protocol go through Cardano's on-chain [governance](/governance)."
+  },
+  "nodeDiversity.faq.delegate.q": {
+    "message": "Do I need a different node to delegate my ada?"
+  },
+  "nodeDiversity.faq.delegate.a": {
+    "message": "No. Delegation works the same whichever software your stake pool runs. Wallets and delegators do not need to change anything."
+  },
+  "nodeDiversity.faq.which.q": {
+    "message": "How do I know which software a pool runs?"
+  },
+  "nodeDiversity.faq.which.a": {
+    "message": "Pools can signal it with a CIP-0203 tag in the headers of the blocks they produce. The tag is voluntary and set by the pool's own software, so it is an indication that nobody can verify. [Kleio](https://kleioscan.com/#/mainnet/nodes) lists the tags per pool and epoch."
+  },
+  "stakePoolOperation.whatIsStakePool.nodeDiversity": {
+    "message": "Most pools run cardano-node, the reference implementation. Several independent implementations exist as well, see [node diversity](/node-diversity)."
+  },
+  "howCardanoWorks.faq.otherNodes.q": {
+    "message": "Is there only one Cardano node?"
+  },
+  "howCardanoWorks.faq.otherNodes.a": {
+    "message": "No. cardano-node is the reference implementation and runs most stake pools, but several independent teams build nodes in other languages, such as Rust, Go and Java, that follow the same protocol rules. Some of them already produce blocks on mainnet. See [node diversity](/node-diversity) for the full list."
+  },
+  "whyBuild.divider.model": {
+    "message": "The model"
+  },
+  "whyBuild.model.title": {
+    "message": "What is different about building on Cardano?"
+  },
+  "whyBuild.model.p1": {
+    "message": "Cardano keeps value and application state in unspent transaction outputs, the [eUTXO](/glossary/eutxo) model. A smart contract is a [validator](/glossary/validator): a script that approves or rejects a transaction. It has no storage of its own and it never calls another contract. State lives in a [datum](/glossary/datum) attached to an output, and changing it means spending that output and creating a new one."
+  },
+  "whyBuild.model.p2": {
+    "message": "Your application builds the whole transaction off chain, with every input and output, and the validator only checks it. Because the script sees nothing but that transaction, you can run it locally and know the result and the fee before anyone signs. A transaction can still be rejected if one of its inputs was spent first, and in that case no fee is charged."
+  },
+  "whyBuild.model.p3": {
+    "message": "One transaction can spend from several scripts and mint under several policies at once. Each validator runs independently, all of them must pass, and the transaction succeeds or fails as a whole."
+  },
+  "whyBuild.model.button": {
+    "message": "How smart contracts work"
+  },
+  "whyBuild.divider.builtIn": {
+    "message": "Built in"
+  },
+  "whyBuild.builtIn.title": {
+    "message": "What do you not need a contract for?"
+  },
+  "whyBuild.builtIn.intro": {
+    "message": "Several things that take a contract on many other chains are functions of the Cardano ledger."
+  },
+  "whyBuild.builtIn.tokens.title": {
+    "message": "Tokens"
+  },
+  "whyBuild.builtIn.tokens.text": {
+    "message": "Tokens are native to the ledger. A [native token](/glossary/native-token) travels in the same outputs as ada, and sending it is an ordinary transaction with no contract call and no approval step. Minting and burning are controlled by a policy, which can be a simple script or a full validator."
+  },
+  "whyBuild.builtIn.scripts.title": {
+    "message": "Multi-signature and time locks"
+  },
+  "whyBuild.builtIn.scripts.text": {
+    "message": "Native scripts cover required signatures, m-of-n rules, and time locks without any Plutus code. That is enough for shared wallets and for tokens whose minting closes after a deadline."
+  },
+  "whyBuild.builtIn.batch.title": {
+    "message": "Many payments in one transaction"
+  },
+  "whyBuild.builtIn.batch.text": {
+    "message": "A transaction can have many inputs and outputs, so paying a list of recipients or moving several tokens at once takes one transaction and one fee."
+  },
+  "whyBuild.builtIn.outro": {
+    "message": "Staking is a ledger feature as well. Delegated ada stays in the wallet and stays spendable, with no lock-up period and no slashing. See [staking and delegation](/stake-pool-delegation)."
+  },
+  "whyBuild.divider.tradeOffs": {
+    "message": "Trade-offs"
+  },
+  "whyBuild.tradeOffs.title": {
+    "message": "What is harder than on an account-based chain?"
+  },
+  "whyBuild.tradeOffs.intro": {
+    "message": "The model has costs, and it helps to know them before you commit."
+  },
+  "whyBuild.tradeOffs.state": {
+    "message": "**Shared state needs design.** If many users have to update the same output, for example one global pool, their transactions compete for it. One succeeds and the others have to be rebuilt. Protocols avoid this with one output per user, state split across several outputs, or batching, where users place orders and many of them are settled in one transaction. Each pattern has its own trade-offs."
+  },
+  "whyBuild.tradeOffs.offChain": {
+    "message": "**More work happens off chain.** The validator checks a state transition and your code has to construct it. A typical DApp needs transaction building, UTXO selection, and usually an indexer to find its own outputs. Client SDKs take over much of this, and there is still more off-chain code than most EVM developers expect."
+  },
+  "whyBuild.tradeOffs.habits": {
+    "message": "**Solidity habits do not carry over.** There is no contract storage, no mapping type, no call from one contract into another, and no block timestamp inside a script. Time rules use the transaction's validity interval. Existing EVM code needs a redesign around outputs before it runs here."
+  },
+  "whyBuild.tradeOffs.limits": {
+    "message": "**Scripts run within fixed limits.** Protocol parameters cap the size of a transaction and the memory and CPU steps its scripts may use, and each block has a budget of its own. A large computation has to be split across transactions, or done off chain and only verified on chain."
+  },
+  "whyBuild.tradeOffs.button": {
+    "message": "Ethereum developer guide"
+  },
+  "whyBuild.divider.tools": {
+    "message": "Languages and tools"
+  },
+  "whyBuild.tools.title": {
+    "message": "Which languages and tools will I use?"
+  },
+  "whyBuild.tools.p1": {
+    "message": "On-chain code is written in a high-level language and compiled to Untyped Plutus Core, the bytecode every node executes. [Aiken](/glossary/aiken) was built for Cardano and is the usual starting point: more than 75% of respondents in the [2025 developer ecosystem survey](https://cardanofoundation.org/blog/2025-developer-ecosystem-survey-results) reported using it. Plinth suits Haskell teams, Plutarch is used where execution cost matters most, OpShin brings a subset of Python, and Scalus brings Scala."
+  },
+  "whyBuild.tools.p2": {
+    "message": "Off-chain code can stay in the language your team already uses. Mesh and Evolution SDK cover TypeScript, PyCardano covers Python, and there are libraries for Rust, Go, Java, .NET, Swift, and more."
+  },
+  "whyBuild.tools.p3": {
+    "message": "You develop against a local devnet or the public testnets, Preview and Preprod, with free test ada from a faucet. Real ada is only needed once you launch on mainnet."
+  },
+  "whyBuild.tools.button": {
+    "message": "Browse builder tools"
+  },
+  "whyBuild.divider.cost": {
+    "message": "Cost"
+  },
+  "whyBuild.cost.title": {
+    "message": "What will it cost to run?"
+  },
+  "whyBuild.cost.p1": {
+    "message": "Fees follow a formula set by protocol parameters: a fixed part, a part per byte of the transaction, a charge for the size of any reference scripts it uses, and a price per unit of memory and CPU steps for Plutus scripts. There is no fee auction. The fee your code calculates is the fee the user pays, and under heavy load a transaction may wait longer while its fee stays the same."
+  },
+  "whyBuild.cost.p2": {
+    "message": "Two costs surprise newcomers. Every output has to carry a minimum amount of ada that grows with its size, so data stored in datums ties up ada until the output is spent. A transaction that runs a Plutus script also has to put up [collateral](/glossary/collateral), which is taken only if the script fails on chain. Evaluating the script before submitting makes that rare."
+  },
+  "whyBuild.cost.button": {
+    "message": "How fees work"
+  },
+  "whyBuild.ecosystem.title": {
+    "message": "Who else is building, and how is work funded?"
+  },
+  "whyBuild.divider.ecosystem": {
+    "message": "Ecosystem"
+  },
+  "whyBuild.ecosystem.carouselLabel": {
+    "message": "Example applications by category"
+  },
+  "whyBuild.ecosystem.p1": {
+    "message": "The [app showcase](/apps) lists more than a hundred applications. These are a few examples by category, ranked by on-chain activity where that data exists."
+  },
+  "whyBuild.ecosystem.p2": {
+    "message": "The node, the contract languages, and the SDKs named on this page are open source. The Cardano Foundation runs a yearly developer survey and publishes the results. In the [2025 edition](https://cardanofoundation.org/blog/2025-developer-ecosystem-survey-results) 109 developers responded, almost 45% of them had worked in other blockchain ecosystems, and they named higher throughput and better documentation as the most pressing technical priorities."
+  },
+  "whyBuild.ecosystem.p3": {
+    "message": "Funding comes from several directions: Project Catalyst grants, withdrawals from the on-chain treasury, and accelerator and venture programs. Hackathons are listed on the [developer portal](https://developers.cardano.org/hackathons/)."
+  },
+  "whyBuild.ecosystem.button": {
+    "message": "Grants and funding"
+  },
+  "whyBuild.divider.start": {
+    "message": "Next steps"
+  },
+  "whyBuild.start.title": {
+    "message": "Where do I start?"
+  },
+  "whyBuild.start.text": {
+    "message": "Pick the entry point that fits where you come from."
+  },
+  "whyBuild.start.curriculum": {
+    "message": "Developer curriculum"
+  },
+  "whyBuild.start.ethereum": {
+    "message": "Coming from Ethereum?"
+  },
+  "whyBuild.start.officeHours": {
+    "message": "Weekly office hours"
+  },
+  "whyBuild.start.resources": {
+    "message": "All developer resources"
+  },
+  "whyBuild.meta.title": {
+    "message": "Why Build on Cardano? What Changes for Developers"
+  },
+  "whyBuild.meta.description": {
+    "message": "How building on Cardano differs from account-based chains: the eUTXO model, built-in ledger features, trade-offs, tools, costs, and where to start."
+  },
+  "whyBuild.hero.title": {
+    "message": "Why build on Cardano?"
+  },
+  "whyBuild.hero.description": {
+    "message": "What changes for a developer, what gets easier, what gets harder, and where to start."
+  },
+  "whyBuild.cta.title": {
+    "message": "Ready to write your first transaction?"
+  },
+  "whyBuild.cta.button": {
+    "message": "Developer portal"
+  },
+  "whyBuild.intro.callout": {
+    "message": "This page is for developers who already know another blockchain and want to judge whether Cardano fits their project. It explains how building here differs. Tutorials and tooling are on the developer portal."
+  },
+  "whyBuild.faq.evm.q": {
+    "message": "Can I reuse Solidity or EVM code?"
+  },
+  "whyBuild.faq.evm.a": {
+    "message": "Not directly. Cardano does not run EVM bytecode, and the account model that Solidity assumes does not exist here. The business logic carries over, while the contract structure has to be redesigned around outputs. The developer portal has a [guide for Ethereum developers](https://developers.cardano.org/docs/developers/cardano-for-ethereum-developers/) that maps Solidity habits to their Cardano counterparts."
+  },
+  "whyBuild.faq.haskell.q": {
+    "message": "Do I need to learn Haskell?"
+  },
+  "whyBuild.faq.haskell.a": {
+    "message": "No. Aiken, the usual starting point, borrows its syntax from Rust, Elm, and Gleam, and OpShin and Scalus let Python and Scala teams stay in their language. Off-chain code can be TypeScript, Python, or another language with an SDK. Haskell is only needed for Plinth and Plutarch."
+  },
+  "whyBuild.faq.concurrency.q": {
+    "message": "How do DApps handle many users at once?"
+  },
+  "whyBuild.faq.concurrency.a": {
+    "message": "They avoid sending everyone through a single output. Common designs give each user an output of their own, split shared state across several outputs, or collect orders and settle many of them in one batch transaction. Transactions that touch different outputs do not block each other."
+  },
+  "whyBuild.faq.failure.q": {
+    "message": "What does a failed transaction cost?"
+  },
+  "whyBuild.faq.failure.a": {
+    "message": "A transaction that is already invalid when it reaches a node, for example because an input was spent in the meantime, is rejected and costs nothing. If a Plutus script fails during on-chain validation, the collateral is taken in place of the fee. Evaluating the script before signing makes that rare."
+  },
+  "whyBuild.faq.upgrade.q": {
+    "message": "Can a deployed contract be upgraded?"
+  },
+  "whyBuild.faq.upgrade.a": {
+    "message": "A script is identified by the hash of its code, so the code behind an address never changes. Projects upgrade by publishing a new script and moving funds under rules the old one allows. The [smart contracts page](/smart-contracts) covers this in more detail."
+  },
+  "whyBuild.faq.testnet.q": {
+    "message": "Is there a testnet?"
+  },
+  "whyBuild.faq.testnet.a": {
+    "message": "Yes. Preview and Preprod are public testnets with free test ada from a faucet, and a local devnet runs the same node software on your own machine. The developer portal recommends Preprod as the default for development."
+  },
+  "apps.map.seo.title": {
+    "message": "Cardano Ecosystem Map"
+  },
+  "apps.map.seo.description": {
+    "message": "The {count} apps listed on cardano.org on one map, grouped by what they do: wallets, DeFi, marketplaces, governance, and tools."
+  },
+  "apps.map.hero.title": {
+    "message": "Cardano Ecosystem Map"
+  },
+  "apps.map.hero.description": {
+    "message": "The {count} apps listed on cardano.org, on one map."
+  },
+  "apps.map.note": {
+    "message": "Generated from the apps directory. Where on-chain transactions can be attributed, a category lists its most active apps first (last 30 days, epoch {epoch}). Everywhere else maintainer picks come first, then the alphabet."
+  },
+  "apps.map.note.leaderboard": {
+    "message": "See the transaction leaderboard"
+  },
+  "apps.map.group.wallets": {
+    "message": "Wallets"
+  },
+  "apps.map.group.defi": {
+    "message": "DeFi"
+  },
+  "apps.map.group.markets": {
+    "message": "Marketplaces, NFTs, and Games"
+  },
+  "apps.map.group.governance": {
+    "message": "Governance, Identity, and Proof"
+  },
+  "apps.map.group.tools": {
+    "message": "Tools, Data, and More"
+  },
+  "apps.map.image.alt": {
+    "message": "Cardano ecosystem map: the {count} apps listed on cardano.org arranged in rings around the Cardano logo, grouped into wallets, DeFi, markets and games, governance and identity, and tools and data. Every app is listed below."
+  },
+  "apps.map.image.caption": {
+    "message": "The map shows the apps listed on cardano.org, a curated selection of what is built on Cardano. Free to share."
+  },
+  "apps.map.image.download": {
+    "message": "Download image"
+  },
+  "apps.map.list.title": {
+    "message": "Every app on the map"
+  },
+  "apps.map.image.epoch": {
+    "message": "The image shows the state of epoch {epoch}."
+  },
+  "apps.map.note.directory": {
+    "message": "Browse the apps directory"
   }
 }
