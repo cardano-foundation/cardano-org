@@ -188,11 +188,8 @@ const config = {
         theme: {
           customCss: './src/css/custom.css',
         },
-        gtag: {
-          // don't be evil
-          trackingID: 'G-LGRGXBVYMC',
-          anonymizeIP: true,
-        },
+        // Google Analytics is loaded by ./plugins/gtag-consent, only after
+        // the visitor accepts analytics cookies. Do not set `gtag` here.
         sitemap: {
           lastmod: 'date',
           changefreq: 'weekly',
@@ -218,6 +215,14 @@ const config = {
     ],
     './plugins/apps-routes',
     './plugins/glossary-routes',
+    [
+      './plugins/gtag-consent',
+      {
+        // don't be evil
+        trackingID: 'G-LGRGXBVYMC',
+        anonymizeIP: true,
+      },
+    ],
     [
       '@docusaurus/plugin-client-redirects',
       {
@@ -464,6 +469,11 @@ const config = {
               {
                 label: 'Privacy Policy',
                 href: 'https://cardanofoundation.org/en/privacy',
+              },
+              {
+                // Opens the cookie banner, see src/components/CookieConsent.
+                label: 'Cookie Settings',
+                to: '#cookie-settings',
               },
             ],
           },
