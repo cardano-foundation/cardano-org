@@ -1571,23 +1571,6 @@ export const Showcases = [
     maintainerPick: false,
   },
   {
-    title: "Ascent Rivals",
-    description:
-      "Multiplayer racing-combat game with dual-engine twin-stick controls. Compete in tournaments, place rival contracts, and master risk-reward death racing.",
-    tagline: "Multiplayer racing-combat game with rival contracts",
-    preview: require("./app-screenshots/ascent-rivals.webp"),
-    extraPreviews: [
-      require("./app-screenshots/ascent-rivals-gauntlets.webp"),
-    ],
-    icon: "/img/app-icons/ascent-rivals.jpg",
-    website: "https://www.ascentrivals.com/",
-    source: null,
-    category: "game",
-    properties: [],
-    maintainerPick: false,
-    x: "AscentRivals",
-  },
-  {
     title: "Asteria",
     description:
       "Fully on-chain strategy game built for developers. Pilot a spaceship across a 2D grid where every entity is a Cardano eUTXO and Plutus contract.",
