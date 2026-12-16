@@ -132,15 +132,16 @@ export function getNodeImplementations() {
       name: "Bean",
       language: "Java",
       team: "zw3rk",
-      license: { kind: "not-public" },
+      license: { spdx: "Apache-2.0" },
       role: "block-producer",
       stage: "mainnet-blocks",
       cip0203Id: 67,
       description: translate({
         id: "nodeDiversity.data.bean.description",
         message:
-          "An experiment by zw3rk: a full node in Java, written with LLM tools from the published specifications and tested against cardano-node as a black box. The source code is not public.",
+          "An experiment by zw3rk: a full node in Java, written with LLM tools from the published specifications and tested against cardano-node as a black box.",
       }),
+      repo: "https://github.com/zw3rk/bean",
       website: "https://bean.zw3rk.com",
       logo: "/img/node-diversity/bean.svg",
     },
