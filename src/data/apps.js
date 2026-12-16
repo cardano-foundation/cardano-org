@@ -2062,6 +2062,7 @@ export const Showcases = [
     preview: require("./app-screenshots/blocksign.webp"),
     icon: "/img/app-icons/blocksign.svg",
     website: "https://blocksign.io",
+    statsLabel: "blocksign.io",
     source: null,
     category: "notary",
     properties: [],
