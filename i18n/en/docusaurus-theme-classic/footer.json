@@ -67,6 +67,10 @@
     "message": "Privacy Policy",
     "description": "The label of footer link with label=Privacy Policy linking to https://cardanofoundation.org/en/privacy"
   },
+  "link.item.label.Cookie Settings": {
+    "message": "Cookie Settings",
+    "description": "The label of footer link with label=Cookie Settings linking to #cookie-settings"
+  },
   "link.item.label.Cardano News": {
     "message": "Cardano News",
     "description": "The label of footer link with label=Cardano News linking to /news"

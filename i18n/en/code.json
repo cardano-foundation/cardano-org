@@ -13501,5 +13501,29 @@
   },
   "apps.map.note.directory": {
     "message": "Browse the apps directory"
+  },
+  "cookieConsent.label": {
+    "message": "Cookie consent",
+    "description": "Accessible name of the cookie banner, read by screen readers"
+  },
+  "cookieConsent.privacyLink": {
+    "message": "Privacy Policy",
+    "description": "Link text to the privacy policy in the cookie banner"
+  },
+  "cookieConsent.body": {
+    "message": "This website stores cookies on your computer. These cookies are used to collect information about how you interact with our website and to improve your experience. Functional cookies are necessary for the site to work and cannot be switched off. We also use optional cookies to understand how you use our website and to improve our services. To find out more about the cookies we use, see our {privacyLink}",
+    "description": "First paragraph of the cookie banner. {privacyLink} is a link to the privacy policy"
+  },
+  "cookieConsent.decline": {
+    "message": "If you decline, non-essential cookies will not be collected from you.",
+    "description": "Second paragraph of the cookie banner"
+  },
+  "cookieConsent.accept": {
+    "message": "Accept all cookies",
+    "description": "Cookie banner button that allows analytics cookies"
+  },
+  "cookieConsent.reject": {
+    "message": "Reject non-essential cookies",
+    "description": "Cookie banner button that declines analytics cookies"
   }
 }

@@ -59,6 +59,7 @@ Shared components are the default on cardano.org. Before you write a component o
 | An image that shows something else when it fails to load, including images that failed before the page hydrated | The `useImageFallback` hook from `src/utils/useImageFallback.js`, or [Logo Tile](./logo-tile.md) for a logo with letters as fallback |
 | A deep link such as `#faq-lose-ada` that opens or scrolls to something, on load and when the hash changes | The `useHashTarget` hook from `src/utils/useHashTarget.js`, or `useHashTab` for [Tabs](./tabs.md) |
 | A contact or sign-up form managed in HubSpot | [HubSpot Form](./hubspot-form.md) |
+| A link that reopens the cookie banner | Link to `#cookie-settings`. The banner itself is [Cookie Consent](./cookie-consent.md), already on every page |
 | A horizontal row of cards with scroll arrows | [Horizontal Scroller](./horizontal-scroller.md) |
 | Previous and next buttons to step through epochs | [Insights Epoch Nav](./insights-epoch-nav.md) |
 | A slider that selects a range of epochs and remembers it | [Epoch Range Slider](./epoch-range-slider.md) |
