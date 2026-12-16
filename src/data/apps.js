@@ -2037,6 +2037,20 @@ export const Showcases = [
       type: "light",
     },
   },
+  {
+    title: "BlockSign",
+    description:
+      "BlockSign lets users sign PDFs and optionally anchor document hashes on Cardano to verify document integrity without storing the documents on-chain.",
+    tagline: "Digital signatures with Cardano verification",
+    preview: require("./app-screenshots/blocksign.webp"),
+    icon: "/img/app-icons/blocksign.svg",
+    website: "https://blocksign.io",
+    statsLabel: "blocksign.io",
+    source: null,
+    category: "notary",
+    properties: [],
+    maintainerPick: false,
+  },
 ];
 
 export const TagList = Object.keys(Tags);
