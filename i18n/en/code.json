@@ -13182,7 +13182,7 @@
     "message": "A Cardano node in Rust, developed by the PRAGMA association with funding from the Cardano treasury. Its README describes the project as still in an exploratory phase."
   },
   "nodeDiversity.data.bean.description": {
-    "message": "An experiment by zw3rk: a full node in Java, written with LLM tools from the published specifications and tested against cardano-node as a black box. The source code is not public."
+    "message": "An experiment by zw3rk: a full node in Java, written with LLM tools from the published specifications and tested against cardano-node as a black box."
   },
   "nodeDiversity.data.dingo.description": {
     "message": "A Cardano node in Go by Blink Labs. Its README still advises against using it for block production on mainnet with real funds."
