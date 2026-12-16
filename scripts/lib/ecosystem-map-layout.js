@@ -16,7 +16,7 @@ const VARIANTS = {
   share: {
     width: 1600,
     height: 900,
-    core: 118,
+    core: 130,
     groupFont: 11,
     gap: { along: 48, rings: 36, core: 38, label: 12 },
     names: true,
