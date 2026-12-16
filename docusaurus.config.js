@@ -93,12 +93,6 @@ const config = {
       },
     },
     {
-      // Stub gtag for dev mode to prevent "window.gtag is not a function" errors
-      tagName: 'script',
-      attributes: {},
-      innerHTML: 'window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}',
-    },
-    {
       tagName: 'link',
       attributes: {
         rel: 'icon',
