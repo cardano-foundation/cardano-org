@@ -1,0 +1,283 @@
+/*
+ * "World-leading institutions trust Cardano" (Figma 1238:17390, 1440 x 847;
+ * mobile 1238:16989).
+ * Desktop: a 765 x 674 featured card on a photo next to two 535 x 322 cards,
+ * 40px apart, the cards 30px apart. Each card has the tag line and title at
+ * the top and a footer with the partner logos and the link. Mobile: one
+ * column, the featured card 440px high with its text at the bottom, and
+ * smaller logos next to the link.
+ */
+.section {
+  padding: var(--site-space-xl) 0 var(--site-space-lg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 765fr) minmax(0, 535fr);
+  gap: 40px;
+  margin-top: 43px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.side > * {
+  flex: 1;
+}
+
+/* ---- Card ---- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 322px;
+  overflow: hidden;
+  border: 1px solid var(--site-border);
+  border-radius: 14px;
+}
+
+.plain {
+  background-color: var(--site-surface-card);
+  color: var(--site-text-primary);
+}
+
+/* The stroke is painted over the card color of the other cards, so the
+   see-through dark mode border reads the same on all three. */
+.featured {
+  min-height: 674px;
+  background:
+    linear-gradient(var(--site-surface-inverse), var(--site-surface-inverse)) padding-box,
+    var(--site-surface-card) border-box;
+  color: var(--site-text-on-inverse);
+}
+
+/* Photo, cropped as in Figma: the image is the Figma crop of the desktop
+   and mobile cards together, placed so the desktop card shows its part,
+   under a darkening gradient and the Obsidian scrim. */
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 105.5%;
+  height: 130.28%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.scrim {
+  position: absolute;
+  inset: -1px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--site-obsidian) 78%, transparent) 0%,
+      color-mix(in srgb, var(--site-obsidian) 15%, transparent) 32%,
+      color-mix(in srgb, var(--site-obsidian) 15%, transparent) 62%,
+      color-mix(in srgb, var(--site-obsidian) 88%, transparent) 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 5%,
+      color-mix(in srgb, var(--site-black) 70%, transparent) 67%
+    );
+}
+
+.body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px 30px 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Outline tag in the text color of the card. The compound selectors
+   outrank the Tag variant colors. */
+.card .tag {
+  border-color: currentColor;
+  color: inherit;
+}
+
+.category {
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+}
+
+/* Headline 3 at the h3 level. */
+.card .title {
+  max-width: 493px;
+  margin: 0;
+  padding: 10px;
+  font-size: var(--site-fs-h3);
+  font-weight: var(--site-fw-light);
+  line-height: 1.15;
+  letter-spacing: var(--site-type-h3-ls);
+  color: inherit;
+}
+
+.footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--site-space-sm);
+  padding: 20px 30px 22px;
+  border-top: 1px solid var(--site-border);
+}
+
+.featured .footer {
+  border-top-color: var(--site-border-on-inverse);
+}
+
+.logos {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* Figma "Logo / Partner" slot, the mark centered in it. */
+.logoSlot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--logo-slot);
+  height: 56px;
+}
+
+.logo {
+  display: block;
+  width: var(--logo-width);
+  max-width: 100%;
+  height: auto;
+}
+
+/* The hide rules outrank `.logo`: the production bundle may reorder rules of
+   equal specificity. */
+html:not([data-theme="dark"]) .logoSlot .logoDark,
+html[data-theme="dark"] .logoSlot .logoLight {
+  display: none;
+}
+
+/* On the photo the link stays light, also on hover. */
+.featured .link.link,
+.featured .link.link:hover,
+.featured .link.link:focus-visible {
+  color: var(--site-text-on-inverse);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 996px) {
+  .section {
+    padding: 56px 0;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--site-space-md);
+    margin-top: var(--site-space-md);
+  }
+
+  .side {
+    gap: var(--site-space-md);
+  }
+
+  .card {
+    justify-content: flex-start;
+    gap: var(--site-space-md);
+    min-height: 0;
+    padding: var(--site-space-md);
+  }
+
+  .featured {
+    justify-content: flex-end;
+    gap: var(--site-space-sm);
+    min-height: 440px;
+    border: none;
+  }
+
+  .photo {
+    top: -12.07%;
+    left: -29.61%;
+    width: 129.61%;
+    height: 112.07%;
+  }
+
+  .scrim {
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 35%,
+      color-mix(in srgb, var(--site-obsidian) 85%, transparent) 100%
+    );
+  }
+
+  .body {
+    gap: var(--site-space-md);
+    padding: 0;
+  }
+
+  .featured .body {
+    gap: var(--site-space-sm);
+  }
+
+  /* Mobile cards keep the Tag's accent outline. */
+  .card.plain .tag,
+  .card.plain .category {
+    border-color: var(--site-text-accent);
+    color: var(--site-text-accent);
+  }
+
+  .card .title {
+    max-width: none;
+    padding: 0;
+  }
+
+  .footer {
+    padding: 0;
+    border-top: none;
+  }
+
+  /* Phones show the marks smaller and without the slot padding. */
+  .logos {
+    gap: 12px;
+  }
+
+  .logos .logoSlot {
+    width: auto;
+    height: auto;
+  }
+
+  .logoSlot .logo {
+    width: var(--logo-mobile-width);
+  }
+}

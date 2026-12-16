@@ -1,33 +1,31 @@
+/* Follows Card / Feature (Figma 594:2740): page surface, hairline border,
+   Headline 4 title, and Body text. */
 .solutionCard {
   display: flex;
   flex-direction: column;
-  padding: var(--site-space-md);
-  border-radius: var(--site-radius-lg);
-  background: var(--ifm-card-background-color);
-  border: 1px solid var(--ifm-color-emphasis-200);
+  min-width: 0;
+  padding: var(--site-space-lg);
+  border-radius: 14px; /* Figma card radius */
+  background-color: var(--site-surface-page);
+  border: 1px solid var(--site-border);
   text-decoration: none;
-  color: inherit;
-  transition: transform var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease, border-color var(--site-duration-base) ease;
-}
-
-.solutionCard:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 2px;
+  color: var(--site-text-primary);
+  transition: transform var(--site-duration-base) var(--site-ease), box-shadow var(--site-duration-base) var(--site-ease), border-color var(--site-duration-base) var(--site-ease);
 }
 
 .solutionCard:hover {
-  transform: translateY(var(--site-lift-lg));
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-  border-color: var(--ifm-color-primary);
+  transform: translateY(var(--site-lift));
+  box-shadow: var(--site-shadow-sm);
+  border-color: var(--site-text-accent);
   text-decoration: none;
-  color: inherit;
+  color: var(--site-text-primary);
 }
 
 .cardHeader {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: var(--site-space-sm);
+  margin-bottom: var(--site-space-md);
 }
 
 .iconWrapper {
@@ -36,8 +34,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f0f4ff;
-  border-radius: 10px;
+  background-color: var(--site-tint-strong);
+  border-radius: var(--site-radius-lg);
 }
 
 .icon {
@@ -49,37 +47,48 @@ html[data-theme='dark'] .icon {
   filter: invert(1) brightness(2);
 }
 
+/* Outline tag. */
 .categoryBadge {
-  font-size: var(--site-fs-xs);
-  font-weight: 500;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
   padding: var(--site-space-3xs) var(--site-space-xs);
-  background: var(--ifm-color-emphasis-100);
+  border: 1px solid var(--site-text-accent);
   border-radius: var(--site-radius-pill);
-  color: var(--ifm-color-emphasis-700);
+  color: var(--site-text-accent);
 }
 
 .cardBody {
   flex: 1;
 }
 
-.cardTitle {
-  font-size: 1.125rem;
-  font-weight: var(--site-fw-semibold);
+/* Headline 4 at the h3 level; the compound selector outranks the global rule. */
+.solutionCard .cardTitle {
   margin: 0 0 var(--site-space-2xs) 0;
-  color: var(--ifm-heading-color);
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h4-lh);
+  letter-spacing: 0;
+  color: var(--site-text-primary);
 }
 
 .cardDescription {
-  font-size: var(--site-fs-small);
-  line-height: 1.5;
-  color: var(--ifm-color-emphasis-700);
   margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-primary);
+}
+
+html[data-theme='dark'] .cardDescription {
+  color: var(--site-text-secondary);
 }
 
 .cardFooter {
-  margin-top: var(--site-space-sm);
+  margin-top: var(--site-space-md);
   padding-top: var(--site-space-sm);
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+  border-top: 1px solid var(--site-border);
 }
 
 .learnMore {
@@ -87,26 +96,13 @@ html[data-theme='dark'] .icon {
   align-items: center;
   gap: var(--site-space-2xs);
   font-size: var(--site-fs-small);
-  font-weight: 500;
-  color: var(--ifm-color-primary);
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0.015em;
+  color: var(--site-text-accent);
 }
 
 .externalIcon {
   width: 14px;
   height: 14px;
   fill: currentColor;
-}
-
-/* Dark mode adjustments */
-html[data-theme='dark'] .iconWrapper {
-  background: rgba(var(--ifm-color-primary-rgb), 0.15);
-}
-
-html[data-theme='dark'] .categoryBadge {
-  background: var(--ifm-color-emphasis-200);
-  color: var(--ifm-color-emphasis-600);
-}
-
-html[data-theme='dark'] .solutionCard:hover {
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
 }

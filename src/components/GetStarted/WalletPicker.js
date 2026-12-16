@@ -1,11 +1,49 @@
 import React, { useEffect, useState } from 'react';
 import { translate } from '@docusaurus/Translate';
 import Link from '@docusaurus/Link';
-import WalletFinderCard from '@site/src/components/WalletFinderCard';
+import LogoTile from '@site/src/components/Layout/LogoTile';
+import Tag from '@site/src/components/Layout/Tag';
+import { WalletFeatures } from '@site/src/data/walletFeatures';
 import { getWallets } from '@site/src/utils/walletFinderUtils';
+import { safeUrl } from '@site/src/utils/safeUrl';
 import { detectDevice, pickWalletsForDevice } from '@site/src/utils/getStarted/devices.mjs';
 import styles from './styles.module.css';
-import Grid from "@site/src/components/Layout/Grid";
+
+// Editorial tags from the Figma wallet tiles, keyed by wallet title. A
+// wallet without an entry shows no tag.
+const WALLET_TAGS = {
+  VESPR: () => translate({ id: 'getStarted.wallet.tag.firstWallet', message: 'Good first wallet' }),
+  Lace: () => translate({ id: 'getStarted.wallet.tag.openSource', message: 'Open source' }),
+  Eternl: () => translate({ id: 'getStarted.wallet.tag.powerUsers', message: 'For power users' }),
+};
+
+// Figma "Card / Wallet Tile" and "Mobile / Card / Wallet Tile".
+function WalletTile({ wallet }) {
+  const tag = WALLET_TAGS[wallet.title]?.();
+  const features = wallet.walletFeatures.features.map((f) => WalletFeatures[f]?.label || f).join(' · ');
+  return (
+    <li className={styles.walletTile}>
+      <LogoTile src={wallet.icon} name={wallet.title} className={styles.walletLogo} />
+      <div className={styles.walletInfo}>
+        <div className={styles.walletName}>
+          <h4 className={styles.walletTitle}>{wallet.title}</h4>
+          {tag && <Tag variant="filled" label={tag} className={styles.walletTag} />}
+        </div>
+        <p className={styles.walletDescription}>{wallet.description}</p>
+        {features && <p className={styles.walletFeatures}>{features}</p>}
+      </div>
+      <a
+        className={`button button--primary ${styles.walletInstall}`}
+        href={safeUrl(wallet.website)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={translate({ id: 'getStarted.wallet.installLabel', message: 'Install {wallet}' }, { wallet: wallet.title })}
+      >
+        {translate({ id: 'getStarted.wallet.install', message: 'Install' })}
+      </a>
+    </li>
+  );
+}
 
 export default function WalletPicker({ installed, onInstalledChange }) {
   // null until mount so the static render shows every pick instead of nothing.
@@ -17,19 +55,18 @@ export default function WalletPicker({ installed, onInstalledChange }) {
   const wallets = pickWalletsForDevice(getWallets(), device);
 
   return (
-    <div>
-      <Grid fit minItemWidth="240px" gap="var(--site-space-md)" className={styles.walletGrid}>
-        {wallets.map((w) => <WalletFinderCard key={w.title} wallet={w} />)}
-      </Grid>
-      <p>
-        <Link to="/wallets">{translate({ id: 'getStarted.wallet.finderLink', message: 'Compare all wallets in the Wallet Finder' })}</Link>
-        {' · '}
-        <Link to="/what-is-a-wallet">{translate({ id: 'getStarted.wallet.learnLink', message: 'What is a wallet?' })}</Link>
-      </p>
+    <>
+      <h3 className={styles.panelTitle}>{translate({ id: 'getStarted.wallet.panelTitle', message: 'Wallets for your device' })}</h3>
+      <ul className={styles.walletList}>
+        {wallets.map((w) => <WalletTile key={w.title} wallet={w} />)}
+      </ul>
       <label className={styles.checkboxRow}>
-        <input type="checkbox" checked={!!installed} onChange={(e) => onInstalledChange(e.target.checked)} />
+        <input type="checkbox" className={styles.checkbox} checked={!!installed} onChange={(e) => onInstalledChange(e.target.checked)} />
         <span>{translate({ id: 'getStarted.wallet.installedCheckbox', message: 'I have installed a wallet.' })}</span>
       </label>
-    </div>
+      <Link className={`button button--primary ${styles.panelButton}`} to="/wallets">
+        {translate({ id: 'getStarted.wallet.finderLink', message: 'Compare all wallets in the Wallet Finder' })}
+      </Link>
+    </>
   );
 }

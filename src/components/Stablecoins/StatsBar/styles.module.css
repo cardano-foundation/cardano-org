@@ -1,67 +1,88 @@
-.bar {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: var(--site-space-md);
-  padding: var(--site-space-lg) 5rem;
-  background-color: var(--site-white);
-  border-radius: var(--site-radius-xl);
-  box-shadow: 0 8px 32px rgba(0, 51, 173, 0.18);
-  margin-top: 80px;
-}
-
-.stat {
-  flex: 1;
+/*
+ * Stat strip of the stablecoins intro (Figma 906:21762): StatFigure strip
+ * cells, then the "Live Market Data" note.
+ */
+.wrap {
   display: flex;
   flex-direction: column;
+  gap: 20px;
+}
+
+/* "Live Market Data" note: on desktop one centered line, on phones the dot,
+   label, and source on one line and the lag note below. */
+.note {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  margin: 0;
-  text-align: center;
+  justify-content: center;
+  gap: var(--site-space-xs);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
 }
 
-.label {
-  margin: 0 0 var(--site-space-2xs) 0;
-  font-size: 1rem;
-  color: #1d1e21;
+.live {
+  display: contents;
 }
 
-.value {
-  margin: 0;
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--site-cardano-blue);
-  line-height: 1.1;
+.liveTag {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-xs);
+  color: var(--site-text-primary);
 }
 
-.divider {
+.dot {
   flex-shrink: 0;
-  width: 1px;
-  margin: var(--site-space-2xs) 0;
-  background-color: #d1d5db;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--site-radius-pill);
+  background-color: var(--site-vote-yes);
 }
 
-[data-theme='dark'] .bar {
-  background-color: var(--ifm-background-surface-color);
+.lag {
+  order: 2;
+  margin: 0;
+  color: var(--site-text-secondary);
 }
 
-[data-theme='dark'] .label {
-  color: var(--ifm-color-emphasis-800);
+.source {
+  order: 3;
+  font-weight: var(--site-fw-semibold);
+  color: var(--site-text-primary);
+  text-decoration: none;
 }
 
-[data-theme='dark'] .value {
-  color: var(--ifm-color-primary);
+.source:hover {
+  color: var(--site-text-accent);
+  text-decoration: underline;
 }
 
-@media (max-width: 768px) {
-  .bar {
+@media (max-width: 996px) {
+  .note {
     flex-direction: column;
-    padding: var(--site-space-md);
-    gap: var(--site-space-sm);
+    align-items: flex-start;
+    gap: var(--site-space-2xs);
+    padding-top: var(--site-space-xs);
   }
 
-  .divider {
-    width: 60%;
-    height: 1px;
-    margin: 0 auto;
+  .live {
+    display: flex;
+    align-items: center;
+    gap: var(--site-space-xs);
+    margin: 0;
+  }
+
+  .liveTag {
+    gap: var(--site-space-2xs);
+    font-weight: var(--site-fw-semibold);
+  }
+
+  .lag {
+    font-size: var(--site-fs-xs);
+    line-height: var(--site-type-xs-lh);
+    letter-spacing: 0.02em;
   }
 }

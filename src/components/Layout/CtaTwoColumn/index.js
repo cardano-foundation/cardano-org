@@ -76,8 +76,8 @@ export default function CtaTwoColumn({
           {leftButtonLabel && (
             <Link
               className={clsx(
-                "button button--primary button--lg",
-                styles.buttonWhite
+                "button button--secondary",
+                styles.buttonOnBand
               )}
               to={leftButtonLink}
               style={leftButtonAlign === "center" ? centerButtonStyle : {}}
@@ -97,8 +97,8 @@ export default function CtaTwoColumn({
           {rightButtonLabel && (
             <Link
               className={clsx(
-                "button button--primary button--lg",
-                styles.buttonWhite
+                "button button--secondary",
+                styles.buttonOnBand
               )}
               to={rightButtonLink}
               style={rightButtonAlign === "center" ? centerButtonStyle : {}}

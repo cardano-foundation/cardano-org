@@ -16,7 +16,7 @@
   flex-direction: column-reverse;
   justify-content: flex-end;
   padding: var(--site-space-3xs) var(--site-space-md);
-  border-left: 1px solid var(--ifm-color-emphasis-300);
+  border-left: 1px solid var(--site-border);
 }
 
 .figure:first-child {
@@ -24,22 +24,25 @@
   border-left: none;
 }
 
+/* Figures follow the Figma Card / Stat type: SemiBold value in the accent
+   color (the text color in dark mode), Light label. */
 .figureValue {
   margin: 0;
-  font-size: 2.25rem;
-  font-weight: 700;
+  font-size: var(--site-fs-h2);
+  font-weight: var(--site-fw-semibold);
   line-height: 1.1;
-  color: var(--ifm-color-primary);
+  letter-spacing: -0.02em;
+  color: var(--site-text-accent);
 }
 
 html[data-theme="dark"] .figureValue {
-  color: var(--ifm-color-primary-lightest);
+  color: var(--site-text-primary);
 }
 
 .figureLabel {
   margin-top: 0.4rem;
-  font-weight: normal;
-  color: var(--ifm-color-emphasis-700);
+  font-weight: var(--site-fw-light);
+  color: var(--site-text-secondary);
 }
 
 .figuresNote {
@@ -171,7 +174,7 @@ html[data-theme="dark"] .figureValue {
 
   .figure:nth-child(n + 3) {
     padding-top: 1.25rem;
-    border-top: 1px solid var(--ifm-color-emphasis-300);
+    border-top: 1px solid var(--site-border);
   }
 }
 

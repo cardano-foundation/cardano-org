@@ -19,6 +19,7 @@ import { translate } from '@docusaurus/Translate';
 function HomepageHeader() {
   return (
     <SiteHero
+      titleSize="h1"
       title={[
         translate({ id: 'stakePoolOperation.hero.title1', message: 'Designed For Mass Participation' }),
         <br key="line1" />, /*FIXME: too hacky */

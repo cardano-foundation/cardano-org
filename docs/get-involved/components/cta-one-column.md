@@ -1,6 +1,6 @@
 ---
 title: CTA One Column
-description: Render a centered call to action with an optional title, text, and a white button using the CtaOneColumn component on cardano.org.
+description: Render a centered call to action with an optional title, text, and a cream button using the CtaOneColumn component on cardano.org.
 ---
 
 import BackgroundWrapper from '@site/src/components/Layout/BackgroundWrapper';
@@ -9,7 +9,7 @@ import CtaOneColumn from '@site/src/components/Layout/CtaOneColumn';
 
 ## CtaOneColumn
 
-A single centered column with an optional heading, an optional paragraph, and one large white button below. The wrapper sets white text, so it is meant to sit inside a dark or colored [Background Wrapper](./background-wrapper.md) such as `solidBlue`, `ada`, or `gradientDark`. On a light background the title and text are invisible.
+A single centered column with an optional heading, an optional paragraph, and one cream button below. The wrapper sets light text (`--site-text-on-brand`), so it is meant to sit inside a dark or colored [Background Wrapper](./background-wrapper.md) such as `solidBlue`, `ada`, or `gradientDark`. On a light background the title and text are invisible.
 
 `ExplainerPage` uses this component for its closing call-to-action band, and pages such as `/learn`, `/exchanges`, `/developers`, `/solutions`, `/ouroboros`, and the stake pool pages use it directly.
 
@@ -63,5 +63,6 @@ import { translate } from '@docusaurus/Translate';
 
 - Consumers pass already translated strings (`translate()` calls). The component itself contains no text.
 - `text` is rendered as is. If you need links or bold text inside the paragraph, use [Title With Text](./title-with-text.md) instead, which parses markdown-like syntax.
-- The button uses the white `buttonWhite` style on top of `button button--primary button--lg`, which is why it only looks right on a dark background.
+- The button is a `button button--secondary` with the `buttonOnBand` override: Clarity with Obsidian text in both themes, as the Brand button of the Figma "Banner / CTA". Size, hover, and pressed states come from the global [Buttons](./buttons.md). It only looks right on a dark or colored background.
+- For a call to action on the normal page background, use [Page CTA](./page-cta.md).
 - For a two-column variant with a button on either side, see [CTA Two Column](./cta-two-column.md).

@@ -94,7 +94,7 @@
 
 .detailSidebar {
   position: sticky;
-  top: 5rem;
+  top: calc(var(--ifm-navbar-height) + 1rem);
   display: flex;
   flex-direction: column;
   gap: var(--site-space-sm);

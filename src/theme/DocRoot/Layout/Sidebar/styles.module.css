@@ -15,7 +15,10 @@
     border-right: 1px solid var(--ifm-toc-border-color);
     will-change: width;
     transition: width var(--ifm-transition-fast) ease;
-    clip-path: inset(0);
+    /* The negative margin pulls the box up by the navbar height (the sidebar
+       pads its content back down). A hero sits between the navbar and the
+       docs, so the top of the box is clipped to keep its border out of it. */
+    clip-path: inset(var(--ifm-navbar-height) 0 0 0);
   }
 
   .docSidebarContainerHidden {

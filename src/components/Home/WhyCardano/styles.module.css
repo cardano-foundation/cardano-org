@@ -1,0 +1,112 @@
+/*
+ * "Why Cardano?" band (Figma 878:9961, 1440 x 1003; mobile 957:11484). The
+ * copy and rows come from ProofPointsList (variant "inverse"); this file adds
+ * the band, its width, and the arches art. The arches sit 142px past the
+ * left edge of the viewport and show their top 540px, cut off by the band.
+ */
+.band {
+  position: relative;
+  overflow: hidden;
+  min-height: 1003px;
+  background-color: var(--site-surface-inverse);
+}
+
+/* Film grain over the band, as on the hero and the breaker: the Figma noise
+   tile in soft light. It sits above the arches and below the copy. */
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--why-noise);
+  background-size: 500px 517px;
+  mix-blend-mode: soft-light;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin: 0 auto;
+  padding: var(--site-section-space-md) var(--site-page-margin) var(--site-space-3xl);
+}
+
+/* The visible window of the art. Scaled from its lower left corner on
+   narrower desktops, so it stays clear of the rows. */
+.art {
+  position: absolute;
+  left: -142px;
+  bottom: 0;
+  width: 711.37px;
+  height: 540px;
+  overflow: hidden;
+  transform-origin: left bottom;
+  pointer-events: none;
+}
+
+.arches {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 711.37px;
+  height: 1215.35px;
+}
+
+.arch {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+/* The light dot at the top of the innermost arch. */
+.dot {
+  position: absolute;
+  top: 319.03px;
+  left: 316.14px;
+  width: 79.09px;
+  height: 79.09px;
+  border-radius: 50%;
+  background-color: var(--site-surface-page);
+}
+
+@media (max-width: 1280px) {
+  .art {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 1100px) {
+  .art {
+    transform: scale(0.65);
+  }
+}
+
+/* Mobile: intro, rows, then a 300px strip of the art at 60% under them,
+   centered in the band. */
+@media (max-width: 996px) {
+  .band {
+    min-height: 0;
+  }
+
+  .inner {
+    padding: 56px var(--site-page-margin) 0;
+  }
+
+  .art {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    height: 300px;
+    margin-top: var(--site-space-lg);
+    transform: none;
+  }
+
+  .arches {
+    top: 32px;
+    left: calc(50% - 711.37px * 0.6 / 2);
+    transform: scale(0.6);
+    transform-origin: left top;
+  }
+}

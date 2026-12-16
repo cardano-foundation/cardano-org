@@ -1,0 +1,106 @@
+---
+title: Navbar
+description: The global cardano.org navigation bar and its mega menus, swizzled Docusaurus theme components whose menus, promo tiles, and icon links come from src/data/navbar.js.
+---
+
+## Navbar
+
+The navbar appears at the top of every page. On desktop it shows the Cardano logo, the menu labels (Learn, Use, Build, Participate, Solutions), round icon buttons for GitHub, Discord, and the color mode, a search pill, and the language picker. A menu label opens a mega menu panel. The panel holds a promo tile with an image, title, text, and button, plus columns of links. Each link has a feature icon, a title, and a short description.
+
+At `996px` and below, the bar shows only the logo, a search icon, and a menu icon. The menu icon opens a full-screen menu below the bar. Each menu is a section that opens like an accordion. Below the sections are the language picker, the icon buttons, and a search field.
+
+The navbar is built from Docusaurus theme components, swizzled into `src/theme`. Pages do not import it:
+
+- `src/theme/Navbar/Content`: the bar layout, the icon buttons, the search pill, and the mobile menu toggle.
+- `src/theme/NavbarItem/DropdownNavbarItem`: the desktop mega menus and the mobile menu sections.
+- `src/theme/Navbar/MobileSidebar/PrimaryMenu`: the icon buttons and search field at the end of the mobile menu.
+
+## When to use
+
+- You never place the navbar yourself. To change a menu, a link, a promo tile, or an icon link, edit `src/data/navbar.js`.
+- The logo and the language picker are set in the `navbar` block of `docusaurus.config.js`.
+
+## Configuration
+
+Each menu is defined once in `src/data/navbar.js` with `megaMenu()`. The desktop panel and the mobile menu section both render from that definition.
+
+```js
+megaMenu({
+  label: 'Use',
+  featured: {
+    title: 'Cardano Apps',
+    description: 'Explore curated applications built on Cardano.',
+    image: '/img/nav/use.webp',
+    to: '/apps',
+    cta: 'Explore apps',
+    placement: 'start',
+    icon: 'build',
+  },
+  columns: [
+    {
+      title: 'Get set up',
+      items: [
+        {to: '/wallets', label: 'Find a Wallet', description: 'Find the right wallet for you', icon: 'wallet'},
+        {to: '/where-to-get-ada', label: 'Where to get ada?', description: 'Obtain ada to use Cardano', icon: 'exchange'},
+      ],
+    },
+  ],
+}),
+```
+
+| Setting | Description |
+|------|-------------|
+| `label` | The menu label in the bar and the section title in the mobile menu. |
+| `columns` | Link columns. Each has a `title` (shown in capitals above the links) and `items`. Use two or three columns per menu. |
+| Column item | `label`, `description`, `icon`, and `to` (internal) or `href` (external). Keep the description to one short line. |
+| `featured` | The promo tile. Leave it out for a menu without one. |
+| `featured.title`, `description`, `cta` | The tile's title, text, and button label. |
+| `featured.image` | The tile's background image, under `static/img/nav/`. The bottom of the image is covered by a dark gradient behind the text, so pick an image whose subject sits in the upper half. |
+| `featured.to` or `featured.href` | Where the tile links to. |
+| `featured.placement` | `'start'` puts the tile before the columns, `'end'` after them. In the mobile menu the tile is a row at the same end of the section. |
+| `featured.ratio` | `'4:5'` for a tall tile or `'1:1'` for a square one. Defaults to `'4:5'` at the start and `'1:1'` at the end. |
+| `featured.icon` | The icon of the tile's row in the mobile menu. |
+
+`icon` is a name from the feature icon set: `block`, `build`, `code`, `doc`, `eth`, `exchange`, `eye`, `gear`, `link`, `list`, `money`, `overview`, `profile`, `sun`, `talent`, or `wallet`. The files are `static/img/web2026/icons/feature/<name>-light.svg` and `<name>-dark.svg`, see [Feature Icon](./feature-icon.md).
+
+The round icon buttons next to the search come from `navbarIconLinks` at the end of the same file:
+
+```js
+const navbarIconLinks = [
+  {icon: 'github', label: 'cardano.org on GitHub', href: 'https://github.com/cardano-foundation/cardano-org'},
+  {icon: 'discord', label: 'Cardano on Discord', to: '/docs/communities/#cardano-on-discord'},
+];
+```
+
+`icon` is `github` or `discord`, drawn from `static/img/web2026/nav/<icon>.svg`. `label` is the accessible name and tooltip; it is not shown. To add another icon, add its single-color SVG to `static/img/web2026/nav/` and an `.icon_<name>` class to `src/theme/Navbar/Content/styles.module.css`. The color mode button always follows the icon links.
+
+The logo is set in `docusaurus.config.js`, `navbar.logo`, with `src` for light mode and `srcDark` for dark mode.
+
+Without a live preview: the navbar is at the top of this page.
+
+## Accessibility
+
+- Each menu label is a `button` with `aria-expanded` and `aria-controls`. It opens on click, on Enter or Space, and on mouse hover after a short delay.
+- Escape closes an open menu and returns focus to its label. The menu also closes when focus or a click moves outside it.
+- In the mobile menu each section title is a `button` with `aria-expanded`. Escape closes the mobile menu.
+- The menu toggle's accessible name switches between "Toggle navigation bar" and "Close navigation bar". The icon buttons are links or buttons with an accessible name. All icons are decorative.
+- The mobile search field is a `form` with `role="search"` and a labeled input. It opens the search page with the query.
+- Focus uses the site focus ring. The panel fade and the chevron turn stop with reduced motion.
+
+## Translation
+
+- The component translates menu labels, column titles, link labels and descriptions, and promo tile texts. The ids are keyed by the English text: `navbar.mega.label.<label>`, `navbar.mega.column.<title>`, `navbar.mega.description.<label>`, `navbar.mega.featured.title.<title>`, `navbar.mega.featured.description.<title>`, and `navbar.mega.featured.cta.<title>`. Changing an English string creates a new id, so the translations need updating.
+- The icon link labels use `navbar.iconLink.<icon>`.
+- The menu toggle and the search field reuse the Docusaurus theme strings `theme.docs.sidebar.toggleSidebarButtonAriaLabel`, `theme.docs.sidebar.closeSidebarButtonAriaLabel`, and `theme.SearchBar.label`.
+
+## Styling
+
+- Styles live in `src/theme/Navbar/Content/styles.module.css` (bar, icon buttons, search), `src/theme/NavbarItem/DropdownNavbarItem/styles.module.css` (mega menus and mobile sections), and `src/theme/Navbar/MobileSidebar/PrimaryMenu/styles.module.css` (mobile menu footer).
+- They use the semantic tokens (`--site-surface-page`, `--site-surface-card`, `--site-text-primary`, `--site-text-secondary`, `--site-border`, `--site-tint-weak`, `--site-tint-strong`), so the navbar follows light and dark mode. The promo tile sits on `--site-surface-inverse` in both modes.
+- The monochrome icons (GitHub, Discord, moon, sun, chevrons, search, menu) are CSS masks filled with the text color. The feature icons have a light and a dark file, and CSS shows the one for the current mode.
+- The panel is centered under its label and shifted to stay inside the viewport. Below `1100px` a menu with three columns hides its promo tile.
+
+## Related components
+
+- [Footer](./footer.md): the other global theme component, configured in `docusaurus.config.js`.
+- [Feature Icon](./feature-icon.md): the icon set used for the menu links.

@@ -2,165 +2,50 @@
   padding: var(--site-space-sm) 0 var(--site-space-xl);
 }
 
+/* Three Card / News Article cards per row, 56px between rows and 40px
+   between columns as in the Figma home page. */
 .cardsGrid {
-  --grid-gap: var(--site-space-md);
-  margin-bottom: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 40px;
+  margin: 0 0 var(--site-space-xl);
+  padding: 0;
+  list-style: none;
 }
 
-.newsCard:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 2px;
-}
-
-.newsCard {
+.cardsGrid > li {
   display: flex;
-  flex-direction: column;
-  padding: var(--site-space-md);
-  border-radius: var(--site-radius-lg);
-  background: var(--ifm-card-background-color);
-  border: 1px solid var(--ifm-color-emphasis-200);
-  text-decoration: none;
-  color: inherit;
-  overflow: hidden; /* clip the full-bleed thumbnail to the card radius */
-  transition: transform var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease, border-color var(--site-duration-base) ease;
+  margin: 0;
 }
 
-.cardImageWrapper {
-  position: relative;
-  margin: -1.5rem -1.5rem 1.25rem; /* bleed to the card edges */
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--ifm-color-emphasis-200);
-}
-
-.cardImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cardMeta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--site-space-2xs);
-  margin-bottom: var(--site-space-xs);
-}
-
-.categoryBadge {
-  flex-shrink: 0;
-  padding: 0.2rem var(--site-space-2xs);
-  border-radius: var(--site-radius-pill);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--site-white);
-  background: var(--ifm-color-primary);
-}
-
-.categoryBadge[data-category="development"] { background: #2563a8; }
-.categoryBadge[data-category="research"] { background: #6b46c1; }
-.categoryBadge[data-category="governance"] { background: #2f855a; }
-.categoryBadge[data-category="community"] { background: #c05621; }
-.categoryBadge[data-category="ecosystem"] { background: #2c5282; }
-.categoryBadge[data-category="education"] { background: #b7791f; }
-.categoryBadge[data-category="events"] { background: #b83280; }
-
-.newsCard:hover {
-  transform: translateY(var(--site-lift-lg));
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-  border-color: var(--ifm-color-primary);
-  text-decoration: none;
-  color: inherit;
-}
-
-.cardDate {
-  font-size: 0.8rem;
-  color: var(--ifm-color-emphasis-600);
-}
-
-.cardTitle {
-  font-size: 1.125rem;
-  font-weight: var(--site-fw-semibold);
-  margin: 0 0 var(--site-space-xs) 0;
-  color: var(--ifm-heading-color);
-  line-height: 1.4;
-}
-
-.cardDescription {
-  font-size: var(--site-fs-small);
-  line-height: 1.6;
-  color: var(--ifm-color-emphasis-700);
-  margin: 0 0 var(--site-space-sm) 0;
+.cardsGrid > li > * {
   flex: 1;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.cardFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: var(--site-space-sm);
-  border-top: 1px solid var(--ifm-color-emphasis-200);
-}
-
-.authorInfo {
-  display: flex;
-  align-items: center;
-  gap: var(--site-space-2xs);
-}
-
-.authorAvatar {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.authorName {
-  font-size: 0.8rem;
-  color: var(--ifm-color-emphasis-600);
-}
-
-.readMore {
-  font-size: var(--site-fs-small);
-  font-weight: 500;
-  color: var(--ifm-color-primary);
-  white-space: nowrap;
 }
 
 .ctaWrapper {
   text-align: center;
 }
 
-/* Dark mode */
-html[data-theme='dark'] .newsCard:hover {
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+@media (max-width: 996px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--site-space-sm) var(--site-space-md);
+  }
 }
 
-/* Responsive */
+/* Phones: one column of cards that carry their own vertical padding. */
 @media (max-width: 768px) {
   .newsSection {
-    padding: var(--site-space-sm) 0 var(--site-space-lg);
+    padding: 0 0 var(--site-space-lg);
   }
 
   .cardsGrid {
-    --grid-gap: var(--site-space-sm);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-bottom: var(--site-space-md);
   }
 
-  .desktopOnly {
+  .cardsGrid > li.desktopOnly {
     display: none;
   }
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .categoryBadge {
-  background-color: var(--ifm-color-primary-darker);
 }

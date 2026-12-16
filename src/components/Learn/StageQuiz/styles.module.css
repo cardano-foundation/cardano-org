@@ -1,0 +1,17 @@
+/* Quiz button and caption in a /learn stage panel. */
+.quiz {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px; /* Figma gap, no token */
+}
+
+/* Body Small */
+.quiz .caption {
+  margin: 0;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-primary);
+}

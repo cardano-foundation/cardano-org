@@ -28,6 +28,10 @@
   --site-obsidian: #000629;
   --site-clarity: #fffaf3;
   --site-cardano-blue: #0033ad;
+  /* Height of the sticky navbar (Figma 85px, 64px on phones). Set here, not
+     only on .navbar, so the Docusaurus anchor offset, the docs sidebar and
+     table of contents, and sticky page elements clear the bar. */
+  --ifm-navbar-height: 85px;
   --site-photon: #ffb122;
   --site-purple: #968cc3;
   --site-white: #ffffff;
@@ -129,12 +133,12 @@
   --site-fs-body: 1.125rem; /* 18px */
   --site-fs-small: 0.875rem; /* 14px */
   --site-fs-xs: 0.75rem; /* 12px */
-  --site-type-display-lh: 0.8;
+  --site-type-display-lh: 0.9;
   --site-type-h1-lh: 1;
-  --site-type-h2-lh: 1;
-  --site-type-h3-lh: 1.2;
-  --site-type-h4-lh: 1.2;
-  --site-type-h5-lh: 1.5;
+  --site-type-h2-lh: 1.1;
+  --site-type-h3-lh: 1.15;
+  --site-type-h4-lh: 1.25;
+  --site-type-h5-lh: 1.4;
   --site-type-eyebrow-lh: 1;
   --site-type-utility-lh: 0.8;
   --site-type-body-lh: 1.65;
@@ -323,6 +327,7 @@ html[data-theme="dark"] {
 /* Mobile ("Viewport", Mobile). Type switches at the primary breakpoint. */
 @media (max-width: 996px) {
   :root {
+    --ifm-navbar-height: 64px;
     --site-fs-display: 3.5rem; /* 56px */
     --site-fs-h1: 2.25rem; /* 36px */
     --site-fs-h2: 1.75rem; /* 28px */
@@ -331,9 +336,7 @@ html[data-theme="dark"] {
     --site-fs-eyebrow: 1rem; /* 16px */
     --site-fs-stat: 3.75rem; /* 60px */
     --site-fs-body: 1rem; /* 16px */
-    --site-type-display-lh: 0.85;
-    --site-type-h3-lh: 0.9;
-    --site-type-h4-lh: 0.9;
+    --site-type-h4-lh: 1.3;
     --site-type-eyebrow-lh: 1.4;
     --site-type-body-lh: 1.6;
     --site-type-body-bold-lh: 1.6;
@@ -345,22 +348,6 @@ html[data-theme="dark"] {
     --site-type-h3-ls: -0.015em;
     --site-type-utility-ls: -0.01em;
   }
-}
-
-.header-discord-link:before {
-  content: '';
-  width: 24px;
-  height: 24px;
-  display: flex;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath d='M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1 .1s-.6 .4-.8 .8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2c-41.3 7.1-81.6 19.6-119.7 37.1-.3 .1-.6 .4-.8 .7-76.2 113.8-97.1 224.9-86.9 334.5 0 .3 .1 .5 .2 .8s.3 .4 .5 .6c44.4 32.9 94 58 146.8 74.2 .4 .1 .8 .1 1.1 0s.7-.4 .9-.7c11.3-15.4 21.4-31.8 30-48.8 .1-.2 .2-.5 .2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6 .2-.9 .3-.5 .6-.7c3.1-2.3 6.2-4.7 9.1-7.1 .3-.2 .6-.4 .9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1 .7-.2 1-.2s.7 .2 .9 .4c2.9 2.4 6 4.9 9.1 7.2 .2 .2 .4 .4 .6 .7s.2 .6 .2 .9-.1 .6-.3 .9-.4 .5-.6 .6c-14.7 8.6-30 15.9-45.9 21.8-.2 .1-.5 .2-.7 .4s-.3 .4-.4 .7-.1 .5-.1 .8 .1 .5 .2 .8c8.8 17 18.8 33.3 30 48.8 .2 .3 .6 .6 .9 .7s.8 .1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2 .2-.2 .4-.4 .5-.6s.2-.5 .2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2zm195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2z'/%3E%3C/svg%3E") no-repeat;
-}
-
-html[data-theme='dark'] .header-discord-link:before {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath fill='white' d='M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1 .1s-.6 .4-.8 .8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2c-41.3 7.1-81.6 19.6-119.7 37.1-.3 .1-.6 .4-.8 .7-76.2 113.8-97.1 224.9-86.9 334.5 0 .3 .1 .5 .2 .8s.3 .4 .5 .6c44.4 32.9 94 58 146.8 74.2 .4 .1 .8 .1 1.1 0s.7-.4 .9-.7c11.3-15.4 21.4-31.8 30-48.8 .1-.2 .2-.5 .2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6 .2-.9 .3-.5 .6-.7c3.1-2.3 6.2-4.7 9.1-7.1 .3-.2 .6-.4 .9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1 .7-.2 1-.2s.7 .2 .9 .4c2.9 2.4 6 4.9 9.1 7.2 .2 .2 .4 .4 .6 .7s.2 .6 .2 .9-.1 .6-.3 .9-.4 .5-.6 .6c-14.7 8.6-30 15.9-45.9 21.8-.2 .1-.5 .2-.7 .4s-.3 .4-.4 .7-.1 .5-.1 .8 .1 .5 .2 .8c8.8 17 18.8 33.3 30 48.8 .2 .3 .6 .6 .9 .7s.8 .1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2 .2-.2 .4-.4 .5-.6s.2-.5 .2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2zm195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2z'/%3E%3C/svg%3E") no-repeat;
-}
-
-.header-discord-link:hover {
-  opacity: 0.6;
 }
 
 html {
@@ -393,34 +380,141 @@ html {
   outline-offset: 2px;
 }
 
-/* buttons */
-.button {
-  border-radius: 30px;
-  font-weight: var(--site-fw-regular);
+/* ============================ Buttons ==================================
+ * Infima's .button classes, restyled to the Figma "Button" component set:
+ * pill, 50px tall, Chivo Light at the body size, colors from the semantic
+ * tokens so Light and Dark follow the theme. Variant mapping:
+ *   Primary   .button.button--primary (also a bare .button)
+ *   Secondary .button.button--secondary
+ *   Accent    .button.button--accent
+ *   Outline   .button.button--outline.button--primary
+ *   Ghost     .button.button--ghost
+ * Hover and active lay a 10% / 20% state layer of the label color over the
+ * fill (an inset box-shadow, so it also works on outline buttons). Add
+ * .button--arrow for the trailing arrow icon.
+ * Selectors carry an extra html (and body) so they outrank Infima's own rules
+ * by specificity, not by source order, which the production build may change.
+ * Documentation: docs/get-involved/components/buttons.md
+ * ===================================================================== */
+
+/* Defaults for a .button without a variant, and for markup that mirrors
+   .button through the same variables (the HubSpot submit button). */
+html:root {
+  --ifm-button-background-color: var(--site-surface-brand);
+  --ifm-button-border-color: var(--site-surface-brand);
+  --ifm-button-color: var(--site-text-on-brand);
+  --ifm-button-font-weight: var(--site-fw-light);
+}
+
+html .button {
+  --site-button-state: 0%;
+  --ifm-button-border-width: 1px;
+  --ifm-button-border-radius: var(--site-radius-pill);
+  --ifm-button-padding-horizontal: var(--site-space-md);
+  --ifm-button-padding-vertical: var(--site-space-2xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: calc(50px * var(--ifm-button-size-multiplier));
+  font-family: inherit; /* <button> does not inherit the font by default */
+  font-size: calc(var(--site-fs-body) * var(--ifm-button-size-multiplier));
+  line-height: var(--site-type-body-lh);
+  box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor var(--site-button-state), transparent);
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: var(--site-duration-fast);
+  transition-timing-function: var(--site-ease);
+}
+
+html .button.button--block {
+  display: flex;
+}
+
+/* Figma has one button size: --lg is the default size, --sm a compact size
+   for dense UI such as toolbars and table rows. */
+html .button.button--lg {
+  --ifm-button-size-multiplier: 1;
+}
+
+/* State layers. Active carries body so it wins over hover while pressed. */
+html .button:hover {
+  --site-button-state: 10%;
+}
+
+html body .button:active,
+html body .button.button--active {
+  --site-button-state: 20%;
+}
+
+/* Primary: brand blue in both themes. */
+html .button.button--primary {
+  --ifm-button-background-color: var(--site-surface-brand);
+  --ifm-button-border-color: var(--site-surface-brand);
+  --ifm-button-color: var(--site-text-on-brand);
+}
+
+/* Secondary: the text color as fill, so Obsidian in Light and Clarity in
+   Dark. Infima sets the secondary text color directly, hence color here. */
+html .button.button--secondary {
+  --ifm-button-background-color: var(--site-text-primary);
+  --ifm-button-border-color: var(--site-text-primary);
+  --ifm-button-color: var(--site-surface-page);
+  color: var(--ifm-button-color);
+}
+
+/* Accent: Photon with Obsidian text in both themes. */
+html .button.button--accent {
+  --ifm-button-background-color: var(--site-photon);
+  --ifm-button-border-color: var(--site-photon);
+  --ifm-button-color: var(--site-obsidian);
+}
+
+/* Outline and Ghost: accent text and border, brand blue in Light and Photon
+   in Dark. Ghost adds the weak tint as fill. */
+html body .button.button--outline {
+  --ifm-button-background-color: transparent;
+  --ifm-button-border-color: var(--site-text-accent);
+  --ifm-button-color: var(--site-text-accent);
+}
+
+html body .button.button--ghost {
+  --ifm-button-background-color: var(--site-tint-weak);
+  --ifm-button-border-color: var(--site-text-accent);
+  --ifm-button-color: var(--site-text-accent);
+}
+
+/* A neutral outline for secondary actions next to an outline button. */
+html body .button.button--outline.button--secondary {
+  --ifm-button-border-color: var(--site-text-primary);
+  --ifm-button-color: var(--site-text-primary);
+}
+
+/* Trailing arrow (Figma: Icon on), drawn in the label color. */
+html .button.button--arrow::after {
+  content: "";
+  flex-shrink: 0;
+  width: calc(27px * var(--ifm-button-size-multiplier));
+  height: calc(27px * var(--ifm-button-size-multiplier));
+  background-color: currentColor;
+  -webkit-mask: url("/img/web2026/icons/arrow-right.svg") center / contain no-repeat;
+  mask: url("/img/web2026/icons/arrow-right.svg") center / contain no-repeat;
 }
 
 /* Infima keeps button labels on one line. Long labels, especially translated
    ones, then push the page wider than a phone screen, so let them wrap. */
 @media (max-width: 996px) {
-  .button {
+  html .button {
     white-space: normal;
     max-width: 100%;
   }
-}
-
-/* Site-wide Infima button default: brand-blue fill and border with white
-   text for a .button without a variant. */
-:root {
-  --ifm-button-background-color: #0033AD;
-  --ifm-button-border-color: #0033AD;
-  --ifm-button-color: #fff;
 }
 
 /* White pill button for brand-blue and navy bands. Light theme: white with
    brand-blue text. Dark theme: the lightest primary blue with navy text, so
    the button does not glare against the dark UI. The variant sets its own
    size and type, so combine it with .button only:
-   className="button button--pill-white". */
+   className="button button--pill-white". Hover and active use the shared
+   state layers. */
 .button.button--pill-white {
   --ifm-button-background-color: var(--site-white);
   --ifm-button-border-color: var(--site-white);
@@ -434,22 +528,10 @@ html {
   white-space: normal;
 }
 
-.button.button--pill-white:hover,
-.button.button--pill-white:active {
-  --ifm-button-background-color: #eef1f8;
-  --ifm-button-border-color: #eef1f8;
-}
-
 [data-theme="dark"] .button.button--pill-white {
   --ifm-button-background-color: var(--ifm-color-primary-lightest);
   --ifm-button-border-color: var(--ifm-color-primary-lightest);
   --ifm-button-color: #0a1031;
-}
-
-[data-theme="dark"] .button.button--pill-white:hover,
-[data-theme="dark"] .button.button--pill-white:active {
-  --ifm-button-background-color: var(--ifm-color-primary-lighter);
-  --ifm-button-border-color: var(--ifm-color-primary-lighter);
 }
 
 /* The brand-blue focus ring is invisible on blue and navy bands. */
@@ -509,28 +591,6 @@ body:not(:has([id^="mautic-form-container-"], .hs-form)) .grecaptcha-badge {
   visibility: hidden;
 }
 
-/* The navbar needs a little space so that the Cardano logo can breathe */
-.navbar {
-  height: 80px;
-}
-
-/* Ensure navbar is a positioned container so absolutely positioned
-   mega menu panels can span the full header width instead of the
-   small trigger button width. */
-.navbar {
-  position: relative;
-}
-
-.navbar__logo {
-  height: 35px;
-  padding-left: 10px;
-}
-
-.navbar__item {
-  padding-top: 15px;
-  padding-bottom: 15px;
-}
-
 /* Chivo Variable Font @font-face declarations live inline in docusaurus.config.js
    headTags so the URLs stay stable (no webpack hash) and can be matched by the
    <link rel="preload"> entries in the document head. */
@@ -554,6 +614,18 @@ body {
   --ifm-h4-font-size: var(--site-fs-h4);
   --ifm-h5-font-size: var(--site-fs-h5);
   --ifm-h6-font-size: var(--site-fs-h5);
+}
+
+/* Infima and theme UI that borrows the h4 and h5 sizes keeps its own small
+   sizes (Infima's 1rem and 0.875rem): the docs and blog pagination labels and
+   the admonition headings are labels, not section headings. */
+html .pagination-nav__label {
+  font-size: 1rem;
+}
+
+html .pagination-nav__sublabel,
+html .theme-admonition [class*='admonitionHeading'] {
+  font-size: 0.875rem;
 }
 
 h1,
@@ -601,18 +673,14 @@ h6 {
   margin: 2.75rem 0 1.05rem;
 }
 
-/* Long compound words in large headings, common in German, are wider than a
-   phone screen. Hyphenate by the page language on small screens, and break
-   inside a word only when no hyphenation point fits. */
-@media (max-width: 996px) {
-  h1,
-  h2,
-  h3,
-  .hero__title {
-    hyphens: auto;
-    hyphenate-limit-chars: 12 4 4; /* only long words, where supported */
-    overflow-wrap: break-word;
-  }
+/* Headings never hyphenate. A word wider than the line, such as a long
+   German compound on a phone, breaks only where it would overflow. */
+h1,
+h2,
+h3,
+.hero__title {
+  hyphens: manual;
+  overflow-wrap: break-word;
 }
 
 /* Page hero titles use the Display Hero text style, also when SiteHero
@@ -780,262 +848,6 @@ img {
   color: #e0e0e0;
 }
 
-/* Mega menu styles */
-.navbar__item--mega {
-  position: relative;
-}
-
-.megaMenuTrigger {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--ifm-navbar-item-padding-vertical) var(--ifm-navbar-item-padding-horizontal);
-  display: flex;
-  align-items: center;
-  color: var(--ifm-navbar-link-color);
-  font-size: var(--ifm-font-size-base);
-  font-weight: var(--site-fw-semibold);
-  text-decoration: none;
-}
-
-.navbar__link {
-  font-weight: var(--site-fw-semibold);
-}
-
-.megaMenuTrigger::after {
-  content: '';
-  display: inline-block;
-  margin-left: var(--site-space-2xs);
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 6px solid currentColor;
-  vertical-align: middle;
-  opacity: 0.9;
-}
-
-/* Panel: centered under its trigger, kept in the DOM so it can animate.
-   Width comes from its content (tile plus fixed-width columns).
-   --mega-menu-shift is set by the React component when the centered
-   position would push the panel past a viewport edge. */
-.megaMenuPanel {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  z-index: 1000;
-  width: max-content;
-  /* 32px = 2 * VIEWPORT_MARGIN in DropdownNavbarItem/index.js */
-  max-width: min(1160px, calc(100vw - 32px));
-  padding: 20px;
-  background: var(--ifm-background-surface-color);
-  border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: var(--site-radius-lg);
-  box-shadow: var(--site-shadow-lg);
-  box-sizing: border-box;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(calc(-50% + var(--mega-menu-shift, 0px)), 6px);
-  pointer-events: none;
-  transition: opacity var(--site-duration-fast) var(--site-ease),
-    transform var(--site-duration-fast) var(--site-ease),
-    visibility var(--site-duration-fast);
-}
-
-.navbar__item--mega[data-open] .megaMenuPanel {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(calc(-50% + var(--mega-menu-shift, 0px)), 0);
-  pointer-events: auto;
-}
-
-/* Invisible bridge over the trigger-to-panel gap so the pointer can travel
-   down without the hover-close timer firing mid-way */
-.megaMenuPanel::before {
-  content: '';
-  position: absolute;
-  top: -12px;
-  left: 0;
-  right: 0;
-  height: 12px;
-}
-
-.megaMenuInner {
-  display: flex;
-  gap: 20px;
-}
-
-.megaMenuColumn {
-  width: 260px;
-}
-
-/* Featured tile: one per panel, image behind a darkening gradient with a
-   pill CTA. The card stays dark in both themes since the artwork fills it. */
-.megaMenuFeatured {
-  /* One scrim color feeds the tile background and the gradient stops */
-  --mega-scrim-rgb: 11, 18, 38;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  width: 252px;
-  min-height: 252px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: rgb(var(--mega-scrim-rgb));
-  text-decoration: none !important;
-  transition: transform var(--site-duration-fast) var(--site-ease);
-}
-
-.megaMenuFeatured:hover {
-  transform: translateY(var(--site-lift));
-}
-
-.megaMenuFeaturedArt {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.megaMenuFeaturedBody {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: var(--site-space-xl) 14px 14px;
-  background: linear-gradient(
-    180deg,
-    rgba(var(--mega-scrim-rgb), 0) 0%,
-    rgba(var(--mega-scrim-rgb), 0.85) 45%,
-    rgba(var(--mega-scrim-rgb), 0.97) 100%
-  );
-}
-
-.megaMenuFeaturedTitle {
-  font-size: 1.1rem;
-  font-weight: var(--site-fw-semibold);
-  color: var(--ifm-color-white);
-}
-
-.megaMenuFeaturedDescription {
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.megaMenuFeaturedCta {
-  margin-top: 6px;
-  align-self: flex-start;
-  font-size: var(--site-fs-xs);
-  font-weight: var(--site-fw-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  padding: 6px 14px;
-  border-radius: var(--site-radius-pill);
-  background: var(--ifm-color-primary);
-  color: var(--ifm-color-white);
-  transition: filter var(--site-duration-fast) var(--site-ease);
-}
-
-.megaMenuFeatured:hover .megaMenuFeaturedCta {
-  filter: brightness(1.15);
-}
-
-.megaMenuColumnTitle {
-  font-size: 0.85rem;
-  font-weight: var(--site-fw-semibold);
-  text-transform: uppercase;
-  margin-bottom: var(--site-space-2xs);
-  opacity: 0.7;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.megaMenuItemLink {
-  display: flex;
-  align-items: center;
-  padding: var(--site-space-2xs) var(--site-space-xs);
-  margin: 0 -12px;
-  border-radius: 4px;
-  transition: background-color var(--site-duration-fast) ease;
-  text-decoration: none;
-  color: inherit;
-  gap: var(--site-space-xs);
-}
-
-.megaMenuItemLink:hover {
-  background-color: var(--ifm-color-emphasis-100);
-  text-decoration: none;
-}
-
-.megaMenuItemLabel {
-  font-weight: 500;
-  display: block;
-  font-size: 1.05rem;
-  color: var(--ifm-color-primary);
-}
-
-.megaMenuItemContent {
-  display: flex;
-  flex-direction: column;
-  gap: var(--site-space-3xs);
-}
-
-.megaMenuItemDescription {
-  font-size: 0.9rem;
-  opacity: 0.85;
-  display: block;
-}
-
-.megaMenuColumnList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.megaMenuItem {
-  display: block;
-}
-
-/* Hairline dividers separate rows without adding visual weight */
-.megaMenuItem + .megaMenuItem {
-  border-top: 1px solid var(--ifm-color-emphasis-200);
-}
-
-/* Below 1166px the widest panel cannot fit, so its featured tile yields
-   and the columns keep their width. Derivation: 252 tile + 3*260 columns
-   + 3*20 gaps + 2*20 padding + 2 border = 1134 content px, plus 2*16
-   viewport margin (VIEWPORT_MARGIN in DropdownNavbarItem/index.js) */
-@media (max-width: 1165px) {
-  .navbar__item--mega[data-columns="3"] .megaMenuFeatured {
-    display: none;
-  }
-}
-
-/* Reclaim horizontal space on medium-width screens where the
-   desktop navbar is visible but items start to collide (especially
-   with longer German labels like "Mitmachen", "Entwickeln"). */
-@media (max-width: 1200px) {
-  .navbar {
-    --ifm-navbar-item-padding-horizontal: 0.5rem;
-  }
-
-  .DocSearch-Button-Placeholder {
-    display: none !important;
-  }
-}
-
-/* Ensure mega menu doesn't display on small screens */
-@media (max-width: 899px) {
-  .megaMenuPanel {
-    display: none !important;
-  }
-}
-
 /* section caret: the notch under a hero takes the page color, so it reads
    as part of the page below. */
 
@@ -1106,29 +918,6 @@ html[data-theme="dark"] {
   }
 }
 
-/* DocSearch button styling - rounded corners */
-.DocSearch-Button {
-  border-radius: 30px !important;
-  padding: 0 var(--site-space-sm) !important;
-  height: 36px !important;
-  border: 1px solid var(--ifm-color-emphasis-300) !important;
-  background: var(--ifm-background-surface-color) !important;
-  transition: border-color var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease !important;
-}
-
-.DocSearch-Button:hover {
-  border-color: var(--ifm-color-primary) !important;
-  box-shadow: 0 0 0 2px rgba(5, 56, 175, 0.1) !important;
-}
-
-.DocSearch-Button-Placeholder {
-  font-size: 0.9rem !important;
-}
-
-.DocSearch-Button-Keys {
-  display: none !important;
-}
-
 /* DocSearch modal styling */
 .DocSearch-Modal {
   border-radius: var(--site-radius-lg) !important;
@@ -1155,35 +944,3 @@ html[data-theme="dark"] {
   display: none !important;
 }
 
-/* Position locale dropdown after dark mode toggle */
-.navbar__items--right > .navbar__item.dropdown {
-  order: 10;
-}
-
-/* Footer columns: Infima stacks every column full width below 996px,
-   which wastes space on foldables and large phones. Two columns fit
-   the longest localized link labels from 480px up */
-@media (min-width: 480px) and (max-width: 996px) {
-  .footer__links > .footer__col {
-    --ifm-col-width: 50%;
-  }
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .megaMenuFeaturedCta {
-  background-color: var(--ifm-color-primary-darker);
-}
-
-/* Primary buttons in dark mode: white text on the dark-mode primary (#6684ce)
-   reaches only 3.6:1. The darker step keeps it at 6.8:1, hover lightens to the
-   dark step (5.6:1). Outline buttons keep their transparent fill. */
-html[data-theme='dark'] .button--primary:not(.button--outline) {
-  --ifm-button-background-color: var(--ifm-color-primary-darker);
-  --ifm-button-border-color: var(--ifm-color-primary-darker);
-}
-
-html[data-theme='dark'] .button--primary:not(.button--outline):hover {
-  --ifm-button-background-color: var(--ifm-color-primary-dark);
-  --ifm-button-border-color: var(--ifm-color-primary-dark);
-}
