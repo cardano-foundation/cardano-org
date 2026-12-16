@@ -19,6 +19,12 @@
   max-width: 20rem;
 }
 
+/* The light file has a white background; multiply drops it onto the page
+   color. The dark file has its own background. */
+html:not([data-theme="dark"]) .adaRoundWrap img {
+  mix-blend-mode: multiply;
+}
+
 .mobileNotVisible {
   display: flex;
 }

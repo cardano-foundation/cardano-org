@@ -7,12 +7,12 @@ import LinkCardRow from '@site/src/components/Layout/LinkCardRow';
 
 ## LinkCardRow
 
-`LinkCardRow` shows a centered row of small cards, each one a text link to a related page. The cards wrap onto more rows on narrow screens and lift slightly on hover. `/governance/accountability` and `/governance/treasury` end with one.
+`LinkCardRow` shows a centered row of cards, each one a link to a related page. Every card is a compact [Learn Link Card](./learn-link-card.md): an arrow in the top right and the label at the bottom, with an optional number and description. The cards wrap onto more rows on narrow screens and lift slightly on hover. `/governance/accountability` and `/governance/treasury` end with one.
 
 ## When to use
 
 - A short list of "where to go next" links at the end of a page, three or four is the usual count.
-- For links with an icon, a title and a description, or a button, use cards of your own in a [Grid](./grid.md), like the learning paths on `/learn`.
+- For a learning path with illustrations, use [Learn Link Cards](./learn-link-card.md) in a [Grid](./grid.md).
 - For a single call to action with a button, use a [Page CTA](./page-cta.md).
 
 ## Basic Usage
@@ -33,7 +33,7 @@ import { translate } from '@docusaurus/Translate';
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `items` | `{ to, label }[]` | *required* | The cards in order. `to` is the link target, also used as the React key, so keep it unique in a row. `label` is the translated text. An empty array renders an empty row. |
+| `items` | `{ to, label, number?, description? }[]` | *required* | The cards in order. `to` is the link target, also used as the React key, so keep it unique in a row. `label` is the translated text. `number` and `description` are optional and show as on a [Learn Link Card](./learn-link-card.md). An empty array renders an empty row. |
 | `className` | `string` | - | Extra class on the row. |
 
 ## Live Preview
@@ -48,7 +48,8 @@ import { translate } from '@docusaurus/Translate';
 
 ## Notes
 
-- Cards are at least 220px and at most 320px wide, so a row holds three or four cards on a desktop screen.
+- Cards are at least 240px and at most 411px wide, so a row holds three or four cards on a desktop screen.
+- The label is not a heading, so a row of links does not add to the page outline.
 - `to` goes through Docusaurus `Link`, so site paths and hash links work in every locale and external URLs open in a new tab.
 - The row takes `items` instead of children, because every card has the same look and only target and text change.
 - On hover a card lifts by 2px. With reduced motion it does not move.

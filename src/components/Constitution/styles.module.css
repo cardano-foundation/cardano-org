@@ -7,8 +7,8 @@
 
 .toc {
   position: sticky;
-  top: 90px;
-  max-height: calc(100vh - 110px);
+  top: calc(var(--ifm-navbar-height) + 1rem);
+  max-height: calc(100vh - var(--ifm-navbar-height) - 2rem);
   overflow-y: auto;
   font-size: 0.9rem;
 }

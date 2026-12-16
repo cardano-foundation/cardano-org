@@ -1,0 +1,67 @@
+/* Figma "Button / Arrow". Colors come from the text and page tokens, so the
+   filled circle is Obsidian in Light and Clarity in Dark. Hover turns the
+   arrow (and the filled circle) to the accent color. */
+.control {
+  --arrow-ink: var(--site-text-primary);
+  --arrow-fill: var(--site-text-primary);
+  --arrow-on-fill: var(--site-surface-page);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--arrow-ink);
+  cursor: pointer;
+  line-height: 0;
+}
+
+.svg {
+  display: block;
+  transition: transform var(--site-duration-fast) var(--site-ease);
+}
+
+.right .svg {
+  transform: scaleX(-1);
+}
+
+.arrow,
+.circle {
+  transition: stroke var(--site-duration-fast) var(--site-ease),
+    fill var(--site-duration-fast) var(--site-ease);
+}
+
+.plain .arrow,
+.outline .arrow,
+.outline .circle {
+  stroke: var(--arrow-ink);
+}
+
+.filled .circle {
+  fill: var(--arrow-fill);
+  stroke: var(--arrow-on-fill);
+}
+
+.filled .arrow {
+  stroke: var(--arrow-on-fill);
+}
+
+.control:hover:not(:disabled) {
+  --arrow-ink: var(--site-text-accent);
+  --arrow-fill: var(--site-text-accent);
+}
+
+/* Nudge the arrow in its direction on hover. */
+.control:hover:not(:disabled) .svg {
+  transform: translateX(calc(-1 * var(--site-nudge)));
+}
+
+.right:hover:not(:disabled) .svg {
+  transform: scaleX(-1) translateX(calc(-1 * var(--site-nudge)));
+}
+
+.control:disabled {
+  cursor: default;
+  opacity: 0.4;
+}

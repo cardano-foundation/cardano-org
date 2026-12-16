@@ -1,0 +1,141 @@
+/* Figma "Search" (desktop, 60px field with a 12px radius) and
+   "Mobile / Search" (pill with a secondary-color outline). */
+.row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  height: 60px;
+  padding: 0 30px;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
+  background-color: var(--site-surface-page);
+  color: var(--site-text-secondary);
+  transition: border-color var(--site-duration-fast) var(--site-ease);
+}
+
+.field:focus-within {
+  border-color: var(--site-text-accent);
+}
+
+.glyph {
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+
+.glyphMobile {
+  display: none;
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--site-text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: var(--site-fw-regular);
+  line-height: 20px;
+  letter-spacing: -0.02em;
+}
+
+/* The focus ring is drawn on the field below, not on the bare input. */
+.field .input:focus-visible {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--site-text-secondary);
+  opacity: 1;
+}
+
+/* The ring sits on the field, so the input itself drops its outline. */
+.field:has(.input:focus-visible) {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  padding: 0 20px;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: var(--site-fw-regular);
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor var(--search-button-state, 0%), transparent);
+  transition: box-shadow var(--site-duration-fast) var(--site-ease);
+}
+
+.button:hover {
+  --search-button-state: 10%;
+}
+
+.button.button:active {
+  --search-button-state: 20%;
+}
+
+.buttonIcon {
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.buttonLight {
+  background-color: var(--site-surface-page);
+  color: var(--site-text-primary);
+}
+
+.buttonDark {
+  border-color: var(--site-obsidian-2);
+  background-color: var(--site-obsidian-2);
+  color: var(--site-text-on-inverse);
+}
+
+.buttonDark .buttonIcon {
+  fill: var(--site-text-secondary);
+}
+
+@media (max-width: 996px) {
+  .field {
+    gap: 10px;
+    height: auto;
+    padding: 14px 20px;
+    border-color: var(--site-text-secondary);
+    border-radius: var(--site-radius-pill);
+  }
+
+  .glyphDesktop {
+    display: none;
+  }
+
+  .glyphMobile {
+    display: block;
+  }
+
+  .input {
+    font-weight: var(--site-fw-light);
+    font-size: var(--site-fs-body);
+    line-height: var(--site-type-body-lh);
+    letter-spacing: 0;
+  }
+
+  .button {
+    height: auto;
+    border-radius: var(--site-radius-pill);
+  }
+}

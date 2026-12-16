@@ -21,6 +21,7 @@ Usually you put everything inside a [`<BoundaryBox>`](/docs/get-involved/compone
 |------|------|---------|-------------|
 | `children` | `node` | - | Content to keep inside the page boundary. |
 | `className` | `string` | - | Extra class on the wrapper. Other props, such as `id`, are passed to the wrapper as well. |
+| `wide` | `boolean` | `false` | Use the Web 2026 page width: content up to `--site-content-max` (1280px) with `--site-page-margin` on each side (20px on a phone, up to 80px on Desktop). Without it the box is at most 1200px wide with 60px margins, 30px on phones. |
 
 ## Example
 
@@ -40,3 +41,13 @@ Usually you put everything inside a [`<BoundaryBox>`](/docs/get-involved/compone
   text looks like<br />
   in a boundary box.
 </BoundaryBox>  
+
+### Web 2026 page width
+
+Pages built on the Web 2026 design use the `wide` prop, so their content lines up with the redesigned navbar, footer, and page heroes:
+
+```
+<BoundaryBox wide>
+  Content at the Web 2026 page width.
+</BoundaryBox>
+```

@@ -257,8 +257,8 @@ export default function Home() {
         <BackgroundWrapper backgroundType={"gradientLight"}>
           <BoundaryBox>
             <SpacerBox size="small" />
-            <HighlightCallout icon={<FaCoins style={{ color: "var(--site-white)" }} />}>
-              <span style={{ color: "var(--site-white)" }}>
+            <HighlightCallout icon={<FaCoins />}>
+              <span>
                 {translate({
                   id: "exchanges.nativeAssets.text",
                   message:
@@ -266,7 +266,7 @@ export default function Home() {
                 })}
                 <Link
                   to="https://developers.cardano.org/docs/build/integrate/exchange-integrations/#native-assets"
-                  style={{ color: "var(--site-white)", textDecoration: "underline" }}
+                  style={{ textDecoration: "underline" }}
                 >
                   {translate({
                     id: "exchanges.nativeAssets.linkLabel",

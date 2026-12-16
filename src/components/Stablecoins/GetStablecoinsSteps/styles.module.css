@@ -1,136 +1,104 @@
-.row {
-  margin: var(--site-space-md) 0;
-}
-
-.leftCol,
-.rightCol {
-  padding: var(--site-space-sm);
-}
-
-.colHeading {
-  margin: 0 0 1.2rem 0;
-  font-size: 1.4rem;
-  font-weight: 500;
-  color: var(--site-cardano-blue);
-}
-
-[data-theme='dark'] .colHeading {
-  /* The dark-mode primary reaches only 2.5:1 on the emphasis-200 panel */
-  color: #b3c5f5;
-}
-
-.steps {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+/*
+ * How to get stablecoins (Figma 928:16543): subhead, the step timeline, and
+ * the routes band (928:16554) on the raised surface. Mobile (931:7434,
+ * 931:7460): inline steps and a bordered band on the page surface.
+ */
+.wrap {
   display: flex;
   flex-direction: column;
-  gap: var(--site-space-md);
+  gap: var(--site-space-2xl);
 }
 
-.step {
-  display: flex;
-  gap: var(--site-space-sm);
-  align-items: flex-start;
-}
-
-.badge {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--site-radius-md);
-  background-color: var(--site-cardano-blue);
-  color: var(--site-white);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-top: 2px;
-}
-
-.stepBody {
-  flex: 1;
-  min-width: 0;
-}
-
-.stepTitle {
-  margin: 0 0 0.35rem 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--ifm-color-emphasis-900);
-}
-
-.stepText {
+/* Headline 4 in the accent color; the compound selector outranks the
+   global h3 rule. */
+.wrap .subhead {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--ifm-color-emphasis-700);
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--site-text-accent);
 }
 
-.panel {
-  background-color: var(--ifm-color-emphasis-100);
+.routes {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 56px var(--site-space-xl);
+  background-color: var(--site-surface-raised);
+  border: 1px solid var(--site-border);
   border-radius: var(--site-radius-xl);
-  padding: var(--site-space-lg);
-  height: 100%;
 }
 
-[data-theme='dark'] .panel {
-  background-color: var(--ifm-color-emphasis-200);
-}
-
-.panelLead {
-  margin: -1rem 0 var(--site-space-md) 0;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--ifm-color-emphasis-900);
-}
-
-.directList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.routesHeading {
   display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--site-space-2xs) var(--site-space-md);
 }
 
-.directItem {
-  display: flex;
-  flex-direction: column;
-  gap: var(--site-space-3xs);
-}
-
-.directTitle {
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--site-cardano-blue);
-  text-decoration: none;
-}
-
-[data-theme='dark'] .directTitle {
-  /* The dark-mode primary reaches only 2.5:1 on the emphasis-200 panel */
-  color: #b3c5f5;
-}
-
-.directTitle:hover {
-  text-decoration: underline;
-}
-
-.directBody {
+.routes .routesTitle {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--ifm-color-emphasis-700);
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--site-text-primary);
 }
 
-@media (max-width: 768px) {
-  .leftCol,
-  .rightCol {
-    padding: var(--site-space-2xs);
+.routesLead {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-body-bold-lh);
+  letter-spacing: 0.02em;
+  color: var(--site-text-primary);
+}
+
+.routesList {
+  --grid-gap: var(--site-space-md);
+  margin: 0;
+}
+
+@media (max-width: 996px) {
+  .wrap {
+    gap: var(--site-space-sm);
   }
 
-  .panel {
-    padding: var(--site-space-md);
+  .wrap .subhead {
+    font-size: 1.125rem;
+    font-weight: var(--site-fw-semibold);
+    line-height: 1.4;
+    color: var(--site-text-primary);
+  }
+
+  /* Tighter inline steps on phones, as in the mobile frame. The tripled
+     class outranks the mobileLayout rules of NumberedSteps. */
+  .steps.steps.steps {
+    gap: var(--site-space-sm);
+    margin-bottom: var(--site-space-xl);
+  }
+
+  .routes {
+    gap: var(--site-space-sm);
+    padding: 28px 20px;
+    background-color: var(--site-surface-page);
+  }
+
+  .routes .routesTitle {
+    font-size: var(--site-fs-h4);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .routesLead {
+    font-size: 1rem;
+    font-weight: var(--site-fw-light);
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+
+  .routesList {
+    --grid-gap: var(--site-space-sm);
   }
 }

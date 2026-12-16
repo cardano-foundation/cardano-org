@@ -9,7 +9,7 @@ import { getHeading } from "@site/src/utils/heading";
 // and a call to action button below
 
 /**
- * Centered call to action with optional title and text and a white button.
+ * Centered call to action with optional title and text and a cream button for colored bands.
  *
  * @param {object} props
  * @param {string} [props.title] Heading text.
@@ -31,8 +31,8 @@ export default function CtaOneColumn({ title, text, buttonLabel, buttonLink, hea
       <div className={styles.lowerRow}>
         <Link
           className={clsx(
-            "button button--primary button--lg",
-            styles.buttonWhite
+            "button button--secondary",
+            styles.buttonOnBand
           )}
           to={buttonLink}
         >

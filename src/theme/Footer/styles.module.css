@@ -1,0 +1,509 @@
+/*
+ * Site footer, Figma "Footer" (1440px) and "Mobile / Footer" (390px). Colors
+ * come from semantic tokens, so Theme=Light and Theme=Dark follow the site
+ * theme. Off-scale distances from Figma (10, 20, 37, 40px) are written as is.
+ */
+
+.footer {
+  --footer-gutter: var(--site-space-xl);
+  --footer-column-gap: 40px;
+  /* Brand circles keep their Figma size at every width, so they never
+     stretch or drift apart. */
+  --circle-size: 308px;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: var(--site-space-2xl);
+  background-color: var(--site-surface-page);
+  color: var(--site-text-primary);
+  font-family: Chivo, sans-serif;
+  font-weight: var(--site-fw-light);
+}
+
+/* Figma "Noise": three tiles of film grain, soft-light at 40% x 40%. */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2002px;
+  height: 517px;
+  transform: translate(-50%, -50%);
+  background-image: var(--footer-noise);
+  background-position: center;
+  background-repeat: repeat-x;
+  background-size: 500px 517px;
+  mix-blend-mode: soft-light;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.main {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--footer-column-gap);
+  padding-inline: var(--footer-gutter);
+  padding-bottom: calc(var(--site-space-3xl) + var(--site-space-sm));
+}
+
+/* ---- brand block: logo, description, social row ---- */
+
+.brand {
+  display: flex;
+  flex: 0 1 305px;
+  flex-direction: column;
+  gap: 37px;
+  min-width: 0;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.logoLink {
+  display: block;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.logo {
+  display: block;
+  width: 326px;
+  max-width: 100%;
+  aspect-ratio: 326 / 66;
+  background-color: var(--site-cardano-blue);
+  -webkit-mask: var(--footer-logo) no-repeat left center / contain;
+  mask: var(--footer-logo) no-repeat left center / contain;
+}
+
+/* Figma: the brand blue logo in Light, the page text color in Dark. */
+html[data-theme='dark'] .logo {
+  background-color: var(--site-text-primary);
+}
+
+.description,
+.socialTitle,
+.copyright,
+.columnList,
+.legal {
+  margin: 0;
+  font-size: var(--site-fs-small);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+}
+
+.description {
+  color: var(--site-text-primary);
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.socialTitle {
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-small-bold-lh);
+}
+
+.socialList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socialLink {
+  display: block;
+  border-radius: 50%;
+  color: var(--site-text-primary);
+  transition: color var(--site-duration-fast) var(--site-ease);
+}
+
+.socialLink:hover {
+  color: var(--site-text-accent);
+}
+
+.socialIcon {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+/* A 0.5px ring like the SVG icons. A 0.5px border renders as 1px on
+   standard-density screens, so a 1px ring at twice the size is scaled down. */
+.socialRing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 200%;
+  height: 200%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+
+.socialGlyph {
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--footer-icon) no-repeat center / 100% 100%;
+  mask: var(--footer-icon) no-repeat center / 100% 100%;
+}
+
+/* Glyph boxes inside the ring, from Figma "Icon / Social". */
+.socialGlyph_facebook {
+  inset: auto;
+  top: 8.09px;
+  left: 10.37px;
+  width: 6.38px;
+  height: 11.41px;
+}
+
+.socialGlyph_reddit {
+  inset: auto;
+  top: 3.97px;
+  left: 4.5px;
+  width: 18.07px;
+  height: 18.07px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- link columns ---- */
+
+.columns {
+  display: flex;
+  flex: 0 1 auto;
+  gap: var(--footer-column-gap);
+}
+
+.column {
+  display: flex;
+  flex: 0 1 190px;
+  flex-direction: column;
+  gap: 20px;
+  width: 190px;
+  min-width: 0;
+}
+
+.columnTitle,
+.columnToggle {
+  font-family: inherit;
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-secondary);
+}
+
+.columnTitle {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.columnToggle {
+  display: none;
+}
+
+.columnList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  color: var(--site-text-primary);
+  text-decoration: none;
+  transition: color var(--site-duration-fast) var(--site-ease);
+}
+
+.link:hover {
+  color: var(--site-text-accent);
+  text-decoration: none;
+}
+
+/* ---- bottom bar: copyright and legal links ---- */
+
+.bottom {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--site-space-2xs) var(--site-space-md);
+  margin-inline: var(--footer-gutter);
+  padding-top: var(--site-space-md);
+  border-top: 1px solid var(--site-border);
+}
+
+.copyright {
+  color: var(--site-text-secondary);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+}
+
+.legal li + li::before {
+  content: "\00a0\2022\00a0";
+}
+
+/* ---- brand circles ---- */
+
+.circles {
+  position: relative;
+  height: 144px;
+  margin-top: calc(var(--site-space-xl) + var(--site-space-2xs));
+  overflow: hidden;
+}
+
+.circlesDesktop,
+.circlesMobile {
+  position: absolute;
+  inset: 0;
+}
+
+.circlesMobile {
+  display: none;
+}
+
+.circle {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.circle_photon {
+  background-color: var(--site-photon);
+}
+
+.circle_purple {
+  background-color: var(--site-purple);
+}
+
+.circle_blue {
+  background-color: var(--site-cardano-blue);
+}
+
+.circle_obsidian {
+  background-color: var(--site-obsidian);
+}
+
+.circle_obsidianGlow {
+  background:
+    radial-gradient(
+      closest-side,
+      transparent 61.538%,
+      color-mix(in srgb, color-mix(in srgb, var(--site-cardano-blue) 50%, var(--site-black)) 60%, transparent) 100%
+    ),
+    var(--site-surface-inverse);
+}
+
+/* Glass circles (Figma Glass effect): a 40% tint that blurs the circles
+   behind it, with a light edge. On the dark page the clear middle would
+   show only the page, so the glass gets a light frost there. */
+.circle_purpleGlass,
+.circle_goldGlass {
+  box-shadow:
+    inset 2px 2px 2px -1px color-mix(in srgb, var(--site-clarity) 80%, transparent),
+    inset -1px -1px 2px -1px color-mix(in srgb, var(--site-clarity) 40%, transparent);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.circle_purpleGlass {
+  --circle-glass: radial-gradient(
+    75.8% 75.8% at 58.5% 57.4%,
+    transparent,
+    color-mix(in srgb, var(--site-purple) 40%, transparent)
+  );
+  background: var(--circle-glass);
+}
+
+/* Gold and shaded blue circles are rotated and flipped in Figma, which moves
+   their gradients. The light edge turns with the gold circle, so it is
+   mirrored back. The compound selector keeps it above the shared glass
+   rule. */
+.circle.circle_goldGlass {
+  --circle-glass: radial-gradient(
+    75.8% 75.8% at 58.5% 57.4%,
+    transparent 0%,
+    color-mix(in srgb, color-mix(in srgb, var(--site-photon) 80%, var(--site-black)) 20%, transparent) 50%,
+    color-mix(in srgb, var(--site-photon) 40%, transparent) 100%
+  );
+  background: var(--circle-glass);
+  box-shadow:
+    inset 2px -2px 2px -1px color-mix(in srgb, var(--site-clarity) 80%, transparent),
+    inset -1px 1px 2px -1px color-mix(in srgb, var(--site-clarity) 40%, transparent);
+  transform: translateX(-50%) rotate(90deg) scaleY(-1);
+}
+
+html[data-theme="dark"] .circle_purpleGlass,
+html[data-theme="dark"] .circle_goldGlass {
+  background:
+    var(--circle-glass),
+    color-mix(in srgb, var(--site-clarity) 16%, transparent);
+}
+
+/* A 40% gold tint turns brown on the dark page, so the gold glass gets a
+   stronger Photon tint and frost there. */
+html[data-theme="dark"] .circle.circle_goldGlass {
+  background:
+    radial-gradient(
+      75.8% 75.8% at 58.5% 57.4%,
+      transparent 0%,
+      color-mix(in srgb, var(--site-photon) 35%, transparent) 50%,
+      color-mix(in srgb, var(--site-photon) 70%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--site-clarity) 30%, transparent);
+}
+
+.circle_blueShade {
+  /* #031fb9: rim color from Figma, no token */
+  border: calc(var(--circle-size) / 190) solid #031fb9;
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--site-black) 3%, transparent) 37.157%, transparent 81.399%),
+    var(--site-cardano-blue);
+  transform: translateX(-50%) rotate(90deg) scaleY(-1);
+}
+
+/* ---- Mobile / Footer ---- */
+
+@media (max-width: 996px) {
+  .footer {
+    --footer-gutter: var(--site-page-margin);
+    --circle-size: 154px;
+
+    padding-top: var(--site-space-xl);
+  }
+
+  .main {
+    flex-direction: column;
+    gap: var(--site-space-lg);
+    padding-bottom: 0;
+  }
+
+  .brand {
+    flex-basis: auto;
+  }
+
+  .logo {
+    width: 178px;
+  }
+
+  .columns {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .column {
+    flex-basis: auto;
+    width: auto;
+    gap: var(--site-space-sm);
+    padding-block: 18px;
+    border-top: 1px solid var(--site-border);
+  }
+
+  .column:last-child {
+    border-bottom: 1px solid var(--site-border);
+  }
+
+  .columnTitle {
+    display: none;
+  }
+
+  .columnToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    letter-spacing: -0.01em;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .chevron {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    background-color: var(--site-text-secondary);
+    -webkit-mask: var(--footer-chevron) no-repeat center / contain;
+    mask: var(--footer-chevron) no-repeat center / contain;
+    transition: transform var(--site-duration-base) var(--site-ease);
+  }
+
+  .columnOpen .chevron {
+    transform: rotate(180deg);
+  }
+
+  .columnList {
+    gap: 14px;
+  }
+
+  .column:not(.columnOpen) .columnList {
+    display: none;
+  }
+
+  .bottom {
+    flex-direction: column;
+    gap: var(--site-space-2xs);
+    margin-top: var(--site-space-lg);
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .circles {
+    height: 150px;
+    margin-top: var(--site-space-lg);
+  }
+
+  .circlesDesktop {
+    display: none;
+  }
+
+  .circlesMobile {
+    display: block;
+  }
+
+  .circle {
+    top: 20px;
+  }
+}

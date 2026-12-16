@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="711.37" height="1215.35" viewBox="0 0 711.37 1215.35" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Vector">
+<use xlink:href="#stroke0_0_36" fill="#000629"/>
+<use xlink:href="#stroke0_0_36" fill="url(#paint0_linear_0_36)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_36" x1="245.873" y1="0.0477862" x2="355.685" y2="1215.35" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0033AD"/>
+<stop offset="0.497178" stop-color="#0033AD" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_36" d="M711.37 859.661V355.685C711.37 159.246 552.124 0 355.685 0C159.246 0 0 159.246 0 355.685V859.661C0 1056.1 159.246 1215.35 355.685 1215.35C552.124 1215.35 711.37 1056.1 711.37 859.661Z"/>
+</defs>
+</svg>

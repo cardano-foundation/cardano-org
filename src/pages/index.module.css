@@ -1,0 +1,48 @@
+/* Homepage layout. Sections on the page color share the width of the hero
+   and navbar: the content width plus the page margins. */
+.container {
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin: 0 auto;
+  padding: 0 var(--site-page-margin);
+}
+
+/* "What is Cardano?" (Figma 878:9888): a 1110px block, 53px above and below. */
+.container .intro {
+  max-width: 1110px;
+  margin: 0 auto;
+  padding: 53px 0;
+}
+
+/* "Built and measured in the open" (Figma 878:10803): the title 24px below the
+   intro, the cards 58px above the dark band. */
+.container .stats {
+  padding: var(--site-space-md) 0 58px;
+}
+
+/* "Latest on Cardano" (Figma 960:16376): 81px above the heading. */
+.news {
+  padding-top: var(--site-section-space-md);
+}
+
+/* 48px from the hairline to the cards, with the 16px the news grid adds. */
+.news .newsHeader {
+  margin-bottom: var(--site-space-lg);
+}
+
+@media (max-width: 996px) {
+  .container .intro {
+    padding: var(--site-space-xl) 0;
+  }
+
+  .container .stats {
+    padding: var(--site-space-sm) 0 var(--site-space-xl);
+  }
+
+  .news {
+    padding: var(--site-space-md) 0 var(--site-space-xl);
+  }
+
+  .news .newsHeader {
+    margin-bottom: 0;
+  }
+}

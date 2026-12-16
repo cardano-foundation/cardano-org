@@ -1,50 +1,202 @@
-.cta {
-  padding: 2.5rem 0;
-  margin-top: var(--site-space-sm);
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+/* Figma "Banner / CTA" (611:3194) and "Mobile / Banner / CTA" (774:784).
+   Both themes keep their color in the light and the dark site theme. */
+
+.section {
+  margin: var(--site-space-xl) 0;
 }
 
-.ctaPrimary {
-  background: var(--ifm-color-emphasis-100);
-  padding: var(--site-space-xl) 0;
-  border-top: 0;
-}
-
-.inner {
-  max-width: 720px;
+/* Same width as the other content sections: 1280px plus the page margins. */
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
   margin: 0 auto;
-  text-align: center;
+  padding: 0 var(--site-page-margin);
 }
 
-.title {
-  margin-bottom: var(--site-space-2xs);
-  font-size: 1.5rem;
-}
-
-.ctaPrimary .title {
-  font-size: 1.75rem;
-}
-
-.description {
-  color: var(--ifm-color-emphasis-700);
-  margin-bottom: 1.25rem;
-  font-size: 1rem;
-}
-
-.ctaPrimary .description {
-  font-size: 1.05rem;
-  margin-bottom: var(--site-space-md);
-}
-
-.button {
-  display: inline-flex;
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
   align-items: center;
-  gap: var(--site-space-2xs);
+  min-height: 353px;
+  overflow: hidden;
+  border-radius: 20px; /* Figma radius, no token */
+}
+
+.dark {
+  color: var(--site-text-on-inverse);
+  background-color: var(--site-surface-inverse);
+}
+
+.brand {
+  color: var(--site-text-on-brand);
+  background-color: var(--site-surface-brand);
+}
+
+/* Illustration / Spot, 353px square in the top right corner. The file has
+   the banner color baked in and sits under the grain. */
+.illustration {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -2;
+  display: block;
+  width: 353px;
+  height: 353px;
+}
+
+/* A file with the Figma grain baked in goes above the grain layer. Phones
+   show the plain "01" file in its place. */
+@media (min-width: 997px) {
+  .banner .baked {
+    z-index: -1;
+    /* The baked blue and grain differ slightly from the banner's, so the
+       left and bottom edges of the file fade out instead of showing a seam.
+       The artwork keeps clear of the outer 6% and 12%. */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%), linear-gradient(to top, transparent, #000 12%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 6%), linear-gradient(to top, transparent, #000 12%);
+    mask-composite: intersect;
+  }
+
+  /* "05" is a darker blue than the banner, so its left edge fades over
+     12%, just short of the artwork. */
+  .banner .baked.wideFade {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%), linear-gradient(to top, transparent, #000 12%);
+    mask-image: linear-gradient(to right, transparent, #000 12%), linear-gradient(to top, transparent, #000 12%);
+  }
+}
+
+/* Grain: soft light at 20%. */
+.noise {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--page-cta-noise);
+  background-position: center;
+  background-size: 520.8px 520.8px;
+  mix-blend-mode: soft-light;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(831px + 80px);
+  padding: var(--site-space-lg) 0 var(--site-space-lg) 80px;
+}
+
+.hasIllustration .content {
+  margin-right: 353px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.banner .title {
+  margin: 0;
+  font-family: Chivo, sans-serif;
+  font-weight: var(--site-fw-light);
+  color: inherit;
+}
+
+/* Statement: Headline 1 */
+.statement .title {
+  font-size: var(--site-fs-h1);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+}
+
+/* Heading + Body: Headline 2 and Body Base */
+.headingBody .title {
+  font-size: var(--site-fs-h2);
+  line-height: 1.1;
+  letter-spacing: var(--site-type-h2-ls);
+}
+
+.banner .description {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: inherit;
 }
 
 .buttonRow {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  justify-content: center;
+  gap: var(--site-space-sm);
+}
+
+/* Brand: cream Secondary button (Clarity with Obsidian text). */
+html .brand .buttonRow .mainButton {
+  --ifm-button-background-color: var(--site-clarity);
+  --ifm-button-border-color: var(--site-clarity);
+  --ifm-button-color: var(--site-obsidian);
+  color: var(--site-obsidian);
+}
+
+/* Outline button in Clarity, the text color of both banner themes. */
+html body .section .banner .buttonRow :global(.button).outlineButton {
+  --ifm-button-border-color: var(--site-clarity);
+  --ifm-button-color: var(--site-clarity);
+  color: var(--site-clarity);
+}
+
+.banner .buttonRow a:focus-visible {
+  outline: 2px solid var(--site-clarity);
+  outline-offset: 2px;
+}
+
+@media (max-width: 996px) {
+  .banner {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: var(--site-space-lg) var(--site-space-md);
+    border-radius: 10px; /* Figma radius, no token */
+  }
+
+  .illustration {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 160px;
+    height: 160px;
+    margin-bottom: var(--site-space-md);
+    border-radius: var(--site-radius-lg);
+  }
+
+  /* A baked file shown on phones ("05"): its blue and grain differ slightly
+     from the banner's, so every edge fades out instead of showing a square. */
+  .banner .baked {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+      linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+      linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+    mask-composite: intersect;
+  }
+
+  .content,
+  .hasIllustration .content {
+    gap: var(--site-space-md);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .buttonRow {
+    flex-direction: column;
+    align-self: stretch;
+  }
 }

@@ -1,117 +1,97 @@
-/* First block below the hero, so it brings its own top spacing. */
-.bar {
+/* Figma "Block / Logo Strip" (desktop) and "Mobile / Block / Logo Strip".
+   The first block below the home hero, on the page surface. */
+.strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--site-space-md);
   margin: 0;
-  padding-top: 2.5rem;
+  padding: var(--site-space-xl) 0;
+  background-color: var(--site-surface-page);
 }
 
+/* Desktop: the label sits right under the hero's curved edge, which already
+   leaves 60px in the middle (Figma "Above Fold", 878:9821). */
+@media (min-width: 997px) {
+  .strip.strip {
+    padding-top: 0;
+  }
+}
+
+/* Body Base in the secondary text color; a heading only for the outline. */
 .title {
-  margin: 0 0 var(--site-space-sm);
+  margin: 0;
+  color: var(--site-text-secondary);
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  letter-spacing: 0;
   text-align: center;
-  font-size: 0.78rem;
-  font-weight: var(--site-fw-semibold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ifm-color-emphasis-600);
 }
 
-/* Flex wrap keeps a short last row centred instead of left aligned. The
-   max width fits five logos per row (5 x 9rem plus four 1.5rem gaps), so
-   nine logos split into five and four. */
+/* One row. In a container narrower than the 1232px row of the design, the
+   slots shrink evenly instead of wrapping. */
 .list {
   display: flex;
-  max-width: 51rem;
-  margin: 0 auto;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 1.25rem var(--site-space-md);
-  align-items: center;
+  gap: var(--site-space-sm);
+  width: 100%;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 9rem;
+  flex: 0 1 140px;
+  min-width: 0;
   margin: 0;
 }
 
-/* Monochrome by default, original brand colours on hover or focus. */
-/* Width comes inline from the optical sizing, the height follows the
-   logo's own aspect ratio. */
+.link {
+  display: block;
+  border-radius: var(--site-radius-md);
+  transition: opacity var(--site-duration-fast) var(--site-ease);
+}
+
+.link:hover {
+  opacity: 0.75;
+}
+
+/* Each file is a 140 x 60 slot with the logo placed in it. */
 .logo {
   display: block;
-  width: var(--logo-width);
-  max-width: 100%;
-  height: auto;
-  filter: grayscale(1);
-  opacity: 0.65;
-  transition: filter var(--site-duration-base) ease, opacity var(--site-duration-base) ease;
-}
-
-.item:hover .logo,
-.link:focus-visible .logo {
-  filter: none;
-  opacity: 1;
-}
-
-/* Dark mode shows the logos in full colour. A grey or white silhouette
-   would distort them, and the dark variants already keep every logo legible
-   on the dark background. */
-html[data-theme="dark"] .logo {
-  filter: none;
-  opacity: 1;
-}
-
-.link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
-/* Wide screens: all logos in one row, sharing the full content width. */
-@media (min-width: 1280px) {
-  .list {
-    max-width: none;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 1.25rem;
-  }
-
-  .item {
-    flex: 1 1 0;
-    min-width: 0;
-    width: auto;
-  }
-}
-
-/* Below desktop width a three by three grid: nine logos fill it exactly,
-   instead of uneven wrapped rows with a single logo left over. */
+/* Mobile: label on the left, smaller slots in one row that runs off the
+   right edge and scrolls sideways. */
 @media (max-width: 996px) {
+  .strip {
+    align-items: stretch;
+    gap: 20px;
+    padding: var(--site-space-lg) 0;
+  }
+
+  .title {
+    padding: 0 var(--site-page-margin);
+    text-align: left;
+  }
+
   .list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--site-space-md) var(--site-space-sm);
-    max-width: 36rem;
+    justify-content: flex-start;
+    gap: var(--site-space-xs);
+    padding: 0 var(--site-page-margin);
+    overflow-x: auto;
+    scroll-padding-inline: var(--site-page-margin);
+    scrollbar-width: none;
+  }
+
+  .list::-webkit-scrollbar {
+    display: none;
   }
 
   .item {
-    width: auto;
-    min-height: 3rem;
-  }
-}
-
-/* Phones: the same grid with every logo scaled down by the same factor, so
-   the optical balance between them stays intact. */
-@media (max-width: 600px) {
-  .list {
-    gap: 1.25rem var(--site-space-xs);
-  }
-
-  .logo {
-    width: calc(var(--logo-width) * 0.7);
+    flex: 0 0 105px;
   }
 }

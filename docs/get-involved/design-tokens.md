@@ -236,12 +236,12 @@ Each role has a size token, a line-height token (a unitless ratio), and, where t
 
 | Role | Size | Line height | Tracking | Desktop | Mobile |
 |------|------|-------------|----------|---------|--------|
-| Display Hero | `--site-fs-display` | `--site-type-display-lh` | `--site-type-display-ls` | Light 110px, 0.8, -2% | Light 56px, 0.85, -2.5% |
+| Display Hero | `--site-fs-display` | `--site-type-display-lh` | `--site-type-display-ls` | Light 110px, 0.9, -2% | Light 56px, 0.9, -2.5% |
 | Headline 1 | `--site-fs-h1` | `--site-type-h1-lh` | `--site-type-h1-ls` | Light 56px, 1, -1.5% | Light 36px, 1, -2% |
-| Headline 2 | `--site-fs-h2` | `--site-type-h2-lh` | `--site-type-h2-ls` | Light 36px, 1, -2% | Light 28px, 1, -1.5% |
-| Headline 3 | `--site-fs-h3` | `--site-type-h3-lh` | `--site-type-h3-ls` | Light 34px, 1.2, -2% | Light 26px, 0.9, -1.5% |
-| Headline 4 | `--site-fs-h4` | `--site-type-h4-lh` | | Light 26px, 1.2, 0% | Light 18px, 0.9, 0% |
-| Headline 5 and 6 | `--site-fs-h5` | `--site-type-h5-lh` | | Light 22px, 1.5, 0% | Light 22px, 1.5, 0% |
+| Headline 2 | `--site-fs-h2` | `--site-type-h2-lh` | `--site-type-h2-ls` | Light 36px, 1.1, -2% | Light 28px, 1.1, -1.5% |
+| Headline 3 | `--site-fs-h3` | `--site-type-h3-lh` | `--site-type-h3-ls` | Light 34px, 1.15, -2% | Light 26px, 1.15, -1.5% |
+| Headline 4 | `--site-fs-h4` | `--site-type-h4-lh` | | Light 26px, 1.25, 0% | Light 18px, 1.3, 0% |
+| Headline 5 and 6 | `--site-fs-h5` | `--site-type-h5-lh` | | Light 22px, 1.4, 0% | Light 22px, 1.4, 0% |
 | Headline All-Caps | `--site-fs-eyebrow` | `--site-type-eyebrow-lh` | | Light 18px, 1, 4%, uppercase | Light 16px, 1.4, 4%, uppercase |
 | Utility (big numbers) | `--site-fs-stat` | `--site-type-utility-lh` | `--site-type-utility-ls` | SemiBold 100px, 0.8, -4% | SemiBold 60px, 0.8, -1% |
 | Body Base | `--site-fs-body` | `--site-type-body-lh` | | Light 18px, 1.65, 0% | Light 16px, 1.6, 0% |

@@ -27,3 +27,14 @@
     width: calc(100% - 2*30px);
   }
 }
+
+/* Web 2026 page width (the wide prop): the content width and side margins
+   come from the layout tokens, so it lines up with the redesigned pages.
+   Compound selector so it wins over the media queries above in the bundle. */
+.boundaryBox.wide {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin-inline: auto;
+  padding-inline: var(--site-page-margin);
+}

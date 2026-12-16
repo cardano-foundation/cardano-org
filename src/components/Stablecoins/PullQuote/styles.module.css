@@ -1,17 +1,119 @@
-.quote {
-  margin: 0;
-  padding: 2.5rem 0;
-  font-size: 1.8rem;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--site-white);
-  text-align: left;
+/*
+ * Quote card (Figma 917:16436): 560px on Cardano Blue, 16px radius, the
+ * statement in Headline 3 at the bottom, six 151px discs at the top (the
+ * "Art" frame 917:16490) and a soft-light grain over the whole card.
+ * The art keeps the base brand colors in both themes, as hero art does.
+ */
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 560px;
+  max-width: 100%;
+  flex-shrink: 0;
+  padding: 320px var(--site-space-xl) var(--site-space-xl);
+  background-color: var(--site-cardano-blue);
+  border-radius: var(--site-radius-xl);
 }
 
-@media (max-width: 768px) {
-  .quote {
-    font-size: 1.2rem;
-    padding: var(--site-space-md) 0;
-    max-width: 100%;
+.art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.disc {
+  position: absolute;
+  width: 151px;
+  height: 151px;
+  border-radius: var(--site-radius-pill);
+}
+
+/* Positions: the Figma center of each disc minus its radius. */
+.purple {
+  left: 534.75px;
+  top: -9.5px;
+  background-color: var(--site-purple);
+}
+
+.inverse {
+  left: 534.75px;
+  top: 169.3px;
+  background: radial-gradient(circle 160px at center, transparent 24%, var(--site-cardano-blue) 100%),
+    var(--site-obsidian);
+}
+
+.glow {
+  left: 230.5px;
+  top: -8.5px;
+  opacity: 0.4;
+  background: radial-gradient(
+    circle at 40% 40%,
+    transparent 0%,
+    color-mix(in srgb, var(--site-photon) 50%, transparent) 38%,
+    var(--site-photon) 76%
+  );
+}
+
+.brand {
+  left: 383.2px;
+  top: -96.9px;
+  background: linear-gradient(150deg, transparent 19%, color-mix(in srgb, var(--site-obsidian) 15%, transparent) 63%),
+    var(--site-cardano-blue);
+}
+
+.haze {
+  left: 383.3px;
+  top: 251.1px;
+  opacity: 0.4;
+  background: radial-gradient(circle at 40% 40%, transparent 0%, var(--site-purple) 76%);
+}
+
+.photon {
+  left: 233.4px;
+  top: 164px;
+  background-color: var(--site-photon);
+}
+
+/* Grain: the hero noise at soft light, 40% of 40%. */
+.noise {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--pull-quote-noise);
+  background-position: center;
+  background-size: 254px 262px;
+  mix-blend-mode: soft-light;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* Headline 3 in the on-brand text color. Figma wraps the statement inside
+   about 455px of the 464px text box (its longest line is 451px), so the
+   lines keep clear of the card edge; the cap reproduces those breaks. */
+.quote {
+  max-width: 28.4375rem; /* 455px, no token */
+  margin: 0;
+  font-size: var(--site-fs-h3);
+  font-weight: var(--site-fw-light);
+  line-height: 1.15;
+  letter-spacing: var(--site-type-h3-ls);
+  color: var(--site-clarity);
+}
+
+/* The phone version is a HighlightCallout; the doubled class outranks its
+   display rule. */
+.mobile.mobile {
+  display: none;
+}
+
+@media (max-width: 996px) {
+  .card {
+    display: none;
+  }
+
+  .mobile.mobile {
+    display: flex;
   }
 }
