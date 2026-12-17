@@ -1,0 +1,461 @@
+/*
+ * Navbar, Figma "Navigation - Cardano.org": Navbar (desktop, 85px),
+ * Button / Icon, Component 24/Search, and Mobile / Navbar (390px).
+ *
+ * The navbar is the stock Docusaurus one (Navbar/Content is not swizzled).
+ * This file lays it out and styles it through the public class names only:
+ * Infima's (.navbar, .navbar__*, .navbar-sidebar*), the theme's layout
+ * classes (.theme-layout-navbar-left and -right), DocSearch's .DocSearch-Button
+ * parts, and the classes the navbar items carry from the config:
+ *   .navbar-icon-links   the custom-iconLinks item (GitHub, Discord)
+ *   .navbar-color-mode   the color mode toggle (src/theme/Navbar/ColorModeToggle)
+ *   .navbar-search       the search item
+ * The menus are styled in src/theme/NavbarItem/DropdownNavbarItem, the
+ * mobile menu in src/theme/Navbar/MobileSidebar/PrimaryMenu.
+ *
+ * Selectors start with html (and .navbar), so they outrank Infima's rules by
+ * specificity rather than by source order, which the production build may
+ * change. Documentation: docs/get-involved/components/navbar.md
+ */
+
+/* ---- Shell ---- */
+
+html .navbar {
+  --ifm-navbar-background-color: var(--site-surface-page);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-sidebar-width: 100vw;
+  height: var(--ifm-navbar-height);
+  padding: 0;
+  background-color: var(--site-surface-page);
+  box-shadow: none;
+}
+
+html .navbar .navbar__inner {
+  flex-wrap: nowrap;
+  align-items: center;
+  width: 100%;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin: 0 auto;
+  padding: 0 var(--site-page-margin);
+}
+
+/* Logo, menus, and the right group are spread evenly: the auto margins
+   around the menus split the free space between the logo and the right
+   group. Figma: 12px between menu labels. */
+html .navbar .theme-layout-navbar-left {
+  gap: 12px;
+}
+
+html .navbar .theme-layout-navbar-left > .navbar__brand + * {
+  margin-left: auto;
+}
+
+html .navbar .theme-layout-navbar-left > :last-child {
+  margin-right: auto;
+}
+
+/* Figma: 24px between the icon buttons, the search pill, and the locale */
+html .navbar .theme-layout-navbar-right {
+  --nav-right-gap: var(--site-space-md);
+  flex: 0 0 auto;
+  gap: var(--nav-right-gap);
+  margin-left: 12px;
+}
+
+/* Icon buttons and the color mode toggle come before the search and the
+   locale picker, whatever the order of the items in the config. */
+html .navbar .theme-layout-navbar-right > .navbar-icon-links {
+  order: -2;
+}
+
+html .navbar .theme-layout-navbar-right > .navbar-color-mode {
+  order: -1;
+  /* Joins the icon links, as one row of buttons */
+  margin-left: calc(-1 * var(--nav-right-gap));
+}
+
+/* ---- Logo (Figma: Mono lockup, 142 x 28.7px) ---- */
+
+/* The 8px padding, cancelled by the negative margin, makes the home link a
+   44px tall target around the logo without moving it. */
+html .navbar .navbar__brand {
+  flex: 0 0 auto;
+  height: auto;
+  margin: calc(-1 * var(--site-space-2xs));
+  padding: var(--site-space-2xs);
+  border-radius: var(--site-radius-sm);
+}
+
+html .navbar .navbar__brand:focus-visible {
+  outline: none;
+  box-shadow: var(--site-focus-ring);
+}
+
+html .navbar .navbar__logo {
+  height: 28.7px;
+  margin: 0;
+}
+
+html .navbar .navbar__logo img {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+/* ---- Locale picker: the menu label style ---- */
+
+html .navbar .theme-layout-navbar-right > .navbar__item {
+  padding: 0;
+}
+
+html .navbar .theme-layout-navbar-right .navbar__link {
+  color: var(--site-text-primary);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-regular);
+  letter-spacing: -0.01em;
+}
+
+html .navbar .theme-layout-navbar-right .navbar__link:hover {
+  color: var(--site-text-accent);
+}
+
+/* ---- Icon buttons (Figma Button / Icon): 40px hit area, 28px disc ---- */
+
+html .navbar-icon-links {
+  display: flex;
+  align-items: center;
+}
+
+/* The toggle's wrapper is 32px square; let it take the 40px button so the
+   toggle lines up with the icon links. */
+html .navbar-color-mode {
+  display: flex;
+  width: auto;
+  height: auto;
+}
+
+html .navbar-icon-button,
+html .navbar-color-mode button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--site-radius-pill);
+  background: transparent;
+  color: var(--site-text-primary);
+  cursor: pointer;
+}
+
+/* The disc: Figma #f2f2f2 (Light) and #ecf1ff at 20% (Dark), flagged as
+   not in the tokens; the weak tint and the dark border hairline match. */
+html .navbar-icon-button::before,
+html .navbar-color-mode button::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--site-radius-pill);
+  background-color: var(--site-tint-weak);
+  transition: background-color var(--site-duration-fast) var(--site-ease);
+}
+
+html[data-theme='dark'] .navbar-icon-button::before,
+html[data-theme='dark'] .navbar-color-mode button::before {
+  background-color: var(--site-border);
+}
+
+html .navbar-icon-button::after,
+html .navbar-color-mode button::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: 28px;
+  height: 28px;
+  background-color: currentColor;
+  -webkit-mask: var(--nav-icon) center / contain no-repeat;
+  mask: var(--nav-icon) center / contain no-repeat;
+}
+
+html .navbar-icon-button:hover::before,
+html .navbar-color-mode button:hover::before,
+html[data-theme='dark'] .navbar-icon-button:hover::before {
+  background-color: var(--site-tint-strong);
+}
+
+html .navbar-icon-button:hover,
+html .navbar-color-mode button:hover {
+  background: transparent;
+  color: var(--site-text-primary);
+}
+
+html .navbar-icon-button:focus-visible,
+html .navbar-color-mode button:focus-visible {
+  outline: none;
+  box-shadow: var(--site-focus-ring);
+}
+
+html .navbar-icon-button--github {
+  --nav-icon: url('/img/web2026/nav/github.svg');
+}
+
+html .navbar-icon-button--discord {
+  --nav-icon: url('/img/web2026/nav/discord.svg');
+}
+
+/* Color mode toggle: moon in Light, sun in Dark (Figma Button / Icon,
+   Theme=Dark). The sun artwork carries its own 20% disc, so the drawn disc
+   steps aside and the glyph covers the whole button. The theme's own icons
+   are hidden. */
+html .navbar-color-mode button {
+  --nav-icon: url('/img/web2026/nav/moon.svg');
+}
+
+html .navbar .navbar-color-mode button svg {
+  display: none;
+}
+
+html[data-theme='dark'] .navbar-color-mode button {
+  --nav-icon: url('/img/web2026/nav/sun.svg');
+}
+
+html[data-theme='dark'] .navbar-color-mode button::before {
+  background-color: transparent;
+}
+
+html[data-theme='dark'] .navbar-color-mode button::after {
+  width: 40px;
+  height: 40px;
+}
+
+/* ---- Search (Figma Component 24/Search): 193px pill ---- */
+
+html .navbar .navbar-search {
+  --docsearch-search-button-background: var(--site-tint-weak);
+  --docsearch-search-button-text-color: var(--site-text-secondary);
+  --docsearch-subtle-color: var(--site-text-primary);
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+html[data-theme='dark'] .navbar .navbar-search {
+  --docsearch-search-button-background: var(--site-border);
+}
+
+html .navbar .navbar-search .DocSearch-Button {
+  box-sizing: border-box;
+  /* The width includes the padding and border, as in Figma. */
+  width: 193px;
+  height: auto;
+  margin: 0;
+  /* Figma: 9.7px x 16px */
+  padding: 9px var(--site-space-sm);
+  border-radius: var(--site-radius-pill);
+}
+
+html .navbar .navbar-search .DocSearch-Button:hover {
+  border-color: var(--site-text-accent);
+}
+
+html .navbar .navbar-search .DocSearch-Button:focus-visible {
+  outline: none;
+  box-shadow: var(--site-focus-ring);
+}
+
+html .navbar .navbar-search .DocSearch-Button-Container {
+  flex: 1 1 auto;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: var(--site-space-2xs);
+}
+
+html .navbar .navbar-search .DocSearch-Search-Icon {
+  display: none;
+}
+
+/* Figma: the search glyph sits after the label, tilted 45deg */
+html .navbar .navbar-search .DocSearch-Button-Container::before {
+  content: '';
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background-color: var(--site-text-primary);
+  -webkit-mask: url('/img/web2026/nav/search.svg') center / 10px 13px no-repeat;
+  mask: url('/img/web2026/nav/search.svg') center / 10px 13px no-repeat;
+  transform: rotate(-45deg);
+}
+
+html .navbar .navbar-search .DocSearch-Button-Placeholder {
+  display: block;
+  padding: 0;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+html .navbar .navbar-search .DocSearch-Button-Keys {
+  display: none;
+}
+
+/* ---- Tablet: narrower search pill, tighter spacing ---- */
+
+@media (max-width: 1240px) {
+  html .navbar .theme-layout-navbar-left {
+    gap: 0;
+  }
+
+  html .navbar .theme-layout-navbar-right {
+    --nav-right-gap: var(--site-space-xs);
+  }
+
+  html .navbar .navbar-search .DocSearch-Button {
+    width: 150px;
+  }
+}
+
+/* ---- Small laptops: the search pill shrinks to a round icon button, so
+   the bar fits between 997px and 1100px without scrolling sideways. The
+   doubled class keeps these rules above the ones before them, which the
+   production CSS bundle may reorder. ---- */
+
+@media (min-width: 997px) and (max-width: 1100px) {
+  html .navbar .navbar-search.navbar-search .DocSearch-Button {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  html .navbar .navbar-search.navbar-search .DocSearch-Button-Container {
+    flex: none;
+  }
+
+  html .navbar .navbar-search.navbar-search .DocSearch-Button-Placeholder {
+    display: none;
+  }
+}
+
+/* ---- Mobile (Figma Mobile / Navbar): logo, search icon, menu toggle ---- */
+
+@media (max-width: 996px) {
+  /* The left group dissolves into the bar, so the menu toggle can move to
+     the right end: logo, then search, then the toggle. */
+  html .navbar .theme-layout-navbar-left {
+    display: contents;
+  }
+
+  html .navbar .theme-layout-navbar-right {
+    order: 1;
+    margin-left: auto;
+  }
+
+  /* Infima shows the toggle with display: inherit, which would inherit
+     display: contents from the left group. */
+  html .navbar .navbar__toggle {
+    display: block;
+    order: 2;
+    /* Figma: 20px between the search and menu icons */
+    margin: 0 0 0 20px;
+  }
+
+  /* The icon buttons and the color mode toggle move into the menu. */
+  html .navbar .theme-layout-navbar-right > .navbar-icon-links,
+  html .navbar .theme-layout-navbar-right > .navbar-color-mode {
+    display: none;
+  }
+
+  html .navbar .navbar__logo {
+    height: 28px;
+  }
+
+  html .navbar .navbar-search {
+    position: static;
+  }
+
+  html .navbar .navbar-search .DocSearch-Button {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  html .navbar .navbar-search .DocSearch-Button-Placeholder {
+    display: none;
+  }
+
+  html .navbar .navbar-search .DocSearch-Button-Container {
+    justify-content: center;
+  }
+
+  html .navbar .navbar-search .DocSearch-Button-Container::before {
+    width: 24px;
+    height: 24px;
+    -webkit-mask: url('/img/web2026/nav/search-24.svg') center / contain no-repeat;
+    mask: url('/img/web2026/nav/search-24.svg') center / contain no-repeat;
+    transform: none;
+  }
+
+  /* Menu toggle (Figma Menu / Close, 24px): the theme's icon is replaced by
+     the Figma glyphs, the close glyph while the menu is open. The mask
+     would clip a box-shadow ring, so focus uses an offset outline. */
+  html .navbar .navbar__toggle {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background-color: var(--site-text-primary);
+    -webkit-mask: url('/img/web2026/nav/menu.svg') center / contain no-repeat;
+    mask: url('/img/web2026/nav/menu.svg') center / contain no-repeat;
+  }
+
+  html .navbar .navbar__toggle[aria-expanded='true'] {
+    -webkit-mask-image: url('/img/web2026/nav/close.svg');
+    mask-image: url('/img/web2026/nav/close.svg');
+  }
+
+  html .navbar .navbar__toggle svg {
+    display: none;
+  }
+
+  html .navbar .navbar__toggle:focus-visible {
+    outline: 2px solid var(--site-text-accent);
+    outline-offset: 4px;
+  }
+
+  /* The open menu fills the viewport below the bar, which stays visible
+     with the close toggle (Figma State=Open). The menu sets --nav-menu-top
+     to where the bar ends. */
+  html .navbar .navbar-sidebar {
+    top: var(--nav-menu-top, var(--ifm-navbar-height));
+    width: 100%;
+    background-color: var(--site-surface-page);
+    box-shadow: none;
+    transform: none;
+  }
+
+  html .navbar .navbar-sidebar__backdrop,
+  html .navbar .navbar-sidebar__brand {
+    display: none;
+  }
+
+  html .navbar .navbar-sidebar__items {
+    height: 100%;
+  }
+
+  /* Figma: 8px top, 20px sides, 32px bottom */
+  html .navbar .navbar-sidebar__item {
+    padding: var(--site-space-2xs) 20px var(--site-space-lg);
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .navbar-icon-button::before,
+  html .navbar-color-mode button::before {
+    transition: none;
+  }
+}

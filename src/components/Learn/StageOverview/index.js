@@ -27,7 +27,7 @@ export default function StageOverview({ stages, onSelect }) {
               onClick={() => onSelect && onSelect(stage.key)}
             >
               <span className={styles.number}>
-                {translate({ id: "learn.stage.number", message: "Stage {number}" }, { number: index + 1 })}
+                {translate({ id: "learn.stage.dividerLabel", message: "Stage {number}" }, { number: index + 1 })}
               </span>
               <span className={styles.title}>{stage.title}</span>
               <span className={styles.level}>{stage.levelLabel}</span>

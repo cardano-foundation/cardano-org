@@ -47,7 +47,7 @@ function IntroSection({ liveData }) {
           titleSize="h1"
           className={styles.introBlock}
           title={translate({
-            id: "stablecoins.intro.title",
+            id: "stablecoins.explainer.whatIs.title",
             message: "What is a stablecoin?",
           })}
           lead={translate({
@@ -82,7 +82,7 @@ function NativeSection({ liveData }) {
             message: "Native stablecoins",
           })}
           title={translate({
-            id: "stablecoins.ecosystem.heading",
+            id: "stablecoins.ecosystem.title",
             message: "The Cardano stablecoin ecosystem",
           })}
           description={translate({
@@ -118,7 +118,7 @@ function BridgedSection() {
               message: "Bridged stablecoins",
             })}
             title={translate({
-              id: "stablecoins.bridges.heading",
+              id: "stablecoins.bridges.title",
               message: "Stablecoins with bridges to Cardano",
             })}
           />
@@ -132,7 +132,7 @@ function BridgedSection() {
             </p>
             <p className={styles.splitText}>
               {translate({
-                id: "stablecoins.bridges.text",
+                id: "stablecoins.bridges.intro",
                 message:
                   "The future is interoperable, and so are stablecoins. From PayPal to MakerDAO, several bridges give you access to Cardano’s advantages.",
               })}
@@ -156,7 +156,7 @@ function GetStartedSection() {
             message: "Get started",
           })}
           title={translate({
-            id: "stablecoins.getStarted.heading",
+            id: "stablecoins.getStarted.title",
             message: "How to get stablecoins on Cardano",
           })}
           description={translate({
@@ -182,7 +182,7 @@ function UnderstandSection() {
               message: "Stablecoins on Cardano",
             })}
             title={translate({
-              id: "stablecoins.explainer.heading",
+              id: "stablecoins.explainer.title",
               message: "Understand stablecoins",
             })}
           />
@@ -302,7 +302,7 @@ function WhyCardanoSection() {
             message: "Why Cardano",
           })}
           title={translate({
-            id: "stablecoins.whyCardano.heading",
+            id: "stablecoins.whyCardano.title",
             message: "Why Cardano is a perfect fit for stablecoins and finance",
           })}
           description={[
@@ -312,7 +312,7 @@ function WhyCardanoSection() {
                 "Because how financial assets move matters as much as what they’re worth.",
             }),
             translate({
-              id: "stablecoins.whyCardano.text",
+              id: "stablecoins.whyCardano.intro",
               message:
                 "Cardano is built for resilience, freedom and simplicity. From liquid staking to interoperability, with no slashing for validator errors, Cardano makes a difference where it matters most.",
             }),
@@ -329,6 +329,7 @@ export default function Stablecoins() {
 
   return (
     <Layout
+      wrapperClassName="web2026"
       title={translate({
         id: "stablecoins.layout.title",
         message: "Stablecoins on Cardano",
@@ -339,7 +340,7 @@ export default function Stablecoins() {
           "Discover the stablecoins available on Cardano: fiat-backed, overcollateralised, and synthetic. Learn how they work, where to get them, and why Cardano's predictable, low-fee foundation makes a difference.",
       })}
     >
-      <OpenGraphInfo pageName="stablecoins" />
+      <OpenGraphInfo />
       <SiteHero
         breadcrumb={[
           {

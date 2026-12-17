@@ -46,10 +46,14 @@ import Translate, { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <div style={{maxWidth: '411px'}}>
   <FeatureCard eyebrow="Consensus" number="01" title="Consensus: Ouroboros">
     Quisque dolor nulla, placerat vitae tristique eu, nulla hendrerit a dui. Pellentesque id iaculis risus, ac egestas nulla.
   </FeatureCard>
+</div>
+
 </div>
 
 ## Accessibility

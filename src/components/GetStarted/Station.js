@@ -29,12 +29,12 @@ export function scrollToAnchor(id) {
 // "Confirmed", plus "Could not check yet" for a chain check without answer.
 export function StatusTag({ state, className }) {
   if (state === 'done') {
-    return <Tag variant="filled" className={className} label={translate({ id: 'getStarted.status.confirmed', message: 'Confirmed' })} />;
+    return <Tag variant="filled" className={className} label={translate({ id: 'getStarted.rail.chip.confirmed', message: 'Confirmed' })} />;
   }
   if (state === 'unknown') {
     return <Tag variant="muted" className={className} label={translate({ id: 'getStarted.station.state.unknown', message: 'Could not check yet' })} />;
   }
-  return <Tag variant="outline" className={className} label={translate({ id: 'getStarted.status.notYet', message: 'Not yet' })} />;
+  return <Tag variant="outline" className={className} label={translate({ id: 'getStarted.rail.chip.notYet', message: 'Not yet' })} />;
 }
 
 // One step of the journey: the step header, a bold lead and body text on the

@@ -180,7 +180,7 @@ const config = {
           blogDescription: 'Stay current with Cardano: weekly development reports, community digests, governance updates, and ecosystem announcements.',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', './src/css/navbar.css'],
         },
         // Google Analytics is loaded by ./plugins/gtag-consent, only after
         // the visitor accepts analytics cookies. Do not set `gtag` here.
@@ -361,9 +361,9 @@ const config = {
       },
 
       navbar: {
-        // Rendered by the ejected src/theme/Navbar/Content. Menus, promo
-        // tiles, and the GitHub/Discord icon links live in src/data/navbar.js
-        // (docs/get-involved/components/navbar.md).
+        // The stock Docusaurus navbar, laid out in src/css/navbar.css. Menus,
+        // promo tiles, and the GitHub/Discord icon links live in
+        // src/data/navbar.js (docs/get-involved/components/navbar.md).
         logo: {
           alt: "Cardano Logo",
           src: "img/web2026/nav/logo-light.svg",
@@ -373,6 +373,11 @@ const config = {
         },
         items: [
           ...getNavbarItems(),
+          {
+            type: 'search',
+            position: 'right',
+            className: 'navbar-search',
+          },
           {
             type: 'localeDropdown',
             position: 'right',
@@ -386,6 +391,13 @@ const config = {
                 label: 'Help Translate',
               },
             ],
+          },
+          {
+            // GitHub and Discord icon buttons, see src/theme/NavbarItem/
+            // ComponentTypes.js. Listed last so they close the mobile menu;
+            // the bar shows them first (src/css/navbar.css).
+            type: 'custom-iconLinks',
+            position: 'right',
           },
         ],
       },

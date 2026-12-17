@@ -68,7 +68,7 @@ function AdaSection() {
         variant="block"
         headingLevel={2}
         tone="primary"
-        eyebrow={translate({ id: "whatIsCardano.ada.eyebrow", message: "$ADA" })}
+        eyebrow={translate({ id: "whatIsCardano.divider.ada", message: "Ada" })}
         title={translate({ id: "whatIsCardano.ada.title", message: "What is ada?" })}
         description={[
           translate({
@@ -82,7 +82,7 @@ function AdaSection() {
               "Every ada also carries a stake in the network. You do not need to send it anywhere or lock it up to use that stake, which is one of the differences explained below.",
           }),
         ]}
-        buttonLabel={translate({ id: "whatIsCardano.ada.buttonStart", message: "Start Step-by-step" })}
+        buttonLabel={translate({ id: "whatIsCardano.start.button", message: "Start step by step" })}
         buttonLink="/what-is-ada"
       />
     </AdaMedia>
@@ -128,7 +128,7 @@ function HowItWorksSection() {
         variant="block"
         headingLevel={2}
         tone="primary"
-        eyebrow={translate({ id: "whatIsCardano.how.eyebrow", message: "$ADA" })}
+        eyebrow={translate({ id: "whatIsCardano.divider.howItWorks", message: "How it works" })}
         title={translate({ id: "whatIsCardano.how.title", message: "How does Cardano work?" })}
         description={translate({
           id: "whatIsCardano.how.intro",
@@ -156,7 +156,7 @@ function DifferentSection() {
   return (
     <div id="what-makes-it-different" className={styles.section}>
       <ProofPointsList
-        eyebrow={translate({ id: "whatIsCardano.different.eyebrow", message: "Why Cardano" })}
+        eyebrow={translate({ id: "whatIsCardano.divider.different", message: "Why Cardano" })}
         title={translate({ id: "whatIsCardano.different.title", message: "What makes Cardano different?" })}
         description={translate({
           id: "whatIsCardano.different.text",
@@ -217,7 +217,7 @@ function GetStartedSection() {
           message:
             "Prefer a guided walk-through? The getting started page takes you from download to first transaction, and the [learning path](/learn) continues from there.",
         })}
-        buttonLabel={translate({ id: "whatIsCardano.start.buttonStepByStep", message: "Start step-by-step" })}
+        buttonLabel={translate({ id: "whatIsCardano.start.buttonStepByStep", message: "Start step by step" })}
         buttonLink="/get-started"
       />
       <GetStartedList
@@ -329,6 +329,7 @@ export default function WhatIsCardano() {
   const faq = FAQ_KEYS.map((key) => allFaq.find((item) => item.key === key)).filter(Boolean);
   return (
     <Layout
+      wrapperClassName="web2026"
       title={translate({
         id: "whatIsCardano.meta.title",
         message: "What Is Cardano? A Beginner's Guide to the Cardano Blockchain",
@@ -379,7 +380,7 @@ export default function WhatIsCardano() {
           illustration="05"
           className={styles.cta}
           title={translate({
-            id: "whatIsCardano.cta.quizTitle",
+            id: "whatIsCardano.cta.title",
             message: "Think you have the basics down? Take the Cardano quiz.",
           })}
           buttonText={translate({ id: "whatIsCardano.cta.startQuiz", message: "Start the Quiz" })}

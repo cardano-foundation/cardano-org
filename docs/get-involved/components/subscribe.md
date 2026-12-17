@@ -9,13 +9,13 @@ import Subscribe from '@site/src/components/Layout/Subscribe';
 
 `Subscribe` renders the newsletter band from the Cardano Web 2026 design: a large title and a short text on the left, an "Email address" field with a Subscribe button and a small note on the right, and a hairline below. Below `996px` everything stacks and the button spans the full width. The band uses the page surface, so it blends into the footer that follows it.
 
-Submitting the band opens `/newsletter` with the address in the URL (`/newsletter?email=...#digestForm`). HubSpot prefills the email field of the Community Digest form there from that parameter, and the reader confirms consent and subscribes in that form. The band does not send anything to HubSpot itself: the Community Digest form needs a consent checkbox and reCAPTCHA, which only the embedded HubSpot form provides. Without JavaScript the form still works as a plain `GET` to `/newsletter`.
+Submitting the band opens `/newsletter`, where the Community Digest form (a Mautic form) is prefilled with the address, and the reader confirms consent and subscribes in that form. The address is passed in the router state (`subscribeEmail`), never in the URL, because analytics records the page URL. The band does not send anything to Mautic itself: the Community Digest form needs a consent checkbox and reCAPTCHA, which only the embedded form provides. Without JavaScript the band still opens `/newsletter`, without the address.
 
 ## When to use
 
 - At the end of a page, directly above the footer, in the same theme as the footer.
 - Use it at most once per page.
-- To embed the full HubSpot form with its consent checkbox instead, use [HubSpot Form](./hubspot-form.md).
+- To embed the full sign-up form with its consent checkbox instead, use `MauticForm` (`src/components/MauticForm`), as `/newsletter` does.
 - For links to Cardano's social channels, use [Follow Cardano](./follow-cardano.md).
 
 ## Basic Usage
@@ -44,13 +44,17 @@ import { translate } from '@docusaurus/Translate';
 |------|------|---------|-------------|
 | `title` | `string` | "Sign up for Cardano updates" | Heading text. |
 | `description` | `string` | "News, events, and opportunities delivered twice a month to your inbox." | Text below the title. |
-| `note` | `ReactNode` | "Unsubscribe any time. [Privacy note]" | Small print below the form. |
+| `note` | `ReactNode` | "Unsubscribe any time. Read the privacy policy." | Small print below the form. The default links to the privacy policy. |
 | `headingLevel` | `number` | `2` | Heading level of the title, 1 to 6. The look (Headline 1) stays the same. |
 | `className` | `string` | - | Extra class on the outer `section`. |
 
 ## Live Preview
 
+<div className="web2026">
+
 <Subscribe headingLevel={3} />
+
+</div>
 
 ## Accessibility
 
@@ -62,7 +66,7 @@ import { translate } from '@docusaurus/Translate';
 ## Translation
 
 - `title`, `description`, and `note` are passed in already translated. Without them the component uses its own defaults.
-- The component translates these strings itself: `subscribe.title`, `subscribe.description`, `subscribe.note`, `subscribe.label`, `subscribe.placeholder`, and `subscribe.button`.
+- The component translates these strings itself: `subscribe.title`, `subscribe.description`, `subscribe.note`, `subscribe.privacyLink`, `subscribe.label`, `subscribe.placeholder`, and `subscribe.button`.
 
 ## Styling
 
@@ -71,6 +75,5 @@ import { translate } from '@docusaurus/Translate';
 
 ## Related components
 
-- [HubSpot Form](./hubspot-form.md): the Community Digest form that completes the sign-up on `/newsletter`.
 - [Footer](./footer.md): the site footer that follows the band.
 - [Follow Cardano](./follow-cardano.md): a title with icon links to Cardano's social channels.

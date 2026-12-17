@@ -157,7 +157,7 @@ export default function SiteHero({
               <span className={styles.rule} aria-hidden="true" />
               <p className={styles.inShort}>
                 <span className={styles.inShortLabel}>
-                  {inShortLabel ?? translate({ id: "siteHero.inShort.label", message: "IN SHORT:" })}
+                  {inShortLabel ?? translate({ id: "siteHero.inShort.label", message: "In short:" })}
                 </span>{" "}
                 {inShort}
               </p>

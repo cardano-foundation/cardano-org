@@ -87,9 +87,8 @@ export default function BrandAssets() {
   const fontOrbsUrl = img("/img/brand-assets/font-orbs.webp");
 
   return (
-    <Layout title={META.title} description={META.description}>
+    <Layout wrapperClassName="web2026" title={META.title} description={META.description}>
       <OpenGraphInfo
-        pageName="brand-assets"
         title={META.title}
         description={META.description}
       />
@@ -146,7 +145,7 @@ export default function BrandAssets() {
                 <div className={styles.copyBlock}>
                   <h3 className={styles.subheading}>{LOGO.primary.title}</h3>
                   <Paragraphs items={LOGO.primary.paragraphs} />
-                  <PillLink href={LOGO.primary.button.href} className={styles.copyButton}>
+                  <PillLink href={LOGO.primary.button.href} download={LOGO.primary.button.download} className={styles.copyButton}>
                     {LOGO.primary.button.label}
                   </PillLink>
                 </div>
@@ -216,7 +215,7 @@ export default function BrandAssets() {
                 <h2 className={styles.assetsTitle}>{ASSETS.title}</h2>
                 <div className={styles.assetsLinks}>
                   {ASSETS.links.map((link) => (
-                    <PillLink key={link.href} href={link.href} fixed className={styles.assetsButton}>
+                    <PillLink key={link.href} href={link.href} download={link.download} fixed className={styles.assetsButton}>
                       {link.label}
                     </PillLink>
                   ))}

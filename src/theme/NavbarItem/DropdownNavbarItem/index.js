@@ -234,7 +234,7 @@ function MegaDropdownNavbarItem({label, className, customProps}) {
   return (
     <li
       ref={rootRef}
-      className={clsx(styles.mega, className)}
+      className={clsx('web2026', styles.mega, className)}
       data-open={open || undefined}
       data-columns={columns.length}
       onPointerEnter={(event) => armHoverIntent(event, true, HOVER_OPEN_DELAY)}

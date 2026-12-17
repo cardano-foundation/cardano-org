@@ -1,27 +1,31 @@
-import React, {useId} from "react";
+import React, {useId, useRef} from "react";
 import clsx from "clsx";
 import {useHistory} from "@docusaurus/router";
 import useBaseUrl from "@docusaurus/useBaseUrl";
-import {translate} from "@docusaurus/Translate";
+import Translate, {translate} from "@docusaurus/Translate";
 import {getHeading} from "@site/src/utils/heading";
 import styles from "./styles.module.css";
 
-// The sign-up itself is the HubSpot Community Digest form on /newsletter. That
+// The sign-up itself is the Community Digest Mautic form on /newsletter. That
 // form needs a consent checkbox and reCAPTCHA, which do not fit this band, so
-// the band sends the address there and HubSpot prefills it from ?email=.
+// the band opens /newsletter and the form there is prefilled with the address.
+// The address travels in the router state, never in the URL: analytics records
+// the page URL, and an email address must not end up there.
 const NEWSLETTER_PATH = "/newsletter";
-const FORM_ANCHOR = "digestForm";
+const FORM_ANCHOR = "mautic-form-container-11";
+const PRIVACY_POLICY_URL = "https://cardanofoundation.org/en/privacy";
 
 /**
  * Newsletter sign-up band: title and text on the left, email field and
- * Subscribe button on the right. Submitting opens /newsletter with the email
- * prefilled in the HubSpot Community Digest form. Place it directly above the
- * footer.
+ * Subscribe button on the right. Submitting opens /newsletter, where the
+ * Community Digest form is prefilled with the email address (passed in the
+ * router state as `subscribeEmail`, not in the URL). Place it directly above
+ * the footer.
  *
  * @param {object} props
  * @param {string} [props.title] Heading text. Defaults to "Sign up for Cardano updates".
  * @param {string} [props.description] Text below the title.
- * @param {React.ReactNode} [props.note] Small print below the form.
+ * @param {React.ReactNode} [props.note] Small print below the form. Defaults to a line with a link to the privacy policy.
  * @param {number} [props.headingLevel=2] Heading level of the title, 1 to 6. The look stays the same.
  * @param {string} [props.className] Extra class on the outer section.
  */
@@ -35,14 +39,15 @@ export default function Subscribe({
   const history = useHistory();
   const action = useBaseUrl(NEWSLETTER_PATH);
   const inputId = useId();
+  const inputRef = useRef(null);
   const {Tag} = getHeading(headingLevel, 2);
 
   const handleSubmit = (event) => {
-    // Without JavaScript the form submits natively as GET to the same URL.
     event.preventDefault();
-    const email = new FormData(event.currentTarget).get("email") ?? "";
-    const query = new URLSearchParams({email: String(email).trim()});
-    history.push(`${action}?${query.toString()}#${FORM_ANCHOR}`);
+    history.push(
+      {pathname: action, hash: `#${FORM_ANCHOR}`},
+      {subscribeEmail: inputRef.current?.value.trim() ?? ""},
+    );
   };
 
   return (
@@ -65,17 +70,18 @@ export default function Subscribe({
         <form
           className={styles.form}
           action={action}
-          method="get"
           onSubmit={handleSubmit}>
           <label className={styles.label} htmlFor={inputId}>
             {translate({id: "subscribe.label", message: "Email address"})}
           </label>
           <div className={styles.row}>
+            {/* No name attribute: without JavaScript the form still opens
+                /newsletter, but the address stays out of the URL. */}
             <input
+              ref={inputRef}
               id={inputId}
               className={styles.input}
               type="email"
-              name="email"
               required
               autoComplete="email"
               spellCheck={false}
@@ -89,11 +95,22 @@ export default function Subscribe({
             </button>
           </div>
           <p className={styles.note}>
-            {note ??
-              translate({
-                id: "subscribe.note",
-                message: "Unsubscribe any time. [Privacy note]",
-              })}
+            {note ?? (
+              <Translate
+                id="subscribe.note"
+                description="Small print below the newsletter sign-up band. {privacyLink} is a link to the privacy policy"
+                values={{
+                  privacyLink: (
+                    <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer">
+                      <Translate id="subscribe.privacyLink" description="Link text to the privacy policy in the newsletter sign-up band">
+                        privacy policy
+                      </Translate>
+                    </a>
+                  ),
+                }}>
+                {"Unsubscribe any time. Read the {privacyLink}."}
+              </Translate>
+            )}
           </p>
         </form>
       </div>

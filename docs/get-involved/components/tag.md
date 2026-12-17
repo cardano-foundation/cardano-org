@@ -44,11 +44,15 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <div style={{display: 'flex', flexWrap: 'wrap', gap: '0.75rem'}}>
   <Tag label="Tag" variant="outline" />
   <Tag label="Tag" variant="ghost" />
   <Tag label="Tag" variant="muted" />
   <Tag label="Tag" variant="filled" />
+</div>
+
 </div>
 
 ## Variants

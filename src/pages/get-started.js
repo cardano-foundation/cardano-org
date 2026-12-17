@@ -92,10 +92,11 @@ export default function GetStarted() {
 
   return (
     <Layout
+      wrapperClassName="web2026"
       title={translate({ id: 'getStarted.meta.title', message: 'Get Started with Cardano, Your First Steps' })}
       description={translate({ id: 'getStarted.meta.description', message: 'Set up a Cardano wallet, back up your recovery phrase, get your first ada and delegate your stake and vote. Five guided steps, with your wallet activity confirmed on the chain.' })}
     >
-      <OpenGraphInfo pageName="get-started" />
+      <OpenGraphInfo />
       <SiteHero
         breadcrumb={[
           { label: translate({ id: 'getStarted.hero.crumb.learn', message: 'Learn' }), to: '/learn' },

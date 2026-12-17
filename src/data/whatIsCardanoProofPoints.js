@@ -43,7 +43,7 @@ export function getProofPoints() {
       key: "decentralized",
       icon: <FeatureIcon name="link" />,
       title: translate({ id: "whatIsCardano.proof.decentralized.title", message: "Decentralized by design" }),
-      tagline: translate({ id: "whatIsCardano.proof.decentralized.label", message: "Independent pools" }),
+      tagline: translate({ id: "whatIsCardano.proof.decentralized.tagline", message: "Independent pools" }),
       text: translate({
         id: "whatIsCardano.proof.decentralized.summary",
         message:
@@ -76,7 +76,7 @@ export function getProofPoints() {
       key: "regulation",
       icon: <FeatureIcon name="eye" />,
       title: translate({ id: "whatIsCardano.proof.regulation.title", message: "Ready for regulation" }),
-      tagline: translate({ id: "whatIsCardano.proof.regulation.label", message: "MiCA disclosures" }),
+      tagline: translate({ id: "whatIsCardano.proof.regulation.tagline", message: "MiCA disclosures" }),
       text: translate({
         id: "whatIsCardano.proof.regulation.summary",
         message:

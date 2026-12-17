@@ -57,6 +57,8 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <SolutionBlock
   title="Businesses"
   description="More than solutions to global challenges, Cardano helps instill trust and integrity back into the world across critical services and infrastructure."
@@ -67,6 +69,8 @@ import { translate } from '@docusaurus/Translate';
   arrowColor="yellow"
   headingLevel={2}
 />
+
+</div>
 
 ## Accessibility
 

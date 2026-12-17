@@ -450,7 +450,7 @@ export const BRIDGED_STABLECOINS = [
     logo: "/img/stablecoins/dai.png",
     accent: "gold",
     body: translate({
-      id: "stablecoins.bridge.dai.row.body",
+      id: "stablecoins.bridge.dai.body",
       message: "Soft-pegged to the US dollar and supported on Cardano.",
     }),
     href: "https://makerdao.com",

@@ -8,30 +8,21 @@ import { translate } from "@docusaurus/Translate";
 // (ZfAuRVCOZevM91nPOh4uDo, desktop frame 1:109, mobile frame 8:61), and the
 // download links come from that file's Dev Mode annotations.
 //
-// DATA NOTES (resolve with the content owner):
-// - Clarity lists "RGB 255, 177, 34" and Slate lists "RGB 85, 107, 133", as
-//   in the design. Those values do not match their hex codes (#FFFAF3 would
-//   be 255, 250, 243 and #5F6B85 would be 95, 107, 133).
-// - The desktop design titles the starburst section "The Starbust" and the
-//   mobile design "The Starburst"; the mobile spelling is used. The download
-//   button keeps the design's "The Starbust Symbol".
-// - The brandbook, the logo kit, the individual logos, and Chivo link to
-//   Google Drive; "Colors on Figma" links to the Cardano Brand Kit Figma file.
+// Downloads are self-hosted: the logo kit is /downloads/cardano-brand-assets.zip
+// (every logo in blue, black and white, as SVG and PNG), and each logo button
+// downloads its SVG from static/img/brand-assets. The brandbook PDF has no
+// self-hosted copy yet, so it stays on Google Drive. Chivo links to Google
+// Fonts, and "Colors on Figma" to the Cardano Brand Kit Figma file.
 
 const BRANDBOOK_URL =
   "https://drive.google.com/file/d/1JfkXievZVqvoIAAl67n4pfFHv05m1nh5/view";
-const LOGO_KIT_URL =
-  "https://drive.google.com/drive/folders/1OSvq6_kXkUgcoCMa4JYQ4C7PLuGg-6yL";
-const HORIZONTAL_LOGO_URL =
-  "https://drive.google.com/drive/folders/1i0T68ry1cmyh_LhZBOOFvm0xRVhJkut3";
-const VERTICAL_LOGO_URL =
-  "https://drive.google.com/drive/folders/1b-9yQTD1fjqp3m33eRED5ADrwFEmSMfd";
-const STARBURST_URL =
-  "https://drive.google.com/drive/folders/1qJEuBEzGTS5cPjCB2rcMry1__RoiMAjY";
+const LOGO_KIT_URL = "/downloads/cardano-brand-assets.zip";
+const HORIZONTAL_LOGO_URL = "/img/brand-assets/cardano-horizontal-blue.svg";
+const VERTICAL_LOGO_URL = "/img/brand-assets/cardano-stacked-blue.svg";
+const STARBURST_URL = "/img/brand-assets/cardano-starburst-blue.svg";
 const FIGMA_COLORS_URL =
   "https://www.figma.com/design/XxzZVmcnZNmHTr0c2u2EcE/Cardano-Brand-Kit--EXT-?node-id=0-1&t=cGks5KNYfnQhkjr8-1";
-const CHIVO_URL =
-  "https://drive.google.com/drive/folders/1Mho-eJBfktXjHv_z87qf73EXnfmrFfuw";
+const CHIVO_URL = "https://fonts.google.com/specimen/Chivo";
 
 // Search title, description, keywords, and share image are carried over from
 // the previous /brand-assets page so the page keeps its search listing.
@@ -182,13 +173,14 @@ export const LOGO = {
         message: "Download Cardano Logo Kit",
       }),
       href: LOGO_KIT_URL,
+      download: true,
     },
     imageAlt: translate({
       id: "brandAssets.logo.primary.imageAlt",
       message: "The horizontal Cardano logo: the starburst icon next to the CARDANO wordmark",
     }),
     iconLabelPrefix: translate({ id: "brandAssets.logo.primary.iconLabelPrefix", message: "Icon:" }),
-    iconLabel: translate({ id: "brandAssets.logo.primary.iconLabel", message: "The Star Burst" }),
+    iconLabel: translate({ id: "brandAssets.logo.primary.iconLabel", message: "The Starburst" }),
     wordmarkLabel: translate({
       id: "brandAssets.logo.primary.wordmarkLabel",
       message: "The Wordmark",
@@ -219,7 +211,7 @@ export const LOGO = {
     body: translate({
       id: "brandAssets.logo.starburst.body",
       message:
-        "In small areas where the full logo cannot be showcased, the starburst icon can be used to represent the brand. In that case, it is recommended to use it in the iconic Cardano Cobalt blue (or, if not possible, in Clarity). The Starburst can exist on its own, but the wordmark can never exist without the icon.",
+        "In small areas where the full logo cannot be showcased, the starburst icon can be used to represent the brand. In that case, it is recommended to use it in the iconic Cardano Blue (or, if not possible, in Clarity). The Starburst can exist on its own, but the wordmark can never exist without the icon.",
     }),
     imageAlt: translate({
       id: "brandAssets.logo.starburst.imageAlt",
@@ -237,14 +229,17 @@ export const ASSETS = {
     {
       label: translate({ id: "brandAssets.assets.horizontal", message: "Horizontal Logo" }),
       href: HORIZONTAL_LOGO_URL,
+      download: true,
     },
     {
       label: translate({ id: "brandAssets.assets.vertical", message: "Vertical Logo" }),
       href: VERTICAL_LOGO_URL,
+      download: true,
     },
     {
-      label: translate({ id: "brandAssets.assets.starburst", message: "The Starbust Symbol" }),
+      label: translate({ id: "brandAssets.assets.starburst", message: "The Starburst Symbol" }),
       href: STARBURST_URL,
+      download: true,
     },
   ],
 };
@@ -258,7 +253,7 @@ export const COLORS = {
     paragraphs: [
       translate({
         id: "brandAssets.colors.primary.paragraph1",
-        message: "Cardano color system is built on clarity and balance.",
+        message: "The Cardano color system is built on clarity and balance.",
       }),
       translate({
         id: "brandAssets.colors.primary.paragraph2",
@@ -283,7 +278,7 @@ export const COLORS = {
     paragraphs: [
       translate({
         id: "brandAssets.colors.extended.paragraph1",
-        message: "Cardano color system is built on clarity and balance.",
+        message: "The Cardano color system is built on clarity and balance.",
       }),
       translate({
         id: "brandAssets.colors.extended.paragraph2",
@@ -293,7 +288,7 @@ export const COLORS = {
       translate({
         id: "brandAssets.colors.extended.paragraph3",
         message:
-          "Cobalt Blue serves as the core brand color, used to anchor layouts and reinforce recognition. Supporting tones like Lavender Grey and Photon Signal are used as accents to highlight key moments and add warmth.",
+          "Cardano Blue serves as the core brand color, used to anchor layouts and reinforce recognition. Supporting tones like Lavender Grey and Photon Signal are used as accents to highlight key moments and add warmth.",
       }),
       translate({
         id: "brandAssets.colors.extended.paragraph4",
@@ -306,11 +301,11 @@ export const COLORS = {
     // layout.
     swatches: [
       { name: translate({ id: "brandAssets.colors.name.cardanoBlue", message: "Cardano Blue" }), hex: "#0033AD", rgb: "RGB 0, 51, 173", cmyk: "CMYK 100, 80, 0, 20", pantone: "Pantone 286 C", tone: "dark" },
-      { name: translate({ id: "brandAssets.colors.name.clarity", message: "Clarity" }), hex: "#FFFAF3", rgb: "RGB 255, 177, 34", cmyk: "CMYK 0, 1, 4, 0", pantone: "Pantone Bright White", tone: "light" },
+      { name: translate({ id: "brandAssets.colors.name.clarity", message: "Clarity" }), hex: "#FFFAF3", rgb: "RGB 255, 250, 243", cmyk: "CMYK 0, 1, 4, 0", pantone: "Pantone Bright White", tone: "light" },
       { name: translate({ id: "brandAssets.colors.name.obsidian", message: "Obsidian" }), hex: "#000629", rgb: "RGB 0, 6, 41", cmyk: "CMYK 100, 94, 52, 70", pantone: "Pantone 2767 C", tone: "dark" },
       { name: translate({ id: "brandAssets.colors.name.deepBlue", message: "Deep Blue" }), hex: "#06187D", rgb: "RGB 6, 24, 125", cmyk: "CMYK 100, 96, 18, 14", pantone: "Pantone 2575 C", tone: "dark" },
       { name: translate({ id: "brandAssets.colors.name.neutralGrey", message: "Neutral Grey" }), hex: "#ACA6A6", rgb: "RGB 172, 166, 166", cmyk: "CMYK 35, 31, 30, 0", pantone: "Pantone Cool Gray 4", tone: "light" },
-      { name: translate({ id: "brandAssets.colors.name.slate", message: "Slate" }), hex: "#5F6B85", rgb: "RGB 85, 107, 133", cmyk: "CMYK 68, 55, 32, 9", pantone: "Pantone 7545 C", tone: "dark" },
+      { name: translate({ id: "brandAssets.colors.name.slate", message: "Slate" }), hex: "#5F6B85", rgb: "RGB 95, 107, 133", cmyk: "CMYK 68, 55, 32, 9", pantone: "Pantone 7545 C", tone: "dark" },
       { name: translate({ id: "brandAssets.colors.name.photonSignal", message: "Photon Signal" }), hex: "#FFB122", rgb: "RGB 255, 177, 34", cmyk: "CMYK 0, 35, 92, 0", pantone: "Pantone 137 C", tone: "light" },
       { name: translate({ id: "brandAssets.colors.name.lavender", message: "Lavender" }), hex: "#968CC3", rgb: "RGB 150, 140, 195", cmyk: "CMYK 43, 45, 0, 0", pantone: "Pantone 7446 C", tone: "light" },
       { name: translate({ id: "brandAssets.colors.name.teal", message: "Teal" }), hex: "#2FB7A8", rgb: "RGB 47, 183, 168", cmyk: "CMYK 72, 2, 42, 0", pantone: "Pantone 3262 C", tone: "light" },
@@ -350,7 +345,7 @@ export const FONT = {
 };
 
 export const IN_USE = {
-  title: translate({ id: "brandAssets.inUse.title", message: "The brand-in-use" }),
+  title: translate({ id: "brandAssets.inUse.title", message: "The brand in use" }),
   hero: {
     src: "/img/brand-assets/in-use-billboard.webp",
     width: 2640,

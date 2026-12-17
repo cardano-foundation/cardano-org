@@ -51,12 +51,16 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <div style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center'}}>
   <ArrowButton label="Previous" variant="plain" />
   <ArrowButton label="Previous" variant="outline" />
   <ArrowButton label="Previous" variant="filled" />
   <ArrowButton label="Next" variant="filled" direction="right" />
   <ArrowButton label="Next" variant="outline" direction="right" disabled />
+</div>
+
 </div>
 
 ## Accessibility

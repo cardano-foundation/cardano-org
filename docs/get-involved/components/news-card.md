@@ -51,6 +51,8 @@ import NewsCard from '@site/src/components/Layout/NewsCard';
 
 ## Live Preview
 
+<div className="web2026">
+
 <div style={{maxWidth: '420px'}}>
   <NewsCard
     to="/news"
@@ -62,6 +64,8 @@ import NewsCard from '@site/src/components/Layout/NewsCard';
     category="Ecosystem"
     tags={['Ecosystem', 'Foundation']}
   />
+</div>
+
 </div>
 
 ## Variants
