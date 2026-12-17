@@ -192,7 +192,12 @@ function SignalSection() {
           translate({
             id: "nodeDiversity.signal.p2",
             message:
-              "In epoch 670, which ended on 30 November 2026, about 99 in 100 mainnet blocks came from cardano-node. Most of the rest came from Amaru, almost all of them through the two Cardano Foundation pools CF1 and CF2, and a few from Dingo through the OTG pool.",
+              "In epoch 673, which ended on 15 December 2026, about 99 in 100 mainnet blocks came from cardano-node. Most of the rest came from Amaru, mainly through the two Cardano Foundation pools CF1 and CF2 plus a handful of community pools, and a few from Dingo through the OTG pool.",
+          }),
+          translate({
+            id: "nodeDiversity.signal.p3",
+            message:
+              "The testnets show more variety. In their last full epochs in mid-December 2026, about 8 in 100 preprod blocks and about 13 in 100 preview blocks came from other implementations, mostly Amaru, Dingo and Bean.",
           }),
         ]}
         buttonLabel={translate({ id: "nodeDiversity.signal.button", message: "See the current split on Kleio" })}
