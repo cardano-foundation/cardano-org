@@ -528,7 +528,7 @@ export const Showcases = [
   {
     title: "cardano-tools.io",
     description:
-      "Open-source toolkit for ada holders: send ADA or tokens as a gift link, check a staking setup, follow governance votes, export rewards for taxes and mint tokens.",
+      "Open-source toolkit for ada holders: send ada or tokens as a gift link, check a staking setup, follow governance votes, export rewards for taxes and mint tokens.",
     tagline: "Gift links, staking check, rewards report, minting",
     preview: require("./app-screenshots/cardano-tools-io.webp"),
     extraPreviews: [
