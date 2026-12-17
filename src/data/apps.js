@@ -2010,6 +2010,7 @@ export const Showcases = [
     tagline: "DRep campaign profiles and delegator connection hub",
     preview: require("./app-screenshots/1694-io.webp"),
     icon: "/img/app-icons/1694-io.png",
+    metadataLabel: 16940,
     website: "https://www.1694.io",
     source: "https://github.com/lidonation/www.1694.io",
     category: "governance",
