@@ -37,7 +37,11 @@ import Translate from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <ArrowLink to="/news">See all news</ArrowLink>
+
+</div>
 
 ## Accessibility
 

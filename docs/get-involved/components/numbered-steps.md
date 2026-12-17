@@ -52,6 +52,8 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <NumberedSteps
   headingLevel={3}
   steps={[
@@ -59,6 +61,8 @@ import { translate } from '@docusaurus/Translate';
     { title: "Get some ada", text: "Buy ada on an [exchange](/where-to-get-ada) and send it to your wallet." },
   ]}
 />
+
+</div>
 
 ## Variants
 

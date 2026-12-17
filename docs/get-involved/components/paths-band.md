@@ -43,6 +43,8 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <PathsBand
   title="Guided paths"
   subtitle="Step-by-step on the Developer Portal"
@@ -54,6 +56,8 @@ import { translate } from '@docusaurus/Translate';
     { to: '/stake-pool-operation', label: 'Run a Stake Pool' },
   ]}
 />
+
+</div>
 
 ## Accessibility
 

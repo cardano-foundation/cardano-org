@@ -43,9 +43,13 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <div style={{display: 'grid', gap: '1rem', maxWidth: '560px'}}>
   <StatHighlightCard size="small" tag="STAKE POOLS" description="Run by independent operators who secure the network." value="2,800+" />
   <StatHighlightCard size="small" art="02" tag="RESEARCH PAPERS" description="Peer-reviewed studies that Cardano is built on." value="250+" />
+</div>
+
 </div>
 
 ## Accessibility

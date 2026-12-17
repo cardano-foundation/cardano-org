@@ -56,6 +56,8 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <StatsBlock
   title="Measured in the open."
   items={[
@@ -64,6 +66,8 @@ import { translate } from '@docusaurus/Translate';
     { tag: 'RESEARCH PAPERS', description: 'Peer-reviewed studies that Cardano is built on.', value: '250+', art: '04' },
   ]}
 />
+
+</div>
 
 ## Accessibility
 

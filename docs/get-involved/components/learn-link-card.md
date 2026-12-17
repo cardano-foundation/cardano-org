@@ -45,10 +45,14 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem'}}>
   <LearnLinkCard to="/what-is-cardano" number="01" title="What is Cardano?" description="The platform in plain terms." />
   <LearnLinkCard to="/what-is-cardano" number="01" title="What is Cardano?" description="The platform in plain terms." variant="brand" />
   <LearnLinkCard to="/how-cardano-works" number="02" title="How Cardano works" description="Consensus, ledger, tokens, programs and upgrades, step by step." variant="brand" illustration="15" />
+</div>
+
 </div>
 
 ## Variants

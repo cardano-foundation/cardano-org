@@ -1,7 +1,8 @@
 /*
  * Mobile menu, Figma "Mobile / Navbar" (State=Open). The mega menu sections
  * style themselves (DropdownNavbarItem/styles.module.css); this file styles
- * the list around them, the locale section, and the footer.
+ * the list around them, the locale section, and the icon row at the bottom
+ * (custom-iconLinks, drawn in src/css/navbar.css).
  */
 
 .menu {
@@ -13,6 +14,14 @@
 html .menu :global(.menu__list) {
   margin: 0;
   padding: 0;
+}
+
+/* The menu fills the space below the bar, so the icon row can sit at the
+   bottom (Figma: 24px above it at least). */
+html .menu > :global(.menu__list) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
 }
 
 /* Locale picker and any other plain dropdown: same row as a menu section */
@@ -66,15 +75,9 @@ html .menu > :global(.menu__list) > :global(.menu__list-item) :global(.menu__lis
   margin-top: var(--site-space-xs);
 }
 
-/* Figma: 24px above the search field */
-.footer {
-  display: flex;
-  flex-direction: column;
-  gap: var(--site-space-md);
+/* Icon buttons and the color mode toggle: the last row, at the bottom */
+html .menu > :global(.menu__list) > :global(.menu__list-item.navbar-icon-links--mobile) {
   margin-top: auto;
-  padding-top: var(--site-space-md);
-}
-
-.iconButtons {
-  margin-left: -6px;
+  padding: var(--site-space-md) 0 0 0;
+  border-bottom: 0;
 }

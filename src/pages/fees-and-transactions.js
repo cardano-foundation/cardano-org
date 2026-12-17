@@ -9,6 +9,7 @@ import FeaturedTitleWithText from "@site/src/components/Layout/FeaturedTitleWith
 import HighlightCallout from "@site/src/components/Layout/HighlightCallout";
 import WorkedExample from "@site/src/components/Layout/WorkedExample";
 import PageCTA from "@site/src/components/Layout/PageCTA";
+import OpenGraphInfo from "@site/src/components/Layout/OpenGraphInfo";
 import styles from "./fees-and-transactions.module.css";
 
 // Figma "Sub Page Exploration" > "Transactions+Fees" (desktop 691:2763,
@@ -55,7 +56,7 @@ function HomepageHeader() {
         message: "Cardano Fees & Transaction Model",
       })}
       description={translate({
-        id: "feesAndTransactions.hero.lead",
+        id: "feesAndTransactions.hero.description",
         message:
           "How fees are calculated, why they’re predictable, what the minimum ada requirement means, and how the accounting model compares to account-based chains.",
       })}
@@ -69,16 +70,33 @@ function HomepageHeader() {
   );
 }
 
+function WhyItMattersCard() {
+  return (
+    <HighlightCallout
+      layout="card"
+      art="02"
+      eyebrow={translate({ id: "feesAndTransactions.callout.why.label", message: "Why it matters:" })}
+      className={styles.card}
+    >
+      {translate({
+        id: "feesAndTransactions.callout.why.text",
+        message:
+          "Predictable fees mean no surprise overpayment, no bidding war to get included in a block, and a calmer user experience, especially for everyday payments.",
+      })}
+    </HighlightCallout>
+  );
+}
+
 function SizeNotStepsCard() {
   return (
     <HighlightCallout
       layout="card"
       art="02"
-      eyebrow={translate({ id: "feesAndTransactions.sizeCard.eyebrow", message: "Size not steps:" })}
+      eyebrow={translate({ id: "feesAndTransactions.callout.size.label", message: "Size, not steps:" })}
       className={styles.card}
     >
       {translate({
-        id: "feesAndTransactions.sizeCard.text",
+        id: "feesAndTransactions.callout.size.text",
         message:
           "A large but simple transaction can cost more than a small transaction that runs a script, because the fee formula weights the bytes you add to the ledger.",
       })}
@@ -123,6 +141,7 @@ export default function Home() {
 
   return (
     <Layout
+      wrapperClassName="web2026"
       title={translate({
         id: "feesAndTransactions.meta.title",
         message: "Cardano Fees & Transaction Model",
@@ -133,6 +152,7 @@ export default function Home() {
           "Learn how Cardano transaction fees are calculated from transaction size, how the minimum ada (min-UTxO) requirement works, and how the eUTXO model compares to account-based fee models.",
       })}
     >
+      <OpenGraphInfo />
       <HomepageHeader />
 
       <div className={styles.page} style={{ "--fees-noise": `url(${noise})` }}>
@@ -232,7 +252,7 @@ export default function Home() {
                 }),
               ]}
             />
-            <SizeNotStepsCard />
+            <WhyItMattersCard />
           </div>
         </section>
 
@@ -259,12 +279,12 @@ export default function Home() {
                     "Cardano uses the [UTXO model](/glossary/utxo) (extended, or [eUTXO](/glossary/eutxo)), where value lives in discrete outputs rather than in accounts with running balances. To stop the ledger from filling up with tiny dust outputs, every output must contain a minimum amount of ada.",
                 }),
                 translate({
-                  id: "feesAndTransactions.minutxo.formula",
+                  id: "feesAndTransactions.minutxo.description2",
                   message:
                     "Since the Babbage era, that minimum is calculated as (160 + serialized output size in bytes) × utxoCostPerByte, where utxoCostPerByte (the coinsPerUTxOByte parameter) is 4,310 lovelace per byte on mainnet. The fixed 160-byte overhead covers the transaction input and the output's entry in the UTxO set.",
                 }),
                 translate({
-                  id: "feesAndTransactions.minutxo.simpleOutput",
+                  id: "feesAndTransactions.minutxo.description3",
                   message:
                     "A simple ada-only output therefore carries roughly 1 ada as its minimum. Outputs that hold [native tokens](/glossary/native-token), a Plutus script (Cardano's smart contract language), or an inline datum (data attached directly to the output) are larger, so their minimum ada is higher. The ada is locked, not burned: it is returned in full when the output is later spent.",
                 }),
@@ -366,7 +386,7 @@ export default function Home() {
                     "In an account-based model, the chain tracks each address's balance and a transaction mutates it. Fees there are driven mainly by computation: the more work a transaction does inside the virtual machine (the on-chain execution environment), the more it costs.",
                 }),
                 translate({
-                  id: "feesAndTransactions.model.utxoDescription",
+                  id: "feesAndTransactions.model.description2",
                   message:
                     "In Cardano's extended UTxO model, a transaction consumes whole inputs and creates new outputs. Fees are driven by the size of what you publish to the chain. Scripts still have their own execution budget and cost (priced through separate protocol parameters), but the base fee reflects footprint, not the script's execution cost.",
                 }),
@@ -384,7 +404,7 @@ export default function Home() {
               titleSize="h1"
               className={styles.feeMarkets}
               title={translate({
-                id: "feesAndTransactions.markets.titleLines",
+                id: "feesAndTransactions.markets.title",
                 message: "Fee markets\nand maximal extractable value",
               })}
               description={[

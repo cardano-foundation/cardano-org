@@ -53,8 +53,12 @@ import styles from './styles.module.css';
 
 ## Live Preview
 
+<div className="web2026">
+
 <div style={{position: 'relative', height: '228px', overflow: 'hidden', borderRadius: '14px'}}>
   <GradientArt art="01" surface="page" />
+</div>
+
 </div>
 
 ## Variants

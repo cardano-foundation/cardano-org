@@ -16,7 +16,7 @@ export default function FooterLayout({logo, social, links, legal, copyright}) {
   const chevron = useBaseUrl('/img/web2026/footer/chevron-down.svg');
   return (
     <footer
-      className={clsx(ThemeClassNames.layout.footer.container, styles.footer)}
+      className={clsx(ThemeClassNames.layout.footer.container, 'web2026', styles.footer)}
       style={{
         '--footer-noise': `url(${noise})`,
         '--footer-chevron': `url(${chevron})`,

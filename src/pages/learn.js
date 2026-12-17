@@ -28,7 +28,7 @@ function LearnHero() {
       ]}
       title={translate({ id: "learn.hero.heading", message: "Learn Cardano" })}
       description={translate({ id: "learn.hero.tagline", message: "From your first wallet to on-chain governance, one stage at a time." })}
-      inShort={translate({ id: "learn.hero.inShort", message: "Five stages, each with a handful of pages, and a quiz to check the first four." })}
+      inShort={translate({ id: "learn.intro.callout", message: "Five stages, each with a handful of pages, and a quiz to check the first four." })}
       art="F"
       theme="brand"
     />
@@ -100,6 +100,7 @@ export default function Learn() {
 
   return (
     <Layout
+      wrapperClassName="web2026"
       title={translate({ id: "learn.meta.title", message: "Learn Cardano, a Guided Path from Beginner to Advanced" })}
       description={translate({ id: "learn.meta.description", message: "A five-stage learning path through cardano.org: understand the basics, use Cardano safely, learn how the technology works, take part in governance and go deeper with research and courses." })}
     >

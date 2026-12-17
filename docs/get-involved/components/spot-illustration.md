@@ -35,6 +35,8 @@ import styles from './styles.module.css';
 
 ## Live Preview
 
+<div className="web2026">
+
 <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: '1rem'}}>
   <SpotIllustration illustration="01" />
   <SpotIllustration illustration="02" />
@@ -42,6 +44,8 @@ import styles from './styles.module.css';
   <SpotIllustration set="hero" illustration="01" />
   <SpotIllustration set="hero" illustration="12" />
   <SpotIllustration set="hero" illustration="24" />
+</div>
+
 </div>
 
 ## Accessibility

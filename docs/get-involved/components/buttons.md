@@ -5,7 +5,9 @@ description: Use the restyled Infima button classes on cardano.org for primary, 
 
 ## Buttons
 
-Buttons are plain Infima classes on a `<Link>`, `<a>`, or `<button>`, restyled site-wide in `src/css/custom.css` to match the Figma "Button" component: a 50px pill with the label in Chivo Light at the body size. Colors come from the semantic tokens, so every variant follows the light and dark theme without extra CSS.
+Buttons are plain Infima classes on a `<Link>`, `<a>`, or `<button>`, restyled in `src/css/custom.css` to match the Figma "Button" component: a 50px pill with the label in Chivo Light at the body size. Colors come from the semantic tokens, so every variant follows the light and dark theme without extra CSS.
+
+The restyle applies inside the Web 2026 scope only, the `web2026` class: the redesigned pages set it with `<Layout wrapperClassName="web2026">`, and the footer and the navbar menus carry it too. Elsewhere buttons keep the earlier Infima look until the page is redesigned, and the Accent, Ghost, and arrow variants have no styles there.
 
 There is no React component: add the classes to the element you already render.
 
@@ -45,7 +47,7 @@ Emphasis runs from Primary down to Ghost. Combine `button` with one variant clas
 
 A `.button` without a variant looks like Primary. `button--outline button--secondary` gives a neutral outline in the text color, for a secondary action next to an outline button.
 
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', margin: '1rem 0'}}>
+<div className="web2026" style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', margin: '1rem 0'}}>
   <button className="button button--primary">Primary</button>
   <button className="button button--secondary">Secondary</button>
   <button className="button button--accent">Accent</button>
@@ -63,7 +65,7 @@ A `.button` without a variant looks like Primary. `button--outline button--secon
 | `button--block` | Full width of the container. |
 | `button--pill-white` | White pill for brand-blue and navy bands, with its own size and type. Combine with `button` only. |
 
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', margin: '1rem 0', alignItems: 'center'}}>
+<div className="web2026" style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', margin: '1rem 0', alignItems: 'center'}}>
   <button className="button button--primary button--arrow">With arrow</button>
   <button className="button button--accent button--arrow">With arrow</button>
   <button className="button button--primary button--sm">Small</button>

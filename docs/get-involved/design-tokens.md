@@ -263,7 +263,7 @@ Roles without a tracking token keep the same tracking on Desktop and Mobile; wri
 
 ### Headings
 
-The global heading styles in `src/css/custom.css` use these tokens, so a plain heading already has the right look:
+Inside the Web 2026 scope, the heading styles in `src/css/custom.css` use these tokens, so a plain heading already has the right look. The scope is the `web2026` class: the redesigned pages set it with `<Layout wrapperClassName="web2026">`, and the footer and the navbar menus carry it too. Pages outside the scope, the docs, and the blog keep the earlier heading styles until they are redesigned.
 
 | Element | Text style |
 |---------|------------|
@@ -274,7 +274,7 @@ The global heading styles in `src/css/custom.css` use these tokens, so a plain h
 | `h4` | Headline 4 |
 | `h5`, `h6` | Headline 5 and 6 |
 
-All headings are Chivo Light. Infima's `--ifm-h1-font-size` to `--ifm-h6-font-size` point at the same size tokens. The `heading-look-hN` classes from `src/utils/heading.js` use the same styles, so a component that changes its heading level keeps its look. Don't restyle the global headings in a page's CSS; if a component needs a different look, use the tokens for another role.
+Inside the scope all headings are Chivo Light, and Infima's `--ifm-h1-font-size` to `--ifm-h6-font-size` point at the same size tokens. The `heading-look-hN` classes from `src/utils/heading.js` use the same styles, so a component that changes its heading level keeps its look. Don't restyle the global headings in a page's CSS; if a component needs a different look, use the tokens for another role.
 
 ## Spacing
 

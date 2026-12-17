@@ -54,7 +54,7 @@ function getAudiences() {
       subtitle: translate({ id: "home.getStartedMenu.users.subtitle", message: "Holders & community members" }),
       links: [
         {
-          label: translate({ id: "home.getStartedMenu.users.ada.label", message: "Get ADA:" }),
+          label: translate({ id: "home.getStartedMenu.users.ada.label", message: "Get ada:" }),
           text: translate({ id: "home.getStartedMenu.users.ada.text", message: "where and how to buy safely" }),
           to: "/where-to-get-ada",
         },
@@ -64,7 +64,7 @@ function getAudiences() {
           to: "/get-started",
         },
         {
-          label: translate({ id: "home.getStartedMenu.users.stake.label", message: "Stake your ADA:" }),
+          label: translate({ id: "home.getStartedMenu.users.stake.label", message: "Stake your ada:" }),
           text: translate({ id: "home.getStartedMenu.users.stake.text", message: "earn rewards by delegating to a pool" }),
           to: "/stake-pool-delegation",
         },
@@ -74,7 +74,7 @@ function getAudiences() {
           to: "/governance",
         },
         {
-          label: translate({ id: "home.getStartedMenu.users.dapps.label", message: "Discover dApps:" }),
+          label: translate({ id: "home.getStartedMenu.users.dapps.label", message: "Discover DApps:" }),
           text: translate({ id: "home.getStartedMenu.users.dapps.text", message: "explore apps built on Cardano" }),
           to: "/apps",
         },
@@ -91,7 +91,7 @@ function getAudiences() {
           to: "https://developers.cardano.org",
         },
         {
-          label: translate({ id: "home.getStartedMenu.developers.firstDapp.label", message: "Build your first dApp:" }),
+          label: translate({ id: "home.getStartedMenu.developers.firstDapp.label", message: "Build your first DApp:" }),
           text: translate({ id: "home.getStartedMenu.developers.firstDapp.text", message: "a step-by-step starter tutorial" }),
           to: "https://developers.cardano.org/docs/developers/",
         },
@@ -133,7 +133,7 @@ function getGeneralLinks() {
       to: "/apps",
     },
     {
-      label: translate({ id: "home.getStartedMenu.general.ada.label", message: "Learn about ADA:" }),
+      label: translate({ id: "home.getStartedMenu.general.ada.label", message: "Learn about ada:" }),
       text: translate({ id: "home.getStartedMenu.general.ada.text", message: "what the token does and why it matters" }),
       to: "/what-is-ada",
     },
@@ -172,7 +172,7 @@ export default function GetStartedMenu({ open, onClose }) {
     // restore live in useModalA11y, alongside the close button.
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div
-      className={styles.overlay}
+      className={clsx("web2026", styles.overlay)}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

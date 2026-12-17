@@ -14,7 +14,9 @@ import BreakerMessage from "@site/src/components/Home/BreakerMessage";
 import CaseStudies from "@site/src/components/Home/CaseStudies";
 import SectionHeader, {MobileLink} from "@site/src/components/Home/SectionHeader";
 import GetStartedMenu from "@site/src/components/Home/GetStartedMenu";
+import OpenGraphInfo from "@site/src/components/Layout/OpenGraphInfo";
 import styles from "./index.module.css";
+import {yearsSinceMainnetLaunch} from "@site/src/utils/mainnetAge";
 
 // The Figma "Landing Home" page (878:9819, copy updated Dec 11): hero and
 // partner logos, "The Cardano Value" intro, headline figures, "Reliable for
@@ -26,9 +28,11 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <Layout
+      wrapperClassName="web2026"
       title={translate({id: 'home.meta.title', message: 'Cardano, Secure Decentralized Blockchain Platform'})}
       description={translate({id: 'home.meta.description', message: 'Cardano is a decentralized blockchain platform built through peer-reviewed research. Explore ada, staking, governance, DApps, and a global open-source community.'})}
     >
+      <OpenGraphInfo />
       <HomeTracking />
       <div data-section="hero">
         <WelcomeHero
@@ -36,7 +40,7 @@ export default function Home() {
             translate({id: 'home.hero.title', message: 'Made for trust.'}),
             translate({id: 'home.hero.title2', message: 'Built to last.'}),
           ]}
-          description={translate({id: 'home.hero.lead', message: 'Cardano is the public blockchain bringing assurance to critical operations. Secure, scalable, sustainable. Ready for the needs of today and tomorrow.'})}
+          description={translate({id: 'home.hero.description', message: 'Cardano is the public blockchain bringing assurance to critical operations. Secure, scalable, sustainable. Ready for the needs of today and tomorrow.'})}
           showWhatIsCardano={false}
           onGetStartedClick={(event) => {
             event.preventDefault();
@@ -74,8 +78,8 @@ export default function Home() {
             items={[
               {
                 tag: translate({id: 'home.stats.uptime.tag', message: 'Uptime'}),
-                description: translate({id: 'home.stats.uptime.text', message: 'Nonstop uptime through every market cycle'}),
-                value: translate({id: 'home.stats.uptime.value', message: '9 years'}),
+                description: translate({id: 'home.stats.uptime.text', message: 'Of block production since 2017'}),
+                value: translate({id: 'home.stats.uptime.value', message: '{years} years'}, {years: yearsSinceMainnetLaunch()}),
               },
               {
                 tag: translate({id: 'home.stats.assets.tag', message: 'Assets'}),
@@ -84,8 +88,8 @@ export default function Home() {
               },
               {
                 tag: translate({id: 'home.stats.pools.tag', message: 'Stake Pools'}),
-                description: translate({id: 'home.stats.pools.text', message: 'Stake pools securing the network'}),
-                value: '3000+',
+                description: translate({id: 'home.stats.pools.text', message: 'Stake pools producing blocks'}),
+                value: '1000+',
                 art: '02',
               },
             ]}

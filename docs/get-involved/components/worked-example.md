@@ -47,6 +47,8 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="web2026">
+
 <WorkedExample
   title="An ada-only output of about 67 bytes"
   terms={[
@@ -58,6 +60,8 @@ import { translate } from '@docusaurus/Translate';
   ]}
   note="Add a native token or an inline datum and the output grows, so the minimum ada it must hold goes up too."
 />
+
+</div>
 
 ## Accessibility
 
