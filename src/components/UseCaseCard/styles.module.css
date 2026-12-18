@@ -82,6 +82,13 @@ html[data-theme="dark"] .icon {
   padding: 20px var(--site-space-lg) 40px;
 }
 
+/* The button label wraps inside the card (global .web2026 .button rule). A
+   single word wider than the card, such as a long Japanese katakana phrase,
+   may break anywhere instead of running past the card edge, which clips it. */
+.cardBody .button {
+  overflow-wrap: anywhere;
+}
+
 .withIcon .cardBody {
   padding-bottom: var(--site-space-lg);
 }

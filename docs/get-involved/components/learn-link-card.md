@@ -76,6 +76,7 @@ The title and the description come translated from the caller. The component tra
 ## Styling
 
 - The card is at least 200px high on wide screens and at least 160px below 996px, and grows with a longer description. Below 996px a card with an illustration is at least 200px high and keeps its text clear of the illustration (except a brand card with a Hero Spot, see Variants), and the default variant drops its built-in illustration.
+- On a brand card with an illustration, the text has a soft glow in the card color, so it stays readable where it runs over light shapes of the illustration in narrow cards or long translations.
 - The number and the arrow use `--site-text-accent`, which is Photon in dark mode.
 - `className` sets the width in a layout of your own.
 

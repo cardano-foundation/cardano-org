@@ -31,9 +31,11 @@
   align-items: start;
 }
 
+/* Exactly two topic columns on desktop. A minimum column width would drop
+   to one column at 997px, where the two columns are 0.4px too narrow. */
 .topics.topics {
-  --grid-min: 280px;
   --grid-gap: var(--site-space-md);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-column: span 2;
   margin: 0;
 }
@@ -42,6 +44,12 @@
   display: flex;
   flex-direction: column;
   margin: 0;
+}
+
+/* The card fills its cell, so the cards in a row end on one line when one
+   of them has a longer title or description. */
+.topics .topic > * {
+  flex: 1 0 auto;
 }
 
 .ctaSection {
@@ -69,8 +77,8 @@
   }
 
   .topics.topics {
+    grid-template-columns: minmax(0, 1fr);
     grid-column: auto;
-    --grid-min: 100%;
     --grid-gap: var(--site-space-xs);
   }
 

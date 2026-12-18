@@ -244,7 +244,7 @@
 .inverse .row .rowTitle {
   font-size: var(--site-fs-h3);
   font-weight: var(--site-fw-light);
-  line-height: 1.15;
+  line-height: var(--site-type-h3-lh);
   letter-spacing: var(--site-type-h3-ls);
   color: var(--site-text-on-inverse);
 }

@@ -63,7 +63,7 @@ import Translate, { translate } from '@docusaurus/Translate';
 
 ## Translation
 
-The eyebrow, title, and body come translated from the caller. The number is plain text.
+The eyebrow, title, and body come translated from the caller. The number is plain text. A long eyebrow wraps between its words onto more lines, with the dot kept beside the first line.
 
 ## Styling
 

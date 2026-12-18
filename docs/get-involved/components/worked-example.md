@@ -76,6 +76,7 @@ import { translate } from '@docusaurus/Translate';
 ## Styling
 
 - Values use the Headline 2 size (`--site-fs-h2`), labels Body Small, the note Body Base in `--site-text-secondary`.
+- On desktop the terms share the row in equal columns, but a term never gets narrower than its one-line value. On narrow desktops (997 to about 1200px) a long value takes room from the shorter terms instead of running over the divider. Labels wrap.
 - Hairlines and term separators use `--site-border`, so the card follows the theme.
 
 ## Related components

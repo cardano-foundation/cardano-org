@@ -13,14 +13,25 @@
 
 /* 72px has no type token: the Intro title sits between Headline 1 (56px)
    and Display (110px). The compound selector keeps it above the global
-   h1 to h6 rules for every heading level. */
+   h1 to h6 rules for every heading level. Just above 996px the title column
+   is too narrow for a 72px word like "calculated" or the German "So wird
+   die", so the size scales down with the viewport until 1143px. */
 .block .title {
   margin: 0;
-  font-size: 4.5rem;
+  font-size: min(4.5rem, 6.3vw);
   font-weight: var(--site-fw-light);
   line-height: 1;
   letter-spacing: var(--site-type-h1-ls);
   color: var(--site-text-primary);
+}
+
+/* In the narrow desktop column the title wraps to three or four lines, and
+   balanced lines keep a short word from standing alone ("How the fee / is /
+   calculated"). From 1240px the titles take one or two lines, as in Figma. */
+@media (min-width: 997px) and (max-width: 1239px) {
+  .block .title {
+    text-wrap: balance;
+  }
 }
 
 /* titleSize="h1": Headline 1 (56px), as in Block / Worked Example. On

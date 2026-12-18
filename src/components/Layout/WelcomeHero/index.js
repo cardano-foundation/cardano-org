@@ -5,13 +5,18 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 import { translate } from "@docusaurus/Translate";
 import styles from "./styles.module.css";
 
-// Keeps the last two words of a title line on one line, so a narrow screen
-// breaks "Made for trust." as "Made / for trust." instead of leaving the
-// last word alone. Non-string titles are returned as they are.
+// Keeps the last two words of a title line together when they fit, so a
+// narrow screen breaks "Made for trust." as "Made / for trust." instead of
+// leaving the last word alone. A pair wider than the line still wraps (see
+// .nowrap). Lines without spaces, such as Japanese, and non-string titles are
+// returned as they are.
 function keepLastWordsTogether(line) {
   if (typeof line !== "string") return line;
   const words = line.split(" ");
   if (words.length < 3) return line;
+  // Long pairs (German "Vertrauen geschaffen.") would leave a lone first word, so only
+  // short pairs are kept together.
+  if (words.slice(-2).join(" ").length > 12) return line;
   return (
     <>
       {words.slice(0, -2).join(" ")}{" "}
@@ -26,7 +31,7 @@ function keepLastWordsTogether(line) {
  * The colors follow the page surface, so it works in the light and dark theme.
  *
  * @param {object} props
- * @param {string|string[]} props.title Hero title, or an array of lines separated by line breaks.
+ * @param {string|string[]} props.title Hero title, or an array of lines. Each line starts on a new line, and a line that wraps is balanced.
  * @param {React.ReactNode} [props.description] Text below the title.
  * @param {React.ReactNode} [props.children] Content below the buttons, such as the intent chips.
  * @param {boolean} [props.showWhatIsCardano=true] Shows a "What is Cardano?" button before
@@ -59,10 +64,9 @@ function WelcomeHero({ title, description, children, showWhatIsCardano = true, o
           <h1 className={styles.title}>
             {Array.isArray(title)
               ? title.map((line, index) => (
-                  <React.Fragment key={index}>
+                  <span key={index} className={styles.titleLine}>
                     {keepLastWordsTogether(line)}
-                    {index < title.length - 1 && <br />}
-                  </React.Fragment>
+                  </span>
                 ))
               : keepLastWordsTogether(title)}
           </h1>

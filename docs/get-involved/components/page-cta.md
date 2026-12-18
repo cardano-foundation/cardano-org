@@ -87,6 +87,7 @@ import { translate } from '@docusaurus/Translate';
 ## Styling
 
 - The illustration files have the banner color baked in (`spot-01-on-dark.webp`, `spot-01-on-brand.webp`, `spot-03-on-brand.webp`, and `spot-05-on-brand.webp` in `static/img/web2026/illustrations/`). The `03` and `05` files are exports of the stablecoins and What is Cardano banners and also carry the Figma grain, so they sit above the grain layer.
+- On desktop the illustration has the banner's rounded right corners. The `01` files have the page color in their corners, and when a longer title makes the banner taller than the 353px illustration, the bottom corner would otherwise show as a light notch.
 - The brand theme uses the cream button of the Figma component ("Theme=Brand sits on Cardano Blue with a cream Secondary button") in both site themes.
 - On phones the illustration moves above the heading at 160px, and the buttons span the full width.
 - Use `className` for spacing around the section.

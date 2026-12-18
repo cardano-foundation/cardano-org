@@ -162,8 +162,11 @@
   color: var(--site-text-accent);
 }
 
-/* Headline 3 */
+/* Headline 3. The header aligns its items to the start, so the title would
+   size to its longest word; max-width keeps a long compound inside the text
+   column, where it hyphenates. */
 .station .stepTitle {
+  max-width: 100%;
   margin: 0;
   font-size: var(--site-fs-h3);
   font-weight: var(--site-fw-light);
@@ -223,6 +226,16 @@
 
 .panelButton {
   max-width: 100%;
+}
+
+/* On desktop a long translated label wraps to two even lines instead of
+   leaving one word alone ("… Buscador de / Carteras"). English labels fit on
+   one line here. */
+@media (min-width: 997px) {
+  .panelButton,
+  .delegationCard :global(.button) {
+    text-wrap: balance;
+  }
 }
 
 /* ---- Step 1: wallet tiles (Figma "Card / Wallet Tile") ---- */
@@ -303,6 +316,11 @@
   color: var(--site-text-secondary);
 }
 
+/* One feature ("Multi-Asset", "QR Claim") never breaks across lines. */
+.walletFeature {
+  white-space: nowrap;
+}
+
 .checkboxRow {
   display: flex;
   align-items: center;
@@ -356,6 +374,9 @@
 }
 
 .phraseIndex {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  overflow-wrap: normal; /* never split "11" */
   font-size: var(--site-fs-small);
   font-weight: var(--site-fw-semibold);
   letter-spacing: 0.015em;
@@ -641,6 +662,12 @@
   background: var(--site-surface-card);
 }
 
+/* The two cards share a row height, so their buttons line up at the bottom
+   when one title wraps and the other does not. */
+.delegationCard :global(.button) {
+  margin-top: auto;
+}
+
 /* ---- Check question and exercise options ---- */
 
 .station .questionTitle {
@@ -853,11 +880,18 @@
   font-weight: var(--site-fw-semibold);
 }
 
+/* Labels take up to two lines when the rail is short of room (997 to about
+   1180px, and longer translations), and only then end in an ellipsis. */
 .segmentText {
+  display: -webkit-box;
   min-width: 0;
   overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .segment_done .segmentLabel,
@@ -940,6 +974,19 @@
   list-style: none;
 }
 
+/* A step name on a narrow phone can be one word wider than the banner, such
+   as German "Wiederherstellungsphrase". Hyphenate it, and break it elsewhere
+   only when nothing else fits, so the pill stays inside the banner. */
+.completion .openList > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.completion .openList :global(.button) {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .completion .completionDetails p {
   margin: 0;
 }
@@ -963,6 +1010,11 @@
 @media (min-width: 997px) and (max-width: 1200px) {
   .station {
     column-gap: var(--site-space-xl);
+  }
+
+  /* More room for the step labels in the progress rail. */
+  .railInner {
+    gap: var(--site-space-md);
   }
 }
 
@@ -1090,6 +1142,14 @@
   }
 }
 
+/* Four demo words per row need about 612px; a narrower panel (about 1281 to
+   1400px wide screens) shows three, so no word breaks inside. */
+@container gs-panel (max-width: 619px) {
+  .phraseGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* ---- Narrow panel: Figma mobile tiles ----
    Phones, and the two-column layout on tablets and small laptops, where the
    panel is narrower than its desktop tiles need. */
@@ -1179,9 +1239,20 @@
   }
 }
 
-/* Phones: two words per row, as in the Figma mobile frame. */
-@container gs-panel (max-width: 439px) {
+/* Phones: two words per row, as in the Figma mobile frame. Three words per
+   row need about 448px at the desktop text size. */
+@container gs-panel (max-width: 459px) {
   .phraseGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Small phones (up to about 380px): tighter chips, so "ouroboros" fits
+   whole. The Figma 390px frame keeps the full chip. */
+@container gs-panel (max-width: 299px) {
+  .phraseWord {
+    gap: 6px; /* as the rail segment label gap, no token */
+    padding-inline: var(--site-space-xs);
+    font-size: var(--site-fs-small);
   }
 }

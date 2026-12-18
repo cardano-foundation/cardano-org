@@ -138,6 +138,9 @@
       "title   title"
       "summary summary"
       "meta    meta";
+    /* A narrow gap next to the icon leaves the eyebrow room for a long
+       level name, such as the German "Fortgeschritten", at 320px. */
+    column-gap: var(--site-space-sm);
     row-gap: var(--site-space-2xs);
     padding: var(--site-space-md) 0;
   }

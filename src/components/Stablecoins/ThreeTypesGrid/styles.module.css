@@ -20,3 +20,23 @@
     --grid-gap: var(--site-space-sm);
   }
 }
+
+/* Three cards never wrap as two plus one with an empty cell. Phones stack
+   them; tablets get two columns with the third card across the full row.
+   From 964px the three fit side by side, as on desktop.
+   The doubled class outranks the Grid template. */
+@media (max-width: 767px) {
+  .grid.grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 963px) {
+  .grid.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}

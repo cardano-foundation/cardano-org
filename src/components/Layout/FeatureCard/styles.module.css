@@ -21,10 +21,13 @@
   min-height: 60px;
 }
 
+/* The dot sits beside the first line, so a label that wraps keeps it in
+   place instead of centering it between the lines. */
 .eyebrow {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
+  min-width: 0;
   padding: 15px 0 0 var(--site-space-xs);
   font-size: var(--site-fs-eyebrow);
   font-weight: var(--site-fw-light);
@@ -37,6 +40,8 @@
   flex-shrink: 0;
   width: 7px;
   height: 7px;
+  /* Centers the dot on the first line box; 1em is the eyebrow size. */
+  margin-top: calc((var(--site-type-eyebrow-lh) * 1em - 7px) / 2);
   background-color: var(--site-surface-brand);
   border-radius: 50%;
 }
@@ -52,6 +57,8 @@
 
 /* Headline 4 at any heading level; the compound selector outranks the global
    heading rules. */
+/* Pretty wrapping keeps one short word from ending up alone on the last
+   line of a translated title ("tiền pháp / định"). */
 .card .title {
   margin: 0;
   font-size: var(--site-fs-h4);
@@ -59,6 +66,7 @@
   line-height: var(--site-type-h4-lh);
   letter-spacing: 0;
   color: var(--site-text-primary);
+  text-wrap: pretty;
 }
 
 /* Body in the secondary text color in both themes, as Figma sets it on the
@@ -76,6 +84,12 @@
 
 .body > :last-child {
   margin-bottom: 0;
+}
+
+/* A long translated label wraps between its words, never inside a word
+   ("CONSENSU / S"); the label keeps the width of its longest word. */
+.eyebrowText {
+  min-width: min-content;
 }
 
 @media (max-width: 996px) {

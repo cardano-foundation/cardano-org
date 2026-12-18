@@ -76,7 +76,7 @@ import { translate } from '@docusaurus/Translate';
 
 ## Styling
 
-- Desktop: a 72px light title (between Headline 1 and Display, no token) in a column of 420 parts, 40px gap, and a column of 650 parts. The ratio holds at any container width. `titleSize="h1"` sets the title in `--site-fs-h1` (56px) instead.
+- Desktop: a 72px light title (between Headline 1 and Display, no token) in a column of 420 parts, 40px gap, and a column of 650 parts. The ratio holds at any container width. Between 997 and 1059px the 72px title scales down with the viewport (`min(4.5rem, 6.8vw)`), so a word like "calculated" still fits its column. `titleSize="h1"` sets the title in `--site-fs-h1` (56px) instead.
 - Below 996px the title uses `--site-fs-h1`, the lead turns 18px semibold, and the button spans the full width.
 - Colors come from `--site-text-primary`, so the block follows the theme.
 

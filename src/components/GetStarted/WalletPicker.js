@@ -20,7 +20,17 @@ const WALLET_TAGS = {
 // Figma "Card / Wallet Tile" and "Mobile / Card / Wallet Tile".
 function WalletTile({ wallet }) {
   const tag = WALLET_TAGS[wallet.title]?.();
-  const features = wallet.walletFeatures.features.map((f) => WalletFeatures[f]?.label || f).join(' · ');
+  // Each feature stays on one line, and the dot stays at the end of a line,
+  // so no line starts with a separator.
+  const labels = wallet.walletFeatures.features.map((f) => WalletFeatures[f]?.label || f);
+  const features = labels.length
+    ? labels.map((label, index) => (
+        <React.Fragment key={label}>
+          <span className={styles.walletFeature}>{label}</span>
+          {index < labels.length - 1 && '\u00a0· '}
+        </React.Fragment>
+      ))
+    : null;
   return (
     <li className={styles.walletTile}>
       <LogoTile src={wallet.icon} name={wallet.title} className={styles.walletLogo} />

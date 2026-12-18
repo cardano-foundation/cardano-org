@@ -49,6 +49,15 @@
 /* A file with the Figma grain baked in goes above the grain layer. Phones
    show the plain "01" file in its place. */
 @media (min-width: 997px) {
+  /* The plain "01" files have the page color baked into their right-hand
+     corners. When a longer title makes the banner taller than the file, the
+     bottom right corner sits inside the banner, so it gets the banner's
+     radius and shows the banner color instead of a light notch. */
+  .banner .illustration {
+    /* A little more than the banner radius, so no light fringe stays. */
+    border-radius: 0 24px 24px 0;
+  }
+
   .banner .baked {
     z-index: -1;
     /* The baked blue and grain differ slightly from the banner's, so the
@@ -119,7 +128,7 @@
 /* Heading + Body: Headline 2 and Body Base */
 .headingBody .title {
   font-size: var(--site-fs-h2);
-  line-height: 1.1;
+  line-height: var(--site-type-h2-lh);
   letter-spacing: var(--site-type-h2-ls);
 }
 

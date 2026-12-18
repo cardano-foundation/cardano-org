@@ -104,9 +104,14 @@
   pointer-events: none;
 }
 
-/* Keeps the last words of a title line together (see keepLastWordsTogether). */
+/* Keeps the last words of a title line together when they fit (see
+   keepLastWordsTogether). As an inline-block the pair moves to the next line
+   as one piece, and a pair wider than the line, such as the German
+   "Vertrauen geschaffen.", still wraps inside itself instead of running off
+   the screen. */
 .nowrap {
-  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
 }
 
 .content {
@@ -127,6 +132,10 @@
   flex-direction: column;
   align-items: center;
   gap: 27px;
+  /* Never wider than the content box, so a long title cannot widen the
+     column and push the description off the screen with it. */
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Display Hero at the home size. 130px has no token yet (the Display token is
@@ -139,6 +148,19 @@
   line-height: 0.85;
   letter-spacing: -0.015em;
   color: inherit;
+  max-width: 100%;
+}
+
+/* Each title line is its own block, so a line that wraps (long German or
+   Spanish lines) is balanced on its own instead of leaving one word alone. */
+.titleLine {
+  display: block;
+  text-wrap: balance;
+}
+
+/* Vietnamese diacritics need more room between the lines. */
+.hero:lang(vi) .title {
+  line-height: 1.05;
 }
 
 .hero .description {
@@ -180,10 +202,18 @@
     gap: var(--site-space-md);
   }
 
+  /* Fluid below 362px, so a long word such as the German "geschaffen."
+     still fits a 320px screen. */
   .hero .title {
-    font-size: var(--site-fs-display);
+    font-size: min(var(--site-fs-display), 15.5vw);
     line-height: var(--site-type-display-lh);
     letter-spacing: var(--site-type-display-ls);
+  }
+
+  /* German: "Für Vertrauen" fits on one line down to 320px, so "Für" is
+     not left alone and the title keeps four lines. */
+  .hero:lang(de) .title {
+    font-size: min(var(--site-fs-display), 12vw);
   }
 
   .hero .description {

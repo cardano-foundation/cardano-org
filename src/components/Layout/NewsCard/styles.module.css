@@ -56,16 +56,41 @@ html[data-theme="dark"] .imageFrame {
   min-width: 0;
 }
 
-/* Source, rule, date, and category in the accent color. */
+/* Source, rule, date, and category in the accent color. The meta clips its
+   left edge only, to hide the separator slot that starts a line (below). */
 .meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--site-space-3xs) 10px;
+  clip-path: inset(-100vh -100vw -100vh 0);
   font-size: var(--site-fs-small);
   line-height: var(--site-type-small-lh);
   letter-spacing: 0.015em;
   color: var(--site-text-accent);
+}
+
+/* Meta line. Every item starts with a separator slot of the same width,
+   --meta-sep: the gap, the rule or bullet, and the gap again. The first item
+   gets an empty slot. The line is shifted left by one slot, so the slot of
+   whichever item starts a line falls outside the clipped .meta, and a line
+   break never leaves a rule or bullet at the start or end of a line. */
+.metaLine {
+  --meta-gap: 10px;
+  --meta-rule: 40px;
+  --meta-dot: 0.4em;
+  --meta-sep: calc(2 * var(--meta-gap) + var(--meta-rule));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--site-space-3xs);
+  margin-inline-start: calc(-1 * var(--meta-sep));
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.metaItem:first-child {
+  padding-inline-start: var(--meta-sep);
 }
 
 .source,
@@ -78,12 +103,29 @@ html[data-theme="dark"] .imageFrame {
 }
 
 .rule {
-  width: 40px;
+  flex-shrink: 0;
+  width: var(--meta-rule);
+  margin-inline: var(--meta-gap);
   border-top: 0.5px solid currentColor;
 }
 
+/* The bullet sits at the end of a slot as wide as the rule's, one gap before
+   the category, so it is clipped the same way at the start of a line. Inside
+   a line, the item before it is pulled closer (below), so the bullet has one
+   gap on each side, like the rule. It is drawn as generated content, so a
+   clipped bullet is not page text. */
 .bullet {
   display: none;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  width: var(--meta-sep);
+  padding-inline-end: var(--meta-gap);
+}
+
+.bullet::before {
+  content: "\2022";
+  width: var(--meta-dot);
+  text-align: center;
 }
 
 .card .title {
@@ -116,7 +158,7 @@ html[data-theme="dark"] .imageFrame {
 }
 
 /* The article meta line shows source and date only; the tags carry the topic. */
-.article .category {
+.article .categoryItem {
   display: none;
 }
 
@@ -164,14 +206,27 @@ html[data-theme="dark"] .imageFrame {
   border-top: 1px solid var(--site-text-primary);
 }
 
-.row .meta {
+/* One column: source, a short rule, date, and category, 10px apart. */
+.row .metaLine {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-inline-start: 0;
+}
+
+.row .metaItem {
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
 }
 
+.row .metaItem:first-child {
+  padding-inline-start: 0;
+}
+
 .row .rule {
   width: 22px;
+  margin-inline: 0;
 }
 
 .row .date,
@@ -202,7 +257,7 @@ html[data-theme="dark"] .imageFrame {
 
 .row .title {
   font-size: var(--site-fs-h3);
-  line-height: 1.15;
+  line-height: var(--site-type-h3-lh);
   letter-spacing: var(--site-type-h3-ls);
 }
 
@@ -230,18 +285,25 @@ html[data-theme="dark"] .row .meta {
     aspect-ratio: 350 / 197;
   }
 
-  .article .meta {
-    gap: var(--site-space-3xs) var(--site-space-2xs);
+  .article .metaLine {
+    --meta-gap: var(--site-space-2xs);
+    --meta-rule: var(--site-space-sm);
   }
 
   .article .rule {
-    width: var(--site-space-sm);
     border-top-width: 1px;
   }
 
-  .article .bullet,
-  .article .category {
-    display: inline;
+  .article .metaLine .categoryItem,
+  .article .metaLine .bullet {
+    display: flex;
+  }
+
+  /* Takes back the part of the bullet slot the dot does not use. When the
+     category wraps, this item ends its line and may reach up to that much
+     (about 10px) past the column, which .meta leaves visible. */
+  .article .metaLine .metaItem:has(+ .categoryItem) {
+    margin-inline-end: calc(var(--meta-dot) - var(--meta-rule));
   }
 
   .article .category {
@@ -250,7 +312,7 @@ html[data-theme="dark"] .row .meta {
 
   .article .title {
     font-size: var(--site-fs-h3);
-    line-height: 1.15;
+    line-height: var(--site-type-h3-lh);
     letter-spacing: var(--site-type-h3-ls);
   }
 
@@ -276,9 +338,14 @@ html[data-theme="dark"] .row .meta {
     border-radius: 0;
   }
 
-  .row .meta {
+  /* No separators on the phone row, so a plain gap. */
+  .row .meta .metaLine,
+  .row .meta .metaItem {
     flex-direction: row;
     align-items: center;
+  }
+
+  .row .meta .metaLine {
     gap: var(--site-space-xs);
   }
 
@@ -298,7 +365,7 @@ html[data-theme="dark"] .row .meta {
 
   .row .title {
     font-size: var(--site-fs-h2);
-    line-height: 1.1;
+    line-height: var(--site-type-h2-lh);
     letter-spacing: var(--site-type-h2-ls);
   }
 }

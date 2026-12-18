@@ -39,9 +39,12 @@
   border-bottom: 1px solid var(--site-border);
 }
 
+/* Equal columns, but never narrower than the one-line value: the automatic
+   minimum width of a flex item is its nowrap value, so between 997 and
+   about 1200px a long value takes room from the shorter terms instead of
+   running over the divider. */
 .term {
   flex: 1 1 0;
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--site-space-2xs);

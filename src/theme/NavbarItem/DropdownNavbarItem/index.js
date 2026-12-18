@@ -95,7 +95,10 @@ function PromoCard({featured}) {
           </span>
         </span>
         <span className={clsx('button button--primary button--arrow', styles.promoCta)}>
-          {translate({id: `navbar.mega.featured.cta.${featured.title}`, message: featured.cta})}
+          <span className={styles.promoLabel}>
+            {translate({id: `navbar.mega.featured.cta.${featured.title}`, message: featured.cta})}
+          </span>
+          <span className={styles.promoEnd} aria-hidden="true" />
         </span>
       </span>
     </Link>

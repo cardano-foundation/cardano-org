@@ -48,6 +48,7 @@ import { translate } from '@docusaurus/Translate';
 | `mobileLayout` | `"inline"` \| `"stacked"` | `layout` | Layout below 996px, so one list serves both screen sizes. For example `layout="stacked" mobileLayout="inline"` shows the timeline on desktop and the inline list on phones. |
 | `start` | `number` | `1` | Number of the first step, for a list that continues an earlier one. |
 | `headingLevel` | `number` | `3` | Heading level of each step title, 1 to 6. The look stays the same. |
+| `minItemWidth` | `string` | `"240px"` | Stacked layout only: minimum width of a step column. Lower it, for example to `"200px"`, so four steps stay in one row at narrower widths instead of wrapping to three plus one. |
 | `className` | `string` | - | Extra class on the `<ol>`. |
 
 ## Live Preview
@@ -91,7 +92,7 @@ import { translate } from '@docusaurus/Translate';
 
 - Numbers use Body Base Bold in `--site-text-accent` (inline) or `--site-text-on-brand` on `--site-surface-brand` (stacked badge). Titles use the Headline 5 size, text Body Base in `--site-text-secondary`. The connector uses `--site-border`.
 - Below 996px the titles switch to 18px semibold, as in "Mobile / Step / Numbered".
-- The stacked layout is a [Grid](./grid.md) rendered as an `<ol>`, with columns of at least 240px.
+- The stacked layout is a [Grid](./grid.md) rendered as an `<ol>`, with columns of at least `minItemWidth` (240px by default). Pick a value at which all steps fit in one row in the narrowest desktop container, so the timeline does not wrap with a step left alone on a second row.
 
 ## Related components
 

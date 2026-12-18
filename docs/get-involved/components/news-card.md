@@ -93,6 +93,7 @@ The `row` layout, for listings:
 
 - The title, excerpt, source, date, category, and tags come from the caller, already translated or formatted for the locale.
 - The component translates the "Tags" label itself, with the ID `newsCard.tags`.
+- When the meta line wraps, as it does with long dates or sources in narrow columns, each rule or bullet stays with the item after it. A separator that would start a line is hidden, so no line starts or ends with one.
 
 ## Styling
 
