@@ -268,7 +268,8 @@
   .split,
   .understandIntro {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 0;
+    /* Space between the stacked title and the copy. */
+    row-gap: var(--site-space-sm);
   }
 
   .splitCopy {

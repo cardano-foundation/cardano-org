@@ -23,12 +23,15 @@ export default function GetStablecoinsSteps() {
           message: "Starting from scratch?",
         })}
       </h3>
-      {/* The timeline on desktop, the inline list on phones. */}
+      {/* The timeline on desktop, the inline list on phones. Columns of at
+          least 200px keep all four steps in one row from 997px up, so the
+          timeline never wraps into three plus one. */}
       <NumberedSteps
         steps={STEPS}
         layout="stacked"
         mobileLayout="inline"
         headingLevel={4}
+        minItemWidth="200px"
         className={styles.steps}
       />
 
@@ -47,6 +50,7 @@ export default function GetStablecoinsSteps() {
             })}
           </p>
         </div>
+        {/* The columns (1, 2 or 4, never 3) come from styles.routesList. */}
         <Grid as="ul" minItemWidth="220px" fit className={styles.routesList}>
           {DIRECT_MINT_LINKS.map((route) => (
             <li key={route.id}>

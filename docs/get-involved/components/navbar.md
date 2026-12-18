@@ -7,6 +7,18 @@ description: The global cardano.org navigation bar and its mega menus, the stock
 
 The navbar appears at the top of every page. On desktop it shows the Cardano logo, the menu labels (Learn, Use, Build, Participate, Solutions), round icon buttons for GitHub, Discord, and the color mode, a search pill, and the language picker. A menu label opens a mega menu panel. The panel holds a promo tile with an image, title, text, and button, plus columns of links. Each link has a feature icon, a title, and a short description.
 
+Between `997px` and `1439px` the bar makes room for the menu labels step by step, so long translations (German, Spanish, Vietnamese) never run into the buttons on the right. Each step applies at its width and below:
+
+| Width | Change |
+|-------|--------|
+| `1439px` | The search pill narrows to `150px`. |
+| `1366px` | The gaps between menu labels and between the right-hand buttons tighten. |
+| `1259px` | The search pill becomes a round icon button. |
+| `1180px` | The padding around the menu labels narrows. |
+| `1049px` | The GitHub and Discord buttons leave the bar. They are in the footer, and in the mobile menu below `997px`. The color mode toggle stays. |
+
+The steps were measured so the longest locale keeps at least `25px` between the menus and the right group. After a menu label is added or renamed, check the bar at `1050px`, `1260px`, `1367px`, and `1440px` in German and Vietnamese, the longest locales, on a production build (`yarn build` and `yarn serve`): the development server measures a few pixels differently.
+
 At `996px` and below, the bar shows only the logo, a search icon, and a menu icon. The menu icon opens a full-screen menu below the bar. Each menu is a section that opens like an accordion. Below the sections are the language picker and, at the bottom, the icon buttons with the color mode toggle.
 
 The navbar is the stock Docusaurus navbar: `Navbar/Content` is not swizzled, so Docusaurus updates reach it unchanged. Pages do not import it. `src/css/navbar.css` lays it out (logo, menus, right group, and on small screens the toggle at the right end) and styles the logo, the icon buttons, the search pill, and the menu toggle. A few theme components are wrapped, not ejected, in `src/theme`:
@@ -100,6 +112,7 @@ Without a live preview: the navbar is at the top of this page.
 - They use the semantic tokens (`--site-surface-page`, `--site-surface-card`, `--site-text-primary`, `--site-text-secondary`, `--site-border`, `--site-tint-weak`, `--site-tint-strong`), so the navbar follows light and dark mode. The promo tile sits on `--site-surface-inverse` in both modes.
 - The monochrome icons (GitHub, Discord, moon, sun, chevrons, search, menu) are CSS masks filled with the text color. The feature icons have a light and a dark file, and CSS shows the one for the current mode.
 - The panel is centered under its label and shifted to stay inside the viewport. Below `1100px` a menu with three columns hides its promo tile.
+- The promo button keeps its label on one line when it fits. Its side padding shrinks from `24px` to `8px` first, and a longer label, such as most translations of "Explore AI on Cardano", wraps to two lines inside the pill.
 
 ## Related components
 

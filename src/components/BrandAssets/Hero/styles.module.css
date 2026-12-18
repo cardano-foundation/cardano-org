@@ -162,10 +162,13 @@
   object-fit: cover;
 }
 
+/* The pill stays on one line while it fits and wraps into balanced lines
+   (for a longer translation) before it would cross the tile edge. */
 .tileLabel {
   position: absolute;
   left: 14px;
   bottom: 16px;
+  max-width: calc(100% - 28px);
   padding: 10px 20px;
   border: 1px solid var(--site-deep-blue);
   border-radius: var(--site-radius-pill);
@@ -174,7 +177,10 @@
   font-family: "Chivo Mono", ui-monospace, monospace;
   font-size: 22px;
   line-height: 1.2;
-  white-space: nowrap;
+  text-align: center;
+  hyphens: auto;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,11 +219,20 @@
     gap: 10px;
   }
 
-  .tileLabel {
+  .tile .tileLabel {
     left: 8px;
     bottom: 10px;
+    max-width: calc(100% - 16px);
     padding: 4px 12px;
     font-size: 15px;
+  }
+}
+
+/* Four narrow tiles (about 127px at 577px): the label scales with the tile
+   (11cqi) so a ten-letter word such as "Typografie" still fits on one line. */
+@media (min-width: 577px) and (max-width: 996px) {
+  .tile .tileLabel {
+    font-size: min(15px, 11cqi);
   }
 }
 

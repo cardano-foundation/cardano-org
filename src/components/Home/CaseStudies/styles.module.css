@@ -127,7 +127,7 @@
   padding: 10px;
   font-size: var(--site-fs-h3);
   font-weight: var(--site-fw-light);
-  line-height: 1.15;
+  line-height: var(--site-type-h3-lh);
   letter-spacing: var(--site-type-h3-ls);
   color: inherit;
 }
@@ -135,11 +135,21 @@
 .footer {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--site-space-sm);
+  gap: var(--site-space-2xs) var(--site-space-sm);
   padding: 20px 30px 22px;
   border-top: 1px solid var(--site-border);
+}
+
+/* The logos keep their Figma slots, so when the link does not fit next to
+   them (narrow side cards, longer translations) it moves to its own line,
+   aligned right, instead of breaking its label. On that line it may still
+   shrink and wrap if a label is wider than the whole card. */
+.footer .link {
+  max-width: 100%;
+  margin-inline-start: auto;
 }
 
 .featured .footer {

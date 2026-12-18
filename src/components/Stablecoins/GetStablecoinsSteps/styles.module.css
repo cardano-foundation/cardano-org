@@ -21,6 +21,8 @@
 }
 
 .routes {
+  /* The routes list picks its columns from the band's content width. */
+  container: routes / inline-size;
   display: flex;
   flex-direction: column;
   gap: 40px;
@@ -58,6 +60,29 @@
 .routesList {
   --grid-gap: var(--site-space-md);
   margin: 0;
+}
+
+/*
+ * Four route cards go 1, 2x2, then 4 across, never 3 plus 1. Each card needs
+ * about 263px for its one-line link ("Go to moneta.global" plus the chevron
+ * and the card padding), so four columns start only once the list is 1140px
+ * wide (1440px viewports and up) and two once it is 500px wide. The doubled
+ * class outranks the Grid template.
+ */
+.routesList.routesList {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container routes (min-width: 500px) {
+  .routesList.routesList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container routes (min-width: 1140px) {
+  .routesList.routesList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 996px) {

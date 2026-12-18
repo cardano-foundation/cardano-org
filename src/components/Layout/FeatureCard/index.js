@@ -34,7 +34,7 @@ export default function FeatureCard({
           {eyebrow && (
             <span className={styles.eyebrow}>
               <span className={styles.dot} aria-hidden="true" />
-              {eyebrow}
+              <span className={styles.eyebrowText}>{eyebrow}</span>
             </span>
           )}
           {number && <span className={styles.number}>{number}</span>}

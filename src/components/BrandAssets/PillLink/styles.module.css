@@ -24,6 +24,8 @@
   letter-spacing: -0.02em;
   text-align: center;
   text-decoration: none;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   transition: background-color var(--site-duration-base) var(--site-ease);
 }
 
@@ -42,6 +44,18 @@
   --pill-bg: var(--ifm-color-primary-lightest);
   --pill-bg-hover: var(--ifm-color-primary-lighter);
   --pill-color: #0a1031;
+}
+
+/*
+ * Narrow desktops: the label and padding scale down from the design's 22px
+ * and 40px (reached at about 1320px), so "Download Cardano Logo Kit" stays on
+ * one line in the 360px text column at 997px.
+ */
+@media (min-width: 997px) {
+  .pill {
+    padding-inline: clamp(24px, 3vw, 40px);
+    font-size: clamp(18px, 1.67vw, 22px);
+  }
 }
 
 @media (max-width: 996px) {

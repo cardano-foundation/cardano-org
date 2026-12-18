@@ -271,12 +271,23 @@ html[data-theme='dark'] .logo {
 .legal {
   display: flex;
   flex-wrap: wrap;
+  column-gap: 1.1em;
   padding: 0;
   list-style: none;
+  /* Clips only the left edge, where the bullet of the first item on each
+     line sits, and leaves room for the links' focus rings. */
+  clip-path: inset(-8px -8px -8px 0);
 }
 
-.legal li + li::before {
-  content: "\00a0\2022\00a0";
+/* Each bullet sits in the gap before its item. When the row wraps, the
+   bullet of the item that starts a line falls outside the left edge and is
+   clipped, so no line starts with a bullet. */
+.legal li::before {
+  content: "\2022";
+  display: inline-block;
+  width: 1.1em;
+  margin-left: -1.1em;
+  text-align: center;
 }
 
 /* ---- brand circles ---- */

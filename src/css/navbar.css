@@ -301,28 +301,37 @@ html .navbar .navbar-search .DocSearch-Button-Keys {
   display: none;
 }
 
-/* ---- Tablet: narrower search pill, tighter spacing ---- */
+/* ---- Narrower desktops: the bar makes room step by step ----
+   Translated menu labels run up to 15 percent wider than English (German,
+   Spanish, Vietnamese), and the left group cannot shrink below its labels:
+   without room they would slide under the icon buttons, which then take
+   their clicks. Each step below frees space for the menus, measured so the
+   longest locale keeps at least 25px between the menus and the right group
+   at every width from 997px up. 1440px and wider keep the Figma layout.
+   The doubled classes keep these rules above the ones they override, which
+   the production CSS bundle may reorder. */
 
-@media (max-width: 1240px) {
-  html .navbar .theme-layout-navbar-left {
-    gap: 0;
-  }
-
-  html .navbar .theme-layout-navbar-right {
-    --nav-right-gap: var(--site-space-xs);
-  }
-
-  html .navbar .navbar-search .DocSearch-Button {
+/* 1260 to 1439px: a narrower search pill */
+@media (min-width: 1260px) and (max-width: 1439px) {
+  html .navbar .navbar-search.navbar-search .DocSearch-Button {
     width: 150px;
   }
 }
 
-/* ---- Small laptops: the search pill shrinks to a round icon button, so
-   the bar fits between 997px and 1100px without scrolling sideways. The
-   doubled class keeps these rules above the ones before them, which the
-   production CSS bundle may reorder. ---- */
+/* 997 to 1366px: no gap between the menu labels (their padding still
+   separates them) and a tighter right group */
+@media (min-width: 997px) and (max-width: 1366px) {
+  html .navbar .theme-layout-navbar-left.theme-layout-navbar-left {
+    gap: 0;
+  }
 
-@media (min-width: 997px) and (max-width: 1100px) {
+  html .navbar .theme-layout-navbar-right.theme-layout-navbar-right {
+    --nav-right-gap: var(--site-space-xs);
+  }
+}
+
+/* 997 to 1259px: the search pill becomes a round icon button */
+@media (min-width: 997px) and (max-width: 1259px) {
   html .navbar .navbar-search.navbar-search .DocSearch-Button {
     justify-content: center;
     width: 40px;
@@ -336,6 +345,27 @@ html .navbar .navbar-search .DocSearch-Button-Keys {
 
   html .navbar .navbar-search.navbar-search .DocSearch-Button-Placeholder {
     display: none;
+  }
+}
+
+/* 997 to 1049px: the GitHub and Discord buttons leave the bar (both are
+   linked in the footer, and in the mobile menu below 997px). The color mode
+   toggle stays. */
+@media (min-width: 997px) and (max-width: 1049px) {
+  html .navbar .theme-layout-navbar-right > .navbar-icon-links.navbar-icon-links {
+    display: none;
+  }
+
+  html .navbar .theme-layout-navbar-right > .navbar-color-mode.navbar-color-mode {
+    margin-left: 0;
+  }
+}
+
+/* 997 to 1180px: narrower padding around the menu labels */
+@media (min-width: 997px) and (max-width: 1180px) {
+  html .navbar .theme-layout-navbar-left li.web2026 > button {
+    padding-right: 12px;
+    padding-left: 12px;
   }
 }
 
@@ -440,6 +470,13 @@ html .navbar .navbar-search .DocSearch-Button-Keys {
   html .navbar .navbar-sidebar__backdrop,
   html .navbar .navbar-sidebar__brand {
     display: none;
+  }
+
+  /* Infima widens the "Back to main menu" bar 8px past the menu column on
+     both sides; line it up with the menu links. */
+  html .navbar .navbar-sidebar .navbar-sidebar__back {
+    width: 100%;
+    margin-left: 0;
   }
 
   html .navbar .navbar-sidebar__items {

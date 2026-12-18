@@ -71,7 +71,15 @@
   text-transform: uppercase;
   color: var(--site-text-on-brand);
   background-color: var(--site-surface-brand);
-  border-radius: var(--site-radius-pill);
+  /* Half the one-line height (line box plus vertical padding), so a one-line
+     tag is still a pill and a long translated label that wraps reads as a
+     rounded rectangle. Balanced, centered lines keep the second line from
+     holding a single word. One-line tags are as wide as their text, so the
+     centering does not move them. */
+  border-radius: calc((var(--site-type-small-bold-lh) * var(--site-fs-small) + 12px) / 2);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .copy {
@@ -118,14 +126,22 @@
   gap: var(--site-space-sm);
 }
 
+/* The value keeps its line (up to 65% of the row) and a long label wraps
+   instead, so the two do not both break into short lines. */
 .fact dt {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   font-weight: var(--site-fw-light);
   color: var(--site-text-secondary);
 }
 
 .fact dd {
+  flex-shrink: 0;
+  max-width: 65%;
   margin: 0;
+  overflow-wrap: break-word;
   font-weight: var(--site-fw-semibold);
   text-align: right;
   color: var(--site-text-primary);
@@ -218,6 +234,7 @@
     font-weight: var(--site-fw-regular);
     line-height: var(--site-type-xs-lh);
     letter-spacing: 0.02em;
+    border-radius: calc((var(--site-type-xs-lh) * var(--site-fs-xs) + 2 * var(--site-space-3xs)) / 2);
   }
 
   .tagline {

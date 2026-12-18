@@ -45,19 +45,26 @@ export default function NewsCard({
   const { Tag } = getHeading(headingLevel, 3);
   const isRow = layout === "row";
 
+  // Each separator belongs to the item after it, so a line break never
+  // leaves a rule or bullet at the end of a line. The CSS hides the one that
+  // would start a line (see "Meta line" in styles.module.css).
   const meta = (
     <div className={styles.meta}>
-      {source && <span className={styles.source}>{source}</span>}
-      {source && date && <span className={styles.rule} aria-hidden="true" />}
-      {date && <span className={styles.date}>{date}</span>}
-      {category && (
-        <>
-          <span className={styles.bullet} aria-hidden="true">
-            •
+      <div className={styles.metaLine}>
+        {source && <span className={clsx(styles.metaItem, styles.source)}>{source}</span>}
+        {date && (
+          <span className={styles.metaItem}>
+            {source && <span className={styles.rule} aria-hidden="true" />}
+            <span className={styles.date}>{date}</span>
           </span>
-          <span className={styles.category}>{category}</span>
-        </>
-      )}
+        )}
+        {category && (
+          <span className={clsx(styles.metaItem, styles.categoryItem)}>
+            {(source || date) && <span className={styles.bullet} aria-hidden="true" />}
+            <span className={styles.category}>{category}</span>
+          </span>
+        )}
+      </div>
     </div>
   );
 

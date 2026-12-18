@@ -21,6 +21,7 @@ import styles from "./styles.module.css";
  * @param {string} [props.mobileLayout] Layout below 996px, "inline" or "stacked". Defaults to `layout`.
  * @param {number} [props.start=1] Number of the first step.
  * @param {number} [props.headingLevel=3] Heading level of each step title. The look stays the same.
+ * @param {string} [props.minItemWidth="240px"] Stacked layout only: minimum width of a step column. Lower it so all steps fit in one row at narrower widths.
  * @param {string} [props.className] Extra class on the list.
  */
 export default function NumberedSteps({
@@ -29,6 +30,7 @@ export default function NumberedSteps({
   mobileLayout,
   start = 1,
   headingLevel,
+  minItemWidth = "240px",
   className,
 }) {
   const { Tag } = getHeading(headingLevel, 3);
@@ -55,13 +57,14 @@ export default function NumberedSteps({
   ));
 
   // The stacked timeline uses the shared Grid: equal columns of at least
-  // 240px that wrap to fewer columns on narrow screens.
+  // minItemWidth (240px by default) that wrap to fewer columns on narrow
+  // screens.
   if (stacked) {
     return (
       <Grid
         as="ol"
         start={start}
-        minItemWidth="240px"
+        minItemWidth={minItemWidth}
         gap="var(--site-space-xl) var(--site-space-md)"
         fit
         className={clsx(styles.steps, styles.stacked, mobileClassName, className)}

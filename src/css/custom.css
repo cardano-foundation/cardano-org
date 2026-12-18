@@ -453,6 +453,13 @@ html :where(.web2026) .button {
   font-size: calc(var(--site-fs-body) * var(--ifm-button-size-multiplier));
   font-weight: var(--ifm-button-font-weight);
   line-height: var(--site-type-body-lh);
+  /* Labels may wrap, at every width: translations run 10 to 30 percent
+     longer than English, and a button must never grow past its card or
+     column. A label that fits stays on one line. */
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: center;
   box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor var(--site-button-state), transparent);
   transition-property: color, background-color, border-color, box-shadow;
   transition-duration: var(--site-duration-fast);
@@ -821,14 +828,46 @@ h6 {
   margin: 2.75rem 0 1.05rem;
 }
 
-/* Headings never hyphenate. A word wider than the line, such as a long
-   German compound on a phone, breaks only where it would overflow. */
-:where(.web2026) h1,
-:where(.web2026) h2,
-:where(.web2026) h3,
-:where(.web2026) .hero__title {
-  hyphens: manual;
+/* Long words in large headings, such as German compounds, hyphenate by the
+   page language at every width: the desktop columns are narrow enough for
+   a 72px "Transaktionsmodell" too. Only words of 12 letters or more are
+   hyphenated, with at least 6 letters on each side (no "Trans-" or "-dell"
+   alone on a line), so English headings keep their line breaks.
+   A word that still does not fit breaks where it would overflow. The html
+   prefix outranks the site-wide phone rule above (12 4 4), which the
+   production bundle may place later. */
+html :where(.web2026) h1,
+html :where(.web2026) h2,
+html :where(.web2026) h3,
+html :where(.web2026) .hero__title {
+  hyphens: auto;
+  hyphenate-limit-chars: 12 6 6;
   overflow-wrap: break-word;
+}
+
+/* Japanese has no spaces between words, so a line may break between any two
+   characters. Strict line breaking keeps small kana and the long vowel mark
+   off the start of a line, and pretty wrapping evens out the lines of
+   headings, buttons and paragraphs where the browser supports it.
+   Phrase-based breaking (word-break: auto-phrase) is not used: a phrase
+   wider than a narrow column either overflows it or leaves short fragments
+   on their own lines. */
+:where(html[lang='ja']) {
+  line-break: strict;
+}
+
+/* html[lang] outranks the button rule above (html :where(.web2026) .button). */
+html[lang='ja'] :where(.web2026) :is(h1, h2, h3, h4, .hero__title, .button, p) {
+  text-wrap: pretty;
+}
+
+/* Vietnamese stacks diacritics above and below the letters, which collide
+   between lines at the tight Latin leading of the large text styles. */
+:root:lang(vi) {
+  --site-type-display-lh: 1.1;
+  --site-type-h1-lh: 1.2;
+  --site-type-h2-lh: 1.25;
+  --site-type-h3-lh: 1.25;
 }
 
 /* Page hero titles use the Display Hero text style, also when SiteHero

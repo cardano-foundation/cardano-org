@@ -171,6 +171,17 @@ html[data-theme="dark"] .default {
   max-width: none;
 }
 
+/* On a brand card the text column runs over the illustration, more so in
+   narrow cards and longer translations. A soft glow in the card color keeps
+   the white text readable over the light and yellow shapes, and does not
+   show over the blue card itself. */
+.brand.withArt .text {
+  text-shadow:
+    0 0 2px var(--site-surface-brand),
+    0 0 6px var(--site-surface-brand),
+    0 0 14px var(--site-surface-brand);
+}
+
 /* Headline 5 at any heading level; the compound selector outranks the global
    heading rules. */
 .card .title {

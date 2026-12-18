@@ -19,6 +19,10 @@ import styles from "./learn.module.css";
 
 const pad = (number) => String(number).padStart(2, "0");
 
+// The middle dot belongs to the level after it, so a narrow eyebrow wraps
+// as "Stage 5 / · Advanced" and never leaves the dot at the end of a line.
+const keepSeparatorWithNext = (text) => text.replace(/ · /g, " ·\u00A0");
+
 function LearnHero() {
   return (
     <SiteHero
@@ -134,9 +138,11 @@ export default function Learn() {
                 <StageAccordion
                   key={stage.key}
                   id={stage.anchor}
-                  eyebrow={translate(
-                    { id: "learn.stage.eyebrow", message: "Stage {number} · {level}" },
-                    { number: index + 1, level: getLevelLabel(stage.level) },
+                  eyebrow={keepSeparatorWithNext(
+                    translate(
+                      { id: "learn.stage.eyebrow", message: "Stage {number} · {level}" },
+                      { number: index + 1, level: getLevelLabel(stage.level) },
+                    ),
                   )}
                   title={stage.title}
                   summary={stage.intro}

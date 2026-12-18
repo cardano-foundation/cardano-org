@@ -209,6 +209,7 @@
   background-size: auto 100%;
   color: var(--site-clarity);
   isolation: isolate;
+  container-type: inline-size;
 }
 
 .toneCard::after {
@@ -236,22 +237,32 @@
   margin: 0;
 }
 
-/* One row per trait: word, a thin rule, and its meaning, 92px apart. */
+/*
+ * One row per trait: word, a thin rule, and its meaning, 92px apart. The
+ * meaning column has the same width in every row (316px, or 40% of the card
+ * on narrow desktops), so the meanings line up whatever the word length. The
+ * rule takes what is left, and a word that still does not fit wraps in its
+ * own column instead of squeezing the meaning.
+ */
 .toneRow {
   display: grid;
-  grid-template-columns: auto minmax(40px, 1fr) minmax(0, 316px);
+  grid-template-columns: minmax(0, auto) minmax(40px, 1fr) min(316px, 40%);
   align-items: center;
   column-gap: 25px;
   min-height: 92px;
 }
 
+/* 73px as designed, scaled down with the card (9cqi) below about 1150px. */
 .toneWord {
+  min-width: 0;
   margin: 0;
-  font-size: 73px;
+  font-size: min(73px, 9cqi);
   font-weight: 200;
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--site-clarity);
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .toneLine {
@@ -261,6 +272,7 @@
 
 .toneMeaning {
   margin: 0;
+  text-wrap: balance;
   font-size: 18px;
   font-weight: var(--site-fw-light);
   line-height: 1.2;
@@ -301,30 +313,31 @@
   height: auto;
 }
 
+/* The brackets sit under the icon (0.3% to 21.7% of the lockup) and the
+   wordmark (25.85% to 100%). The legend grows if a label wraps. */
 .logoLegend {
-  position: relative;
-  height: 40px;
+  display: grid;
+  grid-template-columns: 0.3% 21.4% 4.15% 74.15%;
+  align-items: start;
+  min-height: 40px;
   margin-top: 20px;
 }
 
 .legendIcon,
 .legendWordmark {
-  position: absolute;
-  top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .legendIcon {
-  left: 0.3%;
-  width: 21.4%;
+  grid-column: 2;
 }
 
 .legendWordmark {
-  left: 25.85%;
-  width: 74.15%;
+  grid-column: 4;
 }
 
 /* A hairline with short end ticks, open at the top. */
@@ -335,13 +348,20 @@
   border-top: 0;
 }
 
+/*
+ * A label may run 32px past each end of its bracket, as the icon label does
+ * in the design. Past that it wraps at word boundaries (on phones, or with a
+ * longer translation), so it never runs into the wordmark label.
+ */
 .legendLabel {
+  width: max-content;
+  max-width: calc(100% + 64px);
   font-size: 12px;
   font-weight: var(--site-fw-regular);
   line-height: 1.2;
   color: var(--site-obsidian);
   text-align: center;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .legendPrefix {
@@ -427,6 +447,21 @@
   min-width: 286px;
 }
 
+/* Small desktops: the three buttons at 286px do not fit the card until about
+   1085px, so they share the row equally instead of wrapping as two plus one. */
+@media (min-width: 997px) and (max-width: 1099px) {
+  .assetsLinks {
+    flex-wrap: nowrap;
+    align-self: stretch;
+    gap: var(--site-space-sm);
+  }
+
+  .assetsButton {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
 /* ---------- Colors ---------- */
 
 .colorsRow {
@@ -471,6 +506,8 @@
   font-weight: var(--site-fw-light);
   line-height: 1.2;
   letter-spacing: -0.02em;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 /* Extended palette: three columns of 253px by 234px cells; Teal starts the
@@ -478,7 +515,7 @@
 .extendedGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 234px;
+  grid-auto-rows: minmax(234px, auto);
 }
 
 .extendedGrid .swatch {
@@ -563,6 +600,7 @@
   background: var(--site-obsidian);
   color: var(--site-clarity);
   isolation: isolate;
+  container-type: inline-size;
 }
 
 /* In dark mode the Obsidian tone card and type band sit on the Obsidian page,
@@ -574,10 +612,15 @@
   outline-offset: -1px;
 }
 
+/*
+ * The orbs keep their design size. When the band is narrower than about
+ * 1220px (100cqi is its content width), they slide right past its edge by
+ * the missing width, so the samples stay clear of them; the band clips them.
+ */
 .weightsOrbs {
   position: absolute;
   top: 0;
-  right: 0;
+  right: min(0px, 100cqi - 1100px);
   z-index: -1;
   width: auto;
   max-width: none;
@@ -618,6 +661,11 @@
   flex-direction: column;
   font-size: 22px;
   line-height: 1.61;
+}
+
+/* The alphabet lines have no break opportunity; this is a last resort only. */
+.weightSample > span {
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Brand in use ---------- */
@@ -698,14 +746,30 @@
 }
 
 /*
- * Narrower desktops: tighten the text column so the alphabet stays clear of
- * the orbs, which keep their design size against the right edge. Below
- * 1100px the band stacks and the orbs move under the text.
+ * Narrower desktops: tighten the text column, which moves the samples 144px
+ * left, so the orbs need to slide less. Below 1100px the band stacks and the
+ * orbs move under the text.
  */
 @media (max-width: 1240px) {
   .weightsBand {
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
     column-gap: 48px;
+  }
+}
+
+/* The compound selectors keep these overrides ahead of the base rules even
+   if the production CSS bundle reorders media blocks. */
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .weightsBand .weightsOrbs {
+    right: min(0px, 100cqi - 961px);
+  }
+}
+
+/* Narrow desktops: the extended swatches are about 170px wide, so a smaller
+   inset keeps each color value on one line. */
+@media (min-width: 997px) and (max-width: 1140px) {
+  .extendedRow .extendedGrid .swatch {
+    padding-inline: 18px;
   }
 }
 
@@ -726,6 +790,10 @@
     object-position: right top;
     /* Fade the cut top edge into the band so the glow has no seam. */
     mask-image: linear-gradient(to bottom, transparent, #000 56px);
+  }
+
+  .weightsBand .weightsOrbs {
+    right: 0;
   }
 }
 
@@ -825,8 +893,11 @@
     border-bottom: 0;
   }
 
+  /* 50px from about 385px up; smaller on the narrowest phones so the word
+     stays inside the card padding. */
   .toneWord {
-    font-size: 50px;
+    max-width: 100%;
+    font-size: clamp(36px, 13vw, 50px);
     line-height: 1.1;
   }
 
@@ -899,13 +970,13 @@
 
   .primaryStrip {
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: 130px;
+    grid-auto-rows: minmax(130px, auto);
     height: auto;
   }
 
   .extendedGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 190px;
+    grid-auto-rows: minmax(190px, auto);
   }
 
   .extendedGrid .swatch {
@@ -939,8 +1010,10 @@
     font-size: 20px;
   }
 
+  /* The 26-letter alphabet fills the band's content width (100vw - 84px)
+     at about 17em, so it scales below 397px to stay on one line. */
   .weightSample {
-    font-size: 18px;
+    font-size: clamp(13px, 5.8vw - 5px, 18px);
   }
 
   .inUseIntro {
@@ -970,5 +1043,21 @@
 @media (max-width: 576px) {
   .copyBlock {
     align-items: stretch;
+  }
+}
+
+/* Small phones: a narrower inset keeps the longest color values
+   ("CMYK 100, 94, 52, 70") on one line in the 160px cells. */
+@media (max-width: 374px) {
+  .extendedRow .extendedGrid .swatch {
+    padding-inline: 12px;
+  }
+}
+
+/* Below 360px two cells cannot hold those values, so the palette stacks. */
+@media (max-width: 359px) {
+  .extendedRow .extendedGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(140px, auto);
   }
 }

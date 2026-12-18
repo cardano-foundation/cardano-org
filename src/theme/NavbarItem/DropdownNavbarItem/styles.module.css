@@ -317,12 +317,24 @@ html[data-theme='dark'] .columnTitle {
 }
 
 .promoBody {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
   /* Figma: 17px inset */
   padding: 17px;
+}
+
+/* The scrim follows the text block, so a longer translated description or a
+   wrapped button never sits on the bare artwork. In English the block is
+   about as tall as the 182px Figma scrim, which stays as the minimum. */
+.promoBody::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 0%, var(--site-surface-inverse) 100%);
 }
 
 .promoText {
@@ -352,11 +364,37 @@ html[data-theme='dark'] .columnTitle {
   color: var(--site-text-on-inverse);
 }
 
-/* The CTA is a styled span (the whole tile is the link). One line, as in
-   Figma: the longest English label is 224px in the 226px body. */
+/* The CTA is a styled span (the whole tile is the link), one line as in
+   Figma when the label fits the 226px body. The side padding is two spacers
+   (::before and .promoEnd) that shrink from 24px to 8px before the label
+   has to wrap, so "Start the curriculum" stays on one line, and a longer
+   label ("Explore AI on Cardano", most translations) wraps to two balanced
+   lines inside the pill instead of running out of it. */
 html .promoCta.promoCta {
+  --ifm-button-padding-horizontal: 0px;
+  gap: 0;
   max-width: 100%;
-  white-space: nowrap;
+  white-space: normal;
+}
+
+html .promoCta.promoCta::before,
+.promoEnd {
+  content: '';
+  /* Shrinks so much faster than the label that the label keeps its width
+     until both spacers are at their minimum. */
+  flex: 0 100000 auto;
+  width: var(--site-space-md);
+  min-width: var(--site-space-2xs);
+}
+
+.promoEnd {
+  order: 1;
+}
+
+.promoLabel {
+  min-width: 0;
+  margin-inline-end: 5px; /* the button's gap before the arrow */
+  text-wrap: balance;
 }
 
 .promo:hover .promoCta {

@@ -117,6 +117,8 @@ The `ouroboros` banner replaces the title text with the Ouroboros wordmark (`Lay
 ## Styling
 
 - Text uses the "on brand" tokens on both backgrounds, so it stays light in both themes.
+- The text column is 648px wide on wide screens. The artwork keeps its 1440px Figma size and lines up with the text column, so below 1440px its right side is cropped and the shapes keep their Figma distance from the text.
+- Long title words hyphenate by the page language, and a word that still does not fit breaks, so the title never runs past its column. Below 996px the large hero's title scales down with the screen under 374px. Japanese titles use a smaller Display size (80px on wide screens), so a phrase such as "ステーブルコイン" stays whole. A title with a word of 15 letters or more, such as the German "Gebühren und Transaktionsmodell von Cardano", is set at 96px on wide screens and at 13vw on phones, so short words such as "und" are not left alone on a line. English titles have no words that long.
 - With `children`, the hero stops clipping its content and sits above the page, so dropdowns in the slot can extend below it. The artwork keeps its own clip.
 - Use `className` for page-specific adjustments.
 

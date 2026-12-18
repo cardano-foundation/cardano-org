@@ -5,7 +5,7 @@ description: The homepage hero of cardano.org with a centered display title, des
 
 ## WelcomeHero
 
-The hero at the top of the homepage, from the Figma "Hero / Home" set. It shows a large centered title, a description, and an accent "Get Started" button with an arrow, over the Hero Shape circles, a blurred accent circle, and a light grain. The Hero Shape turns slowly, one full turn every 40 seconds, and the hero ends in a curved edge where the page surface rises into it. The colors follow the page surface, so the hero is cream in the light theme and Obsidian in the dark theme. On phones the artwork sits at the bottom. The last two words of each title line stay together, so a narrow screen never leaves one word alone on a line.
+The hero at the top of the homepage, from the Figma "Hero / Home" set. It shows a large centered title, a description, and an accent "Get Started" button with an arrow, over the Hero Shape circles, a blurred accent circle, and a light grain. The Hero Shape turns slowly, one full turn every 40 seconds, and the hero ends in a curved edge where the page surface rises into it. The colors follow the page surface, so the hero is cream in the light theme and Obsidian in the dark theme. On phones the artwork sits at the bottom. Each title line starts on a new line. When a line wraps, its last two words stay together if they are short (12 characters or fewer, such as "for trust."), so a narrow screen does not leave one word alone on a line, and the wrapped lines are balanced.
 
 ## When to use
 
