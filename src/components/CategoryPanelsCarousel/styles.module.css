@@ -6,7 +6,7 @@
   flex-direction: column;
   height: 100%;
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-background-surface-color);
   overflow: hidden;
 }
@@ -15,8 +15,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
+  gap: var(--site-space-2xs);
+  padding: var(--site-space-xs) var(--site-space-sm);
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
@@ -42,7 +42,7 @@
 .panelList {
   list-style: none;
   margin: 0;
-  padding: 0.5rem;
+  padding: var(--site-space-2xs);
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -51,8 +51,8 @@
 .panelList > li > a {
   border: none;
   background: transparent;
-  padding: 0.5rem 0.65rem;
-  border-radius: 8px;
+  padding: var(--site-space-2xs) 0.65rem;
+  border-radius: var(--site-radius-md);
 }
 
 .panelList > li > a:hover {

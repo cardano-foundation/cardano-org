@@ -1,15 +1,15 @@
 ---
 title: Welcome Hero
-description: The homepage hero of cardano.org with the animated ledger history in the background, title, description, and call to action buttons.
+description: The homepage hero of cardano.org with a centered display title, description, and Get Started button over soft circle artwork.
 ---
 
 ## WelcomeHero
 
-The hero at the top of the homepage. It shows a large two-line title, a description, and call to action buttons on top of the animated history of the cardano-ledger repository. A small badge in the corner shows the year of the animation and opens a short explanation with a link to `/ledger-history`.
+The hero at the top of the homepage, from the Figma "Hero / Home" set. It shows a large centered title, a description, and an accent "Get Started" button with an arrow, over the Hero Shape circles, a blurred accent circle, and a light grain. The Hero Shape turns slowly, one full turn every 40 seconds, and the hero ends in a curved edge where the page surface rises into it. The colors follow the page surface, so the hero is cream in the light theme and Obsidian in the dark theme. On phones the artwork sits at the bottom. Each title line starts on a new line. When a line wraps, its last two words stay together if they are short (12 characters or fewer, such as "for trust."), so a narrow screen does not leave one word alone on a line, and the wrapped lines are balanced.
 
-It is made for the homepage only. Every other page uses [Site Hero](./site-hero.md).
+## When to use
 
-Because it renders a full-width hero with a WebGL animation, there is no live preview here, only the usage pattern.
+- On the homepage only. Every other page uses [Site Hero](./site-hero.md).
 
 ## Basic Usage
 
@@ -33,21 +33,35 @@ import { translate } from '@docusaurus/Translate';
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `title` | `string` \| `string[]` | - | The page `<h1>`. An array puts each entry on its own line. |
-| `description` | `string` | - | Text below the title. |
-| `showWhatIsCardano` | `boolean` | `true` | Shows the "What is Cardano?" button next to "Get Started". The homepage turns it off because it links to that page further down. |
+| `title` | `string` \| `string[]` | *required* | The page `<h1>`. An array puts each entry on its own line. |
+| `description` | `node` | - | Text below the title. |
+| `showWhatIsCardano` | `boolean` | `true` | Shows a "What is Cardano?" outline button before "Get Started". The homepage turns it off because it links to that page further down. |
 | `children` | `node` | - | Content rendered below the buttons, such as the intent chips on the homepage. |
+| `onGetStartedClick` | `function` | - | Called with the click event when "Get Started" is clicked. Call `event.preventDefault()` to stay on the page, for example to open the homepage Get Started menu. Without it the button links to `/get-started`. |
 
-## Behavior
+## Live Preview
 
-- The animation needs WebGL. Without it, the hero shows a static background image and hides the year badge.
-- The animation runs on a dark blue ground in both themes, because it blends its colors additively and needs a dark background to show.
+The hero spans the full page width, so there is no live preview here. See it on the [homepage](/).
+
+## Accessibility
+
+- The title is the page's `<h1>`.
+- The buttons are links with the global button styles and focus ring.
+- The artwork is decorative and hidden from screen readers. Its slow turn stops when the visitor asks for reduced motion.
+- With `onGetStartedClick`, the button announces that it opens a dialog (`aria-haspopup`) and still links to `/get-started` when JavaScript is off.
 
 ## Translation
 
 - The consumer passes `title` and `description` already translated.
-- The button labels and the badge texts are translated inside the component, with IDs under `home.hero.*`.
+- The button labels are translated inside the component, with the IDs `home.hero.ctaGetStarted` and `home.hero.ctaWhatIsCardano`.
+
+## Styling
+
+- The background is `--site-surface-page` and the text `--site-text-primary`, so both themes work without extra CSS.
+- The Hero Shape artwork is one SVG for both themes (`home-shape.svg` in `static/img/web2026/hero/`), exported from Figma at its 50% opacity, so the page color shows through it.
+- Content in `children` sits on the page surface, so it needs colors that work on cream and on Obsidian.
 
 ## Related components
 
 - [Site Hero](./site-hero.md): the hero for every other page.
+- [Buttons](./buttons.md): the accent and outline buttons used here.

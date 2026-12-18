@@ -14,10 +14,13 @@ import styles from "./styles.module.css";
  * @param {object} props
  * @param {React.ReactNode} props.children Content to constrain.
  * @param {string} [props.className] Extra class on the wrapper.
+ * @param {boolean} [props.wide=false] Use the Web 2026 page width: content up
+ *   to `--site-content-max` (1280px) with `--site-page-margin` on each side,
+ *   instead of the older 1200px box with 60px and 30px margins.
  */
-export default function BoundaryBox({ children, className, ...rest }) {
+export default function BoundaryBox({ children, className, wide = false, ...rest }) {
   return (
-    <div className={clsx(styles.boundaryBox, className)} {...rest}>
+    <div className={clsx(styles.boundaryBox, wide && styles.wide, className)} {...rest}>
       {children}
     </div>
   );

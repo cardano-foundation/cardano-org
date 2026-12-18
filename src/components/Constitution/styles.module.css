@@ -7,15 +7,15 @@
 
 .toc {
   position: sticky;
-  top: 90px;
-  max-height: calc(100vh - 110px);
+  top: calc(var(--ifm-navbar-height) + 1rem);
+  max-height: calc(100vh - var(--ifm-navbar-height) - 2rem);
   overflow-y: auto;
   font-size: 0.9rem;
 }
 
 .tocTitle {
   font-weight: 700;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--site-space-xs);
 }
 
 .tocList {
@@ -31,7 +31,7 @@
 
 .tocLink {
   display: block;
-  padding: 0.25rem 0.75rem;
+  padding: var(--site-space-3xs) var(--site-space-xs);
   color: var(--ifm-color-emphasis-700);
   text-decoration: none;
   border-left: 2px solid transparent;
@@ -43,14 +43,14 @@
 }
 
 .tocLinkSection {
-  padding-left: 1.5rem;
+  padding-left: var(--site-space-md);
   font-size: 0.85rem;
 }
 
 .tocLinkActive {
   color: var(--ifm-color-primary);
   border-left-color: var(--ifm-color-primary);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .tocToggle {
@@ -64,7 +64,7 @@
 @media (max-width: 996px) {
   .layout {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: var(--site-space-sm);
   }
   .toc {
     position: static;
@@ -78,7 +78,7 @@
     width: 100%;
     text-align: left;
     font-weight: 700;
-    padding: 0.5rem 0;
+    padding: var(--site-space-2xs) 0;
     background: none;
     border: none;
     cursor: pointer;

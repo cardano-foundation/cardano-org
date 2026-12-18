@@ -26,7 +26,7 @@ function ProgressBar({ percentage }) {
         paddingRight: percentage <= 8 ? '6px' : 0,
         color: 'white',
         fontWeight: 'bold',
-        fontSize: '14px',
+        fontSize: 'var(--site-fs-small)',
         transition: 'width var(--site-duration-slow) ease',
         minWidth: percentage > 0 ? '32px' : 0,
       }}>
@@ -41,16 +41,16 @@ function LocaleCard({ language }) {
   return (
     <div style={{
       border: '1px solid #ddd',
-      borderRadius: '8px',
+      borderRadius: 'var(--site-radius-md)',
       padding: '20px',
       marginBottom: '20px',
       backgroundColor: 'var(--ifm-card-background-color)',
     }}>
-      <h3 style={{ marginTop: 0, marginBottom: '12px' }}>{language.name} ({language.id})</h3>
+      <h3 style={{ marginTop: 0, marginBottom: 'var(--site-space-xs)' }}>{language.name} ({language.id})</h3>
 
       <ProgressBar percentage={language.translationProgress} />
 
-      <div style={{ marginTop: '8px', fontSize: '13px', color: 'var(--ifm-color-emphasis-700)' }}>
+      <div style={{ marginTop: 'var(--site-space-2xs)', fontSize: '13px', color: 'var(--ifm-color-emphasis-700)' }}>
         {fmt(language.words.translated)} / {fmt(language.words.total)} words
         {' · '}
         {fmt(language.phrases.translated)} / {fmt(language.phrases.total)} phrases
@@ -73,7 +73,7 @@ function TopContributors({ contributors }) {
       </p>
       <div style={{
         border: '1px solid #ddd',
-        borderRadius: '8px',
+        borderRadius: 'var(--site-radius-md)',
         overflow: 'hidden',
         backgroundColor: 'var(--ifm-card-background-color)',
       }}>
@@ -84,18 +84,18 @@ function TopContributors({ contributors }) {
         }}>
           <thead>
             <tr style={{ backgroundColor: 'var(--ifm-code-background)' }}>
-              <th style={{ padding: '12px 16px', textAlign: 'left', borderBottom: '1px solid #ddd' }}>#</th>
-              <th style={{ padding: '12px 16px', textAlign: 'left', borderBottom: '1px solid #ddd' }}>Contributor</th>
-              <th style={{ padding: '12px 16px', textAlign: 'left', borderBottom: '1px solid #ddd' }}>Languages</th>
-              <th style={{ padding: '12px 16px', textAlign: 'right', borderBottom: '1px solid #ddd' }}>Words</th>
+              <th style={{ padding: 'var(--site-space-xs) var(--site-space-sm)', textAlign: 'left', borderBottom: '1px solid #ddd' }}>#</th>
+              <th style={{ padding: 'var(--site-space-xs) var(--site-space-sm)', textAlign: 'left', borderBottom: '1px solid #ddd' }}>Contributor</th>
+              <th style={{ padding: 'var(--site-space-xs) var(--site-space-sm)', textAlign: 'left', borderBottom: '1px solid #ddd' }}>Languages</th>
+              <th style={{ padding: 'var(--site-space-xs) var(--site-space-sm)', textAlign: 'right', borderBottom: '1px solid #ddd' }}>Words</th>
             </tr>
           </thead>
           <tbody>
             {contributors.map((c) => (
               <tr key={c.rank} style={{ borderBottom: '1px solid #eee' }}>
-                <td style={{ padding: '10px 16px', fontWeight: 'bold', color: 'var(--ifm-color-emphasis-700)' }}>{c.rank}</td>
-                <td style={{ padding: '10px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <td style={{ padding: '10px var(--site-space-sm)', fontWeight: 'bold', color: 'var(--ifm-color-emphasis-700)' }}>{c.rank}</td>
+                <td style={{ padding: '10px var(--site-space-sm)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--site-space-2xs)' }}>
                     {c.avatarUrl && (
                       <img
                         src={c.avatarUrl}
@@ -106,10 +106,10 @@ function TopContributors({ contributors }) {
                     {c.user}
                   </div>
                 </td>
-                <td style={{ padding: '10px 16px', fontSize: '13px', color: 'var(--ifm-color-emphasis-700)' }}>
+                <td style={{ padding: '10px var(--site-space-sm)', fontSize: '13px', color: 'var(--ifm-color-emphasis-700)' }}>
                   {c.languages.join(', ')}
                 </td>
-                <td style={{ padding: '10px 16px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+                <td style={{ padding: '10px var(--site-space-sm)', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
                   {new Intl.NumberFormat('en-US').format(c.translated)}
                 </td>
               </tr>
@@ -152,13 +152,13 @@ export default function TranslationsPage() {
               <div style={{
                 backgroundColor: 'var(--ifm-card-background-color)',
                 border: '1px solid #ddd',
-                borderRadius: '8px',
+                borderRadius: 'var(--site-radius-md)',
                 padding: '20px',
-                marginBottom: '32px',
+                marginBottom: 'var(--site-space-lg)',
               }}>
                 <h3 style={{ marginTop: 0 }}>Overall Progress</h3>
                 <ProgressBar percentage={overallPercentage} />
-                <p style={{ marginTop: '12px', marginBottom: 0, color: 'var(--ifm-color-emphasis-700)' }}>
+                <p style={{ marginTop: 'var(--site-space-xs)', marginBottom: 0, color: 'var(--ifm-color-emphasis-700)' }}>
                   {overallTranslated} of {overallTotal} phrases translated across {languages.length} language{languages.length !== 1 && 's'}
                 </p>
               </div>
@@ -171,7 +171,7 @@ export default function TranslationsPage() {
               <TopContributors contributors={contributorsData.contributors} />
 
               {lastUpdated && (
-                <p style={{ fontSize: '13px', color: '#999', marginTop: '16px' }}>
+                <p style={{ fontSize: '13px', color: '#999', marginTop: 'var(--site-space-sm)' }}>
                   Last updated: {new Date(lastUpdated).toLocaleDateString('en-US', {
                     year: 'numeric',
                     month: 'long',
@@ -192,9 +192,9 @@ export default function TranslationsPage() {
             <div style={{
               backgroundColor: 'var(--ifm-card-background-color)',
               border: '1px solid #ddd',
-              borderRadius: '8px',
+              borderRadius: 'var(--site-radius-md)',
               padding: '20px',
-              marginBottom: '32px',
+              marginBottom: 'var(--site-space-lg)',
               textAlign: 'center',
             }}>
               <p style={{ marginBottom: 0, color: 'var(--ifm-color-emphasis-700)' }}>
@@ -207,7 +207,7 @@ export default function TranslationsPage() {
             </div>
           )}
 
-          <div style={{ marginTop: '40px', padding: '24px', backgroundColor: 'var(--ifm-card-background-color)', border: '1px solid #ddd', borderRadius: '8px' }}>
+          <div style={{ marginTop: '40px', padding: 'var(--site-space-md)', backgroundColor: 'var(--ifm-card-background-color)', border: '1px solid #ddd', borderRadius: 'var(--site-radius-md)' }}>
             <h2 style={{ marginTop: 0 }}>Want to help translate?</h2>
             <p>
               We welcome translation contributions from the community! Translating cardano.org helps
@@ -215,8 +215,8 @@ export default function TranslationsPage() {
             </p>
 
             <div style={{
-              marginBottom: '24px',
-              padding: '16px',
+              marginBottom: 'var(--site-space-md)',
+              padding: 'var(--site-space-sm)',
               backgroundColor: 'var(--ifm-color-info-contrast-background)',
               borderRadius: '4px',
               border: '1px solid var(--ifm-color-info-dark)',
@@ -277,8 +277,8 @@ export default function TranslationsPage() {
             </p>
 
             <div style={{
-              marginTop: '24px',
-              padding: '16px',
+              marginTop: 'var(--site-space-md)',
+              padding: 'var(--site-space-sm)',
               backgroundColor: 'var(--ifm-code-background)',
               borderRadius: '4px',
               borderLeft: '4px solid var(--ifm-color-primary)',

@@ -1,10 +1,10 @@
 .terms {
-  margin-top: 1.5rem;
+  margin-top: var(--site-space-md);
   font-size: 0.95rem;
 }
 
 .section {
-  margin-bottom: 3rem;
+  margin-bottom: var(--site-space-xl);
   scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
 }
 
@@ -17,5 +17,5 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
 }

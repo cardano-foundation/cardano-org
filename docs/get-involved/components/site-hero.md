@@ -1,228 +1,127 @@
 ---
 title: Site Hero
-description: Render a page hero with title, description, and themed banner using the SiteHero component on cardano.org.
+description: Open a sub-page with a breadcrumb, a display title, lead text, an optional "In short" summary, and artwork, using the SiteHero component on cardano.org.
 ---
 
-import Divider from "@site/src/components/Layout/Divider";
-import BackgroundWrapper from "@site/src/components/Layout/BackgroundWrapper";
-import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
 import SiteHero from "@site/src/components/Layout/SiteHero";
 
-## Site Hero
+## SiteHero
 
-The [`<SiteHero>`](/docs/get-involved/components/site-hero) component is used to define the header banner and title of each page.
+The hero at the top of every page except the homepage, from the Figma "Hero / Sub Page" set. It shows an optional breadcrumb, the page title in the Display Hero style, a lead text, and an optional "In short" summary below a short Photon rule. The artwork from the Figma "Hero / Art" set fills the right side. On phones the text comes first and the artwork moves into a band below it.
+
+## When to use
+
+- At the top of every page except the homepage. The homepage uses [Welcome Hero](./welcome-hero.md).
+- Documentation and blog layouts render it for you, with `headingLevel={0}` when the page has its own title.
+
+## Basic Usage
+
+```jsx
+import SiteHero from '@site/src/components/Layout/SiteHero';
+import { translate } from '@docusaurus/Translate';
+
+<SiteHero
+  breadcrumb={[
+    { label: translate({ id: 'myPage.hero.crumb.learn', message: 'Learn' }), to: '/learn' },
+    { label: translate({ id: 'myPage.hero.crumb.page', message: 'What is Cardano?' }) },
+  ]}
+  title={translate({ id: 'myPage.hero.title', message: 'What is Cardano?' })}
+  description={translate({ id: 'myPage.hero.description', message: 'A proof-of-stake blockchain built on peer-reviewed research.' })}
+  inShort={translate({ id: 'myPage.hero.inShort', message: 'Cardano is a public, proof-of-stake blockchain.' })}
+  art="A"
+/>
+```
 
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `title` | `string` | | The hero heading. |
-| `description` | `string` \| `node` | | Supporting text below the title. |
-| `bannerType` | `string` | `starburst` | One of the banner types below. An unrecognized or missing value falls back to `starburst`. Documentation pages use `docs`. |
-| `children` | `node` | | Optional content rendered inside the hero, below the title and description. |
-| `headingLevel` | `number` | `1` | `1` renders the title as the page's `<h1>`. `0` renders it without heading semantics, for a hero that sits above the real page title, such as on blog posts. |
-| `className` | `string` | | Extra class on the hero element. |
+| `title` | `node` | *required* | The hero heading. |
+| `description` | `node` | - | Lead text below the title. |
+| `breadcrumb` | `{ label, to? }[]` \| `node` | - | Trail above the title. An array renders the items separated by slashes; items with `to` are links, and the last item is the current page. A node renders as is. |
+| `inShort` | `node` | - | One-sentence summary below a short rule, after the "IN SHORT:" label. |
+| `inShortLabel` | `node` | `"IN SHORT:"` | Replaces the translated label before `inShort`. |
+| `art` | `string` | from `bannerType`, else `"A"` | Artwork from the Figma "Hero / Art" set: `"A"` to `"H"`, or `"none"` for a plain hero. |
+| `size` | `string` | `"large"` with `inShort`, else `"compact"` | `"large"` is 864px tall, `"compact"` 480px. On phones the hero follows its content. |
+| `titleSize` | `string` | `"display"` | `"display"` (Display Hero, 110px) or `"h1"` (Headline 1) for a long, tagline-like title whose words do not fit the text column at Display size, as on /stake-pool-operation. |
+| `theme` | `string` | `"auto"` | `"brand"` (Cardano Blue) or `"dark"` (Obsidian). `"auto"` uses brand in the light theme and dark in the dark theme. |
+| `bannerType` | `string` | - | Banner name from the previous design. Picks a matching artwork when `art` is not set (see below). `"ouroboros"` also renders the Ouroboros wordmark as the title. |
+| `children` | `node` | - | Content below the text, such as the search field on the glossary. |
+| `headingLevel` | `number` | `1` | `1` renders the title as the page's `<h1>`. `0` renders it without heading semantics, for a hero above the real page title, such as on blog posts. |
+| `className` | `string` | - | Extra class on the hero element. |
 
-## Banner Types
-
-Different banner types than can be used with [`<SiteHero>`](/docs/get-involved/components/site-hero) component:
-
-
-### ada
-```
-<SiteHero
-  title="Hello Ada"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="ada" />
-```
+## Live Preview
 
 <SiteHero
-      title="Hello Ada"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="ada"
-    />
- 
-### dots
-```
-<SiteHero
-  title="Hello Dots"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="dots" />
-```
+  breadcrumb={[{ label: "Learn", to: "/learn" }, { label: "What is Cardano?" }]}
+  title="What is Cardano?"
+  description="A proof-of-stake blockchain built on peer-reviewed research, run by stake pools around the world and governed by the people who hold ada."
+  inShort="Cardano is a public, proof-of-stake blockchain. Anyone can use it to send ada, create tokens, run applications and vote on how the network itself evolves."
+  art="A"
+  headingLevel={0}
+/>
 
-<SiteHero
-      title="Hello Dots"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="dots"
-    />
+## Variants
 
-### fluidBlue
-```
-<SiteHero
-  title="Hello Fluid Blue"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="fluidBlue" />
+### Compact, dark theme
+
+```jsx
+<SiteHero title="What is Cardano?" description="..." art="A" theme="dark" />
 ```
 
 <SiteHero
-      title="Hello Fluid Blue"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="fluidBlue"
-    />
+  breadcrumb={[{ label: "Learn", to: "/learn" }, { label: "What is Cardano?" }]}
+  title="What is Cardano?"
+  description="A proof-of-stake blockchain built on peer-reviewed research, run by stake pools around the world and governed by the people who hold ada."
+  art="A"
+  theme="dark"
+  headingLevel={0}
+/>
 
-### fluidRed
-```
-<SiteHero
-  title="Hello Fluid Red"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="fluidRed" />
-```
+### Artwork
 
-<SiteHero
-      title="Hello Fluid Red"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="fluidRed"
-    />
+Each artwork has a brand and a dark file in `static/img/web2026/hero/` (`art-a-brand.webp` to `art-h-dark.webp`), so only the file for the active theme loads.
 
-### overlap
-```
-<SiteHero
-  title="Hello Overlap"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="overlap" />
-```
+<SiteHero title="Art B" art="B" headingLevel={0} />
 
-<SiteHero
-      title="Hello Overlap"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="overlap"
-    />
+<SiteHero title="Art G" art="G" headingLevel={0} />
 
-### zoomRedWhite
-```
-<SiteHero
-  title="Hello Zoom"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="zoomRedWhite" />
-```
+### Banner types from the previous design
 
-<SiteHero
-      title="Hello Zoom"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="zoomRedWhite"
-    />
+Pages that still pass a `bannerType` get a matching artwork, so they keep a varied look without changes:
 
-### zoomRedWhiteDark
-```
-<SiteHero
-  title="Hello Zoom"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="zoomRedWhiteDark" />
-```
+| `bannerType` | Artwork |
+|---|---|
+| `starburst` | A |
+| `fluidBlue`, `waves` | B |
+| `fluidRed`, `zoomBlueRed` | C |
+| `braidBlue`, `braidRedBlue` | D |
+| `braidBlack`, `docs`, `ouroboros` | E |
+| `dots`, `zoom`, `zoomRedWhite`, `zoomRedWhiteDark` | F |
+| `ada` | G |
+| `overlap` | H |
 
-<SiteHero
-      title="Hello Zoom"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="zoomRedWhiteDark"
-    />
+The `ouroboros` banner replaces the title text with the Ouroboros wordmark (`Layout/OuroborosLogo`, an inline SVG in the current text color). The `title` stays the accessible name of the heading, so always pass it. The logo is an internal part of SiteHero and is not meant to be used on its own.
 
-### zoomBlueRed
-```
-<SiteHero
-  title="Hello Zoom"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="zoomBlueRed" />
-```
+## Accessibility
 
-<SiteHero
-      title="Hello Zoom"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="zoomBlueRed"
-    />
+- The hero is a `<header>`. The title is the page's `<h1>`, or a `<div>` with `headingLevel={0}`.
+- The breadcrumb is a `<nav>` labeled "Breadcrumb" with an ordered list; the last item carries `aria-current="page"`. Its links show a focus outline in the text color.
+- The artwork is a CSS background on an element with `aria-hidden="true"`.
 
-### waves
-```
-<SiteHero
-  title="Hello Waves"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="waves" />
-```
+## Translation
 
-<SiteHero
-      title="Hello Waves"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="waves"
-    />
+- The consumer passes `title`, `description`, `breadcrumb` labels, and `inShort` already translated.
+- The component translates the "IN SHORT:" label (`siteHero.inShort.label`) and the breadcrumb label (`siteHero.breadcrumb.ariaLabel`).
 
-### starburst
-```
-<SiteHero
-  title="Hello Starburst"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="starburst" />
-```
+## Styling
 
-<SiteHero
-      title="Hello Starburst"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="starburst"
-    />
+- Text uses the "on brand" tokens on both backgrounds, so it stays light in both themes.
+- The text column is 648px wide on wide screens. The artwork keeps its 1440px Figma size and lines up with the text column, so below 1440px its right side is cropped and the shapes keep their Figma distance from the text.
+- Long title words hyphenate by the page language, and a word that still does not fit breaks, so the title never runs past its column. Below 996px the large hero's title scales down with the screen under 374px. Japanese titles use a smaller Display size (80px on wide screens), so a phrase such as "ステーブルコイン" stays whole. A title with a word of 15 letters or more, such as the German "Gebühren und Transaktionsmodell von Cardano", is set at 96px on wide screens and at 13vw on phones, so short words such as "und" are not left alone on a line. English titles have no words that long.
+- With `children`, the hero stops clipping its content and sits above the page, so dropdowns in the slot can extend below it. The artwork keeps its own clip.
+- Use `className` for page-specific adjustments.
 
-### braidBlue
-```
-<SiteHero
-  title="Hello Braid"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="braidBlue" />
-```
+## Related components
 
-<SiteHero
-      title="Hello Braid"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="braidBlue"
-    />
-
-### braidRedBlue
-```
-<SiteHero
-  title="Hello Braid"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="braidRedBlue" />
-```
-
-<SiteHero
-      title="Hello Braid"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="braidRedBlue"
-    />
-
-### braidBlack
-```
-<SiteHero
-  title="Hello Braid"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="braidBlack" />
-```
-
-<SiteHero
-      title="Hello Braid"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="braidBlack"
-    />
-
-### ouroboros
-
-This banner replaces the title text with the Ouroboros wordmark (`Layout/OuroborosLogo`, an inline SVG in the current text color). The `title` stays the accessible name of the heading, so always pass it. The logo is an internal part of SiteHero and is not meant to be used on its own.
-
-```
-<SiteHero
-  title="Hello Ouroboros"
-  description="This is just an example how easy it is to change the site heros."
-  bannerType="ouroboros" />
-```
-
-<SiteHero
-      title="Hello Ouroboros"
-      description="This is just an example how easy it is to change the site heros."
-      bannerType="ouroboros"
-    />
+- [Welcome Hero](./welcome-hero.md): the homepage hero.

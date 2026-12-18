@@ -1,6 +1,6 @@
 .detail {
   padding-top: 2.5rem;
-  padding-bottom: 4rem;
+  padding-bottom: var(--site-space-2xl);
   max-width: 880px;
 }
 
@@ -8,9 +8,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   font-size: 0.95rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
   color: var(--ifm-color-emphasis-600);
 }
 
@@ -33,7 +33,7 @@
 }
 
 .pickBadgeRow {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
 }
 
 .preview {
@@ -62,7 +62,7 @@
 
 .carouselTrack {
   display: flex;
-  gap: 12px;
+  gap: var(--site-space-xs);
   padding-inline-end: 8%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -146,8 +146,8 @@
 .carouselDots {
   display: flex;
   justify-content: center;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+  gap: var(--site-space-2xs);
+  margin-top: var(--site-space-xs);
 }
 
 .carouselDot {
@@ -181,7 +181,7 @@
 
 .header {
   display: flex;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
   align-items: center;
   margin-bottom: 1.25rem;
 }
@@ -193,7 +193,7 @@
   --logo-bg: var(--ifm-color-emphasis-100);
   --logo-fit: cover;
   --logo-fallback-bg: linear-gradient(135deg, var(--ifm-color-emphasis-300) 0%, var(--ifm-color-emphasis-500) 100%);
-  --logo-fallback-color: #fff;
+  --logo-fallback-color: var(--site-white);
   --logo-fallback-font-size: 3rem;
   /* The letter keeps the line height of the surrounding text. */
   --logo-fallback-line-height: var(--ifm-line-height-base);
@@ -230,12 +230,12 @@
 .categoryPill {
   /* --pill-color is the category color, set by the component */
   background-color: color-mix(in srgb, var(--pill-color) 15%, transparent);
-  color: color-mix(in srgb, var(--pill-color) 85%, black);
+  color: color-mix(in srgb, var(--pill-color) 85%, var(--site-black));
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.9rem;
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -260,13 +260,13 @@
 .pickBadge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   background: var(--ifm-color-emphasis-1000, #0b0d10);
-  color: #fff;
+  color: var(--site-white);
   padding: 0.45rem 0.95rem;
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .pickBadge svg {
@@ -282,16 +282,16 @@
   font-size: 1.2rem;
   line-height: 1.6;
   color: var(--ifm-color-emphasis-800);
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
 }
 
 .spotlight {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1.5rem;
-  border-radius: 12px;
+  padding: var(--site-space-sm) 1.25rem;
+  margin-bottom: var(--site-space-md);
+  border-radius: var(--site-radius-lg);
   border: 1px solid var(--ifm-color-emphasis-300);
   background: linear-gradient(
     135deg,
@@ -320,7 +320,7 @@
 
 .spotlightTitle {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-900);
 }
 
@@ -331,29 +331,29 @@
 
 .actions {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   flex-wrap: wrap;
   align-items: center;
-  margin-top: 0.5rem;
+  margin-top: var(--site-space-2xs);
 }
 
 .visitButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   padding: 0.85rem 1.6rem;
-  border-radius: 999px;
+  border-radius: var(--site-radius-pill);
   background: #0a1f5e;
-  color: #fff;
+  color: var(--site-white);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   text-decoration: none;
   transition: background var(--site-duration-fast) ease, transform var(--site-duration-fast) ease;
 }
 
 .visitButton:hover {
   background: #122a78;
-  color: #fff;
+  color: var(--site-white);
   text-decoration: none;
   transform: translateY(var(--site-lift-xs));
 }
@@ -393,11 +393,11 @@
 .sectionHeading {
   font-size: 1.4rem;
   margin-top: 2.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
 }
 
 .activity {
-  margin-top: 2rem;
+  margin-top: var(--site-space-lg);
 }
 
 .activityDot {
@@ -428,19 +428,19 @@
 
 .activityCopy {
   background: var(--ifm-color-emphasis-100);
-  padding: 1rem 1.25rem;
-  border-radius: 8px;
+  padding: var(--site-space-sm) 1.25rem;
+  border-radius: var(--site-radius-md);
   font-size: 1rem;
   color: var(--ifm-color-emphasis-800);
   margin: 0;
 }
 
 .related {
-  margin-top: 1rem;
+  margin-top: var(--site-space-sm);
 }
 
 .relatedGrid {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--site-space-sm);
 }
 
 .relatedMore {
@@ -463,5 +463,5 @@
 /* Dark mode: the category color mixed with black is unreadable on the dark
    tint, mixing it with white keeps the hue and contrast above 4.5:1. */
 [data-theme="dark"] .categoryPill {
-  color: color-mix(in srgb, var(--pill-color) 45%, white);
+  color: color-mix(in srgb, var(--pill-color) 45%, var(--site-white));
 }

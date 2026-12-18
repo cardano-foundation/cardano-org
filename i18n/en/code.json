@@ -846,10 +846,10 @@
     "message": "Ada"
   },
   "getStarted.rail.chip.confirmed": {
-    "message": "confirmed"
+    "message": "Confirmed"
   },
   "getStarted.rail.chip.notYet": {
-    "message": "not yet"
+    "message": "Not yet"
   },
   "getStarted.rail.chip.stake": {
     "message": "Stake"
@@ -1242,7 +1242,7 @@
     "message": "Built to last."
   },
   "home.hero.description": {
-    "message": "Cardano is a public blockchain bringing assurance to critical operations. Secure, scalable, and sustainable. Ready for the needs of today and tomorrow."
+    "message": "Cardano is the public blockchain bringing assurance to critical operations. Secure, scalable, sustainable. Ready for the needs of today and tomorrow."
   },
   "home.hero.ctaWhatIsCardano": {
     "message": "What is Cardano?"
@@ -1775,12 +1775,6 @@
   },
   "ambassadors.layout.description": {
     "message": "The Cardano Ambassador Program recognizes community leaders who educate, engage, and raise awareness to drive Cardano's adoption."
-  },
-  "brandAssets.hero.title": {
-    "message": "Brand Assets"
-  },
-  "brandAssets.hero.description": {
-    "message": "Our brand is a reflection of everything that we create. Here are some of the things that make up our brand and how you can use them."
   },
   "brandAssets.layout.title": {
     "message": "Cardano Logo Download: Brand Assets, Colors and Guidelines"
@@ -6332,7 +6326,7 @@
     "message": "Cardano is a proof-of-stake blockchain platform for money, identity and governance. Learn how it works, what makes it different, what it is used for and how to get started."
   },
   "whatIsCardano.cta.title": {
-    "message": "Think you have the basics down? Take the Cardano basics quiz."
+    "message": "Think you have the basics down? Take the Cardano quiz."
   },
   "whatIsCardano.cta.button": {
     "message": "Take the quiz"
@@ -6404,7 +6398,7 @@
     "message": "Decentralized by design"
   },
   "whatIsCardano.proof.decentralized.tagline": {
-    "message": "Independent stake pools"
+    "message": "Independent pools"
   },
   "whatIsCardano.proof.decentralized.text": {
     "message": "Blocks are produced by around a thousand stake pools, run by hundreds of independent operators: individuals, companies and communities around the world. The protocol rewards pools for staying below a saturation point, which discourages any single operator from growing too large."
@@ -6431,7 +6425,7 @@
     "message": "Ready for regulation"
   },
   "whatIsCardano.proof.regulation.tagline": {
-    "message": "MiCA-conform disclosures"
+    "message": "MiCA disclosures"
   },
   "whatIsCardano.proof.regulation.text": {
     "message": "Ada is covered by white papers that follow the EU's Markets in Crypto-Assets regulation, and the Cardano Foundation works with regulators and standards bodies. That matters for exchanges, businesses and institutions that need clear disclosures before they can work with an asset."
@@ -6485,13 +6479,13 @@
     "message": "Get started"
   },
   "learn.item.getStarted.text": {
-    "message": "A guided walk-through from download to your first transaction."
+    "message": "A guided walk-through from download to first transaction."
   },
   "learn.stage.use.title": {
     "message": "Use Cardano"
   },
   "learn.stage.use.intro": {
-    "message": "Pick a wallet, get your first ada, keep it safe and put it to work."
+    "message": "Pick a wallet, get ada, keep it safe and put it to work."
   },
   "learn.stage.use.quiz": {
     "message": "Check what you learned with the [wallets and security quizzes](/quiz)."
@@ -7313,7 +7307,7 @@
     "message": "The Tether tokens that pioneered the stablecoin model also have a bridge to Cardano."
   },
   "stablecoins.bridge.dai.body": {
-    "message": "Soft-pegged to the US Dollar and supported on Cardano."
+    "message": "Soft-pegged to the US dollar and supported on Cardano."
   },
   "stablecoins.type.fiatBacked.title": {
     "message": "Fiat-backed"
@@ -8170,7 +8164,7 @@
     "message": "Discover the stablecoins available on Cardano: fiat-backed, overcollateralised, and synthetic. Learn how they work, where to get them, and why Cardano's predictable, low-fee foundation makes a difference."
   },
   "stablecoins.ecosystem.title": {
-    "message": "The Cardano Stablecoin Ecosystem"
+    "message": "The Cardano stablecoin ecosystem"
   },
   "stablecoins.ecosystem.subtitle": {
     "message": "Five stablecoins. One ecosystem. Choose yours."
@@ -8179,22 +8173,22 @@
     "message": "Whether you're looking for the trusted name of Circle, the transparency of on-chain reserves, or the clear decentralization of a formally verified algorithm, you'll find a stablecoin on Cardano built for your preferences and needs."
   },
   "stablecoins.bridges.title": {
-    "message": "Stablecoins With Bridges to Cardano"
+    "message": "Stablecoins with bridges to Cardano"
   },
   "stablecoins.bridges.subtitle": {
     "message": "Five extra stablecoins. The same ecosystem. Even more options."
   },
   "stablecoins.bridges.intro": {
-    "message": "The future is interoperable, and so are stablecoins. From PayPal to MakerDAO, several bridges allow you to access Cardano's advantages."
+    "message": "The future is interoperable, and so are stablecoins. From PayPal to MakerDAO, several bridges give you access to Cardano’s advantages."
   },
   "stablecoins.getStarted.title": {
-    "message": "How to Get Stablecoins on Cardano"
+    "message": "How to get stablecoins on Cardano"
   },
   "stablecoins.getStarted.subtitle": {
     "message": "Ready to start? You only need four simple steps."
   },
   "stablecoins.explainer.title": {
-    "message": "Understand Stablecoins"
+    "message": "Understand stablecoins"
   },
   "stablecoins.explainer.intro1": {
     "message": "Cardano supports five active stablecoins issued natively on the chain (USDCx, USDM, USDA, DJED, and iUSD), alongside several more that reach Cardano via bridges from other ecosystems."
@@ -8203,7 +8197,7 @@
     "message": "Unlike most blockchains, Cardano stablecoins are native tokens, not smart contracts. They get treated as first-class citizens, similar to Cardano’s very own native asset, ada. This means lower fees, no hidden risk, and transfers that work as you expect, every time."
   },
   "stablecoins.explainer.whatIs.title": {
-    "message": "What is a Stablecoin?"
+    "message": "What is a stablecoin?"
   },
   "stablecoins.explainer.whatIs.eyebrow": {
     "message": "New to stablecoins? Start here."
@@ -8230,13 +8224,13 @@
     "message": "Stablecoin bridges give you the possibility of moving your assets across chains, without losing value, and without complication. One authoritative entity oversees the stablecoin's minting process, everything else flows naturally."
   },
   "stablecoins.whyCardano.title": {
-    "message": "Why Cardano is a Perfect Fit for Stablecoins and Finance"
+    "message": "Why Cardano is a perfect fit for stablecoins and finance"
   },
   "stablecoins.whyCardano.subtitle": {
     "message": "Because how financial assets move matters as much as what they’re worth."
   },
   "stablecoins.whyCardano.intro": {
-    "message": "Cardano's built for resilience, freedom, and simplicity. From liquid staking to interoperability and no slashing because of validator errors, Cardano makes a difference where it matters most."
+    "message": "Cardano is built for resilience, freedom and simplicity. From liquid staking to interoperability, with no slashing for validator errors, Cardano makes a difference where it matters most."
   },
   "stablecoins.attribution.market": {
     "message": "Market data powered by {coingecko}."
@@ -8426,84 +8420,6 @@
   },
   "apps.maintainerPick": {
     "message": "Maintainer picks"
-  },
-  "brandAssets.colors.copyHex": {
-    "message": "Copy hex value"
-  },
-  "brandAssets.colors.copied": {
-    "message": "Copied!"
-  },
-  "brandAssets.colors.coreTitle": {
-    "message": "Core Colors"
-  },
-  "brandAssets.colors.secondaryTitle": {
-    "message": "Secondary Colors"
-  },
-  "brandAssets.typography.title": {
-    "message": "Typography"
-  },
-  "brandAssets.typography.sample": {
-    "message": "The quick brown fox jumps over the lazy dog"
-  },
-  "brandAssets.typography.credit": {
-    "message": "by Omnibus-Type via"
-  },
-  "brandAssets.typography.fallback": {
-    "message": "Fallback: Arial, sans-serif"
-  },
-  "brandAssets.usage.do1": {
-    "message": "Use only the specified brand colors"
-  },
-  "brandAssets.usage.do2": {
-    "message": "Maintain the safe area around the logo"
-  },
-  "brandAssets.usage.do3": {
-    "message": "The icon can be used as a standalone element"
-  },
-  "brandAssets.usage.dont1": {
-    "message": "Do not stretch, rotate, or distort the logo"
-  },
-  "brandAssets.usage.dont2": {
-    "message": "Do not recolor the logo outside brand colors"
-  },
-  "brandAssets.usage.dont3": {
-    "message": "Do not use the wordmark without the icon"
-  },
-  "brandAssets.usage.title": {
-    "message": "Usage Guidelines"
-  },
-  "brandAssets.usage.minSizes": {
-    "message": "Minimum Sizes"
-  },
-  "brandAssets.usage.safeArea": {
-    "message": "Safe Area"
-  },
-  "brandAssets.usage.safeAreaDesc": {
-    "message": "Always maintain a clear space around the logo equal to the width of six dots from the starburst icon. This ensures the logo remains legible and visually distinct in all applications."
-  },
-  "brandAssets.usage.dosDonts": {
-    "message": "Do's & Don'ts"
-  },
-  "brandAssets.usage.cobranding": {
-    "message": "Co-branding"
-  },
-  "brandAssets.usage.cobrandingDesc": {
-    "message": "When the Cardano logo appears alongside a partner logo, the Cardano logo should be displayed at an equal or larger size to maintain brand prominence."
-  },
-  "brandAssets.logos.downloadSvg": {
-    "message": "Download SVG"
-  },
-  "brandAssets.logos.download": {
-    "message": "Download"
-  },
-  "brandAssets.logos.downloadAll": {
-    "message": "Download all Cardano brand assets from this page."
-  },
-  "brandAssets.logos.desc1": {
-    "message": "Our logo is at the heart of the brand identity. While it is the most recognizable part of the brand identity it is not the only component. The horizontal logo (shown here) is the primary version and should be used as the default version."
-  },
-  "brandAssets.logos.desc2": {
-    "message": "Please note the [Cardano Foundation Trademark Policy](https://cardanofoundation.org/en/trademark-policy)."
   },
   "apps.browseByCategory.seeAll": {
     "message": "See all"
@@ -11172,7 +11088,7 @@
     "message": "Cardano Fees & Transaction Model"
   },
   "feesAndTransactions.hero.description": {
-    "message": "How transaction fees are calculated, why they are predictable, what the minimum ada requirement means, and how Cardano's accounting model compares to account-based blockchains."
+    "message": "How fees are calculated, why they’re predictable, what the minimum ada requirement means, and how the accounting model compares to account-based chains."
   },
   "feesAndTransactions.meta.title": {
     "message": "Cardano Fees & Transaction Model"
@@ -11226,7 +11142,7 @@
     "message": "Why it matters:"
   },
   "feesAndTransactions.callout.why.text": {
-    "message": "predictable fees mean no surprise overpayment, no bidding war to get included in a block, and a calmer user experience, especially for everyday payments."
+    "message": "Predictable fees mean no surprise overpayment, no bidding war to get included in a block, and a calmer user experience, especially for everyday payments."
   },
   "feesAndTransactions.divider.minutxo": {
     "message": "Minimum ada (min-UTxO)"
@@ -11238,10 +11154,10 @@
     "message": "Cardano uses the [UTXO model](/glossary/utxo) (extended, or [eUTXO](/glossary/eutxo)), where value lives in discrete outputs rather than in accounts with running balances. To stop the ledger from filling up with tiny dust outputs, every output must contain a minimum amount of ada."
   },
   "feesAndTransactions.minutxo.description2": {
-    "message": "Since the Babbage era, that minimum is calculated as **(160 + serialized output size in bytes) × utxoCostPerByte**, where utxoCostPerByte (the coinsPerUTxOByte parameter) is **4,310 lovelace per byte** on mainnet. The fixed 160-byte overhead covers the transaction input and the output's entry in the UTxO set."
+    "message": "Since the Babbage era, that minimum is calculated as (160 + serialized output size in bytes) × utxoCostPerByte, where utxoCostPerByte (the coinsPerUTxOByte parameter) is 4,310 lovelace per byte on mainnet. The fixed 160-byte overhead covers the transaction input and the output's entry in the UTxO set."
   },
   "feesAndTransactions.minutxo.description3": {
-    "message": "A simple ada-only output therefore carries roughly **1 ada** as its minimum. Outputs that hold [native tokens](/glossary/native-token), a Plutus script (Cardano's smart contract language), or an inline datum (data attached directly to the output) are larger, so their minimum ada is higher. The ada is locked, not burned: it is returned in full when the output is later spent."
+    "message": "A simple ada-only output therefore carries roughly 1 ada as its minimum. Outputs that hold [native tokens](/glossary/native-token), a Plutus script (Cardano's smart contract language), or an inline datum (data attached directly to the output) are larger, so their minimum ada is higher. The ada is locked, not burned: it is returned in full when the output is later spent."
   },
   "feesAndTransactions.minutxo.calc.title": {
     "message": "Worked example"
@@ -11265,19 +11181,19 @@
     "message": "In an account-based model, the chain tracks each address's balance and a transaction mutates it. Fees there are driven mainly by computation: the more work a transaction does inside the virtual machine (the on-chain execution environment), the more it costs."
   },
   "feesAndTransactions.model.description2": {
-    "message": "In Cardano's extended UTxO model, a transaction consumes whole inputs and creates new outputs. Fees are driven by the **size** of what you publish to the chain. Scripts still have their own execution budget and cost (priced through separate protocol parameters), but the base fee reflects footprint, not the script's execution cost."
+    "message": "In Cardano's extended UTxO model, a transaction consumes whole inputs and creates new outputs. Fees are driven by the size of what you publish to the chain. Scripts still have their own execution budget and cost (priced through separate protocol parameters), but the base fee reflects footprint, not the script's execution cost."
   },
   "feesAndTransactions.callout.size.label": {
     "message": "Size, not steps:"
   },
   "feesAndTransactions.callout.size.text": {
-    "message": "a large but simple transaction can cost more than a small transaction that runs a script, because the fee formula weights the bytes you add to the ledger."
+    "message": "A large but simple transaction can cost more than a small transaction that runs a script, because the fee formula weights the bytes you add to the ledger."
   },
   "feesAndTransactions.divider.markets": {
     "message": "Fee markets & MEV"
   },
   "feesAndTransactions.markets.title": {
-    "message": "Fee markets and maximal extractable value"
+    "message": "Fee markets\nand maximal extractable value"
   },
   "feesAndTransactions.markets.description1": {
     "message": "Unlike account-based chains with open gas bidding, Cardano has no general fee market where users outbid each other to be included. The per-byte fee plus the configurable minimum is the price; there is no auction for block space in the usual sense."
@@ -13528,5 +13444,1034 @@
   "cookieConsent.reject": {
     "message": "Reject non-essential cookies",
     "description": "Cookie banner button that declines analytics cookies"
+  },
+  "stablecoins.bridge.aboutLink": {
+    "message": "About {name}",
+    "description": "Link from a bridged stablecoin row to the coin's site"
+  },
+  "faqSection.title": {
+    "message": "FAQ"
+  },
+  "getStarted.done.lead": {
+    "message": "With all five steps done, your wallet, your stake and your vote are set. Keep going on the learning path, or test what you learned."
+  },
+  "getStarted.connect.or": {
+    "message": "or"
+  },
+  "getStarted.connect.pasteReceiving": {
+    "message": "Paste a receiving address"
+  },
+  "getStarted.wallet.tag.firstWallet": {
+    "message": "Good first wallet"
+  },
+  "getStarted.wallet.tag.openSource": {
+    "message": "Open source"
+  },
+  "getStarted.wallet.tag.powerUsers": {
+    "message": "For power users"
+  },
+  "getStarted.wallet.installLabel": {
+    "message": "Install {wallet}"
+  },
+  "getStarted.wallet.install": {
+    "message": "Install"
+  },
+  "getStarted.wallet.panelTitle": {
+    "message": "Wallets for your device"
+  },
+  "home.breaker.title": {
+    "message": "Get the trust the future needs"
+  },
+  "home.breaker.text": {
+    "message": "Explore a blockchain with the flexibility to serve every user and every industry."
+  },
+  "home.cases.title": {
+    "message": "World-leading institutions trust Cardano"
+  },
+  "home.cases.all": {
+    "message": "All case studies"
+  },
+  "home.cases.allMobile": {
+    "message": "All stories"
+  },
+  "home.why.point1.title": {
+    "message": "Resilient from day one"
+  },
+  "home.why.point1.text": {
+    "message": "Backed by formal proofs and peer-reviewed research, Cardano is secured by a decentralized network of international operators."
+  },
+  "home.why.point2.title": {
+    "message": "Predictable by design"
+  },
+  "home.why.point2.text": {
+    "message": "Deterministic transactions make every fee and transaction result known in advance, so costs stay clear, applications can run as designed, and operations grow with confidence."
+  },
+  "home.why.point3.title": {
+    "message": "Secured through decentralization"
+  },
+  "home.why.point3.text": {
+    "message": "The staking model distributes protection across a wide, independent network, with no lock-up periods and no risk to the assets supporting it."
+  },
+  "home.why.point4.title": {
+    "message": "Versatile at its core"
+  },
+  "home.why.point4.text": {
+    "message": "Native tokens and flexible transaction metadata let organizations record assets and data directly on the ledger, across private or public sectors."
+  },
+  "home.why.point5.title": {
+    "message": "Governed in the open"
+  },
+  "home.why.point5.text": {
+    "message": "Protocol changes and treasury spending follow a clear, public process, from proposal to on-chain vote and permanent record."
+  },
+  "home.why.title": {
+    "message": "Reliable for every use"
+  },
+  "home.why.description": {
+    "message": "Experience the blockchain that combines peer-reviewed security with real-world utility."
+  },
+  "home.why.button": {
+    "message": "Explore Cardano"
+  },
+  "newsCard.tags": {
+    "message": "Tags"
+  },
+  "siteHero.breadcrumb.ariaLabel": {
+    "message": "Breadcrumb"
+  },
+  "siteHero.inShort.label": {
+    "message": "In short:"
+  },
+  "solutionBlock.builtFor": {
+    "message": "Built for"
+  },
+  "subscribe.title": {
+    "message": "Sign up for Cardano updates"
+  },
+  "subscribe.description": {
+    "message": "News, events, and opportunities delivered twice a month to your inbox."
+  },
+  "subscribe.label": {
+    "message": "Email address"
+  },
+  "subscribe.placeholder": {
+    "message": "name@website.com"
+  },
+  "subscribe.button": {
+    "message": "Subscribe"
+  },
+  "subscribe.note": {
+    "message": "Unsubscribe any time. Read the {privacyLink}.",
+    "description": "Small print below the newsletter sign-up band. {privacyLink} is a link to the privacy policy"
+  },
+  "workedExample.eyebrow": {
+    "message": "Worked example"
+  },
+  "learn.overview.ariaLabel": {
+    "message": "Learning path stages"
+  },
+  "stablecoins.meta.launched": {
+    "message": "Launched"
+  },
+  "stablecoins.stats.fee.eyebrow": {
+    "message": "Network data"
+  },
+  "stablecoins.stats.fee.label": {
+    "message": "Average transfer fee"
+  },
+  "stablecoins.stats.count.eyebrow": {
+    "message": "Ecosystem"
+  },
+  "stablecoins.stats.count.label": {
+    "message": "Native stablecoins on Cardano"
+  },
+  "stablecoins.stats.cap.eyebrow": {
+    "message": "Market data"
+  },
+  "stablecoins.stats.cap.label": {
+    "message": "Combined native market cap"
+  },
+  "stablecoins.stats.live.label": {
+    "message": "Live Market Data"
+  },
+  "stablecoins.stats.live.lag": {
+    "message": "Values may lag exchange tickers by a few minutes."
+  },
+  "learn.stage.quizCaption": {
+    "message": "Five questions to check what you know."
+  },
+  "learn.stage.start.quizLabel": {
+    "message": "Basics quiz"
+  },
+  "learn.item.whatIsCardano.summary": {
+    "message": "The platform in plain terms."
+  },
+  "learn.item.whatIsAda.summary": {
+    "message": "The network’s currency, its uses and how to get it."
+  },
+  "learn.item.whatIsAWallet.summary": {
+    "message": "Keys, wallet types, recovery phrases and staying safe."
+  },
+  "learn.stage.use.quizLabel": {
+    "message": "Wallets and security quiz"
+  },
+  "learn.stage.technology.quizLabel": {
+    "message": "Technical quiz"
+  },
+  "learn.stage.takePart.quizLabel": {
+    "message": "Governance and staking quiz"
+  },
+  "stablecoins.usdcx.row.headline": {
+    "message": "USDC, native on Cardano."
+  },
+  "stablecoins.usdcx.row.summary": {
+    "message": "Backed 1:1 by USDC through Circle’s xReserve bridge."
+  },
+  "stablecoins.usdcx.row.launched": {
+    "message": "February 2026"
+  },
+  "stablecoins.usdm.row.headline": {
+    "message": "A Cardano-native dollar with proof of reserves."
+  },
+  "stablecoins.usdm.row.summary": {
+    "message": "Backed by US dollar reserves, with proof of reserves from Charli3. FinCEN and MiCA compliant."
+  },
+  "stablecoins.usdm.row.launched": {
+    "message": "March 2024"
+  },
+  "stablecoins.usda.row.headline": {
+    "message": "Treasury-backed and available in 80+ countries."
+  },
+  "stablecoins.usda.row.summary": {
+    "message": "Built by Anzens with EMURGO. Reserves are held in US Treasury instruments and custodied by BitGo."
+  },
+  "stablecoins.meta.notAvailable": {
+    "message": "N/A"
+  },
+  "stablecoins.tag.overcollateralized": {
+    "message": "Overcollateralized"
+  },
+  "stablecoins.djed.row.headline": {
+    "message": "Formally verified and backed by ada."
+  },
+  "stablecoins.djed.row.summary": {
+    "message": "Overcollateralized at 400–800% in ada, with no custodian holding reserves."
+  },
+  "stablecoins.djed.row.launched": {
+    "message": "January 2023"
+  },
+  "stablecoins.iusd.row.headline": {
+    "message": "Earn yield while your collateral stays on-chain."
+  },
+  "stablecoins.iusd.row.summary": {
+    "message": "A synthetic dollar minted against ada locked in a collateralized debt position (CDP), with no custodian or bank relationship."
+  },
+  "stablecoins.bridge.eurc.row.body": {
+    "message": "From Circle, the issuer of USDC. Supported on Cardano and redeemable 1:1 for euros."
+  },
+  "stablecoins.type.fiatBacked.eyebrow": {
+    "message": "Fiat"
+  },
+  "stablecoins.type.cryptoBacked.eyebrow": {
+    "message": "Crypto-backed"
+  },
+  "stablecoins.type.cryptoBacked.cardTitle": {
+    "message": "Overcollateralized"
+  },
+  "stablecoins.type.synthetic.eyebrow": {
+    "message": "Synthetic"
+  },
+  "stablecoins.whyCardano.nativeTokens.row.body1": {
+    "message": "On other blockchains, stablecoins depend on a smart contract that isn’t native to the network. Every transfer executes code, all code can have bugs, and any bug can be exploited."
+  },
+  "stablecoins.whyCardano.nativeTokens.row.body2": {
+    "message": "On Cardano, stablecoins are native tokens, treated by the ledger exactly like ada. A basic transfer runs no code, so there’s nothing to exploit."
+  },
+  "stablecoins.whyCardano.fees.row.body1": {
+    "message": "On congested networks, users routinely pay multiples of their intended fee, or watch transactions fail while still paying the cost."
+  },
+  "stablecoins.whyCardano.fees.row.body2": {
+    "message": "Cardano transactions are deterministic: you know exactly what a transaction will cost before you submit it. For payroll, settlements and high-volume payments, that predictability matters."
+  },
+  "stablecoins.whyCardano.uptime.row.body1": {
+    "message": "Cardano’s mainnet has produced blocks without interruption since September 2017. Every protocol upgrade, from Shelley to van Rossem, went live through the hard fork combinator while the network kept running."
+  },
+  "stablecoins.whyCardano.uptime.row.body2": {
+    "message": "For settlement, cross-border payments or any application where availability isn’t optional, that track record is part of the value."
+  },
+  "stablecoins.whyCardano.governance.row.body1": {
+    "message": "In 2025, the Cardano community voted on-chain to allocate 70 million ada from the treasury to accelerate stablecoin adoption, bringing USDCx to Cardano."
+  },
+  "stablecoins.whyCardano.governance.row.body2": {
+    "message": "The decision was made by ada holders themselves: transparently, on-chain and with verifiable results."
+  },
+  "stablecoins.directMint.bridge.link": {
+    "message": "Explore bridges"
+  },
+  "stablecoins.directMint.usdm.link": {
+    "message": "Go to moneta.global"
+  },
+  "stablecoins.directMint.usda.link": {
+    "message": "Go to anzens.com"
+  },
+  "stablecoins.directMint.djed.link": {
+    "message": "Go to djed.xyz"
+  },
+  "whatIsCardano.proof.staking.label": {
+    "message": "Liquid staking"
+  },
+  "whatIsCardano.proof.staking.summary": {
+    "message": "Delegate ada to a stake pool and it never leaves your wallet. No lock-up, no minimum and no slashing: spend or re-delegate any time."
+  },
+  "whatIsCardano.proof.eutxo.label": {
+    "message": "Extended UTXO"
+  },
+  "whatIsCardano.proof.eutxo.summary": {
+    "message": "Every transaction can be checked before it's submitted, and fees follow a fixed formula set by protocol parameters, not an auction."
+  },
+  "whatIsCardano.proof.tokens.summary": {
+    "message": "Stablecoins, NFTs and other tokens are handled by the ledger itself, with the same security as ada. No contract is needed to move them."
+  },
+  "whatIsCardano.proof.decentralized.summary": {
+    "message": "Around a thousand stake pools run by hundreds of independent operators, with rewards that discourage any one pool from growing too large."
+  },
+  "whatIsCardano.proof.research.label": {
+    "message": "Peer reviewed"
+  },
+  "whatIsCardano.proof.research.summary": {
+    "message": "Core protocols were published and peer reviewed before they were built. The node is written in Haskell and checked with formal methods."
+  },
+  "whatIsCardano.proof.governance.label": {
+    "message": "On-chain governance"
+  },
+  "whatIsCardano.proof.governance.summary": {
+    "message": "Protocol changes and treasury spending are proposed and decided on-chain by ada holders, DReps, stake pool operators and a constitutional committee."
+  },
+  "whatIsCardano.proof.regulation.summary": {
+    "message": "Ada is covered by white papers aligned with the EU's Markets in Crypto-Assets regulation: the disclosures institutions look for."
+  },
+  "feesAndTransactions.hero.breadcrumb.learn": {
+    "message": "Learn"
+  },
+  "feesAndTransactions.hero.breadcrumb.current": {
+    "message": "Fees & Transactions Model"
+  },
+  "feesAndTransactions.hero.inShort": {
+    "message": "Fees depend on a transaction’s size, not the amount it moves, so you know the price before you sign."
+  },
+  "feesAndTransactions.minutxo.calc.buttonLabel": {
+    "message": "UTxO cost per byte"
+  },
+  "feesAndTransactions.example.title": {
+    "message": "An ada-only output of about 67 bytes"
+  },
+  "feesAndTransactions.example.overhead": {
+    "message": "Bytes of fixed overhead"
+  },
+  "feesAndTransactions.example.bytes": {
+    "message": "Bytes in the output"
+  },
+  "feesAndTransactions.example.perByte": {
+    "message": "Lovelace per byte"
+  },
+  "feesAndTransactions.example.locked": {
+    "message": "Lovelace locked"
+  },
+  "feesAndTransactions.example.resultValue": {
+    "message": "≈ 1 ada"
+  },
+  "feesAndTransactions.example.minimum": {
+    "message": "Minimum ada"
+  },
+  "feesAndTransactions.example.note": {
+    "message": "Add a native token or an inline datum and the output grows, so the minimum ada it must hold goes up too."
+  },
+  "getStarted.rail.step.wallet": {
+    "message": "Your wallet"
+  },
+  "getStarted.rail.step.phrase": {
+    "message": "Recovery phrase"
+  },
+  "getStarted.rail.step.connect": {
+    "message": "On the chain"
+  },
+  "getStarted.rail.step.ada": {
+    "message": "First ada"
+  },
+  "getStarted.rail.step.delegate": {
+    "message": "Stake and vote"
+  },
+  "getStarted.hero.crumb.learn": {
+    "message": "Learn"
+  },
+  "getStarted.hero.crumb.page": {
+    "message": "Get started"
+  },
+  "getStarted.hero.titleShort": {
+    "message": "Get started"
+  },
+  "getStarted.hero.lead": {
+    "message": "Set up a wallet, get your first ada and put it to work."
+  },
+  "getStarted.hero.time": {
+    "message": "About 20 minutes, plus transfer time."
+  },
+  "getStarted.station.delegate.whyShort": {
+    "message": "Delegation moves rights, not ada. Your ada stays spendable, the pool produces blocks with it, your DRep votes with it."
+  },
+  "home.intro.title": {
+    "message": "The Cardano Value"
+  },
+  "home.intro.lead": {
+    "message": "Cardano is a public trust infrastructure, developed on peer-reviewed research from the get-go."
+  },
+  "home.intro.text1": {
+    "message": "Build secure traceability, identity solutions, financial services, and decentralized applications with Cardano’s proof-of-stake platform."
+  },
+  "home.intro.text2": {
+    "message": "Get the security and transparency the world craves. Use Cardano’s digital infrastructure."
+  },
+  "home.intro.button": {
+    "message": "Learn More"
+  },
+  "home.stats.title": {
+    "message": "Built and measured in the open"
+  },
+  "home.stats.pools.tag": {
+    "message": "Stake Pools"
+  },
+  "home.stats.pools.text": {
+    "message": "Stake pools producing blocks"
+  },
+  "home.solutions.users.title": {
+    "message": "Optimized for personal ownership"
+  },
+  "home.solutions.developers.title": {
+    "message": "Fluent in the languages developers prefer"
+  },
+  "home.solutions.businesses.title": {
+    "message": "Chosen by industry leaders and global institutions"
+  },
+  "home.news.heading": {
+    "message": "Latest on Cardano"
+  },
+  "home.news.seeAll": {
+    "message": "See all news"
+  },
+  "learn.hero.breadcrumb.learn": {
+    "message": "Learn"
+  },
+  "learn.hero.breadcrumb.discover": {
+    "message": "Discover Cardano"
+  },
+  "learn.stage.eyebrow": {
+    "message": "Stage {number} · {level}"
+  },
+  "learn.stage.topicCount": {
+    "message": "{count} topics"
+  },
+  "learn.cta.heading": {
+    "message": "The Cardano Academy offers free courses on everything above."
+  },
+  "stablecoins.intro.lead": {
+    "message": "A digital asset designed to hold a steady value, usually pegged 1:1 to the US dollar."
+  },
+  "stablecoins.intro.text": {
+    "message": "Stablecoins are used for cross-border payments and across DeFi for trading, lending and saving. On Cardano, five are issued natively."
+  },
+  "stablecoins.intro.button": {
+    "message": "Set up a wallet"
+  },
+  "stablecoins.ecosystem.eyebrow": {
+    "message": "Native stablecoins"
+  },
+  "stablecoins.ecosystem.text": {
+    "message": "Five stablecoins are issued natively on Cardano, and most trading and lending on the network is priced in them."
+  },
+  "stablecoins.ecosystem.sourceNote": {
+    "message": "Market data provided by CoinGecko. Values may lag exchange tickers by a few minutes."
+  },
+  "stablecoins.bridges.eyebrow": {
+    "message": "Bridged stablecoins"
+  },
+  "stablecoins.getStarted.eyebrow": {
+    "message": "Get started"
+  },
+  "stablecoins.explainer.eyebrow": {
+    "message": "Stablecoins on Cardano"
+  },
+  "stablecoins.explainer.whatIs.heading": {
+    "message": "What is a stablecoin?"
+  },
+  "stablecoins.whyCardano.eyebrow": {
+    "message": "Why Cardano"
+  },
+  "stablecoins.hero.crumb.ecosystem": {
+    "message": "Ecosystem"
+  },
+  "stablecoins.hero.crumb.page": {
+    "message": "Stablecoins"
+  },
+  "stablecoins.hero.description": {
+    "message": "Dollar-pegged digital assets that move natively on Cardano, used for payments, trading and saving across the ecosystem."
+  },
+  "stablecoins.cta.title": {
+    "message": "Ready to hold your first stablecoin? Start with a wallet."
+  },
+  "stablecoins.cta.button": {
+    "message": "Set up a wallet"
+  },
+  "whatIsCardano.intro.plainTerms.eyebrow": {
+    "message": "In plain terms"
+  },
+  "whatIsCardano.intro.plainTerms.text": {
+    "message": "Cardano is a technology that lets people manage and exchange value, identity and governance over the internet, with rules that everyone can inspect and nobody can quietly change."
+  },
+  "whatIsCardano.how.consensus.eyebrow": {
+    "message": "Consensus"
+  },
+  "whatIsCardano.how.eutxo.eyebrow": {
+    "message": "Accounting"
+  },
+  "whatIsCardano.how.eutxo.cardTitle": {
+    "message": "The extended UTXO model"
+  },
+  "whatIsCardano.how.programs.eyebrow": {
+    "message": "Programs"
+  },
+  "whatIsCardano.how.programs.cardTitle": {
+    "message": "Native tokens and smart contracts"
+  },
+  "whatIsCardano.different.text": {
+    "message": "Seven design choices, made early and kept on purpose, shape how Cardano works today, from how you stake to how the network is governed."
+  },
+  "whatIsCardano.start.buttonStepByStep": {
+    "message": "Start step by step"
+  },
+  "whatIsCardano.start.listLabel": {
+    "message": "Get Started"
+  },
+  "whatIsCardano.history.then.eyebrow": {
+    "message": "Then · 2015–2017"
+  },
+  "whatIsCardano.history.then.title": {
+    "message": "The genesis"
+  },
+  "whatIsCardano.history.now.eyebrow": {
+    "message": "Now · since 2024"
+  },
+  "whatIsCardano.history.now.title": {
+    "message": "Run by the community"
+  },
+  "whatIsCardano.hero.crumb.learn": {
+    "message": "Learn"
+  },
+  "whatIsCardano.cta.startQuiz": {
+    "message": "Start the Quiz"
+  },
+  "theme.footer.description": {
+    "message": "Cardano is a public, permissionless proof-of-stake blockchain built on peer-reviewed research and robust open-source engineering. Independent operators secure the network. Backed by industry leaders, builders, partners, educators, and governance experts, Cardano delivers efficiency and transparency."
+  },
+  "theme.footer.linksLabel": {
+    "message": "Footer"
+  },
+  "navbar.iconLink.github": {
+    "message": "cardano.org on GitHub"
+  },
+  "navbar.iconLink.discord": {
+    "message": "Cardano on Discord"
+  },
+  "home.getStartedMenu.businesses.title": {
+    "message": "Businesses"
+  },
+  "home.getStartedMenu.businesses.subtitle": {
+    "message": "Enterprises, governments & NGOs"
+  },
+  "home.getStartedMenu.businesses.tokenize.label": {
+    "message": "Tokenize assets:"
+  },
+  "home.getStartedMenu.businesses.tokenize.text": {
+    "message": "bring real-world assets on-chain"
+  },
+  "home.getStartedMenu.businesses.trace.label": {
+    "message": "Trace products:"
+  },
+  "home.getStartedMenu.businesses.trace.text": {
+    "message": "supply chain transparency and provenance"
+  },
+  "home.getStartedMenu.businesses.identity.label": {
+    "message": "Verify identity & credentials:"
+  },
+  "home.getStartedMenu.businesses.identity.text": {
+    "message": "tamper-proof, reusable KYC"
+  },
+  "home.getStartedMenu.businesses.payments.label": {
+    "message": "Settle payments:"
+  },
+  "home.getStartedMenu.businesses.payments.text": {
+    "message": "fast, low-cost cross-border transactions"
+  },
+  "home.getStartedMenu.businesses.contact.label": {
+    "message": "Get in touch:"
+  },
+  "home.getStartedMenu.businesses.contact.text": {
+    "message": "talk to the partnerships team"
+  },
+  "home.getStartedMenu.users.title": {
+    "message": "Users"
+  },
+  "home.getStartedMenu.users.subtitle": {
+    "message": "Holders & community members"
+  },
+  "home.getStartedMenu.users.ada.label": {
+    "message": "Get ada:"
+  },
+  "home.getStartedMenu.users.ada.text": {
+    "message": "where and how to buy safely"
+  },
+  "home.getStartedMenu.users.wallet.label": {
+    "message": "Set up a wallet:"
+  },
+  "home.getStartedMenu.users.wallet.text": {
+    "message": "choose a wallet and secure your keys"
+  },
+  "home.getStartedMenu.users.stake.label": {
+    "message": "Stake your ada:"
+  },
+  "home.getStartedMenu.users.stake.text": {
+    "message": "earn rewards by delegating to a pool"
+  },
+  "home.getStartedMenu.users.governance.label": {
+    "message": "Participate in governance:"
+  },
+  "home.getStartedMenu.users.governance.text": {
+    "message": "vote, delegate to DReps, and shape the network"
+  },
+  "home.getStartedMenu.users.dapps.label": {
+    "message": "Discover DApps:"
+  },
+  "home.getStartedMenu.users.dapps.text": {
+    "message": "explore apps built on Cardano"
+  },
+  "home.getStartedMenu.developers.title": {
+    "message": "Developers"
+  },
+  "home.getStartedMenu.developers.subtitle": {
+    "message": "Builders & technical teams"
+  },
+  "home.getStartedMenu.developers.portal.label": {
+    "message": "Developer portal:"
+  },
+  "home.getStartedMenu.developers.portal.text": {
+    "message": "docs, tooling, and quickstarts"
+  },
+  "home.getStartedMenu.developers.firstDapp.label": {
+    "message": "Build your first DApp:"
+  },
+  "home.getStartedMenu.developers.firstDapp.text": {
+    "message": "a step-by-step starter tutorial"
+  },
+  "home.getStartedMenu.developers.contracts.label": {
+    "message": "Write smart contracts:"
+  },
+  "home.getStartedMenu.developers.contracts.text": {
+    "message": "Aiken, Plutus, and other languages"
+  },
+  "home.getStartedMenu.developers.node.label": {
+    "message": "Run a node or stake pool:"
+  },
+  "home.getStartedMenu.developers.node.text": {
+    "message": "infrastructure and operator guides"
+  },
+  "home.getStartedMenu.developers.funding.label": {
+    "message": "Get funded:"
+  },
+  "home.getStartedMenu.developers.funding.text": {
+    "message": "Project Catalyst, grants, and the Accelerator Program"
+  },
+  "home.getStartedMenu.general.whatIs.label": {
+    "message": "What is Cardano:"
+  },
+  "home.getStartedMenu.general.whatIs.text": {
+    "message": "the network, its mission, and who’s behind it"
+  },
+  "home.getStartedMenu.general.howItWorks.label": {
+    "message": "How Cardano works:"
+  },
+  "home.getStartedMenu.general.howItWorks.text": {
+    "message": "Ouroboros, eUTXO, and peer-reviewed research"
+  },
+  "home.getStartedMenu.general.ecosystem.label": {
+    "message": "Explore the ecosystem:"
+  },
+  "home.getStartedMenu.general.ecosystem.text": {
+    "message": "projects, partners, and live use cases"
+  },
+  "home.getStartedMenu.general.ada.label": {
+    "message": "Learn about ada:"
+  },
+  "home.getStartedMenu.general.ada.text": {
+    "message": "what the token does and why it matters"
+  },
+  "home.getStartedMenu.general.community.label": {
+    "message": "Join the community:"
+  },
+  "home.getStartedMenu.general.community.text": {
+    "message": "forums, events, and local meetups"
+  },
+  "home.getStartedMenu.title": {
+    "message": "Get Started"
+  },
+  "home.getStartedMenu.audienceLabel": {
+    "message": "Choose who you are"
+  },
+  "getStarted.phrase.hiddenWord": {
+    "message": "hidden"
+  },
+  "getStarted.phrase.wrongHidden": {
+    "message": "Not quite. Try again, or show the words to check."
+  },
+  "getStarted.phrase.hideWords": {
+    "message": "Hide the words"
+  },
+  "getStarted.phrase.showWords": {
+    "message": "Show the words"
+  },
+  "home.stats.uptime.tag": {
+    "message": "Uptime"
+  },
+  "home.stats.uptime.text": {
+    "message": "Of block production since 2017"
+  },
+  "home.stats.uptime.value": {
+    "message": "{years} years"
+  },
+  "home.stats.assets.tag": {
+    "message": "Assets"
+  },
+  "home.stats.assets.text": {
+    "message": "Assets live on Cardano mainnet"
+  },
+  "home.solutions.businesses.text": {
+    "message": "Transparent records reinforce traceability, boost authentication, and help verify sustainable practices. Organizations like Petrobras and UNDP already rely on Cardano."
+  },
+  "home.solutions.businesses.button": {
+    "message": "Explore Solutions"
+  },
+  "home.solutions.businesses.listLabel": {
+    "message": "Used across sectors"
+  },
+  "home.solutions.businesses.list": {
+    "message": "AI / Energy / Financial Services / Food & Beverage / Government & Public Sector / Manufacturing / Supply Chain"
+  },
+  "home.solutions.users.text": {
+    "message": "Digital identities, credentials, and assets stay with their owners, in wallets only they hold. No single organization controls Cardano."
+  },
+  "home.solutions.users.button": {
+    "message": "Explore More"
+  },
+  "home.solutions.users.listLabel": {
+    "message": "Fit for different needs"
+  },
+  "home.solutions.users.list": {
+    "message": "Credentials / Voting / Identity / Payments / Lending & Borrowing / Building / Gaming"
+  },
+  "home.solutions.developers.text": {
+    "message": "Software development kits (SDKs) for popular languages, dedicated smart contract tools, and public test networks support every step from prototype to production."
+  },
+  "home.solutions.developers.button": {
+    "message": "Start Building"
+  },
+  "home.solutions.developers.listLabel": {
+    "message": "SDKs for every stack"
+  },
+  "home.solutions.developers.list": {
+    "message": "Java / TypeScript / Rust / Python / C# / Haskell / Swift / Go / C"
+  },
+  "home.cases.petrobras.tag": {
+    "message": "Energy"
+  },
+  "home.cases.petrobras.category": {
+    "message": "Aviation"
+  },
+  "home.cases.petrobras.title": {
+    "message": "Low-carbon fuel benefits that airlines and passengers can claim"
+  },
+  "home.cases.trivolve.tag": {
+    "message": "Government"
+  },
+  "home.cases.trivolve.category": {
+    "message": "Forensics"
+  },
+  "home.cases.trivolve.title": {
+    "message": "Police evidence with a chain of custody no one can alter"
+  },
+  "home.cases.plastiks.tag": {
+    "message": "ESG Reporting"
+  },
+  "home.cases.plastiks.category": {
+    "message": "Recycling"
+  },
+  "home.cases.plastiks.title": {
+    "message": "Plastic recovery data ready for impact reporting"
+  },
+  "home.cases.learnMore": {
+    "message": "Learn More"
+  },
+  "brandAssets.hero.heading": {
+    "message": "Brand Kit"
+  },
+  "brandAssets.hero.subtitle": {
+    "message": "Making the brand work better for all."
+  },
+  "brandAssets.hero.body": {
+    "message": "An evolving resource library capturing Cardano's unique visual and verbal style. Unified design, voice, and essence that foster familiarity and confidence across all touchpoints."
+  },
+  "brandAssets.hero.button": {
+    "message": "Download the Brandbook"
+  },
+  "brandAssets.hero.tile.logo": {
+    "message": "Logo"
+  },
+  "brandAssets.hero.tile.colors": {
+    "message": "Colors"
+  },
+  "brandAssets.hero.tile.type": {
+    "message": "Type"
+  },
+  "brandAssets.hero.tile.inUse": {
+    "message": "In Use"
+  },
+  "brandAssets.intro.title": {
+    "message": "Creating trust infrastructure for all."
+  },
+  "brandAssets.intro.line1": {
+    "message": "Where research-backed technology solidifies trust."
+  },
+  "brandAssets.intro.line2": {
+    "message": "Where security is upheld year after year."
+  },
+  "brandAssets.intro.line3": {
+    "message": "Where businesses, governments, and citizens come together."
+  },
+  "brandAssets.tone.eyebrow": {
+    "message": "Cardano is..."
+  },
+  "brandAssets.tone.farsighted.word": {
+    "message": "Farsighted"
+  },
+  "brandAssets.tone.farsighted.meaning": {
+    "message": "Driven by long-term purpose."
+  },
+  "brandAssets.tone.undaunted.word": {
+    "message": "Undaunted"
+  },
+  "brandAssets.tone.undaunted.meaning": {
+    "message": "Unafraid to reimagine the world."
+  },
+  "brandAssets.tone.conscious.word": {
+    "message": "Conscious"
+  },
+  "brandAssets.tone.conscious.meaning": {
+    "message": "Committed to building trust."
+  },
+  "brandAssets.tone.rigorous.word": {
+    "message": "Rigorous"
+  },
+  "brandAssets.tone.rigorous.meaning": {
+    "message": "Sound by design."
+  },
+  "brandAssets.logo.title": {
+    "message": "Logo"
+  },
+  "brandAssets.logo.primary.title": {
+    "message": "The Cardano Logo"
+  },
+  "brandAssets.logo.primary.paragraph1": {
+    "message": "The Cardano logo is made up of two elements: the starburst and the wordmark. Together, they make Cardano instantly recognizable, while forming just one part of its multi-faceted brand identity."
+  },
+  "brandAssets.logo.primary.paragraph2": {
+    "message": "The horizontal logo, shown here, is the primary version and should always be the preferred choice."
+  },
+  "brandAssets.logo.primary.paragraph3": {
+    "message": "View and download all available logo variations on this page."
+  },
+  "brandAssets.logo.primary.button": {
+    "message": "Download Cardano Logo Kit"
+  },
+  "brandAssets.logo.primary.imageAlt": {
+    "message": "The horizontal Cardano logo: the starburst icon next to the CARDANO wordmark"
+  },
+  "brandAssets.logo.primary.iconLabelPrefix": {
+    "message": "Icon:"
+  },
+  "brandAssets.logo.primary.iconLabel": {
+    "message": "The Starburst"
+  },
+  "brandAssets.logo.primary.wordmarkLabel": {
+    "message": "The Wordmark"
+  },
+  "brandAssets.logo.safety.title": {
+    "message": "Safety Area"
+  },
+  "brandAssets.logo.safety.paragraph1": {
+    "message": "For a logo that's easy to read and never visually compromised, make sure there is always adequate clear space between the wordmark + icon combo and other elements that may share a space with it."
+  },
+  "brandAssets.logo.safety.paragraph2": {
+    "message": "Apply the following process to define the safety area: Use the center six dots of the starburst as the minimum clear space on all sides of the logo."
+  },
+  "brandAssets.logo.safety.imageAlt": {
+    "message": "The horizontal Cardano logo inside a grid that marks the minimum clear space on each side, sized by the center six dots of the starburst"
+  },
+  "brandAssets.logo.starburst.title": {
+    "message": "The Starburst"
+  },
+  "brandAssets.logo.starburst.body": {
+    "message": "In small areas where the full logo cannot be showcased, the starburst icon can be used to represent the brand. In that case, it is recommended to use it in the iconic Cardano Blue (or, if not possible, in Clarity). The Starburst can exist on its own, but the wordmark can never exist without the icon."
+  },
+  "brandAssets.logo.starburst.imageAlt": {
+    "message": "The Cardano starburst icon in Cardano Blue"
+  },
+  "brandAssets.assets.title": {
+    "message": "Looking for a specific asset? Download individual logos here."
+  },
+  "brandAssets.assets.horizontal": {
+    "message": "Horizontal Logo"
+  },
+  "brandAssets.assets.vertical": {
+    "message": "Vertical Logo"
+  },
+  "brandAssets.assets.starburst": {
+    "message": "The Starburst Symbol"
+  },
+  "brandAssets.colors.title": {
+    "message": "Colors"
+  },
+  "brandAssets.colors.primary.title": {
+    "message": "Primary colors"
+  },
+  "brandAssets.colors.primary.paragraph1": {
+    "message": "The Cardano color system is built on clarity and balance."
+  },
+  "brandAssets.colors.primary.paragraph2": {
+    "message": "Clarity (white) and Obsidian (black) act as the primary foundation, making up the majority of each composition to keep the content clean, legible and consistent."
+  },
+  "brandAssets.colors.primary.button": {
+    "message": "Colors on Figma"
+  },
+  "brandAssets.colors.name.cardanoBlue": {
+    "message": "Cardano Blue"
+  },
+  "brandAssets.colors.name.clarity": {
+    "message": "Clarity"
+  },
+  "brandAssets.colors.name.obsidian": {
+    "message": "Obsidian"
+  },
+  "brandAssets.colors.name.photonSignal": {
+    "message": "Photon Signal"
+  },
+  "brandAssets.colors.name.lavenderGrey": {
+    "message": "Lavender Grey"
+  },
+  "brandAssets.colors.extended.title": {
+    "message": "Extended palette"
+  },
+  "brandAssets.colors.extended.paragraph1": {
+    "message": "The Cardano color system is built on clarity and balance."
+  },
+  "brandAssets.colors.extended.paragraph2": {
+    "message": "Clarity (white) and Obsidian (black) act as the primary foundation, making up the majority of each composition to keep the content clean, legible and consistent."
+  },
+  "brandAssets.colors.extended.paragraph3": {
+    "message": "Cardano Blue serves as the core brand color, used to anchor layouts and reinforce recognition. Supporting tones like Lavender Grey and Photon Signal are used as accents to highlight key moments and add warmth."
+  },
+  "brandAssets.colors.extended.paragraph4": {
+    "message": "By keeping a strong neutral base and using color with intention, the system remains flexible, focused, and distinctly Cardano."
+  },
+  "brandAssets.colors.name.deepBlue": {
+    "message": "Deep Blue"
+  },
+  "brandAssets.colors.name.neutralGrey": {
+    "message": "Neutral Grey"
+  },
+  "brandAssets.colors.name.slate": {
+    "message": "Slate"
+  },
+  "brandAssets.colors.name.lavender": {
+    "message": "Lavender"
+  },
+  "brandAssets.colors.name.teal": {
+    "message": "Teal"
+  },
+  "brandAssets.colors.name.pedal": {
+    "message": "Pedal"
+  },
+  "brandAssets.font.title": {
+    "message": "Font"
+  },
+  "brandAssets.font.body": {
+    "message": "The typeface, Chivo, embodies clarity, restraint, and intention. Across its range of weights, Chivo Light is the preferred voice. Its slender strokes and generous spacing are in line with Cardano's clear communication style."
+  },
+  "brandAssets.font.button": {
+    "message": "Download Chivo"
+  },
+  "brandAssets.font.specimenLabel": {
+    "message": "Primary Typeface"
+  },
+  "brandAssets.font.weightsBody": {
+    "message": "When heavier weights are needed for hierarchy or emphasis, the broader Chivo family maintains consistency with our visual language, always precise and never loud. Together, these weights ensure every word feels considered and every layout has room to breathe."
+  },
+  "brandAssets.inUse.title": {
+    "message": "The brand in use"
+  },
+  "brandAssets.inUse.hero.alt": {
+    "message": "A Cardano poster reading \"Build the future you want to live in.\" on a digital screen in a train station"
+  },
+  "brandAssets.inUse.intro1": {
+    "message": "Examples of the Cardano brand applied across various formats, demonstrating its visual and verbal identity in action."
+  },
+  "brandAssets.inUse.intro2": {
+    "message": "Consistent style and tone help build recognition and trust, on all channels and display settings."
+  },
+  "brandAssets.inUse.card.fairerWorld": {
+    "message": "Cardano card reading \"The operating system for a fairer world.\""
+  },
+  "brandAssets.inUse.card.buildTheFuture": {
+    "message": "Cardano card reading \"Build the future you want to live in.\""
+  },
+  "brandAssets.inUse.card.roadmap": {
+    "message": "Cardano Foundation Roadmap cover reading \"Cardano Foundation delegates ADA to community DReps to strengthen decentralized governance.\""
+  },
+  "brandAssets.inUse.card.decentralization": {
+    "message": "Cardano card reading \"Strengthening decentralization. Decentralization is not a destination. It is a continuous commitment.\""
+  },
+  "brandAssets.inUse.card.changeBegins": {
+    "message": "Cardano banner reading \"Change begins with what you build. Build it with Cardano.\""
+  },
+  "brandAssets.inUse.event.title": {
+    "message": "Event"
+  },
+  "brandAssets.inUse.event.body": {
+    "message": "Brand materials can be adapted for a wide range of events, including conferences, meetups, hackathons, workshops, and community activations. To ensure brand consistency and alignment with current campaign priorities, please consult the Cardano Communications Team before creating or producing event-specific materials. They can provide guidance on approved assets, messaging, branding applications, and event requirements."
+  },
+  "brandAssets.inUse.event.alt": {
+    "message": "A conference stage dressed in Cardano brand graphics, with an audience in front"
+  },
+  "brandAssets.inUse.social.title": {
+    "message": "Social"
+  },
+  "brandAssets.inUse.social.body": {
+    "message": "Our brand is represented across multiple social platforms and content formats. For access to approved templates and social media assets, please contact the Communications Team."
+  },
+  "brandAssets.inUse.social.alt": {
+    "message": "A collage of Cardano social media posts and event announcements"
+  },
+  "home.getStartedMenu.logoHome": {
+    "message": "Cardano home"
+  },
+  "subscribe.privacyLink": {
+    "message": "privacy policy",
+    "description": "Link text to the privacy policy in the newsletter sign-up band"
   }
 }

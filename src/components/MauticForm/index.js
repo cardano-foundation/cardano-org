@@ -20,9 +20,34 @@ function refreshRecaptchaTokens(container) {
  *
  * @param {object} props
  * @param {number|string} props.id Mautic form id.
+ * @param {Object<string, string>} [props.prefill] Values for empty fields once
+ *   the form renders, keyed by Mautic field alias (`mauticform[<alias>]`), for
+ *   example `{ email_address: "name@example.com" }`.
  */
-function MauticForm({ id }) {
+function MauticForm({ id, prefill }) {
   const containerId = `mautic-form-container-${id}`;
+  const prefillKey = JSON.stringify(prefill ?? {});
+
+  // Mautic renders the form after its script loads, so wait for the fields.
+  useEffect(() => {
+    const values = Object.entries(JSON.parse(prefillKey)).filter(([, value]) => value);
+    const container = document.getElementById(containerId);
+    if (!container || values.length === 0) return undefined;
+    const fill = () => {
+      const fields = values.map(([alias]) => container.querySelector(`[name="mauticform[${alias}]"]`));
+      if (fields.some((field) => !field)) return false;
+      fields.forEach((field, index) => {
+        if (!field.value) field.value = values[index][1];
+      });
+      return true;
+    };
+    if (fill()) return undefined;
+    const observer = new MutationObserver(() => {
+      if (fill()) observer.disconnect();
+    });
+    observer.observe(container, { subtree: true, childList: true });
+    return () => observer.disconnect();
+  }, [containerId, prefillKey]);
 
   useEffect(() => {
     const existing = document.querySelector(`script[src*="form/generate.js?id=${id}"]`);
@@ -74,7 +99,7 @@ function MauticForm({ id }) {
     };
   }, [containerId]);
 
-  return <div id={containerId} style={{ marginTop: "2rem" }} />;
+  return <div id={containerId} style={{ marginTop: "var(--site-space-lg)" }} />;
 }
 
 export default MauticForm;

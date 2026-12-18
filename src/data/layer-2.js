@@ -36,8 +36,8 @@ export const StateChannels = {
     {
       name: "Hydrozoa",
       status: "proof-of-concept",
-      logoBackground: "#0033ad",
-      logoColor: "#ffffff",
+      logoBackground: "var(--site-cardano-blue)",
+      logoColor: "var(--site-white)",
       description: translate({
         id: "layer2.data.hydrozoa.description",
         message:
@@ -96,7 +96,7 @@ export const Rollups = {
       name: "zkFold Rollup",
       status: "in-development",
       logo: "/img/layer-2/zkfold.svg",
-      logoBackground: "#ffffff",
+      logoBackground: "var(--site-white)",
       description: translate({
         id: "layer2.data.zkfold.description",
         message:
@@ -131,7 +131,7 @@ export const Sidechains = {
       name: "Vola Network",
       status: "in-development",
       logo: "/img/layer-2/vola.svg",
-      logoBackground: "#ffffff",
+      logoBackground: "var(--site-white)",
       description: translate({
         id: "layer2.data.vola.description",
         message:
@@ -155,7 +155,7 @@ export const Sidechains = {
       name: "Materios",
       status: "in-development",
       logo: "/img/layer-2/materios.svg",
-      logoBackground: "#ffffff",
+      logoBackground: "var(--site-white)",
       description: translate({
         id: "layer2.data.materios.description",
         message:

@@ -24,7 +24,7 @@ function MiniProgressBar({ percentage }) {
       height: '3px',
       backgroundColor: 'var(--ifm-color-emphasis-300)',
       borderRadius: '2px',
-      marginTop: '4px',
+      marginTop: 'var(--site-space-3xs)',
       overflow: 'hidden',
     }}>
       <div style={{
@@ -67,7 +67,7 @@ export default function LocaleDropdownNavbarItem({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '8px',
+            gap: 'var(--site-space-2xs)',
           }}>
             <span>{localeConfigs[locale].label}</span>
             <span style={{

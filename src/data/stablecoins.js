@@ -59,6 +59,24 @@ export const NATIVE_STABLECOINS = [
       id: "stablecoins.usdcx.learnMore",
       message: "Learn more about USDCx",
     }),
+    // Copy of the Figma Row / Stablecoin and Mobile / Card / Stablecoin.
+    row: {
+      type: translate({ id: "stablecoins.tag.fiatBacked", message: "Fiat-backed" }),
+      headline: translate({
+        id: "stablecoins.usdcx.row.headline",
+        message: "USDC, native on Cardano.",
+      }),
+      summary: translate({
+        id: "stablecoins.usdcx.row.summary",
+        message:
+          "Backed 1:1 by USDC through Circle’s xReserve bridge.",
+      }),
+      issuer: "Circle (xReserve)",
+      launched: translate({
+        id: "stablecoins.usdcx.row.launched",
+        message: "February 2026",
+      }),
+    },
   },
   {
     id: "usdm",
@@ -119,6 +137,24 @@ export const NATIVE_STABLECOINS = [
       id: "stablecoins.usdm.learnMore",
       message: "Learn more about USDM",
     }),
+    // Copy of the Figma Row / Stablecoin and Mobile / Card / Stablecoin.
+    row: {
+      type: translate({ id: "stablecoins.tag.fiatBacked", message: "Fiat-backed" }),
+      headline: translate({
+        id: "stablecoins.usdm.row.headline",
+        message: "A Cardano-native dollar with proof of reserves.",
+      }),
+      summary: translate({
+        id: "stablecoins.usdm.row.summary",
+        message:
+          "Backed by US dollar reserves, with proof of reserves from Charli3. FinCEN and MiCA compliant.",
+      }),
+      issuer: "Moneta",
+      launched: translate({
+        id: "stablecoins.usdm.row.launched",
+        message: "March 2024",
+      }),
+    },
   },
   {
     id: "usda",
@@ -183,6 +219,24 @@ export const NATIVE_STABLECOINS = [
       id: "stablecoins.usda.learnMore",
       message: "Learn more about USDA",
     }),
+    // Copy of the Figma Row / Stablecoin and Mobile / Card / Stablecoin.
+    row: {
+      type: translate({ id: "stablecoins.tag.fiatBacked", message: "Fiat-backed" }),
+      headline: translate({
+        id: "stablecoins.usda.row.headline",
+        message: "Treasury-backed and available in 80+ countries.",
+      }),
+      summary: translate({
+        id: "stablecoins.usda.row.summary",
+        message:
+          "Built by Anzens with EMURGO. Reserves are held in US Treasury instruments and custodied by BitGo.",
+      }),
+      issuer: "Anzens",
+      launched: translate({
+        id: "stablecoins.meta.notAvailable",
+        message: "N/A",
+      }),
+    },
   },
   {
     id: "djed",
@@ -246,6 +300,24 @@ export const NATIVE_STABLECOINS = [
       id: "stablecoins.djed.learnMore",
       message: "Learn more about DJED",
     }),
+    // Copy of the Figma Row / Stablecoin and Mobile / Card / Stablecoin.
+    row: {
+      type: translate({ id: "stablecoins.tag.overcollateralized", message: "Overcollateralized" }),
+      headline: translate({
+        id: "stablecoins.djed.row.headline",
+        message: "Formally verified and backed by ada.",
+      }),
+      summary: translate({
+        id: "stablecoins.djed.row.summary",
+        message:
+          "Overcollateralized at 400–800% in ada, with no custodian holding reserves.",
+      }),
+      issuer: "COTI",
+      launched: translate({
+        id: "stablecoins.djed.row.launched",
+        message: "January 2023",
+      }),
+    },
   },
   {
     id: "iusd",
@@ -296,6 +368,24 @@ export const NATIVE_STABLECOINS = [
       id: "stablecoins.iusd.learnMore",
       message: "Learn more about iUSD",
     }),
+    // Copy of the Figma Row / Stablecoin and Mobile / Card / Stablecoin.
+    row: {
+      type: translate({ id: "stablecoins.iusd.tag.synthetic", message: "Synthetic" }),
+      headline: translate({
+        id: "stablecoins.iusd.row.headline",
+        message: "Earn yield while your collateral stays on-chain.",
+      }),
+      summary: translate({
+        id: "stablecoins.iusd.row.summary",
+        message:
+          "A synthetic dollar minted against ada locked in a collateralized debt position (CDP), with no custodian or bank relationship.",
+      }),
+      issuer: "Indigo Protocol",
+      launched: translate({
+        id: "stablecoins.meta.notAvailable",
+        message: "N/A",
+      }),
+    },
   },
 ];
 
@@ -334,9 +424,9 @@ export const BRIDGED_STABLECOINS = [
     logo: "/img/stablecoins/eurc.png",
     accent: "blue",
     body: translate({
-      id: "stablecoins.bridge.eurc.body",
+      id: "stablecoins.bridge.eurc.row.body",
       message:
-        "Circle's professionalism, Cardano supported, but now redeemable 1:1 for euros.",
+        "From Circle, the issuer of USDC. Supported on Cardano and redeemable 1:1 for euros.",
     }),
     href: "https://www.circle.com/eurc",
   },
@@ -361,17 +451,21 @@ export const BRIDGED_STABLECOINS = [
     accent: "gold",
     body: translate({
       id: "stablecoins.bridge.dai.body",
-      message: "Soft-pegged to the US Dollar and supported on Cardano.",
+      message: "Soft-pegged to the US dollar and supported on Cardano.",
     }),
     href: "https://makerdao.com",
   },
 ];
 
-// Three categories used in the Explainer section.
+// Three categories in the "The three types of stablecoins" cards.
 // Order matches Figma: Fiat-backed, Crypto-backed, Synthetic.
 export const TYPE_DEFINITIONS = [
   {
     id: "fiat-backed",
+    eyebrow: translate({
+      id: "stablecoins.type.fiatBacked.eyebrow",
+      message: "Fiat",
+    }),
     title: translate({
       id: "stablecoins.type.fiatBacked.title",
       message: "Fiat-backed",
@@ -384,9 +478,13 @@ export const TYPE_DEFINITIONS = [
   },
   {
     id: "crypto-backed",
+    eyebrow: translate({
+      id: "stablecoins.type.cryptoBacked.eyebrow",
+      message: "Crypto-backed",
+    }),
     title: translate({
-      id: "stablecoins.type.cryptoBacked.title",
-      message: "Crypto-backed (overcollateralized)",
+      id: "stablecoins.type.cryptoBacked.cardTitle",
+      message: "Overcollateralized",
     }),
     body: translate({
       id: "stablecoins.type.cryptoBacked.body",
@@ -396,6 +494,10 @@ export const TYPE_DEFINITIONS = [
   },
   {
     id: "synthetic",
+    eyebrow: translate({
+      id: "stablecoins.type.synthetic.eyebrow",
+      message: "Synthetic",
+    }),
     title: translate({
       id: "stablecoins.type.synthetic.title",
       message: "Synthetic (CDP)",
@@ -408,7 +510,7 @@ export const TYPE_DEFINITIONS = [
   },
 ];
 
-// 4 callouts in the Why-Cardano section (2x2 grid).
+// Four reasons in the Why Cardano section (Figma "Why Cardano / Row").
 export const WHY_CARDANO_REASONS = [
   {
     id: "native-tokens",
@@ -418,19 +520,14 @@ export const WHY_CARDANO_REASONS = [
     }),
     body: [
       translate({
-        id: "stablecoins.whyCardano.nativeTokens.body1",
+        id: "stablecoins.whyCardano.nativeTokens.row.body1",
         message:
-          "On other blockchains, stablecoins are second-class citizens. They depend on a smart contract that's not native to the network and doesn't benefit from the network's usual security. Every transfer executes code, all code can have bugs, and any bug can be exploited.",
+          "On other blockchains, stablecoins depend on a smart contract that isn’t native to the network. Every transfer executes code, all code can have bugs, and any bug can be exploited.",
       }),
       translate({
-        id: "stablecoins.whyCardano.nativeTokens.body2",
+        id: "stablecoins.whyCardano.nativeTokens.row.body2",
         message:
-          "On Cardano, stablecoins are native tokens. They live at the protocol level, treated by the ledger exactly like ada itself. A basic transfer doesn't run any code, and there's nothing to exploit.",
-      }),
-      translate({
-        id: "stablecoins.whyCardano.nativeTokens.body3",
-        message:
-          "This fundamental design difference eliminates an entire category of risk. For anyone holding or moving significant value, that matters.",
+          "On Cardano, stablecoins are native tokens, treated by the ledger exactly like ada. A basic transfer runs no code, so there’s nothing to exploit.",
       }),
     ],
   },
@@ -442,19 +539,14 @@ export const WHY_CARDANO_REASONS = [
     }),
     body: [
       translate({
-        id: "stablecoins.whyCardano.fees.body1",
+        id: "stablecoins.whyCardano.fees.row.body1",
         message:
-          "Nobody should be surprised by a transaction fee. Yet on congested networks, users routinely pay multiples of their intended fee, or watch transactions fail while still paying the cost.",
+          "On congested networks, users routinely pay multiples of their intended fee, or watch transactions fail while still paying the cost.",
       }),
       translate({
-        id: "stablecoins.whyCardano.fees.body2",
+        id: "stablecoins.whyCardano.fees.row.body2",
         message:
-          "Cardano transactions are deterministic. Before you submit a transaction, you know exactly what it will cost. There are no hidden execution charges, no fee auctions, no failed transactions that still cost money.",
-      }),
-      translate({
-        id: "stablecoins.whyCardano.fees.body3",
-        message:
-          "For businesses processing payroll, settlements, or high-volume payments, that predictability means assurance and peace of mind.",
+          "Cardano transactions are deterministic: you know exactly what a transaction will cost before you submit it. For payroll, settlements and high-volume payments, that predictability matters.",
       }),
     ],
   },
@@ -469,18 +561,15 @@ export const WHY_CARDANO_REASONS = [
     ),
     body: [
       translate({
-        id: "stablecoins.whyCardano.uptime.body1",
+        id: "stablecoins.whyCardano.uptime.row.body1",
         message:
-          "Cardano's mainnet has produced blocks without interruption since September 2017. The chain has never been halted or restarted, and every protocol upgrade, from Shelley to van Rossem, went live through the hard fork combinator while the network kept running.",
+          "Cardano’s mainnet has produced blocks without interruption since September 2017. Every protocol upgrade, from Shelley to van Rossem, went live through the hard fork combinator while the network kept running.",
       }),
-      translate(
-        {
-          id: "stablecoins.whyCardano.uptime.body2",
-          message:
-            "For institutional settlement, cross-border payment, or any application where availability is not optional, {years} years of uninterrupted block production is a key part of the value proposition.",
-        },
-        { years: mainnetYears }
-      ),
+      translate({
+        id: "stablecoins.whyCardano.uptime.row.body2",
+        message:
+          "For settlement, cross-border payments or any application where availability isn’t optional, that track record is part of the value.",
+      }),
     ],
   },
   {
@@ -491,14 +580,14 @@ export const WHY_CARDANO_REASONS = [
     }),
     body: [
       translate({
-        id: "stablecoins.whyCardano.governance.body1",
+        id: "stablecoins.whyCardano.governance.row.body1",
         message:
-          "In 2025, the Cardano community voted on-chain to allocate 70 million ada from the treasury to accelerate stablecoin adoption, bringing USDCx to Cardano. The decision wasn't made by a company, a board, or an opaque leadership in a closed meeting room. It was made by the ada holders themselves: transparently, on-chain, and with verifiable results.",
+          "In 2025, the Cardano community voted on-chain to allocate 70 million ada from the treasury to accelerate stablecoin adoption, bringing USDCx to Cardano.",
       }),
       translate({
-        id: "stablecoins.whyCardano.governance.body2",
+        id: "stablecoins.whyCardano.governance.row.body2",
         message:
-          "The stablecoin ecosystem on Cardano isn't shaped by a single entity's unilateral interests. It's backed by the community that uses it and aimed towards long-term longevity.",
+          "The decision was made by ada holders themselves: transparently, on-chain and with verifiable results.",
       }),
     ],
   },
@@ -553,13 +642,18 @@ export const GET_STARTED_STEPS = [
   },
 ];
 
-// Right-side panel of the Get Started section: direct mint / bridge links.
+// Routes band of the Get Started section: bridge and direct mint links.
 export const DIRECT_MINT_LINKS = [
   {
     id: "eth-sol-bridge",
     title: translate({
       id: "stablecoins.directMint.bridge.title",
       message: "From Ethereum or Solana",
+    }),
+    href: "#bridged-stablecoins",
+    linkLabel: translate({
+      id: "stablecoins.directMint.bridge.link",
+      message: "Explore bridges",
     }),
     body: translate({
       id: "stablecoins.directMint.bridge.body",
@@ -574,6 +668,10 @@ export const DIRECT_MINT_LINKS = [
       message: "Mint USDM directly",
     }),
     href: "https://moneta.global",
+    linkLabel: translate({
+      id: "stablecoins.directMint.usdm.link",
+      message: "Go to moneta.global",
+    }),
     body: translate({
       id: "stablecoins.directMint.usdm.body",
       message:
@@ -587,6 +685,10 @@ export const DIRECT_MINT_LINKS = [
       message: "Mint USDA",
     }),
     href: "https://anzens.com",
+    linkLabel: translate({
+      id: "stablecoins.directMint.usda.link",
+      message: "Go to anzens.com",
+    }),
     body: translate({
       id: "stablecoins.directMint.usda.body",
       message: "Access Anzens.com to onramp directly to USDA.",
@@ -599,6 +701,10 @@ export const DIRECT_MINT_LINKS = [
       message: "Mint DJED",
     }),
     href: "https://djed.xyz",
+    linkLabel: translate({
+      id: "stablecoins.directMint.djed.link",
+      message: "Go to djed.xyz",
+    }),
     body: translate({
       id: "stablecoins.directMint.djed.body",
       message: "Visit djed.xyz to deposit ada as collateral and mint DJED.",

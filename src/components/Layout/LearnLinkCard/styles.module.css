@@ -1,0 +1,300 @@
+/* Card / Learn Link (Figma 969:3840) and Mobile / Card / Learn Link (979:1094). */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--site-space-sm);
+  min-width: 0;
+  /* 200px in Figma; a longer description grows the card instead of being
+     clipped. */
+  min-height: 200px;
+  padding: 28px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--site-text-primary);
+  text-decoration: none;
+  border-radius: var(--site-radius-xl);
+  transition-property: transform, border-color, box-shadow;
+  transition-duration: var(--site-duration-base);
+  transition-timing-function: var(--site-ease);
+}
+
+.card:hover {
+  color: var(--site-text-primary);
+  text-decoration: none;
+  transform: translateY(var(--site-lift));
+  box-shadow: var(--site-shadow-sm);
+}
+
+/* Light: page surface. Dark: the raised surface, as in the Figma Dark mode. */
+.default {
+  background-color: var(--site-surface-page);
+  border: 1px solid var(--site-border);
+}
+
+html[data-theme="dark"] .default {
+  background-color: var(--site-surface-raised);
+}
+
+.default:hover {
+  border-color: var(--site-text-accent);
+}
+
+.brand,
+.brand:hover {
+  color: var(--site-text-on-brand);
+  background-color: var(--site-surface-brand);
+}
+
+.card.compact {
+  min-height: 0;
+}
+
+/* Grain on the brand card: soft light at 20%. */
+.noise {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/img/web2026/cards/art/noise.png");
+  background-position: center;
+  background-size: 500px;
+  mix-blend-mode: soft-light;
+  opacity: 0.2;
+}
+
+/* Below the grain, as in Figma, so the brand card and the illustration's own
+   blue read as one surface. */
+.illustration {
+  position: absolute;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Spot illustration cropped by a 192px window, as in Figma. */
+.default .illustration {
+  top: 21px;
+  right: -6px;
+  width: 192px;
+  height: 192px;
+}
+
+.spot {
+  position: absolute;
+  top: 67.23px;
+  left: 32.64px;
+  width: 587.361px;
+  height: 692.599px;
+  max-width: none;
+}
+
+.brand .illustration {
+  right: -7px;
+  bottom: -14px;
+  width: 192px;
+  height: 192px;
+}
+
+.brandArt {
+  display: block;
+  width: 192px;
+  height: 192px;
+  max-width: none;
+}
+
+.brandArtMobile {
+  display: none;
+}
+
+/* A Hero Spot or another image from the illustration prop, 192px in the
+   bottom right corner like the brand illustration. The compound selector
+   outranks the variant boxes above. */
+.card .illustration.custom {
+  top: auto;
+  right: -7px;
+  bottom: -14px;
+  width: 192px;
+  height: 192px;
+}
+
+.customArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--site-space-xs);
+}
+
+.number {
+  flex: 1;
+  min-height: 34px;
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h4-lh);
+  color: var(--site-text-accent);
+}
+
+.brand .number {
+  color: var(--site-text-on-brand);
+}
+
+/* Arrow Up Right icon, colored through a mask so it follows the theme. */
+.arrow {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background-color: var(--site-text-accent);
+  -webkit-mask: url("/img/web2026/cards/icons/arrow-up-right-circle.svg") center / 26px 26px no-repeat;
+  mask: url("/img/web2026/cards/icons/arrow-up-right-circle.svg") center / 26px 26px no-repeat;
+}
+
+/* The desktop brand card has no arrow. */
+.brand .arrow {
+  display: none;
+  background-color: var(--site-photon);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  max-width: 250px;
+}
+
+.compact .text {
+  max-width: none;
+}
+
+/* On a brand card the text column runs over the illustration, more so in
+   narrow cards and longer translations. A soft glow in the card color keeps
+   the white text readable over the light and yellow shapes, and does not
+   show over the blue card itself. */
+.brand.withArt .text {
+  text-shadow:
+    0 0 2px var(--site-surface-brand),
+    0 0 6px var(--site-surface-brand),
+    0 0 14px var(--site-surface-brand);
+}
+
+/* Headline 5 at any heading level; the compound selector outranks the global
+   heading rules. */
+.card .title {
+  margin: 0;
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-regular);
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+.description {
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+}
+
+@media (max-width: 996px) {
+  .card {
+    min-height: 160px;
+    padding: var(--site-space-md);
+  }
+
+  .default .illustration:not(.custom) {
+    display: none;
+  }
+
+  /* Cards with an illustration are at least 200px tall and keep the text
+     clear of it (Figma 979:1094). */
+  .card.withArt {
+    min-height: 200px;
+  }
+
+  .withArt .text {
+    padding-right: 110px;
+  }
+
+  .card .illustration.custom {
+    right: -6px;
+    bottom: -10px;
+    width: 128px;
+    height: 128px;
+  }
+
+  .brand .illustration {
+    right: -20px;
+    bottom: -45px;
+    width: 150px;
+    height: 150px;
+  }
+
+  .brandArt {
+    display: none;
+  }
+
+  .brandArtMobile {
+    position: absolute;
+    top: 15.5px;
+    left: 10.75px;
+    display: block;
+    width: 128.251px;
+    height: 114.876px;
+    max-width: none;
+  }
+
+  .brand .arrow {
+    display: block;
+  }
+
+  .text {
+    max-width: none;
+  }
+
+  /* Headline 4 (Mobile) in the Figma card: Light 18px at 1.3. */
+  .card .title {
+    font-size: var(--site-fs-h4);
+    font-weight: var(--site-fw-light);
+    line-height: 1.3;
+  }
+
+  /* A brand card with a Hero Spot or another image keeps its desktop layout
+     on phones ("Learn Mobile 390 [Expanded]", 1077:7048): 28px padding, no
+     arrow, a 250px text column over the 192px illustration, the Headline 5
+     title and the 26px number. The doubled classes outrank the phone rules
+     above, which the production bundle may reorder. */
+  .card.brand.withCustomArt {
+    padding: 28px;
+  }
+
+  .brand.withCustomArt.withCustomArt .arrow {
+    display: none;
+  }
+
+  .brand.withCustomArt.withCustomArt .text {
+    max-width: 250px;
+    padding-right: 0;
+  }
+
+  .brand.withCustomArt .illustration.custom {
+    right: -7px;
+    bottom: -14px;
+    width: 192px;
+    height: 192px;
+  }
+
+  .brand.withCustomArt.withCustomArt .number {
+    font-size: 1.625rem; /* Headline 4 desktop size, kept by the Figma card */
+  }
+
+  .brand.withCustomArt.withCustomArt .title {
+    font-size: var(--site-fs-h5);
+    font-weight: var(--site-fw-regular);
+    line-height: 1.4;
+  }
+}

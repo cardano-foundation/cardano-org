@@ -6,27 +6,21 @@
   gap: 1.25rem;
   align-items: flex-start;
   min-width: 0; /* lets the card shrink inside its column on narrow phones */
-  padding: 1.5rem;
-  background-color: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 51, 173, 0.08);
+  padding: var(--site-space-md);
+  background-color: var(--site-surface-page);
+  border: 1px solid var(--site-border);
+  border-radius: 14px; /* Figma card radius */
   text-decoration: none;
-  color: inherit;
-  transition: transform var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease, border-color var(--site-duration-base) ease;
-}
-
-a.card:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 2px;
+  color: var(--site-text-primary);
+  transition: transform var(--site-duration-base) var(--site-ease), box-shadow var(--site-duration-base) var(--site-ease), border-color var(--site-duration-base) var(--site-ease);
 }
 
 a.card:hover {
   transform: translateY(var(--site-lift));
-  box-shadow: 0 12px 28px rgba(0, 51, 173, 0.12);
-  border-color: rgba(0, 51, 173, 0.2);
+  box-shadow: var(--site-shadow-sm);
+  border-color: var(--site-text-accent);
   text-decoration: none;
-  color: inherit;
+  color: var(--site-text-primary);
 }
 
 .iconHalo {
@@ -81,26 +75,28 @@ a.card:hover {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
+  line-height: 1.3;
   margin: 0;
-  hyphens: auto; /* long compound words must not widen narrow phones */
+  overflow-wrap: break-word; /* long compound words must not widen narrow phones */
   color: var(--role-accent-text, var(--role-accent-solid));
 }
 
 .description {
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: #475569;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-secondary);
   margin: 0;
 }
 
-.accentBlue   { --role-accent: 0 51 173;   --role-accent-solid: #0033AD; }
+.accentBlue   { --role-accent: 0 51 173;   --role-accent-solid: var(--site-cardano-blue); }
 .accentViolet { --role-accent: 91 77 240;  --role-accent-solid: #5B4DF0; }
 .accentTeal   { --role-accent: 0 163 163;  --role-accent-solid: #00A3A3; --role-accent-text: #007a7a; }
 
@@ -108,22 +104,16 @@ a.card:hover {
   --role-accent-tile-alpha: 0.18;
   --role-accent-dot-alpha: 0.75;
   --role-accent-ring-alpha: 0.3;
-  background-color: var(--ifm-background-surface-color);
-  border-color: var(--ifm-color-emphasis-300);
 }
 
-[data-theme='dark'] .description {
-  color: var(--ifm-color-emphasis-700);
-}
-
-[data-theme='dark'] .accentBlue   { --role-accent: 143 177 255; --role-accent-solid: #8FB1FF; }
+[data-theme='dark'] .accentBlue   { --role-accent: 143 177 255; --role-accent-solid: var(--site-role-drep); }
 [data-theme='dark'] .accentViolet { --role-accent: 146 134 255; --role-accent-solid: #9286FF; }
 [data-theme='dark'] .accentTeal   { --role-accent: 80 207 207;  --role-accent-solid: #50CFCF; --role-accent-text: #50CFCF; }
 
 @media (max-width: 768px) {
   .card {
     padding: 1.25rem;
-    gap: 1rem;
+    gap: var(--site-space-sm);
   }
 
   .iconHalo {

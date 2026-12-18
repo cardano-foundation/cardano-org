@@ -1,16 +1,16 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-  gap: 2rem;
+  gap: var(--site-space-lg);
   align-items: start;
-  margin-top: 1.5rem;
+  margin-top: var(--site-space-md);
 }
 
 .intro {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  padding-top: 0.5rem;
+  padding-top: var(--site-space-2xs);
 }
 
 .eyebrow {
@@ -39,7 +39,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--site-space-sm);
 }
 
 .card {
@@ -47,7 +47,7 @@
   flex-direction: column;
   gap: 0.4rem;
   padding: 1.25rem;
-  background: #ffffff;
+  background: var(--site-white);
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   box-shadow: 0 4px 14px rgba(0, 51, 173, 0.06);
@@ -67,12 +67,12 @@
   justify-content: center;
   border-radius: 10px;
   font-size: 1.2rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--site-space-3xs);
 }
 
 .label {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: #475569;
 }
 

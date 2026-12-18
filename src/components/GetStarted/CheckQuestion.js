@@ -30,7 +30,6 @@ export default function CheckQuestion({ quiz, id }) {
 
   return (
     <div role="group" aria-labelledby={groupId}>
-      <p className={styles.fieldNote}>{translate({ id: 'getStarted.question.kicker', message: 'Quick check' })}</p>
       <h3 id={groupId} className={styles.questionTitle}>{question.question}</h3>
       <div className={styles.options}>
         {question.options.map((option, i) => {

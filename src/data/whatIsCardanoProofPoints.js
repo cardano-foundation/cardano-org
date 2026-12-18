@@ -1,93 +1,86 @@
 import { translate } from "@docusaurus/Translate";
-import DottedLockOpen from "@site/src/components/DottedIcons/DottedLockOpen";
-import DottedEutxo from "@site/src/components/DottedIcons/DottedEutxo";
-import DottedBallot from "@site/src/components/DottedIcons/DottedBallot";
-import DottedFlask from "@site/src/components/DottedIcons/DottedFlask";
-import DottedCoins from "@site/src/components/DottedIcons/DottedCoins";
-import DottedNetwork from "@site/src/components/DottedIcons/DottedNetwork";
-import DottedScale from "@site/src/components/DottedIcons/DottedScale";
+import FeatureIcon from "@site/src/components/Layout/FeatureIcon";
 
 // Shared between /what-is-cardano (all seven) and the homepage (a subset).
-// Strings are literal translate() calls so Crowdin can extract them.
+// Strings are literal translate() calls so Crowdin can extract them. Copy and
+// icons follow the Figma "What makes Cardano different?" block.
 export function getProofPoints() {
   return [
     {
       key: "staking",
-      icon: <DottedLockOpen />,
+      icon: <FeatureIcon name="wallet" />,
       title: translate({ id: "whatIsCardano.proof.staking.title", message: "Staking without strings" }),
-      tagline: translate({ id: "whatIsCardano.proof.staking.tagline", message: "Non-custodial, liquid staking" }),
+      tagline: translate({ id: "whatIsCardano.proof.staking.label", message: "Liquid staking" }),
       text: translate({
-        id: "whatIsCardano.proof.staking.text",
+        id: "whatIsCardano.proof.staking.summary",
         message:
-          "Delegating ada to a stake pool never moves it out of your wallet. There is no lock-up period, no minimum amount to delegate, and no slashing: the protocol cannot take your ada as a penalty. Registering your stake key takes a refundable deposit, and you can spend or re-delegate at any time.",
+          "Delegate ada to a stake pool and it never leaves your wallet. No lock-up, no minimum and no slashing: spend or re-delegate any time.",
       }),
     },
     {
-      // Merges the former "Fees you can predict" point with the extended UTXO
-      // model, the property both follow from.
       key: "eutxo",
-      icon: <DottedEutxo />,
+      icon: <FeatureIcon name="gear" />,
       title: translate({ id: "whatIsCardano.proof.eutxo.title", message: "Predictable by design" }),
-      tagline: translate({ id: "whatIsCardano.proof.eutxo.tagline", message: "Extended UTXO model" }),
+      tagline: translate({ id: "whatIsCardano.proof.eutxo.label", message: "Extended UTXO" }),
       text: translate({
-        id: "whatIsCardano.proof.eutxo.text",
+        id: "whatIsCardano.proof.eutxo.summary",
         message:
-          "A Cardano transaction spends specific outputs and creates new ones, so its result and its fee can be checked before it is submitted. One transaction can have many inputs and outputs, paying several recipients or settling several trades together. Fees follow a fixed formula set by protocol parameters, not an auction.",
+          "Every transaction can be checked before it's submitted, and fees follow a fixed formula set by protocol parameters, not an auction.",
       }),
     },
     {
       key: "tokens",
-      icon: <DottedCoins />,
+      icon: <FeatureIcon name="block" />,
       title: translate({ id: "whatIsCardano.proof.tokens.title", message: "Tokens built into the chain" }),
       tagline: translate({ id: "whatIsCardano.proof.tokens.tagline", message: "Native assets" }),
       text: translate({
-        id: "whatIsCardano.proof.tokens.text",
+        id: "whatIsCardano.proof.tokens.summary",
         message:
-          "Any token on Cardano, from stablecoins to NFTs, is handled by the ledger itself with the same security as ada. No contract has to be written or trusted to move it.",
+          "Stablecoins, NFTs and other tokens are handled by the ledger itself, with the same security as ada. No contract is needed to move them.",
       }),
     },
     {
       key: "decentralized",
-      icon: <DottedNetwork />,
+      icon: <FeatureIcon name="link" />,
       title: translate({ id: "whatIsCardano.proof.decentralized.title", message: "Decentralized by design" }),
-      tagline: translate({ id: "whatIsCardano.proof.decentralized.tagline", message: "Independent stake pools" }),
+      tagline: translate({ id: "whatIsCardano.proof.decentralized.tagline", message: "Independent pools" }),
       text: translate({
-        id: "whatIsCardano.proof.decentralized.text",
+        id: "whatIsCardano.proof.decentralized.summary",
         message:
-          "Blocks are produced by around a thousand stake pools, run by hundreds of independent operators: individuals, companies and communities around the world. The protocol rewards pools for staying below a saturation point, which discourages any single operator from growing too large.",
+          "Around a thousand stake pools run by hundreds of independent operators, with rewards that discourage any one pool from growing too large.",
       }),
     },
     {
       key: "research",
-      icon: <DottedFlask />,
+      icon: <FeatureIcon name="doc" />,
       title: translate({ id: "whatIsCardano.proof.research.title", message: "Backed by research" }),
-      tagline: translate({ id: "whatIsCardano.proof.research.tagline", message: "Peer review and formal methods" }),
+      tagline: translate({ id: "whatIsCardano.proof.research.label", message: "Peer reviewed" }),
       text: translate({
-        id: "whatIsCardano.proof.research.text",
+        id: "whatIsCardano.proof.research.summary",
         message:
-          "Cardano's core protocols were designed as academic research first, reviewed by other cryptographers, then implemented. The node is written in Haskell and the ledger is built with formal methods, so the code can be checked against its specification.",
+          "Core protocols were published and peer reviewed before they were built. The node is written in Haskell and checked with formal methods.",
       }),
     },
     {
       key: "governance",
-      icon: <DottedBallot />,
+      icon: <FeatureIcon name="talent" />,
       title: translate({ id: "whatIsCardano.proof.governance.title", message: "Governed on the chain itself" }),
-      tagline: translate({ id: "whatIsCardano.proof.governance.tagline", message: "On-chain governance and treasury" }),
+      tagline: translate({ id: "whatIsCardano.proof.governance.label", message: "On-chain governance" }),
       text: translate({
-        id: "whatIsCardano.proof.governance.text",
+        id: "whatIsCardano.proof.governance.summary",
         message:
-          "Protocol changes, treasury spending and even the constitution are proposed and decided on-chain. Ada holders take part by delegating their voting power to a representative or by registering as one themselves. Stake pool operators and a constitutional committee provide checks and balances.",
+          "Protocol changes and treasury spending are proposed and decided on-chain by ada holders, DReps, stake pool operators and a constitutional committee.",
       }),
     },
     {
       key: "regulation",
-      icon: <DottedScale />,
+      icon: <FeatureIcon name="eye" />,
       title: translate({ id: "whatIsCardano.proof.regulation.title", message: "Ready for regulation" }),
-      tagline: translate({ id: "whatIsCardano.proof.regulation.tagline", message: "MiCA-conform disclosures" }),
+      tagline: translate({ id: "whatIsCardano.proof.regulation.tagline", message: "MiCA disclosures" }),
       text: translate({
-        id: "whatIsCardano.proof.regulation.text",
+        id: "whatIsCardano.proof.regulation.summary",
         message:
-          "Ada is covered by white papers that follow the EU's Markets in Crypto-Assets regulation, and the Cardano Foundation works with regulators and standards bodies. That matters for exchanges, businesses and institutions that need clear disclosures before they can work with an asset.",
+          "Ada is covered by white papers aligned with the EU's Markets in Crypto-Assets regulation: the disclosures institutions look for.",
       }),
     },
   ];

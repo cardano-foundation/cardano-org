@@ -43,9 +43,9 @@
   align-items: center;
   justify-content: center;
   margin: 0;
-  padding: 9px 12px;
+  padding: 9px var(--site-space-xs);
   border-radius: var(--site-radius-md);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   line-height: 15px;
   text-align: center;
 }
@@ -61,7 +61,7 @@
   border: 1px solid var(--ifm-color-emphasis-200);
   background: var(--ifm-color-emphasis-200);
   color: var(--ifm-color-emphasis-900);
-  font-size: 12px;
+  font-size: var(--site-fs-xs);
 }
 
 .connector {
@@ -79,7 +79,7 @@
   gap: 14px;
   padding: 20px;
   border-radius: var(--site-radius-lg);
-  background: #0033ad;
+  background: var(--site-cardano-blue);
 }
 
 .coreTitle {
@@ -88,7 +88,7 @@
   font-weight: 700;
   line-height: 26px;
   text-align: center;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .coreChip {
@@ -110,7 +110,7 @@
 .modulesTitle {
   margin: 0;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   line-height: 18px;
   text-align: center;
   color: var(--ifm-color-emphasis-900);

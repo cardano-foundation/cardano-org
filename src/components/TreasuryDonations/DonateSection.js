@@ -7,7 +7,7 @@ import { hashTargetId } from "@site/src/utils/hashTarget.mjs";
 const TreasuryDonate = lazy(() => import(/* webpackChunkName: "treasury-donate" */ "@site/src/components/TreasuryDonate"));
 
 const loadingTool = (
-  <div style={{ textAlign: "center", padding: "3rem 0" }}>
+  <div style={{ textAlign: "center", padding: "var(--site-space-xl) 0" }}>
     {translate({ id: "governance.treasury.loading", message: "Loading donation tool…" })}
   </div>
 );

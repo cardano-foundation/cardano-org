@@ -2,10 +2,10 @@
 sidebar_label: Design Tokens
 sidebar_position: 13
 title: Design Tokens
-description: The shared color, spacing, radius, shadow, and motion variables to use when styling cardano.org, instead of hardcoded values.
+description: The shared color, type, spacing, layout, shadow, and motion variables to use when styling cardano.org, instead of hardcoded values.
 ---
 
-Design tokens are the shared styling vocabulary for cardano.org. When you write CSS, reach for a token instead of a raw value. This keeps spacing, color, and motion consistent across pages built by different contributors, and it means a change to the palette or scale happens in one place.
+Design tokens are the shared styling vocabulary for cardano.org. When you write CSS, reach for a token instead of a raw value. This keeps color, type, spacing, and motion consistent across pages built by different contributors, and it means a change to the palette or a scale happens in one place.
 
 All tokens are CSS custom properties defined in [`src/css/custom.css`](https://github.com/cardano-foundation/cardano-org/blob/staging/src/css/custom.css). They are global, so any `*.module.css` file can use them without an import.
 
@@ -13,69 +13,186 @@ All tokens are CSS custom properties defined in [`src/css/custom.css`](https://g
 `yarn test:css` fails the build if a `--site-*` or other project variable is used without being defined. Do not invent new hardcoded hex colors or one-off spacing values; use or extend the tokens below.
 :::
 
-## How tokens are organized
+## Where the tokens come from
 
-Two namespaces, by design:
+The tokens are designed in the Cardano.org Design System file in Figma, as two variable collections:
 
-- **`--ifm-*`** are Infima (Docusaurus) variables. Use these for anything the framework already owns: the brand color and its ramp, neutral greys, and surfaces. Docusaurus's own components (navbar, buttons, admonitions) read them too.
-- **`--site-*`** are this project's own tokens for everything Infima does not provide: semantic status colors, spacing, radius, elevation, motion, and focus.
+- **Cardano.org Tokens** holds color, type family and weight, spacing, radius, layout, effects, and motion. It has a **Light** and a **Dark** mode. On the site, Light values are set on `:root` and Dark values on `html[data-theme="dark"]`, so they switch with the theme toggle in the navbar.
+- **Viewport** holds what changes with screen width: type sizes, line heights, tracking, and the page margin. It has a **Desktop** and a **Mobile** mode. On the site, Desktop values are the default and Mobile values apply at `996px` and below. The page margin is fluid instead.
 
-**Neutrals have no `--site-*` tokens on purpose.** Use Infima's theme-aware emphasis scale rather than a second grey palette:
+Each Figma variable's description starts with the CSS variable it writes to. When one token drives several CSS variables, the description lists them all, for example `semantic/surface/card` sets `--site-surface-card`, `--ifm-background-surface-color`, and `--ifm-card-background-color`. Figma folder names never reach the code.
+
+### Two namespaces
+
+- **`--ifm-*`** are Infima (Docusaurus) variables. The brand blue ramp and the neutral grey ramp live here, because the framework's own components (navbar, buttons, admonitions, search) read them. Several semantic tokens write to Infima variables too, so the framework follows the same palette.
+- **`--site-*`** are this project's own tokens for everything else.
+
+### Three layers
+
+1. **Base** is the raw palette: fixed brand colors and the two ramps.
+2. **Semantic** says what a color is for: a surface, the text on it, a border, a status. Every semantic token has a Light and a Dark value.
+3. **Product** and **component** tokens are for one meaning or one component only.
+
+Design with semantic tokens first. Use base tokens only when a value must stay the same in both themes, such as artwork and illustrations.
+
+## Which token to use
 
 | Use | Token |
 |-----|-------|
-| Body text | `var(--ifm-font-color-base)` |
-| Strong text | `var(--ifm-color-emphasis-900)` |
-| Muted / secondary text | `var(--ifm-color-emphasis-600)` |
-| Borders, dividers | `var(--ifm-color-emphasis-200)` / `-300` |
-| Card / panel background | `var(--ifm-background-surface-color)` |
-| Page background | `var(--ifm-background-color)` |
+| Page background | `--site-surface-page` |
+| White cards (Get started, use-case cards) | `--site-surface-card` |
+| Raised panels on the page | `--site-surface-raised` |
+| Dark bands, dark cards, footer | `--site-surface-inverse` |
+| Blue bands and heroes | `--site-surface-brand` |
+| Headings and body text on the page | `--site-text-primary` |
+| Supporting text on the page | `--site-text-secondary` |
+| Text on dark bands | `--site-text-on-inverse` |
+| Supporting text on dark bands | `--site-text-on-inverse-secondary` |
+| Text on blue bands | `--site-text-on-brand` |
+| Accent text: numbers and highlights | `--site-text-accent` |
+| Hairlines and card outlines on the page | `--site-border` |
+| Hairlines on dark and blue bands | `--site-border-on-inverse` |
 
-These already invert correctly in dark mode, which is why you should not reach for a hardcoded grey.
+Pick the text token that matches the surface it sits on. `--site-text-primary` on `--site-surface-inverse` is unreadable in light mode, while `--site-text-on-inverse` stays readable in both themes.
 
 ## Color
 
 ### Brand
 
-The Cardano blue and its ramp live on Infima's primary variables. The ramp is a proper mono-hue ladder: darker variants for hover and active states, lighter variants for soft fills.
+From the brand guidelines. These are base tokens: fixed in both themes.
 
-| Token | Light | Use |
+| Token | Value | Name |
+|-------|-------|------|
+| `--site-obsidian` | `#000629` | Obsidian |
+| `--site-clarity` | `#fffaf3` | Clarity |
+| `--site-cardano-blue` | `#0033ad` | Cardano Blue, same in both themes |
+| `--site-photon` | `#ffb122` | Photon |
+| `--site-purple` | `#968cc3` | Purple |
+| `--site-white` | `#ffffff` | White, also sets `--ifm-color-white` |
+| `--site-black` | `#000000` | Black |
+
+### Secondary
+
+Secondary brand colors, fixed in both themes.
+
+| Token | Value | Name |
+|-------|-------|------|
+| `--site-deep-blue` | `#06187d` | Deep Blue, Pantone 2575 C |
+| `--site-neutral-grey` | `#aca6a6` | Neutral Grey, Pantone Cool Gray 4 |
+| `--site-slate` | `#5f6b85` | Slate, Pantone 7545 C |
+| `--site-teal` | `#2fb7a8` | Teal, Pantone 3262 C |
+| `--site-pedal` | `#c7c2e6` | Pedal, Pantone 7443 C |
+| `--site-obsidian-2` | `#0e1a40` | Obsidian 2, the lifted dark used for cards and raised panels in dark mode |
+
+### Site
+
+Colors the site needs that the brand guidelines don't list.
+
+| Token | Value | Use |
 |-------|-------|-----|
-| `--ifm-color-primary` | `#0033AD` | Brand blue, default |
-| `--ifm-color-primary-dark` | `#002a8e` | Hover on filled buttons/links |
-| `--ifm-color-primary-darker` | `#00257d` | Active / pressed |
-| `--ifm-color-primary-darkest` | `#001f68` | Strongest accent |
-| `--ifm-color-primary-light` … `-lightest` | `#0038be` … `#0042e1` | Lighter accents |
+| `--site-muted-on-dark` | `#a6b2ce` | Body text on Obsidian bands |
+| `--site-tint-card` | `#e9ebf8` | "In plain terms" card |
+
+### Primary scale
+
+The brand blue and its ramp live on Infima's primary variables: darker variants for hover and active states, lighter variants for soft fills. The whole ramp lightens in dark mode, so components do not need to handle it. Use `--site-cardano-blue` when the blue must not change.
+
+| Token | Light | Dark | Use |
+|-------|-------|------|-----|
+| `--ifm-color-primary` | `#0033ad` | `#6684ce` | Brand blue, default |
+| `--ifm-color-primary-dark` | `#002a8e` | `#3d63bf` | Hover on filled buttons and links |
+| `--ifm-color-primary-darker` | `#00257d` | `#3657a8` | Active, pressed |
+| `--ifm-color-primary-darkest` | `#001f68` | `#2d488c` | Strongest accent |
+| `--ifm-color-primary-light` | `#0038be` | `#7d97d5` | Lighter accent |
+| `--ifm-color-primary-lighter` | `#003bc7` | `#89a0d9` | Lighter accent |
+| `--ifm-color-primary-lightest` | `#0042e1` | `#acbce4` | Lightest accent |
 
 For `rgba()` use the RGB triple: `rgba(var(--ifm-color-primary-rgb), 0.5)`.
 
-In dark mode the whole ramp shifts to a lighter blue automatically; you do not need to handle it per component.
+### Neutral
 
-### Semantic status
+The grey ramp lives on Infima's emphasis scale. It is warm in light mode and mirrors in dark mode, where the low end runs from Obsidian. Prefer the semantic tokens above; use the ramp for the steps in between, such as a hover fill or a disabled control.
 
-One canonical value each, with dark-mode variants already defined:
+| Token | Light | Dark |
+|-------|-------|------|
+| `--ifm-color-emphasis-100` | `#f7f3ed` | `#000629` (Obsidian) |
+| `--ifm-color-emphasis-200` | `#ebe7e3` | `#212643` |
+| `--ifm-color-emphasis-300` | `#d9d5d5` | `#40435c` |
+| `--ifm-color-emphasis-400` | `#b3b1b6` | `#66687a` |
+| `--ifm-color-emphasis-500` | `#8c8c98` | `#8c8c98` |
+| `--ifm-color-emphasis-600` | `#66687a` | `#b3b1b6` |
+| `--ifm-color-emphasis-700` | `#40435c` | `#d9d5d5` |
+| `--ifm-color-emphasis-800` | `#212643` | `#ebe7e3` |
+| `--ifm-color-emphasis-900` | `#000629` (Obsidian) | `#f7f3ed` |
 
-| Token | Light | Meaning |
-|-------|-------|---------|
-| `--site-success` | `#2da06a` | Success, positive |
-| `--site-warning` | `#d97706` | Warning, caution |
-| `--site-danger` | `#dc3545` | Error, destructive |
-| `--site-info` | brand blue | Informational |
+`--ifm-color-content`, the body text color Infima reads, follows `--site-text-primary`.
 
-### Brand tints
+### Surface
+
+| Token | Light | Dark | Also sets |
+|-------|-------|------|-----------|
+| `--site-surface-page` | Clarity | Obsidian | `--ifm-color-emphasis-0`, the `html` background, the hero caret, and `--ifm-background-color` in dark mode |
+| `--site-surface-raised` | Tint card | Obsidian 2 | |
+| `--site-surface-card` | White | Obsidian 2 | `--ifm-background-surface-color`, `--ifm-card-background-color` |
+| `--site-surface-inverse` | Obsidian | Obsidian | |
+| `--site-surface-brand` | Cardano Blue | Cardano Blue | |
+
+### Text
+
+| Token | Light | Dark | Also sets |
+|-------|-------|------|-----------|
+| `--site-text-primary` | Obsidian | Clarity | `--ifm-color-emphasis-1000`, `--ifm-color-content` |
+| `--site-text-secondary` | Slate | Muted on dark | `--ifm-color-secondary-darkest` |
+| `--site-text-on-inverse` | Clarity | Clarity | |
+| `--site-text-on-inverse-secondary` | Muted on dark | Muted on dark | |
+| `--site-text-on-brand` | Clarity | Clarity | |
+| `--site-text-accent` | `--ifm-color-primary` | Photon | |
+
+### Border
+
+| Token | Light | Dark |
+|-------|-------|------|
+| `--site-border` | `--ifm-color-emphasis-300` | Clarity at 20% |
+| `--site-border-on-inverse` | Clarity at 20% | Clarity at 20% |
+
+### Status
+
+One canonical value each. `--site-warning` and `--site-danger` also set Infima's `--ifm-color-warning` and `--ifm-color-danger`.
+
+| Token | Light | Dark | Meaning |
+|-------|-------|------|---------|
+| `--site-success` | `#2da06a` | `#46b883` | Success, positive |
+| `--site-warning` | `#d97706` | `#e0932a` | Warning, caution |
+| `--site-danger` | `#dc3545` | `#e5686d` | Error, destructive |
+| `--site-info` | brand blue | brand blue | Informational |
+
+### Tint
 
 Translucent primary, for soft fills and hover backgrounds (prefer these over a hardcoded `rgba(0,51,173,…)`):
 
 - `--site-tint-weak`: `rgba(var(--ifm-color-primary-rgb), 0.06)`
 - `--site-tint-strong`: `rgba(var(--ifm-color-primary-rgb), 0.12)`
 
+### Activity
+
+The site's activity green, for on-chain activity figures and the live dots on app cards. It keeps a 5.3:1 contrast ratio on its own 12% tint.
+
+| Token | Light | Dark |
+|-------|-------|------|
+| `--site-activity` | `#1b6e4e` | `#4cc38a` |
+| `--site-activity-rgb` | `27, 110, 78` | `76, 195, 138` |
+
+## Product colors
+
+Colors with a fixed meaning on the site. Keep them to that meaning, and don't use them as decoration.
+
 ### Quiz result tiers
 
-Badge colors for the bronze/silver/gold results on the [quiz hub](/quiz). Both theme values are listed here, unlike the semantic status tokens above, because `--site-tier-ink` is deliberately not inverted: the tier fills stay light in both themes, so the text and icon color sitting on top of them stays the same dark value in light and dark mode instead of flipping with the rest of the palette.
+Badge colors for the bronze, silver, and gold results on the [quiz hub](/quiz). `--site-tier-ink` is deliberately not inverted: the tier fills stay light in both themes, so the text and icon color on top of them stays the same dark value in light and dark mode.
 
 | Token | Light | Dark | Use |
 |-------|-------|------|-----|
-| `--site-tier-gold` | `#c9a227` | `#d9b345` | Gold tier badge fill, perfect score |
+| `--site-tier-gold` | Photon | Photon | Gold tier badge fill, perfect score |
 | `--site-tier-silver` | `#8e9aab` | `#a3aebf` | Silver tier badge fill |
 | `--site-tier-bronze` | `#c98b5e` | `#c98b5e` | Bronze tier badge fill |
 | `--site-tier-ink` | `#1b2333` | `#1b2333` | Text and icon color on top of the tier fills, fixed across themes on purpose |
@@ -101,9 +218,67 @@ Vote outcomes on the governance explainer. Yes and No differ in lightness as wel
 | `--site-vote-no` | `#d1440c` | `#e5683d` | No votes and failing checks |
 | `--site-vote-abstain` | `#6b7280` | `#9aa1ad` | Abstain |
 
+## Typography
+
+The type family is Chivo, set on `body` and the headings in `src/css/custom.css`. It has no token yet.
+
+### Weight
+
+| Token | Value |
+|-------|-------|
+| `--site-fw-light` | `300` |
+| `--site-fw-regular` | `400` |
+| `--site-fw-semibold` | `600` |
+
+### Type roles
+
+Each role has a size token, a line-height token (a unitless ratio), and, where the tracking changes between Desktop and Mobile, a tracking token in `em`. The sizes switch to their Mobile values at `996px` and below, so a component that uses the tokens needs no media query of its own.
+
+| Role | Size | Line height | Tracking | Desktop | Mobile |
+|------|------|-------------|----------|---------|--------|
+| Display Hero | `--site-fs-display` | `--site-type-display-lh` | `--site-type-display-ls` | Light 110px, 0.9, -2% | Light 56px, 0.9, -2.5% |
+| Headline 1 | `--site-fs-h1` | `--site-type-h1-lh` | `--site-type-h1-ls` | Light 56px, 1, -1.5% | Light 36px, 1, -2% |
+| Headline 2 | `--site-fs-h2` | `--site-type-h2-lh` | `--site-type-h2-ls` | Light 36px, 1.1, -2% | Light 28px, 1.1, -1.5% |
+| Headline 3 | `--site-fs-h3` | `--site-type-h3-lh` | `--site-type-h3-ls` | Light 34px, 1.15, -2% | Light 26px, 1.15, -1.5% |
+| Headline 4 | `--site-fs-h4` | `--site-type-h4-lh` | | Light 26px, 1.25, 0% | Light 18px, 1.3, 0% |
+| Headline 5 and 6 | `--site-fs-h5` | `--site-type-h5-lh` | | Light 22px, 1.4, 0% | Light 22px, 1.4, 0% |
+| Headline All-Caps | `--site-fs-eyebrow` | `--site-type-eyebrow-lh` | | Light 18px, 1, 4%, uppercase | Light 16px, 1.4, 4%, uppercase |
+| Utility (big numbers) | `--site-fs-stat` | `--site-type-utility-lh` | `--site-type-utility-ls` | SemiBold 100px, 0.8, -4% | SemiBold 60px, 0.8, -1% |
+| Body Base | `--site-fs-body` | `--site-type-body-lh` | | Light 18px, 1.65, 0% | Light 16px, 1.6, 0% |
+| Body Base Bold | `--site-fs-body` | `--site-type-body-bold-lh` | | SemiBold 18px, 1.65, 2% | SemiBold 16px, 1.6, 2% |
+| Body Small | `--site-fs-small` | `--site-type-small-lh` | | Light 14px, 1.65, 1.5% | Light 14px, 1.6, 1.5% |
+| Body Small Bold | `--site-fs-small` | `--site-type-small-bold-lh` | | SemiBold 14px, 1.65, 1.5% | SemiBold 14px, 1.6, 1.5% |
+| Body XS (legal) | `--site-fs-xs` | `--site-type-xs-lh` | | Regular 12px, 1.4, 2% | Regular 12px, 1.4, 2% |
+
+Roles without a tracking token keep the same tracking on Desktop and Mobile; write it in `em` from the table, for example `letter-spacing: 0.04em` for Headline All-Caps.
+
+```css
+.title {
+  font-size: var(--site-fs-h2);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
+}
+```
+
+### Headings
+
+Inside the Web 2026 scope, the heading styles in `src/css/custom.css` use these tokens, so a plain heading already has the right look. The scope is the `web2026` class: the redesigned pages set it with `<Layout wrapperClassName="web2026">`, and the footer and the navbar menus carry it too. Pages outside the scope, the docs, and the blog keep the earlier heading styles until they are redesigned.
+
+| Element | Text style |
+|---------|------------|
+| Page hero title (`.hero__title`) | Display Hero |
+| `h1` | Headline 1 |
+| `h2` | Headline 2 |
+| `h3` | Headline 3 |
+| `h4` | Headline 4 |
+| `h5`, `h6` | Headline 5 and 6 |
+
+Inside the scope all headings are Chivo Light, and Infima's `--ifm-h1-font-size` to `--ifm-h6-font-size` point at the same size tokens. The `heading-look-hN` classes from `src/utils/heading.js` use the same styles, so a component that changes its heading level keeps its look. Don't restyle the global headings in a page's CSS; if a component needs a different look, use the tokens for another role.
+
 ## Spacing
 
-An 8px-based scale. Use it for padding, margins, and gaps.
+A scale from 4px to 96px. Use it for every padding, margin, and gap.
 
 | Token | Value |
 |-------|-------|
@@ -131,16 +306,27 @@ For vertical rhythm between sections, the [Spacer Box](./components/spacer-box.m
 
 Circular elements use `border-radius: 50%` directly.
 
+## Layout
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `--site-content-max` | `1280px` | Maximum width of page content |
+| `--site-measure` | `672px` | Readable line length for body text |
+| `--site-section-space-sm` | `2rem` (32px) | Small gap between sections |
+| `--site-section-space-md` | `5rem` (80px) | Default gap between sections |
+| `--site-section-space-lg` | `7.5rem` (120px) | Large gap between sections |
+| `--site-page-margin` | `clamp(1.25rem, 5.5vw, 5rem)` | Side margin of the page: 20px on a phone, growing to 80px on Desktop |
+
 ## Elevation
 
-Four shadow steps, each with a stronger dark-mode variant already defined:
+Four shadow steps, each with a stronger dark-mode value already defined:
 
 | Token | Use |
 |-------|-----|
 | `--site-shadow-xs` | Subtle lift |
 | `--site-shadow-sm` | Resting card |
 | `--site-shadow-md` | Raised card |
-| `--site-shadow-lg` | Hover / floating |
+| `--site-shadow-lg` | Hover, floating |
 
 ## Motion
 
@@ -187,18 +373,45 @@ There is a global keyboard-focus baseline in `custom.css`, so most interactive e
 
 Do not remove focus outlines. If a component needs a shadow-style ring instead of an outline, use `--site-focus-ring`.
 
+## Component tokens
+
+Settings for single site components. Change these only to adjust that one component.
+
+| Group | Tokens |
+|-------|--------|
+| Button | `--ifm-button-background-color`, `--ifm-button-border-color`, `--ifm-button-color` |
+| Search popup | `--docsearch-primary-color`, `--docsearch-searchbox-background`, `--docsearch-searchbox-focus-background`, `--docsearch-muted-color`, `--docsearch-key-gradient`, `--docsearch-key-shadow` |
+| Showcase | `--site-color-tooltip`, `--site-color-tooltip-background`, `--site-color-checkbox-checked-bg` |
+| Misc | `--ifm-code-font-size`, `--ifm-footer-link-hover-color`, `--docusaurus-highlighted-code-line-bg`, `--ifm-navbar-link-color` |
+
 ## Breakpoints
 
-Breakpoints are **not** tokens: CSS custom properties cannot be used inside `@media` queries, and the project has no preprocessor. Use these three canonical values so component collapse points stay in sync with the navbar and sidebar:
+Breakpoints are **not** tokens: CSS custom properties cannot be used inside `@media` queries, and the project has no preprocessor. Use these three canonical values so component collapse points stay in sync with the navbar, the sidebar, and the Mobile type sizes:
 
 | Width | Use |
 |-------|-----|
-| `996px` | Primary. Matches the Docusaurus navbar/sidebar collapse. |
+| `996px` | Primary. Matches the Docusaurus navbar and sidebar collapse, and the switch to the Mobile type sizes. |
 | `768px` | Tablet. |
 | `480px` | Mobile. |
 
 `yarn test:css` blocks the `966px` typo (a transposition of `996px`) from coming back.
 
-## Adding a token
+## Tokens in JavaScript
 
-If you genuinely need a value the scales do not cover, add it to the relevant block in `src/css/custom.css` (with its dark-mode variant if it is a color or shadow) rather than hardcoding it in a component. Keep the naming consistent with the existing `--site-*` groups.
+An inline `style` object or an SVG attribute takes a token directly: `style={{ padding: "var(--site-space-sm)" }}`, `fill="var(--site-white)"`. A chart or canvas library such as ECharts can't resolve CSS variables, so read the value at runtime and redraw when the theme changes:
+
+```js
+const color = getComputedStyle(document.documentElement)
+  .getPropertyValue("--site-text-primary")
+  .trim();
+```
+
+## Adding or changing a token
+
+Tokens change in the Figma file first, then in code:
+
+1. Add or change the variable in the Cardano.org Design System file, with a value for every mode, and start its description with the CSS variable it writes to.
+2. Mirror it in the matching block of `src/css/custom.css`: `:root` for Light and Desktop, `html[data-theme="dark"]` for Dark, and the `996px` media query for Mobile.
+3. Update the tables on this page.
+
+If you genuinely need a value the scales do not cover, raise it in the issue or pull request instead of hardcoding it in a component. Keep the naming consistent with the existing `--site-*` groups.

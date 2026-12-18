@@ -1,6 +1,6 @@
 .solutionsSection {
-  padding: 3rem 0;
-  margin: 2rem 0;
+  padding: var(--site-space-xl) 0;
+  margin: var(--site-space-lg) 0;
 }
 
 .sectionHeader {
@@ -27,11 +27,11 @@
 .ctaLink {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 2rem;
+  gap: var(--site-space-xs);
+  padding: var(--site-space-sm) var(--site-space-lg);
   background: var(--ifm-color-primary);
-  color: white;
-  border-radius: 8px;
+  color: var(--site-white);
+  border-radius: var(--site-radius-md);
   font-weight: 500;
   font-size: 1rem;
   text-decoration: none;
@@ -45,7 +45,7 @@
 
 .ctaLink:hover {
   background: var(--ifm-color-primary-dark);
-  color: white;
+  color: var(--site-white);
   text-decoration: none;
   transform: translateY(var(--site-lift));
 }
@@ -59,8 +59,8 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .solutionsSection {
-    padding: 2rem 0;
-    margin: 1.5rem 0;
+    padding: var(--site-space-lg) 0;
+    margin: var(--site-space-md) 0;
   }
 
   .sectionTitle {
@@ -72,8 +72,8 @@
   }
 
   .ctaLink {
-    padding: 0.875rem 1.5rem;
-    font-size: 0.875rem;
+    padding: 0.875rem var(--site-space-md);
+    font-size: var(--site-fs-small);
   }
 }
 

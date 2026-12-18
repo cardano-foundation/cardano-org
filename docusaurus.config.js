@@ -180,7 +180,7 @@ const config = {
           blogDescription: 'Stay current with Cardano: weekly development reports, community digests, governance updates, and ecosystem announcements.',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', './src/css/navbar.css'],
         },
         // Google Analytics is loaded by ./plugins/gtag-consent, only after
         // the visitor accepts analytics cookies. Do not set `gtag` here.
@@ -361,13 +361,23 @@ const config = {
       },
 
       navbar: {
+        // The stock Docusaurus navbar, laid out in src/css/navbar.css. Menus,
+        // promo tiles, and the GitHub/Discord icon links live in
+        // src/data/navbar.js (docs/get-involved/components/navbar.md).
         logo: {
           alt: "Cardano Logo",
-          src: "img/cardano-logo-blue.svg",
-          srcDark: "img/cardano-logo-white.svg",
+          src: "img/web2026/nav/logo-light.svg",
+          srcDark: "img/web2026/nav/logo-dark.svg",
+          width: 142,
+          height: 29,
         },
         items: [
           ...getNavbarItems(),
+          {
+            type: 'search',
+            position: 'right',
+            className: 'navbar-search',
+          },
           {
             type: 'localeDropdown',
             position: 'right',
@@ -382,23 +392,29 @@ const config = {
               },
             ],
           },
+          {
+            // GitHub and Discord icon buttons, see src/theme/NavbarItem/
+            // ComponentTypes.js. Listed last so they close the mobile menu;
+            // the bar shows them first (src/css/navbar.css).
+            type: 'custom-iconLinks',
+            position: 'right',
+          },
         ],
       },
+      // Rendered by the swizzled footer in src/theme/Footer. Columns with the
+      // className "footer-social" become the social icon row and "footer-legal"
+      // becomes the bottom bar; every other column is a link column. Social
+      // items take an `icon` key: x, facebook, linkedin, telegram, or reddit.
       footer: {
         style: 'dark',
+        logo: {
+          alt: 'Cardano',
+          src: '/img/web2026/footer/logo.svg',
+          href: '/',
+          width: 326,
+          height: 66,
+        },
         links: [
-          /* we may want to hide this, and link it only via localhost link in the read me */
-          /*
-          {
-            title: 'Docs',
-            items: [
-              {
-                label: 'Tutorial',
-                to: '/docs/intro',
-              },
-            ],
-          },
-          */
           {
             title: 'Entities',
             items: [
@@ -423,61 +439,14 @@ const config = {
                 href: '/entities?tab=pragma',
               },
               {
-                label: 'More entities',
+                label: 'See more...',
                 href: '/entities/',
-              },
-            ],
-          },
-          {
-            title: 'Support',
-            items: [
-              {
-                label: 'Brand Assets',
-                to: '/brand-assets',
-              },
-              {
-                label: 'Glossary',
-                to: '/glossary',
-              },
-              {
-                label: 'Discord',
-                to: '/community/#discord',
-              },
-              {
-                label: 'Newsletter',
-                to: '/newsletter',
-              },
-              {
-                label: 'Contact',
-                to: '/contact',
-              },
-            ],
-          },
-          {
-            title: 'Legal',
-            items: [
-              {
-                label: 'Terms',
-                href: 'https://cardanofoundation.org/en/terms-and-conditions',
-              },
-              {
-                label: 'Privacy Policy',
-                href: 'https://cardanofoundation.org/en/privacy',
-              },
-              {
-                // Opens the cookie banner, see src/components/CookieConsent.
-                label: 'Cookie Settings',
-                to: '#cookie-settings',
               },
             ],
           },
           {
             title: 'More',
             items: [
-              {
-                label: 'Learn Cardano',
-                to: '/learn',
-              },
               {
                 label: 'Cardano News',
                 to: '/news',
@@ -487,25 +456,96 @@ const config = {
                 to: '/docs/get-involved',
               },
               {
-                label: 'Grants and Funding',
-                to: '/grants-funding',
-              },
-              {
-                label: 'Code of Conduct',
-                to: '/community-code-of-conduct',
-              },
-              {
                 label: 'Contributors',
                 href: 'https://github.com/cardano-foundation/cardano-org/graphs/contributors',
               },
               {
                 label: 'GitHub',
                 href: 'https://github.com/cardano-foundation/cardano-org',
-              }
+              },
+            ],
+          },
+          {
+            title: 'Support',
+            items: [
+              {
+                label: 'Glossary of Terms',
+                to: '/glossary',
+              },
+              {
+                label: 'Discord Community',
+                to: '/community/#discord',
+              },
+              {
+                label: 'Newsletter',
+                to: '/newsletter',
+              },
+              {
+                label: 'Brand Hub',
+                to: '/brand-assets',
+              },
+              {
+                label: 'Contact Us',
+                to: '/contact',
+              },
+            ],
+          },
+          {
+            title: 'Follow Us & Get Involved',
+            className: 'footer-social',
+            items: [
+              {
+                label: 'Cardano on X',
+                href: 'https://twitter.com/Cardano',
+                icon: 'x',
+              },
+              {
+                label: 'Cardano on Facebook',
+                href: 'https://www.facebook.com/groups/CardanoCommunity',
+                icon: 'facebook',
+              },
+              {
+                label: 'Cardano on LinkedIn',
+                href: 'https://www.linkedin.com/company/cardano-community',
+                icon: 'linkedin',
+              },
+              {
+                label: 'Cardano on Telegram',
+                href: 'https://t.me/Cardano',
+                icon: 'telegram',
+              },
+              {
+                label: 'Cardano on Reddit',
+                href: 'https://www.reddit.com/r/cardano/',
+                icon: 'reddit',
+              },
+            ],
+          },
+          {
+            title: 'Legal',
+            className: 'footer-legal',
+            items: [
+              {
+                label: 'Privacy',
+                href: 'https://cardanofoundation.org/en/privacy',
+              },
+              {
+                label: 'Terms',
+                href: 'https://cardanofoundation.org/en/terms-and-conditions',
+              },
+              {
+                // Opens the cookie banner, see src/components/CookieConsent.
+                label: 'Cookie Settings',
+                to: '#cookie-settings',
+              },
+              {
+                label: 'About',
+                to: '/what-is-cardano',
+              },
             ],
           },
         ],
-        copyright: `® Cardano`,
+        copyright: `© ${new Date().getFullYear()} Cardano`,
       },
       prism: {
         theme: prismThemes.github,

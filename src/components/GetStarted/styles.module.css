@@ -1,147 +1,1258 @@
-/* Get-started journey: stations, rail, chips, simulator, question. Tokens only. */
+/* Get Started journey, from the Figma "Get Started" page (759:3420, mobile
+   895:6067) and the "05 Get Started & Progress" library section. Tokens only;
+   pixel values without a token are noted. */
+
+/* ---- Step layout: text left, action panel right, check question under the text ---- */
 
 .station {
-  scroll-margin-top: calc(var(--ifm-navbar-height) + 5.5rem);
-  padding: var(--site-space-xl) 0;
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+  display: grid;
+  /* 2:3 is Figma's 480px text and 720px panel at 1440px; the ratio keeps
+     the panel wide enough for its tiles on narrower screens. */
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "text panel"
+    "question panel";
+  column-gap: var(--site-section-space-md);
+  row-gap: var(--site-space-lg);
+  align-items: start;
+  padding: 72px 0; /* Figma step padding, no token */
+  border-top: 1px solid var(--site-border);
   outline: none;
-}
-.station:focus-visible { box-shadow: var(--site-focus-ring); border-radius: var(--site-radius-md); }
-.stationHeader { display: flex; gap: var(--site-space-md); align-items: flex-start; margin-bottom: var(--site-space-md); }
-.stationNumber {
-  flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: var(--site-radius-pill);
-  display: inline-flex; align-items: center; justify-content: center;
-  font-weight: 700; background: var(--site-tint-weak); color: var(--ifm-color-primary);
-}
-.station_done .stationNumber { background: var(--site-success); color: var(--ifm-color-white); }
-.station_unknown .stationNumber { background: var(--ifm-color-emphasis-200); color: var(--ifm-color-emphasis-700); }
-.stationTitle { margin: 0; }
-.stationState { margin: var(--site-space-3xs) 0 0; color: var(--ifm-color-emphasis-600); font-size: 0.9rem; }
-.why { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--site-space-md); align-items: center; margin-bottom: var(--site-space-lg); }
-.whyImage { max-width: 160px; margin: 0 auto; }
-.action, .proof, .question { margin-bottom: var(--site-space-lg); }
-.proof {
-  padding: var(--site-space-md); border-radius: var(--site-radius-md);
-  background: var(--ifm-background-surface-color); border: 1px solid var(--ifm-color-emphasis-200);
-}
-.stationFooter { display: flex; justify-content: flex-end; }
-@media (min-width: 768px) {
-  /* Two columns only when the block carries an illustration, text-only blocks keep the full width. */
-  .why:has(> img) { grid-template-columns: 200px minmax(0, 1fr); }
+  /* Clears the navbar and the sticky progress rail on hash navigation. */
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 6rem);
 }
 
-/* Sticky rail */
-.rail {
-  position: sticky; top: var(--ifm-navbar-height); z-index: 10;
-  background: var(--ifm-background-surface-color); border-bottom: 1px solid var(--ifm-color-emphasis-200);
-  padding: var(--site-space-xs) 0;
+.station:first-child {
+  border-top: 0;
 }
-.railSteps { display: flex; gap: var(--site-space-xs); overflow-x: auto; }
-.railStep {
-  position: relative; /* keeps the absolutely positioned screen-reader label inside the scrolling rail */
-  display: inline-flex; align-items: center; gap: var(--site-space-2xs); white-space: nowrap;
-  padding: var(--site-space-2xs) var(--site-space-xs); border-radius: var(--site-radius-pill);
-  color: var(--ifm-font-color-base); text-decoration: none;
-}
-.railStep:hover, .railStep:focus-visible { background: var(--site-tint-weak); text-decoration: none; }
-.railStepNext { background: var(--site-tint-weak); font-weight: 600; }
-.railDot {
-  width: 1.5rem; height: 1.5rem; border-radius: var(--site-radius-pill); display: inline-flex; align-items: center; justify-content: center;
-  font-size: 0.8rem; background: var(--ifm-color-emphasis-200); color: var(--ifm-color-emphasis-800);
-}
-.railStepDone .railDot { background: var(--site-success); color: var(--ifm-color-white); }
-.railStepLabel { font-size: 0.9rem; }
-@media (max-width: 767px) { .railStepLabel { display: none; } }
-.railChips { display: flex; flex-wrap: wrap; gap: var(--site-space-2xs); align-items: center; margin-top: var(--site-space-2xs); }
-.chip {
-  display: inline-flex; gap: var(--site-space-3xs); align-items: baseline; padding: var(--site-space-3xs) var(--site-space-xs);
-  border-radius: var(--site-radius-pill); font-size: 0.85rem; border: 1px solid var(--ifm-color-emphasis-300);
-}
-.chipLabel { font-weight: 600; }
-.chipState { color: var(--ifm-color-emphasis-700); }
-.chipTrue { border-color: var(--site-success); color: var(--site-success); }
-.chipTrue .chipState { color: inherit; }
-.chipFalse { border-color: var(--site-warning); }
-.chipUnknown { border-style: dashed; }
-.railButton, .railButtonQuiet {
-  font: inherit; font-size: 0.85rem; padding: var(--site-space-3xs) var(--site-space-xs);
-  border-radius: var(--site-radius-pill); border: 1px solid var(--ifm-color-primary); background: transparent; color: var(--ifm-color-primary); cursor: pointer;
-}
-.railButtonQuiet { border-color: var(--ifm-color-emphasis-300); color: var(--ifm-color-emphasis-700); }
-.railButton:disabled { opacity: 0.6; cursor: default; }
-.railButton:focus-visible, .railButtonQuiet:focus-visible { box-shadow: var(--site-focus-ring); }
-.railMeta { font-size: 0.8rem; color: var(--ifm-color-emphasis-600); }
-.railError { margin: var(--site-space-2xs) 0 0; font-size: 0.85rem; color: var(--site-danger); }
 
-/* Hero live line */
-.liveTip { margin-top: var(--site-space-sm); font-size: 1rem; opacity: 0.9; }
-
-/* Tabs (connect station) */
-/* Tabs look like tabs, not like buttons: underline for the selected one, muted text for the other. */
-.tabs { display: flex; gap: var(--site-space-md); margin: 0 0 var(--site-space-md); padding: 0; border-bottom: 1px solid var(--ifm-color-emphasis-200); }
-.tab {
-  font: inherit; font-weight: 600; padding: var(--site-space-2xs) 0 var(--site-space-xs); margin-bottom: -1px;
-  border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--ifm-color-emphasis-600); cursor: pointer;
+.station:focus-visible {
+  box-shadow: var(--site-focus-ring);
+  border-radius: var(--site-radius-xl);
 }
-.tab:hover { color: var(--ifm-font-color-base); }
-.tab[aria-selected="true"] { color: var(--ifm-color-primary); border-bottom-color: var(--ifm-color-primary); cursor: default; }
-.tab:focus-visible { outline: none; box-shadow: var(--site-focus-ring); border-radius: var(--site-radius-sm); }
-.walletButtons { display: flex; flex-wrap: wrap; gap: var(--site-space-xs); }
-.walletButton {
-  display: inline-flex; align-items: center; gap: var(--site-space-2xs); font: inherit; padding: var(--site-space-xs) var(--site-space-sm);
-  border-radius: var(--site-radius-md); border: 1px solid var(--ifm-color-emphasis-300); background: var(--ifm-background-surface-color); cursor: pointer;
-}
-.walletButton img { width: 24px; height: 24px; }
-.walletButton:focus-visible { box-shadow: var(--site-focus-ring); }
-.addressForm { display: flex; flex-wrap: wrap; gap: var(--site-space-xs); }
-.addressInput {
-  flex: 1 1 320px; font: inherit; padding: var(--site-space-xs) var(--site-space-sm);
-  border-radius: var(--site-radius-md); border: 1px solid var(--ifm-color-emphasis-300); background: var(--ifm-background-surface-color); color: var(--ifm-font-color-base);
-}
-.addressInput:focus-visible { outline: none; box-shadow: var(--site-focus-ring); }
-.fieldError { color: var(--site-danger); margin: var(--site-space-2xs) 0 0; }
-.fieldNote { color: var(--ifm-color-emphasis-600); font-size: 0.85rem; margin: var(--site-space-2xs) 0 0; }
-.mono { font-family: var(--ifm-font-family-monospace); word-break: break-all; }
 
-/* Wallet picker */
-.walletGrid { margin-bottom: var(--site-space-md); }
-.checkboxRow { display: flex; align-items: center; gap: var(--site-space-2xs); }
+.stationText {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Figma gap, no token */
+}
 
-/* Phrase simulator */
-.phraseGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--site-space-2xs); margin-bottom: var(--site-space-md); list-style: none; padding: 0; }
+/* The check question sits under the text, collapsed behind a "Quick check" toggle. */
+.question {
+  grid-area: question;
+}
+
+.questionSummary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-small-bold-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.questionSummary::-webkit-details-marker {
+  display: none;
+}
+
+/* CSS chevron, turns down when open. */
+.questionSummary::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--site-duration-fast) var(--site-ease);
+}
+
+.question[open] > .questionSummary::after {
+  transform: rotate(45deg);
+}
+
+.questionSummary:focus-visible {
+  outline: 2px solid var(--site-text-accent);
+  outline-offset: 2px;
+  border-radius: var(--site-radius-sm);
+}
+
+.questionBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-lg);
+  margin-top: var(--site-space-sm);
+}
+
+.lead,
+.body p {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  line-height: var(--site-type-body-lh);
+}
+
+/* Body Base Bold */
+.lead {
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0.02em;
+  color: var(--site-text-primary);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px; /* Figma gap, no token */
+}
+
+.body p {
+  font-weight: var(--site-fw-light);
+  color: var(--site-text-secondary);
+}
+
+/* A long label wraps instead of running past the text column. */
+.body :global(.button) {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ---- Step header (Figma "Get Started / Step Header") ---- */
+
+.stepHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px; /* Figma gap, no token */
+}
+
+.stepTop {
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-sm);
+}
+
+.stepNumber {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--site-radius-pill);
+  background: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1;
+}
+
+/* Headline All-Caps in the accent color */
+.stepLabel {
+  margin: 0;
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-accent);
+}
+
+/* Headline 3. The header aligns its items to the start, so the title would
+   size to its longest word; max-width keeps a long compound inside the text
+   column, where it hyphenates. */
+.station .stepTitle {
+  max-width: 100%;
+  margin: 0;
+  font-size: var(--site-fs-h3);
+  font-weight: var(--site-fw-light);
+  line-height: 1.15;
+  letter-spacing: var(--site-type-h3-ls);
+  color: var(--site-text-primary);
+}
+
+.stepStatus {
+  display: flex;
+}
+
+/* ---- Action panel ---- */
+
+.panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--site-space-md);
+  min-width: 0;
+  padding: 40px; /* Figma panel padding, no token */
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-xl);
+  background: var(--site-surface-raised);
+  color: var(--site-text-primary);
+  /* The tiles inside switch to their stacked layout when the panel, not the
+     viewport, gets narrow (see the container query at the end). */
+  container: gs-panel / inline-size;
+}
+
+/* Headline 5 */
+.station .panelTitle {
+  margin: 0;
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-regular);
+  line-height: 1.4;
+  color: var(--site-text-primary);
+}
+
+.panelHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--site-space-xs);
+}
+
+/* Body Small in the secondary color */
+.panelNote {
+  margin: 0;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-secondary);
+}
+
+.panelButton {
+  max-width: 100%;
+}
+
+/* On desktop a long translated label wraps to two even lines instead of
+   leaving one word alone ("… Buscador de / Carteras"). English labels fit on
+   one line here. */
+@media (min-width: 997px) {
+  .panelButton,
+  .delegationCard :global(.button) {
+    text-wrap: balance;
+  }
+}
+
+/* ---- Step 1: wallet tiles (Figma "Card / Wallet Tile") ---- */
+
+.walletList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-md);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.walletTile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--site-space-sm);
+  align-items: start;
+  margin: 0;
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
+  background: var(--site-surface-card);
+}
+
+.walletLogo {
+  --logo-size: 48px;
+  --logo-radius: var(--site-radius-pill);
+  --logo-bg: var(--site-white);
+  --logo-image-size: 42px;
+  --logo-fallback-bg: var(--site-surface-brand);
+  --logo-fallback-color: var(--site-text-on-brand);
+}
+
+.walletInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-sm);
+  min-width: 0;
+}
+
+.walletName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--site-space-sm);
+}
+
+.station .walletTitle {
+  margin: 0;
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-regular);
+  line-height: 1.4;
+  color: var(--site-text-primary);
+}
+
+/* Desktop tier tag: Photon fill with dark ink in both themes. */
+.walletName .walletTag {
+  border-color: var(--site-tier-gold);
+  background-color: var(--site-tier-gold);
+  color: var(--site-tier-ink);
+}
+
+.walletDescription {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+}
+
+.walletFeatures {
+  margin: 0;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-secondary);
+}
+
+/* One feature ("Multi-Asset", "QR Claim") never breaks across lines. */
+.walletFeature {
+  white-space: nowrap;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-xs);
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  cursor: pointer;
+}
+
+.checkbox {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--site-surface-brand);
+  cursor: pointer;
+}
+
+.checkbox:focus-visible {
+  outline: 2px solid var(--site-text-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Step 2: demo phrase (Figma "Get Started / Word Chip") ---- */
+
+.phraseGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--site-space-xs);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .phraseWord {
-  padding: var(--site-space-2xs) var(--site-space-xs); border-radius: var(--site-radius-sm);
-  background: var(--ifm-background-surface-color); border: 1px solid var(--ifm-color-emphasis-200); font-family: var(--ifm-font-family-monospace);
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Figma gap, no token */
+  min-width: 0;
+  margin: 0;
+  padding: var(--site-space-xs) var(--site-space-sm);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-md);
+  background: var(--site-surface-card);
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  overflow-wrap: anywhere;
 }
-.phraseWord small { color: var(--ifm-color-emphasis-600); margin-right: var(--site-space-3xs); }
-@media (min-width: 768px) { .phraseGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-/* Check question and exercise options */
-.options { display: grid; gap: var(--site-space-2xs); }
+.phraseIndex {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  overflow-wrap: normal; /* never split "11" */
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0.015em;
+  color: var(--site-text-accent);
+}
+
+/* While the check asks for a word, each chip shows its number and a bar
+   instead of the word, so the answer can't be read off the list. */
+.phraseMask {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  max-width: 4.5rem;
+  height: calc(1em * var(--site-type-body-lh)); /* one text line, so the chip keeps its height */
+}
+
+.phraseMask::before {
+  content: "";
+  flex: 1 1 auto;
+  height: 0.5em;
+  border-radius: var(--site-radius-pill);
+  background: var(--site-tint-strong);
+}
+
+/* Body Small link; the compound selector outranks the Infima button size. */
+.exercise .phraseToggle {
+  align-self: flex-start;
+  padding: 0;
+  font-size: var(--site-fs-small);
+  line-height: var(--site-type-small-lh);
+}
+
+.resultNote {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+}
+
+.exercise {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--site-space-sm);
+  width: 100%;
+}
+
+.exerciseFeedback {
+  margin: 0;
+  font-size: var(--site-fs-small);
+  line-height: var(--site-type-small-lh);
+  color: var(--site-text-secondary);
+}
+
+.exerciseFeedback:empty {
+  display: none;
+}
+
+/* ---- Step 3: connect ---- */
+
+.connectWallet {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--site-space-sm);
+  width: 100%;
+}
+
+.walletPicker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-xs);
+  width: 100%;
+}
+
+.walletPicker[hidden] {
+  display: none;
+}
+
+.walletButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--site-space-xs);
+}
+
+.walletButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  padding: var(--site-space-xs) var(--site-space-sm);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-md);
+  background: var(--site-surface-card);
+  color: var(--site-text-primary);
+  font: inherit;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  cursor: pointer;
+}
+
+.walletButton:hover:not(:disabled) {
+  border-color: var(--site-text-accent);
+}
+
+.walletButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.walletButton img {
+  width: 24px;
+  height: 24px;
+}
+
+.walletButton:focus-visible {
+  outline: 2px solid var(--site-text-accent);
+  outline-offset: 2px;
+}
+
+.or {
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-sm);
+  width: 100%;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-secondary);
+}
+
+.orRule {
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--site-text-primary);
+}
+
+.addressField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-2xs);
+  width: 100%;
+}
+
+/* Body Small Bold */
+.fieldLabel {
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-small-bold-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-primary);
+}
+
+.addressForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--site-space-xs);
+}
+
+.addressInput {
+  flex: 1 1 18rem;
+  min-width: 0;
+  padding: 14px var(--site-space-sm); /* Figma input padding, no token */
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-md);
+  background: var(--site-surface-card);
+  color: var(--site-text-primary);
+  font: inherit;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+}
+
+.addressInput::placeholder {
+  color: var(--site-text-secondary);
+}
+
+.addressInput:focus-visible {
+  outline: 2px solid var(--site-text-accent);
+  outline-offset: 2px;
+}
+
+.fieldError {
+  margin: 0;
+  font-size: var(--site-fs-small);
+  line-height: var(--site-type-small-lh);
+  color: var(--site-danger);
+}
+
+.fieldNote {
+  margin: 0;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-secondary);
+}
+
+.mono {
+  font-family: var(--ifm-font-family-monospace);
+  word-break: break-all;
+}
+
+.resultCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--site-space-xs);
+  width: 100%;
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
+  background: var(--site-surface-card);
+}
+
+.resultCard > p {
+  margin: 0;
+}
+
+.resultText {
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+}
+
+.resultLinks {
+  font-size: var(--site-fs-small);
+  line-height: var(--site-type-small-lh);
+}
+
+.resultLinks :global(.button--link) {
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  vertical-align: baseline;
+}
+
+/* ---- Step 4: balance row ---- */
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-sm);
+  width: 100%;
+  padding: 20px; /* Figma padding, no token */
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
+  background: var(--site-surface-card);
+}
+
+.statusText {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-secondary);
+}
+
+.statusButton {
+  flex: 0 0 auto;
+}
+
+/* ---- Step 5: delegation cards ---- */
+
+.delegations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--site-space-sm);
+  width: 100%;
+}
+
+.delegationCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--site-space-xs);
+  min-width: 0;
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
+  background: var(--site-surface-card);
+}
+
+/* The two cards share a row height, so their buttons line up at the bottom
+   when one title wraps and the other does not. */
+.delegationCard :global(.button) {
+  margin-top: auto;
+}
+
+/* ---- Check question and exercise options ---- */
+
+.station .questionTitle {
+  margin: 0 0 var(--site-space-xs);
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-primary);
+}
+
+.options {
+  display: grid;
+  gap: var(--site-space-2xs);
+  width: 100%;
+}
+
 .option {
-  display: flex; align-items: center; gap: var(--site-space-xs); text-align: left; font: inherit; hyphens: auto;
-  padding: var(--site-space-xs) var(--site-space-sm); border-radius: var(--site-radius-md);
-  border: 1px solid var(--ifm-color-emphasis-300); background: var(--ifm-background-surface-color); color: var(--ifm-font-color-base); cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-xs);
+  padding: var(--site-space-xs) var(--site-space-sm);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-md);
+  background: var(--site-surface-card);
+  color: var(--site-text-primary);
+  font: inherit;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  text-align: left;
+  hyphens: auto;
+  cursor: pointer;
 }
-.option:hover:not(:disabled) { border-color: var(--ifm-color-primary); }
-.option:focus-visible { box-shadow: var(--site-focus-ring); }
-.option:disabled { cursor: default; }
-.optionCorrect { border-color: var(--site-success); background: var(--site-tint-weak); }
-.optionWrong { border-color: var(--site-danger); }
+
+.option:hover:not(:disabled) {
+  border-color: var(--site-text-accent);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--site-text-accent);
+  outline-offset: 2px;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.optionCorrect {
+  border-color: var(--site-success);
+  background: var(--site-tint-weak);
+}
+
+.option.optionWrong {
+  border-color: var(--site-danger);
+}
+
 .optionLabel {
-  flex: 0 0 auto; width: 1.75rem; height: 1.75rem; border-radius: var(--site-radius-pill); display: inline-flex; align-items: center; justify-content: center;
-  font-size: 0.85rem; font-weight: 600; background: var(--ifm-color-emphasis-200);
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--site-radius-pill);
+  background: var(--site-tint-strong);
+  color: var(--site-text-accent);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
 }
-.explanation { margin-top: var(--site-space-sm); padding: var(--site-space-sm); border-radius: var(--site-radius-md); background: var(--ifm-background-surface-color); border: 1px solid var(--ifm-color-emphasis-200); }
-.explanation p { margin-bottom: var(--site-space-2xs); }
+
+.explanation {
+  margin-top: var(--site-space-sm);
+  padding: var(--site-space-sm);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-md);
+  background: var(--site-surface-card);
+  font-size: var(--site-fs-small);
+  line-height: var(--site-type-small-lh);
+}
+
+.explanation p {
+  margin-bottom: var(--site-space-2xs);
+}
+
 /* The live region is always rendered, an empty one must not show as a box. */
-.explanation:empty { padding: 0; border: 0; margin: 0; }
-.questionTitle { font-size: 1.05rem; margin-bottom: var(--site-space-xs); }
+.explanation:empty {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
 
-/* Completion */
-.completionCard { padding: var(--site-space-lg); border-radius: var(--site-radius-lg); background: var(--ifm-background-surface-color); box-shadow: var(--site-shadow-sm); }
-.completionRow { display: flex; flex-wrap: wrap; gap: var(--site-space-2xs) var(--site-space-md); margin: var(--site-space-2xs) 0; }
-.completionActions { display: flex; flex-wrap: wrap; gap: var(--site-space-xs); margin-top: var(--site-space-md); }
-.openList { padding-left: 1.2rem; }
+/* ---- Sticky progress (Figma "Progress / Stepper · sm" and "Progress / Segment") ---- */
 
-.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.rail {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  z-index: 10;
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-surface-card);
+}
+
+.railInner {
+  display: flex;
+  align-items: center;
+  gap: 40px; /* Figma gap, no token */
+  padding: 28px 40px; /* Figma padding, no token */
+}
+
+.railLead {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.railEyebrow {
+  margin: 0;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-regular);
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--site-text-accent);
+}
+
+.railStatus {
+  margin: 0;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-secondary);
+  white-space: nowrap;
+}
+
+/* The current step's name shows next to the count on phones only. */
+.railStatusLabel {
+  display: none;
+}
+
+.railSteps {
+  flex: 1 1 0;
+  display: flex;
+  gap: var(--site-space-xs);
+  min-width: 0;
+}
+
+.segment {
+  position: relative; /* keeps the screen-reader state inside the segment */
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Figma gap, no token */
+  min-width: 0;
+  color: var(--site-text-secondary);
+  text-decoration: none;
+}
+
+.segment:hover {
+  text-decoration: none;
+  color: var(--site-text-primary);
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--site-text-accent);
+  outline-offset: 4px;
+  border-radius: var(--site-radius-sm);
+}
+
+.segmentRail {
+  display: flex;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--site-tint-weak);
+}
+
+.segmentFill {
+  width: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--site-text-accent);
+}
+
+.segment_done .segmentFill {
+  width: 100%;
+}
+
+/* Figma "current": the fill shows part of the way. */
+.segment_current .segmentFill {
+  width: 36%;
+}
+
+/* A chain check without an answer: a faint full fill, never shown as done. */
+.segment_unknown .segmentFill {
+  width: 100%;
+  opacity: 0.35;
+}
+
+.segmentLabel {
+  display: flex;
+  gap: 6px; /* Figma gap, no token */
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+}
+
+.segmentNumber {
+  flex: 0 0 auto;
+  font-weight: var(--site-fw-semibold);
+}
+
+/* Labels take up to two lines when the rail is short of room (997 to about
+   1180px, and longer translations), and only then end in an ellipsis. */
+.segmentText {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.segment_done .segmentLabel,
+.segment_current .segmentLabel {
+  color: var(--site-text-primary);
+}
+
+.segment_done .segmentNumber,
+.segment_current .segmentNumber {
+  color: var(--site-text-accent);
+}
+
+.segment_current .segmentLabel {
+  font-weight: var(--site-fw-semibold);
+}
+
+.railAction {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-sm);
+}
+
+.railMeta {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: var(--site-fs-xs);
+  line-height: var(--site-type-xs-lh);
+  color: var(--site-text-secondary);
+  text-align: right;
+}
+
+.railConnection {
+  font-weight: var(--site-fw-semibold);
+  color: var(--site-text-primary);
+}
+
+.railButton {
+  white-space: nowrap;
+}
+
+.railError {
+  margin: 0;
+  padding: 0 40px var(--site-space-xs); /* matches the rail padding */
+  font-size: var(--site-fs-small);
+  color: var(--site-danger);
+}
+
+/* ---- Hero live line ---- */
+
+.liveTip {
+  margin: var(--site-space-sm) 0 0;
+  font-size: var(--site-fs-small);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  opacity: 0.9;
+}
+
+/* ---- Completion (inside HighlightCallout) ---- */
+
+.completion .completionDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-3xs);
+  margin-top: var(--site-space-xs);
+  font-size: var(--site-fs-small);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-secondary);
+}
+
+.completion .completionActions,
+.completion .openList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--site-space-sm);
+  margin: 20px 0 0; /* with the 10px content gap this is Figma's 30px */
+  padding: 0;
+  list-style: none;
+}
+
+/* A step name on a narrow phone can be one word wider than the banner, such
+   as German "Wiederherstellungsphrase". Hyphenate it, and break it elsewhere
+   only when nothing else fits, so the pill stays inside the banner. */
+.completion .openList > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.completion .openList :global(.button) {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.completion .completionDetails p {
+  margin: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Below 997px: Figma mobile frames ---- */
+
+/* ---- 997px to 1200px: two columns with a tighter gap ---- */
+
+@media (min-width: 997px) and (max-width: 1200px) {
+  .station {
+    column-gap: var(--site-space-xl);
+  }
+
+  /* More room for the step labels in the progress rail. */
+  .railInner {
+    gap: var(--site-space-md);
+  }
+}
+
+@media (max-width: 996px) {
+  .station {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "text"
+      "panel"
+      "question";
+    row-gap: 20px; /* Figma gap, no token */
+    padding: 40px 0;
+    scroll-margin-top: calc(var(--ifm-navbar-height) + 10rem);
+  }
+
+  .stationText {
+    gap: 20px;
+  }
+
+  .body {
+    gap: var(--site-space-xs);
+  }
+
+  .body :global(.button) {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .lead,
+  .body p {
+    font-size: var(--site-fs-body);
+  }
+
+  .panel {
+    gap: var(--site-space-sm);
+    padding: 20px; /* Figma mobile panel padding, no token */
+  }
+
+  .station .panelTitle,
+  .station .walletTitle {
+    font-size: var(--site-fs-h4);
+    font-weight: var(--site-fw-semibold);
+  }
+
+  .panelButton {
+    width: 100%;
+    white-space: normal;
+  }
+
+  /* Mobile tier tag: the filled brand tag. */
+  .walletName .walletTag {
+    border-color: var(--site-surface-brand);
+    background-color: var(--site-surface-brand);
+    color: var(--site-text-on-brand);
+  }
+
+  /* Figma "Mobile / Progress / Stepper" */
+  .rail {
+    background: var(--site-surface-page);
+  }
+
+  .railInner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--site-space-xs);
+    padding: 20px var(--site-page-margin);
+  }
+
+  .railStatus {
+    font-weight: var(--site-fw-semibold);
+    color: var(--site-text-primary);
+    white-space: normal;
+  }
+
+  .railStatusLabel {
+    display: inline;
+  }
+
+  .railSteps {
+    gap: 6px; /* Figma gap, no token */
+  }
+
+  .segmentLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .segmentRail {
+    background: var(--site-border);
+  }
+
+  .segment_current .segmentFill {
+    width: 100%;
+  }
+
+  .segment:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .railAction {
+    justify-content: space-between;
+  }
+
+  .railMeta {
+    text-align: left;
+  }
+
+  .railAction > a.railButton {
+    flex: 1 1 auto;
+  }
+
+  .railError {
+    padding: 0 var(--site-page-margin) var(--site-space-xs);
+  }
+
+  .completion .completionActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--site-space-xs);
+  }
+}
+
+/* Four demo words per row need about 612px; a narrower panel (about 1281 to
+   1400px wide screens) shows three, so no word breaks inside. */
+@container gs-panel (max-width: 619px) {
+  .phraseGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- Narrow panel: Figma mobile tiles ----
+   Phones, and the two-column layout on tablets and small laptops, where the
+   panel is narrower than its desktop tiles need. */
+
+@container gs-panel (max-width: 559px) {
+  /* Figma "Mobile / Card / Wallet Tile" */
+  .walletTile {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--site-space-xs);
+    padding: var(--site-space-sm);
+  }
+
+  .walletInfo {
+    display: contents;
+  }
+
+  .walletName {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px; /* Figma gap, no token */
+  }
+
+  .walletDescription,
+  .walletFeatures,
+  .walletInstall {
+    grid-column: 1 / -1;
+  }
+
+  .walletDescription {
+    font-size: var(--site-fs-small);
+    line-height: var(--site-type-small-lh);
+    letter-spacing: 0.015em;
+  }
+
+  .walletFeatures {
+    font-size: var(--site-fs-xs);
+    font-weight: var(--site-fw-regular);
+    line-height: var(--site-type-xs-lh);
+    letter-spacing: 0.02em;
+  }
+
+  .walletInstall {
+    width: 100%;
+  }
+
+  .checkboxRow {
+    font-size: var(--site-fs-small);
+    line-height: var(--site-type-small-lh);
+  }
+
+  .checkbox {
+    width: 22px;
+    height: 22px;
+  }
+
+  .phraseGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--site-space-2xs);
+  }
+
+  .statusRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--site-space-xs);
+    padding: var(--site-space-sm);
+  }
+
+  .statusText {
+    font-size: var(--site-fs-small);
+    line-height: var(--site-type-small-lh);
+  }
+
+  .statusButton {
+    width: 100%;
+  }
+
+  .delegations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .delegationCard {
+    padding: 20px; /* Figma mobile card padding, no token */
+  }
+
+  .delegationCard :global(.button) {
+    width: 100%;
+  }
+}
+
+/* Phones: two words per row, as in the Figma mobile frame. Three words per
+   row need about 448px at the desktop text size. */
+@container gs-panel (max-width: 459px) {
+  .phraseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Small phones (up to about 380px): tighter chips, so "ouroboros" fits
+   whole. The Figma 390px frame keeps the full chip. */
+@container gs-panel (max-width: 299px) {
+  .phraseWord {
+    gap: 6px; /* as the rail segment label gap, no token */
+    padding-inline: var(--site-space-xs);
+    font-size: var(--site-fs-small);
+  }
+}

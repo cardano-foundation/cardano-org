@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="128.251" height="114.876" viewBox="0 0 128.251 114.876" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1073714857">
+<ellipse id="Ellipse 603" cx="64.3122" cy="96.806" rx="42.8571" ry="17.8378" stroke-width="0.46332" stroke-miterlimit="10" stroke="#FFB122"/>
+<ellipse id="Ellipse 604" cx="64.3122" cy="80.9981" rx="37.529" ry="14.1313" stroke-width="0.46332" stroke-miterlimit="10" stroke="#FFB122"/>
+<ellipse id="Ellipse 605" cx="64.312" cy="62.9103" rx="28.9575" ry="10.888" stroke-width="0.46332" stroke-miterlimit="10" stroke="#FFB122"/>
+<path id="Vector" d="M106.125 64.75C113.788 64.75 120 58.5939 120 51C120 43.4061 113.788 37.25 106.125 37.25C98.462 37.25 92.25 43.4061 92.25 51C92.25 58.5939 98.462 64.75 106.125 64.75Z" fill="#968CC3"/>
+<path id="Vector_2" d="M106.127 99.7471C118.345 99.7471 128.251 89.8421 128.251 77.6236C128.251 65.4051 118.345 55.5 106.127 55.5C93.9085 55.5 84.0034 65.4051 84.0034 77.6236C84.0034 89.8421 93.9085 99.7471 106.127 99.7471Z" fill="url(#paint0_radial_0_59)" fill-opacity="0.4"/>
+<path id="Vector_3" d="M54.5965 33.75L78.1535 33.75C78.3449 33.75 78.5 33.5949 78.5 33.4035L78.5 10.0965C78.5 9.90513 78.3449 9.75 78.1535 9.75L54.5965 9.75C54.4051 9.75 54.25 9.90513 54.25 10.0965L54.25 33.4035C54.25 33.5949 54.4051 33.75 54.5965 33.75Z" fill="#FFFAF3"/>
+<path id="Vector_4" d="M71.8465 16.5L87.6535 16.5C87.8449 16.5 88 16.3449 88 16.1535L88 0.346493C88 0.15513 87.8449 1.89379e-06 87.6535 1.87706e-06L71.8465 4.95164e-07C71.6551 4.78435e-07 71.5 0.155131 71.5 0.346491L71.5 16.1535C71.5 16.3449 71.6551 16.5 71.8465 16.5Z" fill="#FFB122"/>
+<g id="Layer_1" clip-path="url(#clip0_0_59)">
+<path id="Vector_5" d="M106.125 14.25V33.6108" stroke-width="0.25" stroke-miterlimit="10" stroke="white"/>
+<path id="Vector_6" d="M125.5 33.6108H86.75" stroke-width="0.25" stroke-miterlimit="10" stroke="white"/>
+<path id="Vector_7" d="M92.4243 19.9201L106.125 33.6108" stroke-width="0.25" stroke-miterlimit="10" stroke="white"/>
+<path id="Vector_8" d="M119.826 19.9201L106.125 33.6108" stroke-width="0.25" stroke-miterlimit="10" stroke="white"/>
+</g>
+<path id="Vector_9" d="M8.59677 112.791L27.5949 112.791C27.7863 112.791 27.9414 112.635 27.9414 112.444L27.9414 93.4459C27.9414 93.2546 27.7863 93.0994 27.5949 93.0994L8.59677 93.0994C8.40541 93.0994 8.25028 93.2546 8.25028 93.4459L8.25028 112.444C8.25028 112.635 8.40541 112.791 8.59677 112.791Z" fill="#FFFAF3"/>
+<path id="Vector_10" d="M8.59663 59.9511L44.112 59.9511C44.3034 59.9511 44.4585 59.7959 44.4585 59.6046L44.4585 24.2624C44.4585 24.0711 44.3034 23.9159 44.112 23.9159L8.59663 23.9159C8.40527 23.9159 8.25014 24.0711 8.25014 24.2624L8.25014 59.6046C8.25014 59.7959 8.40527 59.9511 8.59663 59.9511Z" fill="#968CC3"/>
+<ellipse id="Ellipse 606" cx="64.3125" cy="49.5531" rx="23.6293" ry="8.91892" stroke-width="0.46332" stroke-miterlimit="10" stroke="#FFB122"/>
+<path id="Vector_11" d="M15.125 35.75C23.4783 35.75 30.25 28.9783 30.25 20.625C30.25 12.2717 23.4783 5.50002 15.125 5.50002C6.77169 5.50002 0 12.2717 0 20.625C0 28.9783 6.77169 35.75 15.125 35.75Z" fill="url(#paint1_radial_0_59)" fill-opacity="0.4"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_59" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(109.891 80.8857) rotate(56.7683) scale(33.5178)">
+<stop stop-color="#968CC3" stop-opacity="0"/>
+<stop offset="1" stop-color="#968CC3"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_59" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17.6986 22.8552) rotate(56.7683) scale(22.9148)">
+<stop stop-color="#968CC3" stop-opacity="0"/>
+<stop offset="1" stop-color="#968CC3"/>
+</radialGradient>
+<clipPath id="clip0_0_59">
+<rect width="38.75" height="19.5" fill="white" transform="translate(86.75 14.25)"/>
+</clipPath>
+</defs>
+</svg>

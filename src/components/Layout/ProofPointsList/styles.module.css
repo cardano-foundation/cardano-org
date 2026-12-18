@@ -1,61 +1,417 @@
+/*
+ * Numbered rows separated by hairlines.
+ * variant "default": Figma 1019:33206 ("What makes Cardano different?").
+ * variant "inverse": Figma 878:9961 ("Why Cardano?"), on the obsidian band.
+ * rowLayout "columns": Figma 699:3701 ("Why Cardano / Row" on /stablecoins).
+ * With an intro title the block is two columns, 420px intro and 765px rows
+ * at full width, keeping that ratio in narrower containers. The button sits
+ * below the intro on desktop and below the rows on phones.
+ */
+.block {
+  width: 100%;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 420fr) minmax(0, 765fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "intro list"
+    "action list";
+  column-gap: var(--site-space-3xl);
+  align-items: start;
+}
+
+.split .intro {
+  grid-area: intro;
+}
+
+.split .list {
+  grid-area: list;
+}
+
+.split .introAction {
+  grid-area: action;
+}
+
+/* ---- Intro column ---- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--site-space-md);
+  min-width: 0;
+}
+
+/* Eyebrow / Dot: a 7px brand-blue dot and a Headline All-Caps label. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-primary);
+}
+
+.eyebrowDot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--site-radius-pill);
+  background-color: var(--site-text-accent);
+}
+
+/* Headline 1 for every heading level; the compound selector keeps it above
+   the global h1 to h6 margins. */
+.intro .introTitle {
+  margin: 0;
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-primary);
+}
+
+.introText {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-secondary);
+}
+
+/* The intro gap plus 12px, as when the button was part of the intro. */
+.introAction {
+  padding-top: calc(var(--site-space-md) + var(--site-space-xs));
+}
+
+/* ---- Rows ---- */
 .list {
   list-style: none;
   padding: 0;
   margin: 0;
+  min-width: 0;
 }
 
 .row {
-  display: grid;
-  grid-template-columns: 3.5rem 1fr;
-  gap: 1.25rem;
-  padding: 1.5rem 1rem;
-  border-radius: var(--ifm-global-radius);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--site-space-lg);
+  padding: var(--site-space-lg) 0;
+  border-top: 1px solid var(--site-border);
 }
 
-.row:nth-child(even) {
-  background: var(--ifm-color-emphasis-100);
+.row:last-child {
+  border-bottom: 1px solid var(--site-border);
 }
 
-/* Dotted outline icons need about 56px, below that the dots blur together. */
+/* Headline 4 number, 48px wide. */
+.number {
+  flex-shrink: 0;
+  width: 48px;
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.25;
+  color: var(--site-text-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icon / Feature: 30px. */
 .icon {
+  flex-shrink: 0;
   display: inline-flex;
-  width: 3.5rem;
-  height: 3.5rem;
-  color: var(--ifm-color-primary);
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--site-text-accent);
 }
 
-.icon svg {
-  width: 100%;
-  height: 100%;
+.icon svg,
+.icon img {
+  max-width: 100%;
+  max-height: 100%;
 }
 
-html[data-theme="dark"] .icon {
-  color: var(--ifm-color-primary-lightest);
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-2xs);
 }
 
-.rowTitle {
-  margin: 0 0 0.25rem;
-  font-size: 1.25rem;
+/* Headline 5 row title, for every heading level. */
+.row .rowTitle {
+  margin: 0;
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-regular);
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--site-text-primary);
 }
 
+/* Body Small Bold tagline in the accent color. */
 .tagline {
-  margin: 0 0 0.5rem;
-  font-weight: 600;
-  color: var(--ifm-color-primary);
+  margin: 0;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-small-bold-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-accent);
 }
 
 .text {
   margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-secondary);
+}
+
+/* A linked row: the title link covers the whole row. */
+.rowLink {
+  color: inherit;
+}
+
+.rowLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.rowLink:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.arrowBox {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 51px;
+  height: 51px;
+  transition: transform var(--site-duration-base) var(--site-ease);
+}
+
+.rowLinked:hover .arrowBox {
+  transform: translate(var(--site-nudge), calc(var(--site-nudge) * -1));
 }
 
 .ctaRow {
   display: flex;
   justify-content: center;
-  margin-top: 2rem;
+  margin-top: var(--site-space-lg);
 }
 
-@media (max-width: 767px) {
-  .row {
-    grid-template-columns: 1fr;
+/* ---- variant="inverse": Why Cardano? on the obsidian band ---- */
+.inverse .intro {
+  gap: 31px;
+}
+
+.inverse .intro .introTitle,
+.inverse .introText,
+.inverse .eyebrow {
+  color: var(--site-text-on-inverse);
+}
+
+.inverse .introAction {
+  padding-top: calc(31px + 9px);
+}
+
+.inverse .row {
+  gap: 43px;
+  padding: 27px 0;
+  border-top: 2px solid var(--site-obsidian-2);
+}
+
+.inverse .row:last-child {
+  border-bottom: 2px solid var(--site-obsidian-2);
+}
+
+.inverse .number {
+  width: 72px;
+  padding-top: 4px;
+  color: var(--site-purple);
+}
+
+.inverse .row .rowTitle {
+  font-size: var(--site-fs-h3);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h3-lh);
+  letter-spacing: var(--site-type-h3-ls);
+  color: var(--site-text-on-inverse);
+}
+
+.inverse .body {
+  gap: 10px;
+}
+
+.inverse .tagline {
+  color: var(--site-purple);
+}
+
+.inverse .text {
+  color: var(--site-text-on-inverse);
+  opacity: 0.7;
+}
+
+.inverse .icon {
+  color: var(--site-purple);
+}
+
+.inverse .rowLink:focus-visible {
+  outline-color: var(--site-text-on-inverse);
+}
+
+/* ---- rowLayout="columns": Why Cardano / Row (Figma 699:3701) ----
+   Number (Headline All-Caps) above a Headline 4 title in the accent color
+   on the left, the text on the right, a rule in the primary text color above
+   each row. */
+.columns .rowColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 440fr) minmax(0, 760fr);
+  column-gap: 80px;
+  align-items: start;
+  padding: 40px 0;
+  border-top: 1px solid var(--site-text-primary);
+}
+
+.columns .rowColumns:last-child {
+  border-bottom: 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--site-space-xs);
+  min-width: 0;
+}
+
+.columns .rowColumns .number {
+  width: auto;
+  font-size: var(--site-fs-eyebrow);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+}
+
+.columns .rowColumns .rowTitle {
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.25;
+  color: var(--site-text-accent);
+}
+
+.textColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-xs);
+  min-width: 0;
+}
+
+/* ---- Small screens: intro above the rows, tighter gaps ---- */
+@media (max-width: 996px) {
+  .split.split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "intro"
+      "action"
+      "list";
+    row-gap: var(--site-space-xl);
+  }
+
+  /* With an intro the button stays under it at its own width (Landing Home
+     mobile, Figma 963:16653): 24px below the text. */
+  .split.split .introAction {
+    margin-top: calc(var(--site-space-md) - var(--site-space-xl));
+    padding-top: 0;
+  }
+
+  /* Without an intro the button below the rows spans the full width. */
+  .block.block .ctaRow .ctaButton {
+    width: 100%;
+  }
+
+  .block.block .intro {
+    gap: 20px;
+  }
+
+  .block.block .row {
+    flex-wrap: wrap;
+    gap: var(--site-space-sm);
+    padding: var(--site-space-md) 0;
+  }
+
+  .block.block .number {
+    width: auto;
+  }
+
+  /* The text takes its own line below the number and icon. */
+  .block.block .body {
+    flex-basis: 100%;
+  }
+
+  .block.block .arrowBox {
+    position: absolute;
+    top: var(--site-space-md);
+    right: 0;
+    width: 39px;
+    height: 39px;
+  }
+
+  .block.block .row .rowTitle {
+    font-size: 1.125rem;
+  }
+
+  .inverse.inverse.block .row .rowTitle {
+    font-size: var(--site-fs-h3);
+  }
+
+  /* rowLayout="columns" (Mobile / Step / Numbered look): number left of
+     an 18px semibold title, text below the title, no rules. */
+  .columns.block.block .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--site-space-sm);
+  }
+
+  .columns.block.block .rowColumns {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--site-space-md);
+    row-gap: var(--site-space-2xs);
+    padding: 0;
+    border: 0;
+  }
+
+  .columns.block.block .head {
+    display: contents;
+  }
+
+  .columns.block.block .head > :not(.number),
+  .columns.block.block .textColumn {
+    grid-column: 2;
+  }
+
+  .columns.block.block .rowColumns .number {
+    grid-column: 1;
+    font-size: var(--site-fs-body);
+    font-weight: var(--site-fw-semibold);
+    line-height: var(--site-type-body-bold-lh);
+    letter-spacing: 0.02em;
+  }
+
+  .columns.block.block .rowColumns .rowTitle {
+    font-size: 1.125rem;
+    font-weight: var(--site-fw-semibold);
+    line-height: 1.4;
+    color: var(--site-text-primary);
   }
 }

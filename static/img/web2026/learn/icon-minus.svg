@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon / Minus" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M47.25 24C47.25 36.8406 36.8406 47.25 24 47.25C11.1594 47.25 0.75 36.8406 0.75 24C0.75 11.1594 11.1594 0.75 24 0.75C36.8406 0.75 47.25 11.1594 47.25 24Z" stroke-width="1.5" stroke="#0033AD"/>
+<path id="Vector_2" d="M16 24H32" stroke-width="1.5" stroke-linecap="round" stroke="#0033AD"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="48" height="48" fill="white"/>
+</clipPath>
+</defs>
+</svg>

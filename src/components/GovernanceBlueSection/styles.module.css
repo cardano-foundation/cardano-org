@@ -1,5 +1,5 @@
 .sectionWrapper {
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .title {

@@ -1,282 +1,247 @@
-/* stylelint-disable docusaurus/copyright-header */
+/* Homepage hero, Figma "Hero / Home" (621:3187) and "Mobile / Hero / Home"
+   (773:415). Figma draws the 85px navbar inside the 930px frame, so every
+   vertical offset here is the Figma value minus 85px. */
 
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
- .heroBanner {
+.hero {
   position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* The home frame leaves 117px between the button and the top of the
+     curved edge, which sits 60px above the bottom of the hero. */
+  min-height: 762px;
   overflow: hidden;
+  color: var(--site-text-primary);
+  background-color: var(--site-surface-page);
+  text-align: center;
+}
+
+/* Artwork: the Hero Shape circles, the blurred accent circle, and the noise
+   grain on top. The shape is the Figma SVG export at its 50% opacity, so the
+   page surface of each theme shows through it. */
+/* No z-index here: a stacking context would isolate the noise blend from the
+   hero background. */
+.art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.shape {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  width: 1899px;
+  height: 1899px;
+  background-image: var(--welcome-hero-shape);
+  background-size: 100% 100%;
+  transform: translateX(-50%);
+  will-change: transform;
+  animation: heroShapeTurn 40s linear infinite;
+}
+
+/* Figma turns the Hero Shape a quarter clockwise every 10 seconds with a
+   linear Smart Animate loop (variants 311:5968 to 378:7556), so a full turn
+   takes 40 seconds. */
+@keyframes heroShapeTurn {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shape {
+    animation: none;
+  }
+}
+
+/* 680px circle box; its blur spreads 177.51% past the box on each side. */
+.accent {
+  position: absolute;
+  top: 551px;
+  left: calc(50% - 338.5px);
+  width: 680px;
+  height: 680px;
+}
+
+.accent img {
+  position: absolute;
+  inset: -177.51%;
+  width: auto;
+  max-width: none;
+  height: auto;
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  background-image: var(--welcome-hero-noise);
+  background-position: center;
+  background-size: 520.8px 520.8px;
+  mix-blend-mode: soft-light;
+  opacity: 0.16;
+}
+
+/* Curved bottom edge: the page surface rises into the hero as part of a
+   large circle (Figma "Intersect" 878:9870, an 8590px circle that sits 60px
+   higher in the middle than at the edges of the 1440px frame). The circle
+   scales with the hero width, so the curve keeps its shape at every size. */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 596.5%;
+  aspect-ratio: 1;
+  margin-top: -4.1667%;
+  border-radius: 50%;
+  background-color: var(--site-surface-page);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Keeps the last words of a title line together when they fit (see
+   keepLastWordsTogether). As an inline-block the pair moves to the next line
+   as one piece, and a pair wider than the line, such as the German
+   "Vertrauen geschaffen.", still wraps inside itself instead of running off
+   the screen. */
+.nowrap {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.content {
+  position: relative;
   z-index: 1;
-  text-align: left;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: 35% 50%;
-  height: 830px;
-}
-
-.heroBackground {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  /* Same colour the canvas clears to, so the hero does not flash the Infima
-     blue gradient while the visualization chunk is still loading. */
-  background: #0b1030;
-}
-
-/* Keep in sync with MEDUSA_BACKGROUND.light in index.js. */
-html[data-theme="light"] .heroBackground {
-  background: #0a2a8a;
-}
-
-.medusaCanvas {
-  position: absolute;
-  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 53px;
+  box-sizing: border-box;
   width: 100%;
-  height: 100%;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  padding: 146px var(--site-page-margin) var(--site-space-3xl);
 }
 
-.fallbackBackground {
-  position: absolute;
-  inset: 0;
-  background-image: url(/img/hero-header-medusa-fallback.jpg);
-  background-size: cover;  
-  z-index: 0;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  background-position: 35% 50%; 
-}
-
-/* Light theme fallback: the same render with its navy base swapped for the
-   light theme blue (the visualization blends additively, so glow plus blue
-   matches the live canvas). */
-html[data-theme="light"] .fallbackBackground {
-  background-image: url(/img/hero-header-medusa-fallback-light.jpg);
-}
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.20);
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* The light theme drops the darkening layer, the lighter blue is the point. */
-html[data-theme="light"] .overlay {
-  display: none;
-}
-
-/* Infima's .hero is a flex row, so without min-width: 0 the nowrap chip row
-   on phones stretches this item past the viewport and the hero clips it. */
-.heroForeground {
-  position: relative;
-  z-index: 2;
-  pointer-events: none;
-  flex: 1 1 auto;
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 27px;
+  /* Never wider than the content box, so a long title cannot widen the
+     column and push the description off the screen with it. */
   min-width: 0;
+  max-width: 100%;
 }
 
-.heroForeground a,
-.heroForeground button {
-  pointer-events: auto;
+/* Display Hero at the home size. 130px has no token yet (the Display token is
+   the 110px sub-page size). */
+.hero .title {
+  margin: 0;
+  font-family: Chivo, sans-serif;
+  font-size: min(8.125rem, 11vw);
+  font-weight: var(--site-fw-light);
+  line-height: 0.85;
+  letter-spacing: -0.015em;
+  color: inherit;
+  max-width: 100%;
 }
 
-.container {
-  position: relative;
-  z-index: 2;
+/* Each title line is its own block, so a line that wraps (long German or
+   Spanish lines) is balanced on its own instead of leaving one word alone. */
+.titleLine {
+  display: block;
+  text-wrap: balance;
 }
 
-.heroTitle {
-  color: white;
-  text-shadow: #0a38a6 0px 0px 2.4rem;
+/* Vietnamese diacritics need more room between the lines. */
+.hero:lang(vi) .title {
+  line-height: 1.05;
 }
 
-.heroSubtitle {
-  color: white;
-  text-shadow: #0a38a6 0px 0px 2.4rem;
+.hero .description {
+  max-width: 33.4375rem; /* 535px */
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  letter-spacing: 0.02em;
+  color: inherit;
 }
 
-.cta {
+.actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  justify-content: center;
+  gap: var(--site-space-sm);
 }
 
-.cta .button {
-  margin-right: 1rem;
-  width: 240px;
-  font-weight: normal;
-  z-index: 2;
+/* Optional slot below the buttons (intent chips on the homepage). */
+.extra {
+  width: 100%;
+  text-align: left;
 }
 
-/*
-html[data-theme="light"] .cta .button--primary {
-  background-color: white !important;
-  color: var(--ifm-color-primary) !important;
-  border: 1px solid var(--ifm-color-primary) !important;
-}*/
-
-html[data-theme="dark"] .button {
-  background-color: var(--ifm-button-background-color);
-  color: var(--ifm-button-color);
-}
-
-.cta .button:last-child {
-  margin-right: 0;
-}
-
-.taglineContainer {
-  width: 50%;
-  margin-bottom: 3rem;
-}
-
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    background-size: cover;
-    background-position: 50% 50%;
-    /* min-height so the intent chips never overflow on narrow phones */
-    min-height: 620px;
+/* Phones and tablets: the text block sits at the top and the artwork is
+   anchored to the bottom of the hero (Figma: 768px tall, art 380px down). */
+@media (max-width: 996px) {
+  .hero {
+    min-height: 0;
   }
-  .heroForeground {
-    pointer-events: auto;
+
+  .content {
+    gap: var(--site-space-md);
+    padding: 56px var(--site-page-margin) 360px;
   }
-  .cta .button {
-    margin-bottom: 1rem;
+
+  .text {
+    gap: var(--site-space-md);
   }
-  .taglineContainer {
-    width: 100%;
+
+  /* Fluid below 362px, so a long word such as the German "geschaffen."
+     still fits a 320px screen. */
+  .hero .title {
+    font-size: min(var(--site-fs-display), 15.5vw);
+    line-height: var(--site-type-display-lh);
+    letter-spacing: var(--site-type-display-ls);
   }
-}
 
-@media screen and (max-width: 1024px) {
-  .heroBanner {
-    background-position: 35% 50%;
+  /* German: "Für Vertrauen" fits on one line down to 320px, so "Für" is
+     not left alone and the title keeps four lines. */
+  .hero:lang(de) .title {
+    font-size: min(var(--site-fs-display), 12vw);
   }
-}
 
-@media screen and (min-width: 1950px) {
-  .heroBanner {
-    background-repeat: no-repeat;
-    background-size: cover;
+  .hero .description {
+    max-width: 33.4375rem;
   }
-}
 
-html[data-theme="light"] .heroBanner {
-  background-image: linear-gradient(315deg, rgb(91, 123, 202), rgb(10, 56, 166));
-}
-
-html[data-theme="dark"] .heroBanner {
-  background-image: linear-gradient(315deg, rgb(54, 75, 130), rgb(2, 29, 91));
-}
-
-/* CTA Buttons */
-
-.heroCtaButton {
-  background-color: white !important;
-  color: var(--ifm-color-primary) !important;
-  border: 1px solid var(--ifm-color-primary) !important;
-  transition: background-color var(--site-duration-slow) ease;
-}
-
-.heroCtaButton:hover {
-  background-color: #f2f2f2 !important;
-}
-
-html[data-theme='dark'] .heroCtaButton {
-  background-color: var(--ifm-button-background-color) !important;
-  color: var(--ifm-button-color) !important;
-  border: 1px solid var(--ifm-button-background-color) !important;
-}
-
-html[data-theme='dark'] .heroCtaButton:hover {
-  background-color: #1f1f1f !important;
-}
-
-/* Visualization info badge */
-
-.vizCorner {
-  position: absolute;
-  bottom: 50px;
-  right: 1rem;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  pointer-events: none;
-}
-
-.vizCorner > * {
-  pointer-events: auto;
-}
-
-.vizYear {
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  transition: opacity 0.5s ease;
-}
-
-.vizYearHidden {
-  opacity: 0;
-}
-
-.vizBadge {
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 0.78rem;
-  font-family: inherit;
-  cursor: pointer;
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.5rem;
-  transition: color var(--site-duration-base) ease;
-}
-
-.vizBadge:hover {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.vizBadgeIcon {
-  font-size: 0.9rem;
-}
-
-.vizPopover {
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
-.vizPopover p {
-  margin: 0 0 0.5rem 0;
-}
-
-.vizPopover p:last-of-type {
-  margin-bottom: 0.6rem;
-}
-
-.vizPopoverLink {
-  color: #6ea8fe;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.vizPopoverLink:hover {
-  color: #9ec5fe;
-  text-decoration: underline;
-}
-
-@media screen and (max-width: 996px) {
-  .vizCorner {
-    bottom: 30px;
-    right: 0.75rem;
+  /* Buttons hug their label and keep the arrow, as in the mobile design. */
+  .actions {
+    flex-direction: column;
+    align-items: center;
   }
-  .vizBadge {
-    font-size: 0.72rem;
+
+  .shape {
+    top: auto;
+    bottom: -409.58px;
+    width: 797.58px;
+    height: 797.58px;
+  }
+
+  .accent {
+    top: auto;
+    bottom: -17.2px;
+    left: calc(50% + 39.88px);
+    width: 285.6px;
+    height: 285.6px;
+  }
+
+  .noise {
+    display: none;
   }
 }
- 

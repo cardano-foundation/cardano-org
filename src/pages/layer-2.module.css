@@ -7,7 +7,7 @@
   height: 440px;
   padding-left: 40px;
   padding-right: 40px;
-  background-color: #0033ad;
+  background-color: var(--site-cardano-blue);
   background-image:
     url("/img/layer-2/hero-graphic.svg"),
     linear-gradient(180deg, #0033ad 0%, #1d4dc2 100%);
@@ -32,7 +32,7 @@
    breakpoint (767px). */
 .grid {
   --grid-gap: var(--site-space-lg);
-  margin-top: 2rem;
+  margin-top: var(--site-space-lg);
 }
 
 @media (max-width: 767px) {
@@ -50,7 +50,7 @@
 .invertedHeader h2,
 .invertedHeader p,
 .invertedHeader li {
-  color: #ffffff !important;
+  color: var(--site-white) !important;
 }
 
 /*
@@ -60,21 +60,21 @@
  * rather than the smaller, clipped zoomBlueCenter preset.
  */
 .rollupsBackground {
-  background-color: #0033ad;
+  background-color: var(--site-cardano-blue);
   background-image: url("/img/hero-cardano-zoom-blue-light.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: auto 115%; /* sized to the section height so the burst only bleeds a little top/bottom */
   /* real padding (not SpacerBox) so it can't collapse out of the section */
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+  padding-top: var(--site-space-3xl);
+  padding-bottom: var(--site-space-3xl);
 }
 
 .ctaSection {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: #000629;
+  background-color: var(--site-obsidian);
 }
 
 .ctaSection::after {
@@ -123,9 +123,9 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 32px;
+  gap: var(--site-space-lg);
   min-height: 524px;
-  padding: 96px 0;
+  padding: var(--site-space-3xl) 0;
   box-sizing: border-box;
 }
 
@@ -134,12 +134,12 @@
   flex-direction: column;
   max-width: 840px;
   margin: 0;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .ctaLine1 {
   font-size: 36px;
-  font-weight: 300;
+  font-weight: var(--site-fw-light);
   line-height: 48px;
 }
 
@@ -153,10 +153,10 @@
   display: inline-block;
   padding: 14px 36px;
   border-radius: 30px;
-  background: #ffffff;
-  color: #0033ad;
+  background: var(--site-white);
+  color: var(--site-cardano-blue);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   line-height: normal;
   text-decoration: none;
 }
@@ -164,14 +164,14 @@
 .ctaButton:hover,
 .ctaButton:focus {
   background: #eef1f8;
-  color: #0033ad;
+  color: var(--site-cardano-blue);
   text-decoration: none;
 }
 
 @media (max-width: 767px) {
   .hero :global(.hero) {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: var(--site-space-md);
+    padding-right: var(--site-space-md);
     background-position:
       right -210px bottom -230px,
       center;
@@ -201,7 +201,7 @@
 
   .cta {
     min-height: auto;
-    padding: 4rem 0;
+    padding: var(--site-space-2xl) 0;
   }
 
   .ctaLine1,

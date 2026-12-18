@@ -1,0 +1,425 @@
+/*
+ * Fees & Transaction Model page (Figma "Transactions+Fees", desktop 691:2763,
+ * mobile 776:14009). The blocks come from shared components; this file holds
+ * the section spacing, the two-column rows with an explainer card, the
+ * per-section text colors of the design, and the art direction of the
+ * "What you pay" discs and the minimum ada band.
+ */
+
+.page {
+  overflow-x: clip;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--site-section-space-md);
+}
+
+/* Grain over a whole section: soft light at 40%, as in Figma. */
+.noise {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--fees-noise);
+  background-position: center;
+  background-size: 520.8px 520.8px;
+  mix-blend-mode: soft-light;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ---- Text columns built on TitleWithText (default variant) ---- */
+
+/* Headline 1 title, 30px below the eyebrow and 30px above the text. */
+.text.text > h2 {
+  margin: 0 0 30px;
+}
+
+.text.text > p:first-child + h2 {
+  margin-top: 30px;
+}
+
+.text.text > div > p {
+  margin: 0 0 var(--site-space-xs);
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+}
+
+.text.text > div > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Determinism: the eyebrow is in the primary text color. */
+.eyebrowPrimary.eyebrowPrimary > p:first-child {
+  color: var(--site-text-primary);
+}
+
+/* UTxO vs account: the text is in the secondary text color. */
+.textSecondary.textSecondary > div > p {
+  color: var(--site-text-secondary);
+}
+
+/* ---- What you pay for on Cardano (Figma 707:8244) ---- */
+
+.pay {
+  overflow: hidden;
+  padding-block: 75px 87px;
+}
+
+.payInner {
+  position: relative;
+  z-index: 1;
+}
+
+.payText {
+  max-width: 628px;
+}
+
+/* The design breaks the title after "What you pay". */
+.payText.payText > h2 {
+  max-width: 7.6em;
+}
+
+/* Row of discs (Figma 712:3618). The first disc starts 63px right of the
+   page center, so on a 1440px screen the row runs off the right edge. */
+.payArt {
+  position: absolute;
+  top: 100px;
+  left: max(calc(50% + 63px), 720px);
+  width: 1432px;
+  height: 300px;
+  pointer-events: none;
+}
+
+.disc {
+  position: absolute;
+  top: 0;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+}
+
+.discPhoton {
+  left: 0;
+  background-color: var(--site-photon);
+}
+
+/* Frosted purple disc: transparent center, purple rim at 40%, and a blur of
+   the blue disc below it. */
+.discPurpleGlass {
+  left: 105.8px;
+  background-image: radial-gradient(
+    75.3% 75.3% at 41.5% 42.6%,
+    rgba(150, 140, 195, 0) 0%,
+    rgba(150, 140, 195, 0.4) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.discBrand {
+  left: 315.2px;
+  background-color: var(--site-cardano-blue);
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.03) 37%, rgba(0, 0, 0, 0) 81%);
+  border: 1.7px solid #031fb9; /* Figma stroke, no token */
+}
+
+.discObsidian {
+  left: 510.6px;
+  background-color: var(--site-obsidian);
+  background-image: radial-gradient(
+    106.2% 106.2% at 50% 50%,
+    rgba(0, 51, 204, 0) 24%,
+    rgba(0, 51, 204, 0.4) 100%
+  );
+}
+
+/* The discs past the right edge of a 1440px screen. */
+.discPurpleGlowFar {
+  left: 616.4px;
+  background-image: radial-gradient(
+    75.3% 75.3% at 41.5% 42.6%,
+    rgba(150, 140, 195, 0) 0%,
+    rgba(150, 140, 195, 0.4) 100%
+  );
+}
+
+.discPurpleFar {
+  left: 773.3px;
+  background-color: var(--site-purple);
+}
+
+.discBrandFar {
+  left: 873.8px;
+  background-color: var(--site-cardano-blue);
+}
+
+.discPhotonFar {
+  left: 1033.5px;
+  background-color: var(--site-photon);
+}
+
+.discPhotonGlow {
+  left: 1131.8px;
+  background-image: radial-gradient(
+    75.7% 75.7% at 42% 58%,
+    rgba(153, 106, 20, 0) 0%,
+    rgba(204, 142, 27, 0.2) 50%,
+    rgba(255, 177, 34, 0.4) 100%
+  );
+}
+
+/* ---- How the fee is calculated (Figma 709:13134): a 1110px block, title
+   420px, text 535px, 155px apart. Links in semibold accent. ---- */
+
+@media (min-width: 997px) {
+  .feeIntro.feeIntro {
+    grid-template-columns: minmax(0, 420fr) minmax(0, 535fr);
+    column-gap: clamp(var(--site-space-xl), 10.8vw, 155px);
+    max-width: 1110px;
+    margin-inline: auto;
+  }
+}
+
+.feeIntro.feeIntro p a {
+  font-weight: var(--site-fw-semibold);
+  color: var(--site-text-accent);
+  text-decoration: none;
+}
+
+.feeIntro.feeIntro p a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Rows of text and an explainer card (Figma 715:7172, 709:8753) ---- */
+
+/* Figma places these rows and the worked example 50px from the frame edge,
+   wider than BoundaryBox. */
+.split,
+.wide {
+  width: min(1340px, 100% - 2 * 50px);
+  margin-inline: auto;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 658px) minmax(0, 519px);
+  justify-content: space-between;
+  align-items: center;
+  column-gap: var(--site-space-2xl);
+}
+
+.card {
+  justify-self: end;
+}
+
+/* ---- Minimum ada band (Figma 710:13247) ---- */
+
+.minAda {
+  overflow: hidden;
+  padding-block: 125px;
+  background-color: var(--site-surface-raised);
+}
+
+.minAdaInner {
+  position: relative;
+  z-index: 1;
+}
+
+/* The design keeps the title in the primary text color and the text in the
+   secondary text color. */
+.minAdaText.minAdaText > h2 {
+  color: var(--site-text-primary);
+}
+
+.minAdaText.minAdaText > div > p {
+  color: var(--site-text-secondary);
+  margin: 0 0 var(--site-space-xs);
+}
+
+.minAdaText.minAdaText p a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.minAdaText.minAdaText p a:hover {
+  color: var(--site-text-accent);
+}
+
+/* Art box of Figma 888:18683 (951.846 x 508.745), placed 43px right of the
+   page center and 126px from the top of the band. The discs are positioned in
+   percentages of the box, so the art scales with its width on phones. */
+.minAdaArt {
+  position: absolute;
+  top: 126px;
+  left: max(calc(50% + 43px), 700px);
+  width: 951.846px;
+  pointer-events: none;
+}
+
+.minAdaArtBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 951.846 / 508.745;
+  opacity: 0.96;
+}
+
+.minAdaDisc {
+  position: absolute;
+  width: 62.092%;
+  height: auto;
+  max-width: none;
+}
+
+.minAdaDiscBottom {
+  top: 70.004%;
+  left: 4.574%;
+}
+
+.minAdaDiscTop {
+  top: -51.613%;
+  left: 4.574%;
+}
+
+.minAdaDiscRight {
+  top: 9.195%;
+  left: 33.2%;
+}
+
+/* ---- Worked example ---- */
+
+.workedExample {
+  margin-top: var(--site-space-xl);
+}
+
+/* ---- Fee markets and MEV (Figma 935:18900) ---- */
+
+.markets {
+  padding-block: var(--site-section-space-lg);
+}
+
+/* The title breaks after "Fee markets" on desktop (a line break in the
+   message); on phones it wraps freely. */
+.feeMarkets.feeMarkets > h2 {
+  white-space: pre-line;
+}
+
+.feeMarkets.feeMarkets p a {
+  font-weight: var(--site-fw-semibold);
+  color: var(--site-text-accent);
+}
+
+/* ---- Practical guidance CTA ---- */
+
+/* The Figma instance uses the Obsidian button on the brand banner, in both
+   themes. */
+html .cta.cta :global(.button.button--secondary) {
+  --ifm-button-background-color: var(--site-obsidian);
+  --ifm-button-border-color: var(--site-obsidian);
+  --ifm-button-color: var(--site-clarity);
+  color: var(--site-clarity);
+}
+
+@media (max-width: 996px) {
+  .pay {
+    padding-block: var(--site-section-space-md) 0;
+  }
+
+  /* The discs move below the text at 125px (Figma 776:14009). */
+  .payArt {
+    position: relative;
+    top: auto;
+    left: 0;
+    width: auto;
+    height: 125px;
+    margin: 60px 60px 0;
+  }
+
+  .disc {
+    width: 125px;
+    height: 125px;
+  }
+
+  .discPurpleGlass {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .discPhoton { left: 0; }
+  .discPurpleGlass { left: 44px; }
+  .discBrand { left: 131.3px; border-width: 1px; }
+  .discObsidian { left: 212.8px; }
+  .discPurpleGlowFar { left: 256.8px; }
+  .discPurpleFar { left: 322.2px; }
+  .discBrandFar { left: 364px; }
+  .discPhotonFar { left: 430.6px; }
+  .discPhotonGlow { left: 471.6px; }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--site-space-xl);
+  }
+
+  .card {
+    justify-self: stretch;
+  }
+
+  .minAda {
+    padding-block: var(--site-section-space-md) 0;
+  }
+
+  /* The art follows the text and runs to both edges of the band. */
+  /* The top disc rises 27.6% of the art width above the art box (51.613% of
+     a box at 951.846 / 508.745), so the box drops by that much plus a gap to
+     keep the disc below the text. Percent margins resolve against the width. */
+  .minAdaArt {
+    position: relative;
+    top: auto;
+    left: -28px;
+    width: calc(100% + 56px);
+    height: 300px;
+    margin-top: calc(27.6% + 15px + var(--site-space-md));
+  }
+
+  .feeMarkets.feeMarkets > h2 {
+    white-space: normal;
+  }
+
+  .text.text > h2,
+  .text.text > p:first-child + h2 {
+    margin-bottom: 20px;
+  }
+
+  .text.text > p:first-child + h2 {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .payArt {
+    margin-inline: 30px;
+  }
+}
+
+/* Below 1200px, line up with BoundaryBox. */
+@media (max-width: 1200px) {
+  .split,
+  .wide {
+    width: calc(100% - 2 * 60px);
+  }
+}
+
+@media (max-width: 576px) {
+  .split,
+  .wide {
+    width: calc(100% - 2 * 30px);
+  }
+}
+
+/* On the dark page color the grain tiles show as squares, so the plain
+   section keeps it only in the light theme. */
+html[data-theme="dark"] .pay .noise {
+  display: none;
+}

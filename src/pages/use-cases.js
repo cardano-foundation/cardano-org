@@ -196,7 +196,7 @@ export default function Home() {
               ]}
               headingDot={false}
             />
-            <p style={{ textAlign: "center", marginBottom: "2rem" }}>
+            <p style={{ textAlign: "center", marginBottom: "var(--site-space-lg)" }}>
               <Link
                 to="/solutions"
                 className="button button--primary button--lg"

@@ -86,14 +86,14 @@ function getVerifyStatus(proposals) {
 function VerifyBadge({ status }) {
   if (status.state === "match") {
     return (
-      <span style={{ color: "var(--ifm-color-success)", fontWeight: 600 }}>
+      <span style={{ color: "var(--ifm-color-success)", fontWeight: "var(--site-fw-semibold)" }}>
         <span aria-hidden="true">&#10003;</span> {translate({ id: "constitution.verify.match", message: "Matches the current on-chain constitution" })}
       </span>
     );
   }
   if (status.state === "newer") {
     return (
-      <span style={{ color: "var(--ifm-color-warning-dark)", fontWeight: 600 }}>
+      <span style={{ color: "var(--ifm-color-warning-dark)", fontWeight: "var(--site-fw-semibold)" }}>
         {translate({ id: "constitution.verify.newer", message: "A newer version (epoch {epoch}) was enacted on-chain; showing the last published copy." }, { epoch: status.latestEpoch })}
       </span>
     );
@@ -124,7 +124,7 @@ function ConstitutionContent() {
         {verifyStatus.state !== "unknown" && <>{" "}&middot; <VerifyBadge status={verifyStatus} /></>}
       </p>
 
-      <div style={{ marginBottom: "1.5rem" }}>
+      <div style={{ marginBottom: "var(--site-space-md)" }}>
         <a href={ipfsUrl} target="_blank" rel="noopener noreferrer">
           {translate({ id: "constitution.link.viewOnIPFS", message: "View on IPFS" })}
         </a>{" "}|{" "}

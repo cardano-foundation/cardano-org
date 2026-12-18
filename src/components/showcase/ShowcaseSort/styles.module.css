@@ -1,8 +1,8 @@
 .sortLabel {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
+  gap: var(--site-space-2xs);
+  font-size: var(--site-fs-small);
   color: var(--ifm-color-emphasis-700);
   white-space: nowrap;
 }
@@ -15,9 +15,9 @@
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-300);
   color: var(--ifm-color-emphasis-900);
-  padding: 0.4rem 2rem 0.4rem 0.8rem;
-  border-radius: 6px;
-  font-size: 0.875rem;
+  padding: 0.4rem var(--site-space-lg) 0.4rem 0.8rem;
+  border-radius: var(--site-radius-sm);
+  font-size: var(--site-fs-small);
   font-family: inherit;
   cursor: pointer;
   appearance: none;

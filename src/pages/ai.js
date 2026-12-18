@@ -208,7 +208,7 @@ function IllIdentity() {
         <path
           d="M242 48 L248 54 L259 42"
           fill="none"
-          stroke="#fff"
+          stroke="var(--site-white)"
           strokeWidth="3.5"
           strokeLinecap="square"
         />

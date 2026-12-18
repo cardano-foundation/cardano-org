@@ -17,6 +17,6 @@
 
 .tableHeader {
   background-color: rgb(31, 55, 166);
-  color: #ffffff;
+  color: var(--site-white);
 }
  

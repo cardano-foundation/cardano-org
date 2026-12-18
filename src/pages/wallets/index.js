@@ -247,7 +247,7 @@ export default function WalletFinder() {
 
             {state.mode === "advanced" && (
               <>
-                <div style={{ paddingTop: "1rem" }}>
+                <div style={{ paddingTop: "var(--site-space-sm)" }}>
                   <button className={styles.modeSwitch} onClick={() => setMode("beginner")} type="button">
                     {translate({id: 'walletFinder.advanced.simplify', message: 'Simplify filters'})}
                   </button>

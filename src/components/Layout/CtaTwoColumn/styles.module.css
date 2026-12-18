@@ -1,10 +1,10 @@
 .boxWrap {
   width: 100%;
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-top: var(--site-space-xl);
+  padding-bottom: var(--site-space-xl);
   display: flex;
   align-items: center;
-  color: #ffffff;
+  color: var(--site-text-on-brand);
 }
 
 .leftColumn {
@@ -21,22 +21,21 @@
   align-items: left; /* Center children horizontally */
 }
 
-/* white style cta button */
-
-.buttonWhite {
-  background-color: #fdfdfb;
-  color: #1c1e21;
-  border: none;
-  font-weight: normal;
+/* Cream button for colored bands, the Figma "Banner / CTA" Brand button:
+   Clarity with Obsidian text in both themes. Size, hover and pressed states
+   come from the global button. */
+html .boxWrap :global(.button).buttonOnBand {
+  --ifm-button-background-color: var(--site-clarity);
+  --ifm-button-border-color: var(--site-clarity);
+  --ifm-button-color: var(--site-obsidian);
   max-width: fit-content;
+  color: var(--site-obsidian);
 }
 
-.buttonWhite:hover,
-.buttonWhite:focus-visible {
-  background-color: #cbcbc9;
-  color: #1c1e21;
-  border: none;
-  font-weight: normal;
+/* The global focus ring is brand blue, which disappears on blue bands. */
+.boxWrap .buttonOnBand:focus-visible {
+  outline: 2px solid var(--site-clarity);
+  outline-offset: 2px;
 }
 
 .align-button-center {

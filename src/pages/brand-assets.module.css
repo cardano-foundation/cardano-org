@@ -1,0 +1,1063 @@
+/*
+ * /brand-assets page layout (Figma ZfAuRVCOZevM91nPOh4uDo: desktop 1:109,
+ * mobile 8:61). The hero lives in src/components/BrandAssets/Hero and the
+ * download buttons in src/components/BrandAssets/PillLink.
+ *
+ * The page sits on the theme surface and text tokens, so it is Clarity with
+ * Obsidian text in light mode and Obsidian with Clarity text in dark mode.
+ * Brand artwork keeps its colors in both themes: the tone card, the logo
+ * panels, the swatches, the asset band, the type band, and the showcase images.
+ */
+
+/* Chivo Mono, the design's button face. Only this page uses it. */
+@font-face {
+  font-family: "Chivo Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/ChivoMono-VariableFont_wght.ttf") format("truetype-variations");
+}
+
+/* The design's dark blue subheadings and the logo panel fill have no token. */
+.page {
+  --ba-accent-ink: #010f5d;
+  --ba-rule: var(--site-neutral-grey);
+  --ba-panel: #f0ede8;
+
+  background: var(--site-surface-page);
+  color: var(--site-text-primary);
+}
+
+[data-theme="dark"] .page {
+  --ba-accent-ink: var(--ifm-color-primary-lightest);
+  --ba-rule: var(--site-border);
+}
+
+/* ---------- Shared type ---------- */
+
+.section {
+  padding-bottom: 80px;
+}
+
+/* Section title: 80px Chivo Light with an Obsidian rule 14px below. */
+.sectionTitle {
+  padding-top: 71px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--site-text-primary);
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: 80px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--site-text-primary);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 24px);
+}
+
+.subheading {
+  margin: 0;
+  font-size: 40px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--site-text-primary);
+}
+
+/* "Chivo", "Event", and "Social" are 38px in dark blue. */
+.subheading.subheadingAccent {
+  font-size: 38px;
+  color: var(--ba-accent-ink);
+}
+
+.paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.paragraphs p,
+.bodyText {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--site-text-primary);
+}
+
+.copyBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.copyButton {
+  margin-top: 10px;
+}
+
+/*
+ * Text and artwork side by side: 540px of text and a 760px panel with 20px
+ * between them in the 1320px design. splitRowReverse puts the panel first.
+ */
+.splitRow {
+  display: grid;
+  grid-template-columns: minmax(0, 540fr) minmax(0, 760fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.splitRow.splitRowReverse {
+  grid-template-columns: minmax(0, 760fr) minmax(0, 536fr);
+  gap: 24px;
+}
+
+/*
+ * Scaled sections. The design is 1320px wide and the page content is at most
+ * 1280px (BoundaryBox wide), so these sections size their type and spacing in --ba-u, one
+ * design pixel at the current content width (100cqi / 1320). That keeps the
+ * Figma line breaks and proportions at any desktop width. The tablet and
+ * phone rules further down switch back to fixed sizes.
+ */
+.scaledBox {
+  container-type: inline-size;
+}
+
+.scaledBox > * {
+  --ba-u: calc(100cqi / 1320);
+}
+
+/* ---------- Intro ---------- */
+
+.introSection {
+  padding: 47px 0 35px;
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 652fr) minmax(0, 648fr);
+  gap: calc(25 * var(--ba-u));
+  align-items: start;
+}
+
+.introText {
+  display: flex;
+  flex-direction: column;
+  gap: calc(36 * var(--ba-u));
+  padding-top: calc(9 * var(--ba-u));
+}
+
+.introTitle {
+  margin: 0;
+  font-size: calc(64 * var(--ba-u));
+  font-weight: var(--site-fw-light);
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--site-text-primary);
+}
+
+.introList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ba-rule);
+}
+
+.introList li {
+  margin: 0;
+  padding: calc(40 * var(--ba-u)) 0;
+  border-bottom: 1px solid var(--ba-rule);
+  font-size: calc(22 * var(--ba-u));
+  font-weight: var(--site-fw-light);
+  line-height: 1.2;
+  color: var(--site-text-primary);
+}
+
+.introArt {
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--site-white);
+}
+
+.introArt img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Tone ---------- */
+
+.toneSection {
+  padding: 33px 0 78px;
+}
+
+/*
+ * Obsidian card with the blue arcs exported from Figma (node 1:209) on the
+ * left and the shared noise texture over it, as in the design.
+ */
+.toneCard {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 106px 158px 104px;
+  border-radius: 15px;
+  background-color: var(--site-obsidian);
+  background-image: url("/img/brand-assets/tone-circles.webp");
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: auto 100%;
+  color: var(--site-clarity);
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.toneCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/img/layer-2/noise.png");
+  background-position: center;
+  background-size: cover;
+  mix-blend-mode: soft-light;
+  opacity: 0.4;
+}
+
+.toneEyebrow {
+  margin: 0 0 76px;
+  font-size: 22px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.15;
+  color: var(--site-clarity);
+}
+
+.toneList {
+  margin: 0;
+}
+
+/*
+ * One row per trait: word, a thin rule, and its meaning, 92px apart. The
+ * meaning column has the same width in every row (316px, or 40% of the card
+ * on narrow desktops), so the meanings line up whatever the word length. The
+ * rule takes what is left, and a word that still does not fit wraps in its
+ * own column instead of squeezing the meaning.
+ */
+.toneRow {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(40px, 1fr) min(316px, 40%);
+  align-items: center;
+  column-gap: 25px;
+  min-height: 92px;
+}
+
+/* 73px as designed, scaled down with the card (9cqi) below about 1150px. */
+.toneWord {
+  min-width: 0;
+  margin: 0;
+  font-size: min(73px, 9cqi);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--site-clarity);
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.toneLine {
+  height: 0;
+  border-top: 0.7px solid #f2f2f2;
+}
+
+.toneMeaning {
+  margin: 0;
+  text-wrap: balance;
+  font-size: 18px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.2;
+  color: var(--site-clarity);
+}
+
+/* ---------- Logo ---------- */
+
+.logoRow {
+  padding-top: 68px;
+}
+
+.safetyRow {
+  padding-top: 78px;
+}
+
+/* Warm grey panel behind the logo artwork. It stays light in dark mode. */
+.logoPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  aspect-ratio: 760 / 460;
+  padding: 24px;
+  border-radius: 15px;
+  background: var(--ba-panel);
+}
+
+/* The 630px logo lockup with the icon and wordmark brackets under it. */
+.logoLockup {
+  width: 82.9%;
+  margin-top: 18px;
+}
+
+.logoLockup img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The brackets sit under the icon (0.3% to 21.7% of the lockup) and the
+   wordmark (25.85% to 100%). The legend grows if a label wraps. */
+.logoLegend {
+  display: grid;
+  grid-template-columns: 0.3% 21.4% 4.15% 74.15%;
+  align-items: start;
+  min-height: 40px;
+  margin-top: 20px;
+}
+
+.legendIcon,
+.legendWordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.legendIcon {
+  grid-column: 2;
+}
+
+.legendWordmark {
+  grid-column: 4;
+}
+
+/* A hairline with short end ticks, open at the top. */
+.legendBracket {
+  width: 100%;
+  height: 3px;
+  border: 0.5px solid var(--site-obsidian);
+  border-top: 0;
+}
+
+/*
+ * A label may run 32px past each end of its bracket, as the icon label does
+ * in the design. Past that it wraps at word boundaries (on phones, or with a
+ * longer translation), so it never runs into the wordmark label.
+ */
+.legendLabel {
+  width: max-content;
+  max-width: calc(100% + 64px);
+  font-size: 12px;
+  font-weight: var(--site-fw-regular);
+  line-height: 1.2;
+  color: var(--site-obsidian);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.legendPrefix {
+  font-weight: var(--site-fw-light);
+}
+
+.safetyImage {
+  display: block;
+  width: 68%;
+  height: auto;
+}
+
+/* Starburst: text on the left, the icon in the right half. */
+.starburstRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    ". image"
+    "title image"
+    "body image"
+    ". image";
+  grid-template-rows: 1fr auto auto 1.2fr;
+  column-gap: 60px;
+  row-gap: 30px;
+  align-items: start;
+  padding-top: 108px;
+}
+
+.starburstTitle {
+  grid-area: title;
+  line-height: 0.97;
+}
+
+.starburstBody {
+  grid-area: body;
+  max-width: 536px;
+}
+
+.starburstImage {
+  grid-area: image;
+  justify-self: start;
+  width: 100%;
+  max-width: 598px;
+  height: auto;
+}
+
+/* ---------- Individual logo downloads ---------- */
+
+.assetsBand {
+  padding: 50px 0 51px;
+  background: var(--site-cardano-blue);
+}
+
+.assetsCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 53px;
+  padding: 88px 24px;
+  border-radius: 15px;
+  background: var(--site-clarity);
+  text-align: center;
+}
+
+.assetsTitle {
+  max-width: 15.5em;
+  margin: 0;
+  font-size: 42px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--site-cardano-blue);
+}
+
+.assetsLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 29px;
+}
+
+.assetsButton {
+  min-width: 286px;
+}
+
+/* Small desktops: the three buttons at 286px do not fit the card until about
+   1085px, so they share the row equally instead of wrapping as two plus one. */
+@media (min-width: 997px) and (max-width: 1099px) {
+  .assetsLinks {
+    flex-wrap: nowrap;
+    align-self: stretch;
+    gap: var(--site-space-sm);
+  }
+
+  .assetsButton {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* ---------- Colors ---------- */
+
+.colorsRow {
+  padding-top: 68px;
+  align-items: start;
+}
+
+.extendedRow {
+  padding-top: 159px;
+}
+
+.colorsRow .copyBlock {
+  padding-top: 18px;
+}
+
+/* Primary colors: five equal columns, outlined in Obsidian. */
+.primaryStrip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: 377px;
+  border: 0.5px solid var(--site-obsidian);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 30px 16px;
+}
+
+.swatch.swatchLight {
+  color: var(--site-obsidian);
+}
+
+.swatch.swatchDark {
+  color: var(--site-clarity);
+}
+
+.swatchName {
+  font-size: 13px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Extended palette: three columns of 253px by 234px cells; Teal starts the
+   fourth row under Photon Signal. */
+.extendedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(234px, auto);
+}
+
+.extendedGrid .swatch {
+  padding: 30px 28px 25px;
+}
+
+.extendedGrid .swatch:nth-child(9) {
+  grid-column: 1;
+}
+
+.swatchValues {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.2;
+}
+
+/* Clarity sits on a Clarity page, so it gets a faint edge. */
+.swatch.swatchClarity {
+  box-shadow: inset 0 0 0 1px rgba(0, 6, 41, 0.12);
+}
+
+/* ---------- Font ---------- */
+
+.fontRow {
+  display: grid;
+  grid-template-columns: minmax(0, 505fr) minmax(0, 651fr);
+  gap: clamp(32px, 9vw, 142px);
+  align-items: start;
+  padding-top: 52px;
+}
+
+.fontRow .copyBlock {
+  gap: 35px;
+}
+
+.fontRow .copyButton {
+  margin-top: 0;
+}
+
+/* Type specimen: outlined card with the face name set large on the right. */
+.specimen {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+  margin-top: 5px;
+  padding: 25px 4.15% 22px 4.13%;
+  border: 1px solid var(--site-text-primary);
+  border-radius: 15px;
+  color: var(--site-text-primary);
+}
+
+.specimenLabel {
+  font-size: 17.76px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.2;
+}
+
+.specimenName {
+  font-size: clamp(80px, 10.4vw, 149px);
+  font-weight: var(--site-fw-light);
+  line-height: 1;
+  text-align: right;
+}
+
+/* Weights band: Obsidian with the orb artwork on the right. The image is the
+   Figma orbs (node 1:511) with the blurred Cardano Blue glow (node 1:503)
+   blended in behind them, kept at its design size against the right edge. */
+.weightsBand {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 392px) minmax(0, 1fr);
+  column-gap: 100px;
+  min-height: 472px;
+  margin-top: 145px;
+  padding: 46px 60px;
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--site-obsidian);
+  color: var(--site-clarity);
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+/* In dark mode the Obsidian tone card and type band sit on the Obsidian page,
+   so a hairline keeps their edge, as on the redesign's dark cards. The outline
+   is drawn over the artwork that fills the band. */
+[data-theme="dark"] .toneCard,
+[data-theme="dark"] .weightsBand {
+  outline: 1px solid var(--site-border);
+  outline-offset: -1px;
+}
+
+/*
+ * The orbs keep their design size. When the band is narrower than about
+ * 1220px (100cqi is its content width), they slide right past its edge by
+ * the missing width, so the samples stay clear of them; the band clips them.
+ */
+.weightsOrbs {
+  position: absolute;
+  top: 0;
+  right: min(0px, 100cqi - 1100px);
+  z-index: -1;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+.weightsBody {
+  margin: 9px 0 0;
+  font-size: 18px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.4;
+  color: var(--site-clarity);
+}
+
+.weightsList {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.weight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.weightName {
+  padding: 3px 9px;
+  border: 1.75px solid var(--site-cardano-blue);
+  border-radius: 13px;
+  font-size: 22px;
+  line-height: 1.61;
+}
+
+.weightSample {
+  display: flex;
+  flex-direction: column;
+  font-size: 22px;
+  line-height: 1.61;
+}
+
+/* The alphabet lines have no break opportunity; this is a last resort only. */
+.weightSample > span {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Brand in use ---------- */
+
+.inUseSection {
+  padding-bottom: 96px;
+}
+
+.inUseHero {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 24px;
+  border-radius: var(--site-radius-xl);
+}
+
+.inUseIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 535px) minmax(0, 404px);
+  gap: 27px;
+  margin-top: 41px;
+}
+
+.inUseIntro p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--site-fw-light);
+  line-height: 1.4;
+  color: var(--site-text-primary);
+}
+
+/*
+ * Showcase mosaic: three columns (461, 378, and 453 design px wide) of cards
+ * at their natural aspect ratio, so the borders drawn into the images are
+ * never cropped. Gaps are in design units (--ba-u), so the columns keep the
+ * design's equal heights at any width. Each card's inline `order` is its
+ * phone position, used when the columns dissolve on small screens.
+ */
+.mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 461fr) minmax(0, 378fr) minmax(0, 453fr);
+  column-gap: calc(20 * var(--ba-u));
+  align-items: start;
+  margin-top: 59px;
+}
+
+.mosaicColumn {
+  display: flex;
+  flex-direction: column;
+  gap: calc(21.4 * var(--ba-u));
+}
+
+/* The right column's cards are taller, so its gap is smaller and all three
+   columns end level, as in the design. */
+.mosaicColumn:last-child {
+  gap: calc(12.4 * var(--ba-u));
+}
+
+.mosaicCard {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.exampleRow {
+  padding-top: 84px;
+}
+
+.exampleRow.exampleRowFirst {
+  padding-top: 183px;
+}
+
+.exampleImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--site-radius-xl);
+}
+
+/*
+ * Narrower desktops: tighten the text column, which moves the samples 144px
+ * left, so the orbs need to slide less. Below 1100px the band stacks and the
+ * orbs move under the text.
+ */
+@media (max-width: 1240px) {
+  .weightsBand {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+}
+
+/* The compound selectors keep these overrides ahead of the base rules even
+   if the production CSS bundle reorders media blocks. */
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .weightsBand .weightsOrbs {
+    right: min(0px, 100cqi - 961px);
+  }
+}
+
+/* Narrow desktops: the extended swatches are about 170px wide, so a smaller
+   inset keeps each color value on one line. */
+@media (min-width: 997px) and (max-width: 1140px) {
+  .extendedRow .extendedGrid .swatch {
+    padding-inline: 18px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .weightsBand {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+    min-height: 0;
+    padding-bottom: 300px;
+  }
+
+  .weightsOrbs {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: right top;
+    /* Fade the cut top edge into the band so the glow has no seam. */
+    mask-image: linear-gradient(to bottom, transparent, #000 56px);
+  }
+
+  .weightsBand .weightsOrbs {
+    right: 0;
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 996px) {
+  .section {
+    padding-bottom: 56px;
+  }
+
+  .sectionTitle {
+    padding-top: 56px;
+  }
+
+  .sectionHeading {
+    font-size: 44px;
+    line-height: 1.1;
+  }
+
+  .subheading {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .subheading.subheadingAccent {
+    font-size: 30px;
+  }
+
+  .paragraphs p,
+  .bodyText,
+  .inUseIntro p,
+  .weightsBody {
+    font-size: 16px;
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+
+  .copyBlock {
+    gap: 20px;
+  }
+
+  .splitRow,
+  .splitRow.splitRowReverse,
+  .introGrid,
+  .fontRow,
+  .inUseIntro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .introSection {
+    padding: 40px 0 24px;
+  }
+
+  .introText {
+    gap: 24px;
+    padding-top: 0;
+  }
+
+  .introTitle {
+    font-size: 38px;
+    line-height: 1.15;
+  }
+
+  .introList li {
+    padding: 20px 0;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .toneSection {
+    padding: 24px 0 56px;
+  }
+
+  .toneCard {
+    padding: 32px 26px 40px;
+    background-size: cover;
+  }
+
+  .toneEyebrow {
+    margin-bottom: 24px;
+    font-size: 16px;
+  }
+
+  /* Phone layout: each word above its meaning, divided by a rule. */
+  .toneRow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-height: 0;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(242, 242, 242, 0.3);
+  }
+
+  .toneRow:last-child {
+    border-bottom: 0;
+  }
+
+  /* 50px from about 385px up; smaller on the narrowest phones so the word
+     stays inside the card padding. */
+  .toneWord {
+    max-width: 100%;
+    font-size: clamp(36px, 13vw, 50px);
+    line-height: 1.1;
+  }
+
+  .toneLine {
+    display: none;
+  }
+
+  .toneMeaning {
+    font-size: 15px;
+  }
+
+  /* On one column the panel follows its text, also in the reversed row. */
+  .splitRow.splitRowReverse .logoPanel {
+    order: 1;
+  }
+
+  .logoRow,
+  .colorsRow {
+    padding-top: 40px;
+  }
+
+  .safetyRow,
+  .extendedRow {
+    padding-top: 56px;
+  }
+
+  .colorsRow .copyBlock {
+    padding-top: 0;
+  }
+
+  .starburstRow {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "image"
+      "body";
+    grid-template-rows: none;
+    row-gap: 24px;
+    padding-top: 56px;
+  }
+
+  .starburstImage {
+    justify-self: center;
+  }
+
+  .assetsBand {
+    padding: 20px 0;
+  }
+
+  .assetsCard {
+    gap: 28px;
+    padding: 40px 20px 32px;
+  }
+
+  .assetsTitle {
+    font-size: 24px;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .assetsLinks {
+    flex-direction: column;
+    align-self: stretch;
+    gap: 12px;
+  }
+
+  .assetsButton {
+    min-width: 0;
+  }
+
+  .primaryStrip {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(130px, auto);
+    height: auto;
+  }
+
+  .extendedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(190px, auto);
+  }
+
+  .extendedGrid .swatch {
+    padding: 22px 16px;
+  }
+
+  .extendedGrid .swatch:nth-child(9) {
+    grid-column: auto;
+  }
+
+  .fontRow {
+    padding-top: 40px;
+  }
+
+  .specimen {
+    min-height: 0;
+    margin-top: 0;
+    padding: 16px 12px 8px;
+  }
+
+  .specimenLabel {
+    font-size: 12px;
+  }
+
+  .weightsBand {
+    margin-top: 32px;
+    padding: 36px 22px 300px;
+  }
+
+  .weightName {
+    font-size: 20px;
+  }
+
+  /* The 26-letter alphabet fills the band's content width (100vw - 84px)
+     at about 17em, so it scales below 397px to stay on one line. */
+  .weightSample {
+    font-size: clamp(13px, 5.8vw - 5px, 18px);
+  }
+
+  .inUseIntro {
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  /* Phone: the columns dissolve and the cards stack in data order. */
+  .mosaic {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .mosaicColumn {
+    display: contents;
+  }
+
+  .exampleRow,
+  .exampleRow.exampleRowFirst {
+    padding-top: 56px;
+  }
+}
+
+/* Phone: section download buttons span the column, as in the design. */
+@media (max-width: 576px) {
+  .copyBlock {
+    align-items: stretch;
+  }
+}
+
+/* Small phones: a narrower inset keeps the longest color values
+   ("CMYK 100, 94, 52, 70") on one line in the 160px cells. */
+@media (max-width: 374px) {
+  .extendedRow .extendedGrid .swatch {
+    padding-inline: 12px;
+  }
+}
+
+/* Below 360px two cells cannot hold those values, so the palette stacks. */
+@media (max-width: 359px) {
+  .extendedRow .extendedGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(140px, auto);
+  }
+}

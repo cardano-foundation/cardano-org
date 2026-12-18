@@ -4,7 +4,7 @@
 
 .hero {
   position: relative;
-  padding: 0.5rem 0 2rem;
+  padding: var(--site-space-2xs) 0 var(--site-space-lg);
   max-width: 720px;
 }
 
@@ -12,7 +12,7 @@
   font-size: 2rem;
   font-weight: 800;
   line-height: 1.2;
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--site-space-xs);
   color: var(--ifm-color-emphasis-900);
 }
 
@@ -26,19 +26,19 @@
 .popularLabel {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ifm-color-primary);
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
 }
 
 .popularGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--site-space-sm);
   margin-bottom: 2.5rem;
 }
 
@@ -50,10 +50,10 @@
     "num question"
     ".   summary";
   gap: 0.4rem 0.85rem;
-  padding: 1.25rem 3rem 1.25rem 1.25rem;
-  background-color: var(--ifm-background-surface-color, #fff);
+  padding: 1.25rem var(--site-space-xl) 1.25rem 1.25rem;
+  background-color: var(--ifm-background-surface-color, var(--site-white));
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   text-align: left;
   cursor: pointer;
   transition: transform var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease, border-color var(--site-duration-base) ease;
@@ -110,12 +110,12 @@
 .rightColumn {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: var(--site-space-lg);
 }
 
 .categorySection {
   position: relative;
-  padding-left: 0.75rem;
+  padding-left: var(--site-space-xs);
   border-left: 3px solid transparent;
   transition: border-color 0.25s ease;
   scroll-margin-top: 100px;
@@ -136,7 +136,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--site-space-3xs);
 }
 
 .stepperLine {
@@ -153,7 +153,7 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 0.85rem 1rem;
+  padding: 0.85rem var(--site-space-sm);
   background: none;
   border: none;
   border-radius: 10px;
@@ -191,7 +191,7 @@
 
 .tabSelected .tabIcon {
   background-color: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 .tabText {
@@ -219,7 +219,7 @@
 }
 
 .panelLabel {
-  font-size: 0.75rem;
+  font-size: var(--site-fs-xs);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -237,15 +237,15 @@
   }
 
   .leftColumn {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--site-space-md);
   }
 
   .tabList {
     position: static;
     flex-direction: row;
     overflow-x: auto;
-    gap: 0.5rem;
-    padding-bottom: 0.25rem;
+    gap: var(--site-space-2xs);
+    padding-bottom: var(--site-space-3xs);
   }
 
   .stepperLine {
@@ -263,7 +263,7 @@
   }
 
   .popularCard {
-    padding: 1rem 2.5rem 1rem 1rem;
+    padding: var(--site-space-sm) 2.5rem var(--site-space-sm) var(--site-space-sm);
   }
 }
 

@@ -2,9 +2,9 @@
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 1rem 1.1rem;
-  background: #ffffff;
+  gap: var(--site-space-sm);
+  padding: var(--site-space-sm) 1.1rem;
+  background: var(--site-white);
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   box-shadow: 0 4px 14px rgba(0, 51, 173, 0.06);
@@ -54,9 +54,9 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--site-white);
   object-fit: cover;
-  background: #ffffff;
+  background: var(--site-white);
 }
 
 .body {
@@ -98,9 +98,9 @@
 .tag {
   display: inline-block;
   font-size: 0.7rem;
-  font-weight: 600;
-  padding: 0.15rem 0.5rem;
-  border-radius: 6px;
+  font-weight: var(--site-fw-semibold);
+  padding: 0.15rem var(--site-space-2xs);
+  border-radius: var(--site-radius-sm);
   background: rgba(58, 95, 214, 0.1);
   color: #3a5fd6;
   white-space: nowrap;
@@ -133,7 +133,7 @@
 
 .socialLink:hover {
   background: rgba(0, 51, 173, 0.1);
-  color: #0033ad;
+  color: var(--site-cardano-blue);
 }
 
 [data-theme="dark"] .card {
