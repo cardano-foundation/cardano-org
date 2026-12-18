@@ -638,11 +638,11 @@ export const Showcases = [
   },
   {
     title: "GameChanger Wallet",
-    description: "Non-custodial Cardano meta-wallet with multisig, QR, hardware and extension wallets. NFT minter and GCScript DSL IDE; connects to devices and dApps via links, QR and NFC.",
-    tagline: "Web wallet with dapp/device connectivity and IDE for devs",
-    preview: require("./app-screenshots/gcw-1.webp"),
+    description: "Non-custodial Cardano meta-wallet with multisig, QR, hardware and extension wallet support. NFT minter, GCScript DSL IDE; connects to devices and DApps via links, QR and NFC.",
+    tagline: "Web wallet with DApp and device connectivity and a dev IDE",
+    preview: require("./app-screenshots/gcw-2.webp"),
     extraPreviews: [
-      require("./app-screenshots/gcw-2.webp"),
+      require("./app-screenshots/gcw-1.webp"),
       require("./app-screenshots/gcw-3.webp"),
       require("./app-screenshots/gcw-4.webp"),
       require("./app-screenshots/gcw-5.webp"),
@@ -673,7 +673,7 @@ export const Showcases = [
         "dapp-connector",
       ],
       type: "light",
-    }
+    },
   },
   {
     title: "GeroWallet",
@@ -2027,7 +2027,7 @@ export const Showcases = [
   },
   {
     title: "NeonSoup",
-    description: "Open-source Cardano DEX: P2P DeFi Kernel shared liquidity, wallet-side batching and parallel execution, incognito mode, DeFi cart, no batchers, inspectable GCScript DSL intents.",
+    description: "Cardano DEX with shared liquidity that fills swaps from on-chain offers. Orders are grouped, built and batched in your own wallet, with no batchers or central order book.",
     tagline: "Shared-liquidity Cardano DEX with wallet-side execution",
     preview: require("./app-screenshots/neonsoup-1.webp"),
     extraPreviews: [
