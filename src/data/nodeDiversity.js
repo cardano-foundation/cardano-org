@@ -181,6 +181,23 @@ export function getNodeImplementations() {
       logo: "/img/node-diversity/scarab.png",
     },
     {
+      id: "tonic",
+      name: "Tonic",
+      language: "Elixir",
+      team: "Marek Mahut",
+      license: { spdx: "Apache-2.0" },
+      role: "block-producer",
+      stage: "mainnet-blocks",
+      cip0203Id: 66,
+      description: translate({
+        id: "nodeDiversity.data.tonic.description",
+        message:
+          "A pure-Elixir Cardano node running on the Erlang VM. Built with AI-assisted coding.",
+      }),
+      repo: "https://github.com/mmahut/tonic",
+      logo: "/img/node-diversity/tonic.png",
+    },
+    {
       id: "tsunagi",
       name: "TSUNAGI",
       language: "Zig",
