@@ -35,7 +35,107 @@
     X-Frame-Options = "SAMEORIGIN"
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cardano.org https://new-cardano-org-staging.netlify.app https://www.googletagmanager.com https://js.hsforms.net https://forms.hsforms.com https://www.google.com https://www.gstatic.com; img-src 'self' https://cardano.org https://new-cardano-org-staging.netlify.app https://forms.hsforms.com https://forms-eu1.hsforms.com data: https://*.ytimg.com; style-src 'self' 'unsafe-inline'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://*.hsforms.com https://cardano.org https://new-cardano-org-staging.netlify.app; media-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://data.cardano.org"
 
+# Cache GitHub freshness checks at the edge so each visitor does not consume
+# the public GitHub API rate limit independently.
+[[headers]]
+  for = "/api/node-diversity/releases/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, s-maxage=86400"
+
+[[headers]]
+  for = "/api/node-diversity/commits/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, s-maxage=86400"
+
 # Redirects
+# Same-origin read-only proxies for the Node Diversity page. The upstream
+# KleioScan API does not enable browser CORS, and the site's CSP intentionally
+# limits browser connections. These routes keep credentials out of the page
+# and limit GitHub freshness checks to the reviewed repositories.
+[[redirects]]
+  from = "/api/node-diversity/kleio/*"
+  to = "https://kleioscan.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/cip0203"
+  to = "https://raw.githubusercontent.com/cardano-foundation/CIPs/master/CIP-0203/registry.json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/conformance/catalog.json"
+  to = "https://pragma-org.github.io/node-diversity-conformance/catalog.json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/releases/IntersectMBO-cardano-node"
+  to = "https://api.github.com/repos/IntersectMBO/cardano-node/releases/latest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/releases/pragma-org-amaru"
+  to = "https://api.github.com/repos/pragma-org/amaru/releases/latest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/releases/blinklabs-io-dingo"
+  to = "https://api.github.com/repos/blinklabs-io/dingo/releases/latest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/releases/yggdrasil-node-Cardano-node"
+  to = "https://api.github.com/repos/yggdrasil-node/Cardano-node/releases/latest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/releases/txpipe-dolos"
+  to = "https://api.github.com/repos/txpipe/dolos/releases/latest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/releases/CardanoSolutions-kupo"
+  to = "https://api.github.com/repos/CardanoSolutions/kupo/releases/latest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/releases/CardanoSolutions-ogmios"
+  to = "https://api.github.com/repos/CardanoSolutions/ogmios/releases/latest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/releases/IntersectMBO-cardano-db-sync"
+  to = "https://api.github.com/repos/IntersectMBO/cardano-db-sync/releases/latest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/commits/zw3rk-bean"
+  to = "https://api.github.com/repos/zw3rk/bean/commits/master"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/commits/michaeljfazio-dugite"
+  to = "https://api.github.com/repos/michaeljfazio/dugite/commits/main"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/node-diversity/commits/HarmonicLabs-gerolamo"
+  to = "https://api.github.com/repos/HarmonicLabs/gerolamo/commits/master"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/partners/"
   to = "https://cardano.org/entities/"

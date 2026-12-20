@@ -1,312 +1,125 @@
 import React from "react";
-import { translate } from "@docusaurus/Translate";
-import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
-import ExplainerPage from "@site/src/components/Layout/ExplainerPage";
-import Divider from "@site/src/components/Layout/Divider";
-import TitleWithText from "@site/src/components/Layout/TitleWithText";
-import SpacerBox from "@site/src/components/Layout/SpacerBox";
-import Grid from "@site/src/components/Layout/Grid";
-import Layer2Card from "@site/src/components/Layer2Card";
-import {
-  REVIEWED_ON,
-  getNodeImplementations,
-  getStageInfo,
-  getLicenseLabel,
-  getOpenSourceInfo,
-} from "@site/src/data/nodeDiversity";
-import { getNodeDiversityFAQ } from "@site/src/data/nodeDiversityFAQ";
-
-const KLEIO_URL = "https://kleioscan.com/#/mainnet/nodes";
-const DATA_FILE_URL = "https://github.com/cardano-foundation/cardano-org/blob/staging/src/data/nodeDiversity.js";
-
-function WhySection() {
-  return (
-    <>
-      <Divider id="resilience" text={translate({ id: "nodeDiversity.divider.why", message: "Resilience" })} />
-      <TitleWithText
-        headingLevel={2}
-        title={translate({ id: "nodeDiversity.why.title", message: "What independent nodes add" })}
-        description={[
-          translate({
-            id: "nodeDiversity.why.intro",
-            message:
-              "A node is the software that keeps a copy of the chain and checks every block and transaction against the protocol rules. Stake pools also use it to produce new blocks.",
-          }),
-          {
-            list: [
-              translate({
-                id: "nodeDiversity.why.failures",
-                message:
-                  "**Fewer shared points of failure.** When every pool runs the same software, a bug in it reaches the whole network at once. With several implementations, fewer pools depend on the same code. A bug in the software most pools run, or in a specification or library they all share, still affects the network.",
-              }),
-              translate({
-                id: "nodeDiversity.why.specs",
-                message:
-                  "**Clearer specifications.** Teams that implement the same rules independently find gaps and ambiguities in the specifications and get them fixed.",
-              }),
-              translate({
-                id: "nodeDiversity.why.teams",
-                message:
-                  "**More teams, languages and funding sources.** Development no longer rests on one team and one programming language.",
-              }),
-            ],
-          },
-        ]}
-        headingDot={true}
-      />
-    </>
-  );
-}
-
-function AgreeSection() {
-  return (
-    <>
-      <Divider id="shared-rules" text={translate({ id: "nodeDiversity.divider.agree", message: "Shared rules" })} />
-      <TitleWithText
-        headingLevel={2}
-        title={translate({ id: "nodeDiversity.agree.title", message: "How several nodes can agree" })}
-        description={[
-          translate({
-            id: "nodeDiversity.agree.p1",
-            message:
-              "All implementations follow the same written rules: the Ouroboros Praos consensus protocol, the formal ledger specification, the network mini-protocols that nodes use to talk to each other, and the CDDL definitions of the binary formats.",
-          }),
-          translate({
-            id: "nodeDiversity.agree.p2",
-            message:
-              "A shared [conformance suite](https://github.com/pragma-org/node-diversity-conformance) tests every implementation against the same cases, from decoding blocks to evaluating Plutus scripts. Each team uploads its own [results](https://pragma-org.github.io/node-diversity-conformance), which change with every build.",
-          }),
-        ]}
-        headingDot={true}
-      />
-    </>
-  );
-}
-
-function toCard(impl) {
-  const links = [
-    impl.repo && { label: translate({ id: "nodeDiversity.card.repo", message: "Repository" }), href: impl.repo },
-    impl.website && { label: translate({ id: "nodeDiversity.card.website", message: "Website" }), href: impl.website },
-  ].filter(Boolean);
-  return (
-    <Layer2Card
-      key={impl.id}
-      name={impl.name}
-      meta={[impl.language, impl.team, getLicenseLabel(impl.license)].join(" · ")}
-      pill={[getStageInfo(impl.stage), getOpenSourceInfo(impl.license)]}
-      description={impl.description}
-      logo={impl.logo}
-      links={links}
-      headingLevel={4}
-    />
-  );
-}
-
-function ImplementationsSection() {
-  const { i18n } = useDocusaurusContext();
-  const implementations = getNodeImplementations();
-  const date = new Intl.DateTimeFormat(i18n.currentLocale, {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${REVIEWED_ON}T00:00:00Z`));
-  const groups = [
-    {
-      role: "block-producer",
-      title: translate({ id: "nodeDiversity.implementations.blockProducers", message: "Block-producing nodes" }),
-    },
-    {
-      role: "relay-data",
-      title: translate({ id: "nodeDiversity.implementations.relays", message: "Relays and data nodes" }),
-    },
-  ];
-
-  return (
-    <>
-      <Divider id="implementations" text={translate({ id: "nodeDiversity.divider.implementations", message: "Implementations" })} />
-      <TitleWithText
-        headingLevel={2}
-        title={translate({ id: "nodeDiversity.implementations.title", message: "The implementations" })}
-        description={[
-          translate({
-            id: "nodeDiversity.implementations.intro",
-            message:
-              "Block-producing nodes can run a stake pool. Relays and data nodes follow the chain and pass it on, without producing blocks on public networks. The first label on each card shows the furthest stage a project has reached. It says nothing about whether the project considers itself ready for production.",
-          }),
-          translate({
-            id: "nodeDiversity.implementations.stages",
-            message:
-              "**Mainnet blocks** means that Kleio has seen mainnet blocks carrying the project's CIP-0203 tag. **Testnet blocks** means blocks on preview or preprod only.",
-          }),
-          translate({
-            id: "nodeDiversity.implementations.openSource",
-            message:
-              "The second label says whether a project is **open source**, meaning its code is published under a license approved by the Open Source Initiative. A public repository alone does not count. Some projects publish their code without a license or under terms that limit reuse.",
-          }),
-        ]}
-        headingDot={true}
-      />
-      {groups.map((group) => (
-        <React.Fragment key={group.role}>
-          <SpacerBox size="small" />
-          <TitleWithText headingLevel={3} title={group.title} />
-          <Grid minItemWidth="320px">
-            {implementations.filter((impl) => impl.role === group.role).map(toCard)}
-          </Grid>
-        </React.Fragment>
-      ))}
-      <SpacerBox size="small" />
-      <TitleWithText
-        headingLevel={2}
-        slightText={[
-          translate(
-            { id: "nodeDiversity.implementations.lastReviewed", message: "Last reviewed: {date}" },
-            { date },
-          ),
-          translate(
-            {
-              id: "nodeDiversity.implementations.contribute",
-              message: "Missing a node or found an outdated entry? [Suggest a change on GitHub]({url}).",
-            },
-            { url: DATA_FILE_URL },
-          ),
-        ]}
-      />
-    </>
-  );
-}
-
-function SignalSection() {
-  return (
-    <>
-      <Divider id="cip-0203" text={translate({ id: "nodeDiversity.divider.signal", message: "Block signals" })} />
-      <TitleWithText
-        headingLevel={2}
-        title={translate({ id: "nodeDiversity.signal.title", message: "Which software produced this block?" })}
-        description={[
-          translate({
-            id: "nodeDiversity.signal.p1",
-            message:
-              "[CIP-0203](https://github.com/cardano-foundation/CIPs/blob/master/CIP-0203/README.md) lets block producers mark their blocks with a short tag in the block header that names the node software. The tag is voluntary and set by the software itself, so counts based on it are an estimate. Nobody can prove which software produced a given block.",
-          }),
-          translate({
-            id: "nodeDiversity.signal.p2",
-            message:
-              "In epoch 670, which ended on 30 November 2026, about 99 in 100 mainnet blocks came from cardano-node. Most of the rest came from Amaru, almost all of them through the two Cardano Foundation pools CF1 and CF2, and a few from Dingo through the OTG pool.",
-          }),
-        ]}
-        buttonLabel={translate({ id: "nodeDiversity.signal.button", message: "See the current split on Kleio" })}
-        buttonLink={KLEIO_URL}
-        headingDot={true}
-      />
-    </>
-  );
-}
-
-function InvolvedSection() {
-  return (
-    <>
-      <Divider id="get-involved" text={translate({ id: "nodeDiversity.divider.involved", message: "Get involved" })} />
-      <TitleWithText
-        headingLevel={2}
-        title={translate({ id: "nodeDiversity.involved.title", message: "How you can help" })}
-        headingDot={true}
-      />
-      <Grid fit minItemWidth="320px">
-        <TitleWithText
-          headingLevel={3}
-          title={translate({ id: "nodeDiversity.involved.spo.title", message: "For stake pool operators" })}
-          description={[
-            {
-              list: [
-                translate({
-                  id: "nodeDiversity.involved.spo.testnet",
-                  message: "Try an alternative node on preview or preprod first.",
-                }),
-                translate({
-                  id: "nodeDiversity.involved.spo.relay",
-                  message: "Run it as an additional relay next to cardano-node before you consider block production.",
-                }),
-                translate({
-                  id: "nodeDiversity.involved.spo.report",
-                  message: "Read each project's README for its current limits and report problems to the team.",
-                }),
-                translate({
-                  id: "nodeDiversity.involved.spo.start",
-                  message: "New to running a pool? Start with [stake pool operation](/stake-pool-operation).",
-                }),
-              ],
-            },
-          ]}
-        />
-        <TitleWithText
-          headingLevel={3}
-          title={translate({ id: "nodeDiversity.involved.dev.title", message: "For developers" })}
-          description={[
-            {
-              list: [
-                translate({
-                  id: "nodeDiversity.involved.dev.conformance",
-                  message:
-                    "Test your implementation with the [conformance suite](https://github.com/pragma-org/node-diversity-conformance) and compare the [published results](https://pragma-org.github.io/node-diversity-conformance).",
-                }),
-                translate({
-                  id: "nodeDiversity.involved.dev.contribute",
-                  message: "Contribute to one of the projects listed above.",
-                }),
-                translate({
-                  id: "nodeDiversity.involved.dev.workshop",
-                  message: "Read about the latest [node diversity workshop](https://hackmd.io/@Amaru/NodeDiversityLondon).",
-                }),
-                translate({
-                  id: "nodeDiversity.involved.dev.funding",
-                  message: "Look for funding on [grants and funding](/grants-funding).",
-                }),
-              ],
-            },
-          ]}
-        />
-      </Grid>
-    </>
-  );
-}
+import Link from "@docusaurus/Link";
+import Translate, { translate } from "@docusaurus/Translate";
+import NodeDiversitySite from "@site/src/components/NodeDiversity/Site";
+import ProducerSignals, { MainnetSnapshot } from "@site/src/components/NodeDiversity/ProducerSignals";
 
 export default function NodeDiversity() {
   return (
-    <ExplainerPage
-      title={translate({ id: "nodeDiversity.meta.title", message: "Cardano Node Diversity" })}
-      description={translate({
-        id: "nodeDiversity.meta.description",
-        message:
-          "Cardano runs on several independent node implementations. Why that matters, which nodes exist, and how to see which software produces mainnet blocks.",
-      })}
-      hero={{
-        title: translate({ id: "nodeDiversity.hero.title", message: "Node Diversity" }),
-        description: translate({
-          id: "nodeDiversity.hero.description",
-          message:
-            "Cardano no longer depends on a single piece of software. Several independent teams build nodes that follow the same protocol rules.",
-        }),
-        bannerType: "zoomRedWhite",
-      }}
-      pageName="node-diversity"
-      faq={getNodeDiversityFAQ()}
-      cta={{
-        title: translate({ id: "nodeDiversity.cta.title", message: "Run a stake pool and help secure the network." }),
-        buttonLabel: translate({ id: "nodeDiversity.cta.button", message: "Stake pool operation" }),
-        buttonLink: "/stake-pool-operation",
-      }}
-    >
-      <WhySection />
-      <SpacerBox size="small" />
-      <AgreeSection />
-      <SpacerBox size="small" />
-      <ImplementationsSection />
-      <SpacerBox size="small" />
-      <SignalSection />
-      <SpacerBox size="small" />
-      <InvolvedSection />
-      <SpacerBox size="small" />
-    </ExplainerPage>
+    <NodeDiversitySite title={translate({ id: "nodeDiversity.home.metaTitle", message: "Cardano Node Diversity" })}>
+      <main id="main">
+        <section className="hero wrap adoption-hero" id="why-diversity" aria-labelledby="why-title">
+          <div>
+            <p className="eyebrow"><Translate id="nodeDiversity.home.eyebrow">NETWORK RESILIENCE</Translate></p>
+            <h1 id="why-title"><Translate id="nodeDiversity.home.title">A more diverse Cardano is a more resilient Cardano.</Translate></h1>
+            <p className="lede">
+              <Translate id="nodeDiversity.home.intro">
+                When operators use different node clients, a bug in one implementation is less likely to disrupt the whole network. The goal is less reliance on any one client.
+              </Translate>
+            </p>
+            <div className="hero-actions">
+              <Link className="nd-button" to="#get-started">
+                <Translate id="nodeDiversity.home.cta">Find a client to try</Translate>
+              </Link>
+            </div>
+          </div>
+          <MainnetSnapshot />
+        </section>
+
+        <div id="network-evidence" className="wrap" role="region" aria-label={translate({ id: "nodeDiversity.home.evidenceLabel", message: "Network evidence" })}>
+          <section id="producer-signals" className="section" aria-labelledby="producer-title">
+            <div className="heading">
+              <div>
+                <p className="eyebrow"><Translate id="nodeDiversity.home.production.eyebrow">BLOCK PRODUCTION</Translate></p>
+                <h2 id="producer-title"><Translate id="nodeDiversity.home.production.title">Who’s producing blocks?</Translate></h2>
+              </div>
+              <p>
+                <Translate id="nodeDiversity.home.production.description">
+                  Share of blocks by producer signals and legacy header values. This is not a count of installed nodes or relays, and it does not measure stake share.
+                </Translate>
+              </p>
+            </div>
+            <ProducerSignals />
+            <p className="relay-context">
+              <Translate
+                id="nodeDiversity.home.production.operatorLinks"
+                values={{
+                  relay: <Link to="/node-diversity/operator-guide/#relay"><Translate id="nodeDiversity.home.production.operatorLinks.relay">Run a relay</Translate></Link>,
+                  mithril: <Link to="/node-diversity/operator-guide/#mithril"><Translate id="nodeDiversity.home.production.operatorLinks.mithril">check Mithril compatibility</Translate></Link>,
+                }}
+              >
+                {"Operate a stake pool? {relay} or {mithril}."}
+              </Translate>
+            </p>
+          </section>
+        </div>
+
+        <section id="get-started" className="section wrap" aria-labelledby="get-started-title">
+          <div className="heading">
+            <div>
+              <p className="eyebrow"><Translate id="nodeDiversity.home.start.eyebrow">GET STARTED</Translate></p>
+              <h2 id="get-started-title"><Translate id="nodeDiversity.home.start.title">How do you use Cardano?</Translate></h2>
+            </div>
+          </div>
+
+          <div className="role-paths">
+            <article className="panel role-path">
+              <p className="eyebrow"><Translate id="nodeDiversity.home.operator.eyebrow">STAKE POOL OPERATOR</Translate></p>
+              <h3><Translate id="nodeDiversity.home.operator.title">Try a second relay</Translate></h3>
+              <p>
+                <Translate id="nodeDiversity.home.operator.description">
+                  Keep your producer as is while you compare relay options. Check Mithril signer compatibility before changing your production setup.
+                </Translate>
+              </p>
+              <div className="hero-actions">
+                <Link className="nd-button" to="/node-diversity/operator-guide/#relay">
+                  <Translate id="nodeDiversity.home.operator.cta">See the relay guide</Translate>
+                </Link>
+                <Link to="/node-diversity/operator-guide/#mithril"><Translate id="nodeDiversity.home.operator.mithril">Mithril compatibility</Translate></Link>
+              </div>
+            </article>
+
+            <article className="panel role-path">
+              <p className="eyebrow"><Translate id="nodeDiversity.home.developer.eyebrow">APPLICATION DEVELOPER</Translate></p>
+              <h3><Translate id="nodeDiversity.home.developer.title">Test a different backend</Translate></h3>
+              <p>
+                <Translate id="nodeDiversity.home.developer.description">
+                  Compare the interfaces your app needs. Try one read or transaction workflow on Preview before changing production.
+                </Translate>
+              </p>
+              <div className="hero-actions">
+                <Link className="nd-button" to="/node-diversity/app-backends/">
+                  <Translate id="nodeDiversity.home.developer.cta">Compare app backends</Translate>
+                </Link>
+              </div>
+            </article>
+          </div>
+
+          <nav id="explore-evidence" className="explore-links" aria-labelledby="explore-evidence-title">
+            <h3 id="explore-evidence-title"><Translate id="nodeDiversity.home.explore.title">Explore the evidence</Translate></h3>
+            <ul className="evidence-links">
+              <li>
+                <Link to="/node-diversity/clients/">
+                  <strong><Translate id="nodeDiversity.home.explore.directory.title">Node directory</Translate></strong>
+                  <span><Translate id="nodeDiversity.home.explore.directory.description">See available clients and projects in development.</Translate></span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/node-diversity/conformance/">
+                  <strong><Translate id="nodeDiversity.home.explore.conformance.title">Conformance results</Translate></strong>
+                  <span><Translate id="nodeDiversity.home.explore.conformance.description">Compare published test results across clients.</Translate></span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/node-diversity/methodology/">
+                  <strong><Translate id="nodeDiversity.home.explore.methodology.title">Methodology</Translate></strong>
+                  <span><Translate id="nodeDiversity.home.explore.methodology.description">See how we count blocks and compare results.</Translate></span>
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        </section>
+      </main>
+    </NodeDiversitySite>
   );
 }
