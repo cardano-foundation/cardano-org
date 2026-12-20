@@ -1,260 +1,260 @@
 {
   "metadata": {
-    "generated": "2026-12-15",
-    "chainEpoch": 674,
+    "generated": "2026-12-20",
+    "chainEpoch": 675,
     "description": "Transaction stats for reporting period",
     "reportingWindow": {
-      "start": "2026-11-15T21:45:03",
-      "end": "2026-12-15T21:44:47"
+      "start": "2026-11-20T21:45:43",
+      "end": "2026-12-20T21:43:58"
     },
     "epochs": "~6 epochs (30 days)",
-    "totalTxCount": 822053
+    "totalTxCount": 793796
   },
   "appStats": [
     {
       "label": "minswap",
       "displayName": "Minswap",
-      "txCount": 157082,
+      "txCount": 144392,
       "rank": 1
     },
     {
       "label": "sundaeswap",
       "displayName": "SundaeSwap",
-      "txCount": 45862,
+      "txCount": 49192,
       "rank": 2
     },
     {
       "label": "dano-finance",
       "displayName": "Dano Finance",
-      "txCount": 43160,
+      "txCount": 39343,
       "rank": 3
-    },
-    {
-      "label": "wingriders",
-      "displayName": "WingRiders",
-      "txCount": 21024,
-      "rank": 4
     },
     {
       "label": "midnight",
       "displayName": "Midnight",
-      "txCount": 19840,
+      "txCount": 19249,
+      "rank": 4
+    },
+    {
+      "label": "wingriders",
+      "displayName": "WingRiders",
+      "txCount": 18411,
       "rank": 5
     },
     {
       "label": "fms-by-trivolve",
       "displayName": "FMS by Trivolve",
-      "txCount": 18922,
+      "txCount": 16899,
       "rank": 6
-    },
-    {
-      "label": "indianchain-by-trivolve",
-      "displayName": "Indianchain by Trivolve",
-      "txCount": 13778,
-      "rank": 7
-    },
-    {
-      "label": "cswap",
-      "displayName": "CSWAP",
-      "txCount": 11324,
-      "rank": 8
-    },
-    {
-      "label": "splash",
-      "displayName": "Splash Protocol",
-      "txCount": 9075,
-      "rank": 9
-    },
-    {
-      "label": "wayup",
-      "displayName": "Wayup",
-      "txCount": 7138,
-      "rank": 10
     },
     {
       "label": "5am.earth",
       "displayName": "5am.earth",
-      "txCount": 6758,
+      "txCount": 15334,
+      "rank": 7
+    },
+    {
+      "label": "indianchain-by-trivolve",
+      "displayName": "Indianchain by Trivolve",
+      "txCount": 13228,
+      "rank": 8
+    },
+    {
+      "label": "cswap",
+      "displayName": "CSWAP",
+      "txCount": 10226,
+      "rank": 9
+    },
+    {
+      "label": "splash",
+      "displayName": "Splash Protocol",
+      "txCount": 7558,
+      "rank": 10
+    },
+    {
+      "label": "wayup",
+      "displayName": "Wayup",
+      "txCount": 6108,
       "rank": 11
     },
     {
       "label": "vyfinance",
       "displayName": "VyFinance",
-      "txCount": 5550,
+      "txCount": 5019,
       "rank": 12
     },
     {
       "label": "liqwid-finance",
       "displayName": "Liqwid Finance",
-      "txCount": 4175,
+      "txCount": 4054,
       "rank": 13
     },
     {
       "label": "shadowbook",
       "displayName": "Shadowbook",
-      "txCount": 3810,
+      "txCount": 3524,
       "rank": 14
     },
     {
       "label": "indigo-protocol",
       "displayName": "Indigo Protocol",
-      "txCount": 3335,
+      "txCount": 3314,
       "rank": 15
     },
     {
       "label": "fluid-tokens",
       "displayName": "Fluid Tokens",
-      "txCount": 1797,
+      "txCount": 1831,
       "rank": 16
     },
     {
       "label": "dexhunter",
       "displayName": "Dexhunter",
-      "txCount": 1190,
+      "txCount": 1023,
       "rank": 17
     },
     {
       "label": "muesliswap",
       "displayName": "MuesliSwap",
-      "txCount": 855,
+      "txCount": 796,
       "rank": 18
     },
     {
       "label": "jpg.store",
       "displayName": "JpgStore",
-      "txCount": 680,
+      "txCount": 654,
       "rank": 19
-    },
-    {
-      "label": "snek.fun",
-      "displayName": "snek.fun",
-      "txCount": 553,
-      "rank": 20
     },
     {
       "label": "dripdropz",
       "displayName": "DripDropz",
-      "txCount": 518,
-      "rank": 21
+      "txCount": 489,
+      "rank": 20
     },
     {
       "label": "spectrum-finance",
       "displayName": "Spectrum Finance",
-      "txCount": 505,
-      "rank": 22
+      "txCount": 482,
+      "rank": 21
     },
     {
       "label": "usdcx-bridge",
       "displayName": "USDCx Bridge",
-      "txCount": 469,
-      "rank": 23
-    },
-    {
-      "label": "wanchain",
-      "displayName": "Wanchain",
-      "txCount": 268,
-      "rank": 24
-    },
-    {
-      "label": "realfi",
-      "displayName": "RealFi",
-      "txCount": 231,
-      "rank": 25
-    },
-    {
-      "label": "uverify",
-      "displayName": "UVerify",
-      "txCount": 188,
-      "rank": 26
+      "txCount": 450,
+      "rank": 22
     },
     {
       "label": "iagon",
       "displayName": "Iagon",
-      "txCount": 178,
+      "txCount": 356,
+      "rank": 23
+    },
+    {
+      "label": "snek.fun",
+      "displayName": "snek.fun",
+      "txCount": 243,
+      "rank": 24
+    },
+    {
+      "label": "wanchain",
+      "displayName": "Wanchain",
+      "txCount": 225,
+      "rank": 25
+    },
+    {
+      "label": "realfi",
+      "displayName": "RealFi",
+      "txCount": 204,
+      "rank": 26
+    },
+    {
+      "label": "uverify",
+      "displayName": "UVerify",
+      "txCount": 204,
       "rank": 27
+    },
+    {
+      "label": "saturn-swap",
+      "displayName": "Saturn Swap",
+      "txCount": 139,
+      "rank": 28
     },
     {
       "label": "chilled-kongs",
       "displayName": "Chilled Kongs",
-      "txCount": 130,
-      "rank": 28
+      "txCount": 112,
+      "rank": 29
     },
     {
       "label": "unfrack.it",
       "displayName": "Unfrack.it",
-      "txCount": 118,
-      "rank": 29
+      "txCount": 107,
+      "rank": 30
     },
     {
       "label": "dreptalk.com",
       "displayName": "DRepTalk",
-      "txCount": 111,
-      "rank": 30
+      "txCount": 85,
+      "rank": 31
     },
     {
       "label": "lovejoin",
       "displayName": "Lovejoin",
-      "txCount": 96,
-      "rank": 31
-    },
-    {
-      "label": "teddyswap",
-      "displayName": "TeddySwap",
-      "txCount": 42,
+      "txCount": 79,
       "rank": 32
     },
     {
       "label": "lenfi",
       "displayName": "Lenfi",
-      "txCount": 34,
+      "txCount": 56,
       "rank": 33
-    },
-    {
-      "label": "seedelf",
-      "displayName": "Seedelf",
-      "txCount": 30,
-      "rank": 34
     },
     {
       "label": "intersect",
       "displayName": "Intersect Budget Contracts",
-      "txCount": 27,
+      "txCount": 32,
+      "rank": 34
+    },
+    {
+      "label": "seedelf",
+      "displayName": "Seedelf",
+      "txCount": 32,
       "rank": 35
+    },
+    {
+      "label": "teddyswap",
+      "displayName": "TeddySwap",
+      "txCount": 30,
+      "rank": 36
     },
     {
       "label": "l4va-protocol",
       "displayName": "L4VA Protocol",
-      "txCount": 27,
-      "rank": 36
-    },
-    {
-      "label": "genius-yield",
-      "displayName": "Genius Yield",
-      "txCount": 21,
+      "txCount": 20,
       "rank": 37
-    },
-    {
-      "label": "masumi",
-      "displayName": "Masumi",
-      "txCount": 21,
-      "rank": 38
     },
     {
       "label": "$usdm",
       "displayName": "$USDM",
-      "txCount": 20,
+      "txCount": 18,
+      "rank": 38
+    },
+    {
+      "label": "genius-yield",
+      "displayName": "Genius Yield",
+      "txCount": 17,
       "rank": 39
+    },
+    {
+      "label": "masumi",
+      "displayName": "Masumi",
+      "txCount": 11,
+      "rank": 40
     },
     {
       "label": "strike-finance",
       "displayName": "Strike Finance",
-      "txCount": 12,
-      "rank": 40
-    },
-    {
-      "label": "saturn-swap",
-      "displayName": "Saturn Swap",
-      "txCount": 7,
+      "txCount": 10,
       "rank": 41
     },
     {
@@ -272,25 +272,25 @@
     {
       "label": "hosky",
       "displayName": "Hosky",
-      "txCount": 5,
+      "txCount": 4,
       "rank": 44
     },
     {
-      "label": "orbitwan-xotc",
-      "displayName": "OrbitWan xOTC",
-      "txCount": 5,
+      "label": "levvy-finance",
+      "displayName": "Levvy Finance",
+      "txCount": 4,
       "rank": 45
     },
     {
       "label": "adalink",
       "displayName": "AdaLink",
-      "txCount": 3,
+      "txCount": 2,
       "rank": 46
     },
     {
       "label": "disco-solaris",
       "displayName": "Disco Solaris",
-      "txCount": 3,
+      "txCount": 2,
       "rank": 47
     },
     {
@@ -298,210 +298,216 @@
       "displayName": "flipr.io",
       "txCount": 1,
       "rank": 48
+    },
+    {
+      "label": "pondora",
+      "displayName": "Pondora",
+      "txCount": 1,
+      "rank": 49
     }
   ],
   "metadataLabelStats": [
     {
       "label": 674,
-      "txCount": 160785,
+      "txCount": 146564,
       "verified": true,
       "description": "CIP-0020 - Transaction message/comment metadata",
       "rank": 1
     },
     {
       "label": 0,
-      "txCount": 28242,
+      "txCount": 30777,
       "verified": false,
       "description": null,
       "rank": 2
     },
     {
       "label": 1,
-      "txCount": 24652,
+      "txCount": 27718,
       "verified": false,
       "description": null,
       "rank": 3
     },
     {
       "label": 1804,
-      "txCount": 13715,
+      "txCount": 13174,
       "verified": false,
       "description": null,
       "rank": 4
     },
     {
       "label": 721,
-      "txCount": 6181,
+      "txCount": 5556,
       "verified": true,
       "description": "CIP-0025 - NFT Token Standard",
       "rank": 5
     },
     {
-      "label": 2,
-      "txCount": 1806,
+      "label": 8746,
+      "txCount": 1256,
       "verified": false,
       "description": null,
       "rank": 6
     },
     {
-      "label": 3,
-      "txCount": 1805,
+      "label": 103251,
+      "txCount": 757,
       "verified": false,
       "description": null,
       "rank": 7
     },
     {
-      "label": 4,
-      "txCount": 1805,
+      "label": 22025,
+      "txCount": 599,
       "verified": false,
       "description": null,
       "rank": 8
     },
     {
-      "label": 8746,
-      "txCount": 1264,
+      "label": 1998,
+      "txCount": 568,
       "verified": false,
       "description": null,
       "rank": 9
     },
     {
-      "label": 103251,
-      "txCount": 772,
+      "label": 917,
+      "txCount": 308,
       "verified": false,
       "description": null,
       "rank": 10
     },
     {
-      "label": 22025,
-      "txCount": 575,
+      "label": 6868,
+      "txCount": 304,
       "verified": false,
       "description": null,
       "rank": 11
     },
     {
       "label": 31415,
-      "txCount": 379,
+      "txCount": 259,
       "verified": false,
       "description": null,
       "rank": 12
     },
     {
       "label": 55534473,
-      "txCount": 254,
+      "txCount": 233,
       "verified": false,
       "description": null,
       "rank": 13
     },
     {
-      "label": 6868,
-      "txCount": 251,
+      "label": 1997,
+      "txCount": 217,
       "verified": false,
       "description": null,
       "rank": 14
     },
     {
       "label": 675,
-      "txCount": 248,
+      "txCount": 212,
       "verified": false,
       "description": null,
       "rank": 15
     },
     {
       "label": 100,
-      "txCount": 214,
+      "txCount": 175,
       "verified": false,
       "description": null,
       "rank": 16
     },
     {
-      "label": 1997,
-      "txCount": 168,
+      "label": 1000,
+      "txCount": 175,
       "verified": false,
       "description": null,
       "rank": 17
+    },
+    {
+      "label": 1002,
+      "txCount": 175,
+      "verified": false,
+      "description": null,
+      "rank": 18
+    },
+    {
+      "label": 1003,
+      "txCount": 175,
+      "verified": false,
+      "description": null,
+      "rank": 19
+    },
+    {
+      "label": 1004,
+      "txCount": 175,
+      "verified": false,
+      "description": null,
+      "rank": 20
+    },
+    {
+      "label": 1005,
+      "txCount": 175,
+      "verified": false,
+      "description": null,
+      "rank": 21
+    },
+    {
+      "label": 1007,
+      "txCount": 175,
+      "verified": false,
+      "description": null,
+      "rank": 22
+    },
+    {
+      "label": 1008,
+      "txCount": 175,
+      "verified": false,
+      "description": null,
+      "rank": 23
+    },
+    {
+      "label": 1009,
+      "txCount": 175,
+      "verified": false,
+      "description": null,
+      "rank": 24
+    },
+    {
+      "label": 1774,
+      "txCount": 144,
+      "verified": false,
+      "description": null,
+      "rank": 25
     },
     {
       "label": 1447,
       "txCount": 139,
       "verified": true,
       "description": "Reeve - transparent and verifiable financial records on-chain",
-      "rank": 18
-    },
-    {
-      "label": 1000,
-      "txCount": 118,
-      "verified": false,
-      "description": null,
-      "rank": 19
-    },
-    {
-      "label": 1002,
-      "txCount": 118,
-      "verified": false,
-      "description": null,
-      "rank": 20
-    },
-    {
-      "label": 1003,
-      "txCount": 118,
-      "verified": false,
-      "description": null,
-      "rank": 21
-    },
-    {
-      "label": 1004,
-      "txCount": 118,
-      "verified": false,
-      "description": null,
-      "rank": 22
-    },
-    {
-      "label": 1005,
-      "txCount": 118,
-      "verified": false,
-      "description": null,
-      "rank": 23
-    },
-    {
-      "label": 1007,
-      "txCount": 118,
-      "verified": false,
-      "description": null,
-      "rank": 24
-    },
-    {
-      "label": 1008,
-      "txCount": 118,
-      "verified": false,
-      "description": null,
-      "rank": 25
-    },
-    {
-      "label": 1009,
-      "txCount": 118,
-      "verified": false,
-      "description": null,
       "rank": 26
     },
     {
       "label": 1694,
-      "txCount": 107,
+      "txCount": 102,
       "verified": true,
       "description": "Voltaire - additional metadata for governance, provided in a separate transaction",
       "rank": 27
     },
     {
-      "label": 2049,
-      "txCount": 92,
+      "label": 7411,
+      "txCount": 89,
       "verified": false,
       "description": null,
       "rank": 28
     },
     {
-      "label": 7411,
-      "txCount": 90,
-      "verified": false,
-      "description": null,
+      "label": 1967,
+      "txCount": 81,
+      "verified": true,
+      "description": "nut.link metadata oracles registry",
       "rank": 29
     },
     {
@@ -512,746 +518,417 @@
       "rank": 30
     },
     {
-      "label": 1774,
-      "txCount": 76,
+      "label": 2049,
+      "txCount": 71,
       "verified": false,
       "description": null,
       "rank": 31
     },
     {
-      "label": 1967,
-      "txCount": 73,
+      "label": 17,
+      "txCount": 50,
       "verified": true,
-      "description": "nut.link metadata oracles registry",
+      "description": "CIP-XXXX - On-chain surveys and polls metadata",
       "rank": 32
     },
     {
-      "label": 17,
-      "txCount": 65,
-      "verified": true,
-      "description": "CIP-XXXX - On-chain surveys and polls metadata",
-      "rank": 33
-    },
-    {
-      "label": 777,
-      "txCount": 38,
-      "verified": true,
-      "description": "CIP-0027 - Royalties Standard",
-      "rank": 34
-    },
-    {
       "label": 55534472,
-      "txCount": 34,
+      "txCount": 35,
       "verified": false,
       "description": null,
-      "rank": 35
+      "rank": 33
     },
     {
       "label": 8420,
       "txCount": 32,
       "verified": true,
       "description": "Nightlane: US trucking carrier checks (FMCSA status snapshot + SHA-256 fingerprint)",
-      "rank": 36
+      "rank": 34
     },
     {
       "label": 1815,
       "txCount": 30,
       "verified": false,
       "description": null,
-      "rank": 37
+      "rank": 35
     },
     {
       "label": 1958,
       "txCount": 30,
       "verified": false,
       "description": null,
-      "rank": 38
+      "rank": 36
     },
     {
       "label": 6749,
       "txCount": 30,
       "verified": false,
       "description": null,
-      "rank": 39
+      "rank": 37
     },
     {
       "label": 91694,
       "txCount": 30,
       "verified": false,
       "description": null,
-      "rank": 40
+      "rank": 38
     },
     {
       "label": 1694410142,
       "txCount": 30,
       "verified": false,
       "description": null,
+      "rank": 39
+    },
+    {
+      "label": 777,
+      "txCount": 29,
+      "verified": true,
+      "description": "CIP-0027 - Royalties Standard",
+      "rank": 40
+    },
+    {
+      "label": 6565,
+      "txCount": 28,
+      "verified": false,
+      "description": null,
       "rank": 41
     },
     {
-      "label": 529,
-      "txCount": 27,
+      "label": 1984,
+      "txCount": 25,
       "verified": true,
-      "description": "Tokenance - Producer-signed Proof of Origin record",
+      "description": "CIP-0171 - On-chain Smart Contract Bytecode Verification",
       "rank": 42
     },
     {
-      "label": 1984,
-      "txCount": 26,
-      "verified": true,
-      "description": "CIP-0171 - On-chain Smart Contract Bytecode Verification",
+      "label": 6862,
+      "txCount": 23,
+      "verified": false,
+      "description": null,
       "rank": 43
     },
     {
-      "label": 6862,
-      "txCount": 25,
+      "label": 55555,
+      "txCount": 23,
       "verified": false,
       "description": null,
       "rank": 44
     },
     {
-      "label": 6565,
-      "txCount": 20,
-      "verified": false,
-      "description": null,
-      "rank": 45
-    },
-    {
-      "label": 55555,
+      "label": 867,
       "txCount": 18,
-      "verified": false,
-      "description": null,
-      "rank": 46
+      "verified": true,
+      "description": "CIP-0088 - Token Policy Registration Standard",
+      "rank": 45
     },
     {
       "label": 170,
       "txCount": 17,
       "verified": true,
       "description": "CIP-0170 - KERI-backed metadata attestations",
-      "rank": 47
-    },
-    {
-      "label": 1998,
-      "txCount": 16,
-      "verified": false,
-      "description": null,
-      "rank": 48
+      "rank": 46
     },
     {
       "label": 3692,
-      "txCount": 16,
+      "txCount": 17,
       "verified": true,
       "description": "CIP-0149 - Optional DRep compensation",
-      "rank": 49
-    },
-    {
-      "label": 867,
-      "txCount": 15,
-      "verified": true,
-      "description": "CIP-0088 - Token Policy Registration Standard",
-      "rank": 50
+      "rank": 47
     },
     {
       "label": 1170,
       "txCount": 14,
       "verified": false,
       "description": null,
-      "rank": 51
+      "rank": 48
     },
     {
       "label": 73,
-      "txCount": 12,
+      "txCount": 13,
       "verified": false,
       "description": null,
-      "rank": 52
+      "rank": 49
     },
     {
-      "label": 1990,
+      "label": 6765,
       "txCount": 11,
       "verified": false,
       "description": null,
-      "rank": 53
+      "rank": 50
     },
     {
       "label": 7477,
       "txCount": 11,
       "verified": false,
       "description": null,
-      "rank": 54
+      "rank": 51
+    },
+    {
+      "label": 529,
+      "txCount": 10,
+      "verified": true,
+      "description": "Tokenance - Producer-signed Proof of Origin record",
+      "rank": 52
     },
     {
       "label": 18248,
       "txCount": 10,
       "verified": false,
       "description": null,
-      "rank": 55
+      "rank": 53
     },
     {
-      "label": 202310,
-      "txCount": 10,
-      "verified": false,
-      "description": null,
-      "rank": 56
+      "label": 309,
+      "txCount": 8,
+      "verified": true,
+      "description": "CIP-0190 - Proof of Existence record",
+      "rank": 54
     },
     {
-      "label": 1707,
-      "txCount": 9,
-      "verified": false,
-      "description": null,
-      "rank": 57
-    },
-    {
-      "label": 42,
+      "label": 1990,
       "txCount": 8,
       "verified": false,
       "description": null,
-      "rank": 58
+      "rank": 55
     },
     {
       "label": 7788,
       "txCount": 8,
       "verified": false,
       "description": null,
-      "rank": 59
+      "rank": 56
     },
     {
-      "label": 309,
-      "txCount": 7,
-      "verified": true,
-      "description": "CIP-0190 - Proof of Existence record",
-      "rank": 60
+      "label": 202310,
+      "txCount": 8,
+      "verified": false,
+      "description": null,
+      "rank": 57
+    },
+    {
+      "label": 1033,
+      "txCount": 6,
+      "verified": false,
+      "description": null,
+      "rank": 58
     },
     {
       "label": 1416,
       "txCount": 6,
       "verified": false,
       "description": null,
-      "rank": 61
-    },
-    {
-      "label": 6765,
-      "txCount": 6,
-      "verified": false,
-      "description": null,
-      "rank": 62
+      "rank": 59
     },
     {
       "label": 747264,
       "txCount": 6,
       "verified": false,
       "description": null,
-      "rank": 63
+      "rank": 60
     },
     {
-      "label": 839,
+      "label": 1696,
       "txCount": 5,
-      "verified": true,
-      "description": "Agora - Proposal creation metadata",
-      "rank": 64
+      "verified": false,
+      "description": null,
+      "rank": 61
+    },
+    {
+      "label": 42,
+      "txCount": 4,
+      "verified": false,
+      "description": null,
+      "rank": 62
     },
     {
       "label": 1415,
       "txCount": 4,
       "verified": false,
       "description": null,
-      "rank": 65
+      "rank": 63
+    },
+    {
+      "label": 1707,
+      "txCount": 4,
+      "verified": false,
+      "description": null,
+      "rank": 64
     },
     {
       "label": 1854,
       "txCount": 4,
       "verified": true,
       "description": "CIP-146 Multi-signatures wallet registration",
-      "rank": 66
+      "rank": 65
     },
     {
       "label": 8414,
       "txCount": 4,
       "verified": true,
       "description": "claimpaign.com campaigns",
-      "rank": 67
+      "rank": 66
     },
     {
       "label": 8416,
       "txCount": 4,
       "verified": true,
       "description": "DRep Groups: on-chain register of DRep groups and their members",
-      "rank": 68
+      "rank": 67
     },
     {
       "label": 8678,
       "txCount": 4,
       "verified": false,
       "description": null,
-      "rank": 69
+      "rank": 68
     },
     {
-      "label": 80808081,
-      "txCount": 4,
+      "label": 1530,
+      "txCount": 3,
       "verified": false,
       "description": null,
-      "rank": 70
+      "rank": 69
     },
     {
       "label": 86,
       "txCount": 2,
       "verified": false,
       "description": null,
-      "rank": 71
+      "rank": 70
     },
     {
       "label": 2000,
       "txCount": 2,
       "verified": false,
       "description": null,
-      "rank": 72
+      "rank": 71
     },
     {
       "label": 2001,
       "txCount": 2,
       "verified": false,
       "description": null,
-      "rank": 73
+      "rank": 72
     },
     {
       "label": 2002,
       "txCount": 2,
       "verified": false,
       "description": null,
-      "rank": 74
+      "rank": 73
     },
     {
       "label": 5800,
       "txCount": 2,
       "verified": false,
       "description": null,
-      "rank": 75
+      "rank": 74
     },
     {
       "label": 61284,
       "txCount": 2,
       "verified": true,
       "description": "CIP-0015 - Catalyst registration",
+      "rank": 75
+    },
+    {
+      "label": 1447120457,
+      "txCount": 2,
+      "verified": false,
+      "description": null,
       "rank": 76
     },
     {
-      "label": 702034108760000,
-      "txCount": 2,
+      "label": 2,
+      "txCount": 1,
       "verified": false,
       "description": null,
       "rank": 77
-    },
-    {
-      "label": 710413908194925,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 78
-    },
-    {
-      "label": 710666519983535,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 79
-    },
-    {
-      "label": 711087395767285,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 80
-    },
-    {
-      "label": 711471898640000,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 81
-    },
-    {
-      "label": 711539453599100,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 82
-    },
-    {
-      "label": 711607649560683,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 83
-    },
-    {
-      "label": 711719703770702,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 84
-    },
-    {
-      "label": 712433592526062,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 85
-    },
-    {
-      "label": 712526063621665,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 86
-    },
-    {
-      "label": 712536460653822,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 87
-    },
-    {
-      "label": 713027536022861,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 88
-    },
-    {
-      "label": 714346529128246,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 89
-    },
-    {
-      "label": 716555428933907,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 90
-    },
-    {
-      "label": 716672383972650,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 91
-    },
-    {
-      "label": 717040916245097,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 92
-    },
-    {
-      "label": 717090067149581,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 93
-    },
-    {
-      "label": 717641246538393,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 94
-    },
-    {
-      "label": 717669247173016,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 95
-    },
-    {
-      "label": 717933222233365,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 96
-    },
-    {
-      "label": 718003130545004,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 97
-    },
-    {
-      "label": 718700586108415,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 98
-    },
-    {
-      "label": 719077399034882,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 99
-    },
-    {
-      "label": 719588143368453,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 100
-    },
-    {
-      "label": 719779995562208,
-      "txCount": 2,
-      "verified": false,
-      "description": null,
-      "rank": 101
     },
     {
       "label": 20,
       "txCount": 1,
       "verified": false,
       "description": null,
-      "rank": 102
+      "rank": 78
     },
     {
-      "label": 4237,
+      "label": 839,
       "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 103
+      "verified": true,
+      "description": "Agora - Proposal creation metadata",
+      "rank": 79
+    },
+    {
+      "label": 1695,
+      "txCount": 1,
+      "verified": true,
+      "description": "CIP-0204 - Holder answers on governance actions",
+      "rank": 80
     },
     {
       "label": 8413,
       "txCount": 1,
       "verified": true,
       "description": "commitproof.com lets you prove what you knew and when",
-      "rank": 104
+      "rank": 81
+    },
+    {
+      "label": 8545,
+      "txCount": 1,
+      "verified": false,
+      "description": null,
+      "rank": 82
+    },
+    {
+      "label": 8546,
+      "txCount": 1,
+      "verified": false,
+      "description": null,
+      "rank": 83
+    },
+    {
+      "label": 16940,
+      "txCount": 1,
+      "verified": true,
+      "description": "1694.io - app transaction attribution for Cardano governance",
+      "rank": 84
     },
     {
       "label": 61285,
       "txCount": 1,
       "verified": true,
       "description": "CIP-0015 - Catalyst witness",
-      "rank": 105
+      "rank": 85
     },
     {
       "label": 73115,
       "txCount": 1,
       "verified": false,
       "description": null,
-      "rank": 106
+      "rank": 86
+    },
+    {
+      "label": 83741,
+      "txCount": 1,
+      "verified": false,
+      "description": null,
+      "rank": 87
     },
     {
       "label": 20261215,
       "txCount": 1,
       "verified": false,
       "description": null,
-      "rank": 107
+      "rank": 88
     },
     {
-      "label": 423703282000000,
+      "label": 80808081,
       "txCount": 1,
       "verified": false,
       "description": null,
-      "rank": 108
-    },
-    {
-      "label": 423704323370000,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 109
-    },
-    {
-      "label": 723171465514403,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 110
-    },
-    {
-      "label": 723403555310546,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 111
-    },
-    {
-      "label": 723911158166396,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 112
-    },
-    {
-      "label": 724090000000000,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 113
-    },
-    {
-      "label": 729003662927093,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 114
-    },
-    {
-      "label": 729238940780090,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 115
-    },
-    {
-      "label": 733263947312897,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 116
-    },
-    {
-      "label": 737800000000000,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 117
-    },
-    {
-      "label": 738614681811726,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 118
-    },
-    {
-      "label": 738743066644196,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 119
-    },
-    {
-      "label": 738772158117831,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 120
-    },
-    {
-      "label": 739158712692136,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 121
-    },
-    {
-      "label": 743650110058434,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 122
-    },
-    {
-      "label": 748248935333100,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 123
-    },
-    {
-      "label": 752164404625950,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 124
-    },
-    {
-      "label": 757814120428590,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 125
-    },
-    {
-      "label": 757814642434840,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 126
-    },
-    {
-      "label": 761000000000000,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 127
-    },
-    {
-      "label": 761100000000000,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 128
-    },
-    {
-      "label": 762719739000000,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 129
-    },
-    {
-      "label": 768479280692400,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 130
-    },
-    {
-      "label": 771175821981642,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 131
-    },
-    {
-      "label": 771912639387663,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 132
-    },
-    {
-      "label": 772854994860321,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 133
-    },
-    {
-      "label": 777290085628317,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 134
-    },
-    {
-      "label": 777510197352744,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 135
-    },
-    {
-      "label": 778673304275350,
-      "txCount": 1,
-      "verified": false,
-      "description": null,
-      "rank": 136
+      "rank": 89
     }
   ]
 }
