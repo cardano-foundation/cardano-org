@@ -5,17 +5,25 @@ import { translate } from "@docusaurus/Translate";
 // Reviewed 2026-12-04 against the CIP-0203 registry
 // (github.com/cardano-foundation/CIPs/blob/master/CIP-0203/registry.json),
 // Kleio (kleioscan.com/#/mainnet/nodes) and each project's README, license
-// and commit history.
+// and commit history. Listing rules 3 and 4 last applied to every entry on
+// 2026-12-21.
 //
-// An implementation is listed when all three hold:
+// An implementation is listed when all four hold. The FAQ entry
+// nodeDiversity.faq.listed states the same rules on the page, keep both in step.
 // 1. It speaks the Cardano network protocol and follows the chain on at least
 //    one public network (mainnet, preprod or preview). Devnet or library use
 //    alone does not count.
 // 2. It has a public repository or a public project page with a contact.
-// 3. It was worked on in the last six months (public commits or releases, or
-//    for a private repository visible activity on chain or on its project page).
+// 3. Evidence from outside the project: Kleio shows blocks with its CIP-0203
+//    tag on mainnet, preprod or preview in the last 30 days, or it has
+//    published results in the conformance suite
+//    (pragma-org.github.io/node-diversity-conformance). A project's own claim
+//    is not enough.
+// 4. Ongoing work: public commits or releases in at least two of the last
+//    three 30-day windows. For a project without public source code, blocks
+//    on Kleio within each of those windows count instead.
 // A CIP-0203 registry entry is not required. Entries that stop meeting rule 3
-// are removed at the next content review.
+// or 4 are removed at the next content review.
 //
 // Stages, the highest one that applies wins:
 //   reference       cardano-node only
@@ -197,21 +205,6 @@ export function getNodeImplementations() {
       repo: "https://github.com/cryptoleo79/tsunagi-preview",
       website: "https://www.tsunagi.tech",
       logo: "/img/node-diversity/tsunagi.svg",
-    },
-    {
-      id: "acropolis",
-      name: "Acropolis",
-      language: "Rust",
-      team: "Input Output",
-      license: { spdx: "Apache-2.0" },
-      role: "relay-data",
-      stage: "follower",
-      description: translate({
-        id: "nodeDiversity.data.acropolis.description",
-        message:
-          "A modular node in Rust, built from parts that can be combined into clients, services and APIs. Today it follows the chain as a data node, the goal is a full block-producing node.",
-      }),
-      repo: "https://github.com/input-output-hk/acropolis",
     },
     {
       id: "gerolamo",

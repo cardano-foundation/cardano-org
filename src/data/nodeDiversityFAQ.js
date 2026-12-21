@@ -59,5 +59,32 @@ export function getNodeDiversityFAQ() {
         }),
       ],
     },
+    {
+      question: translate({ id: "nodeDiversity.faq.listed.q", message: "Which nodes are listed on this page?" }),
+      answer: [
+        translate({
+          id: "nodeDiversity.faq.listed.a",
+          message:
+            "A node is listed when it follows the chain on mainnet, preprod or preview, has a public repository or project page, and meets two checks that do not rely on the project's own claims:",
+        }),
+        // Leading "- " makes renderAnswerArray show a bullet, kept out of the
+        // translated string.
+        `- ${translate({
+          id: "nodeDiversity.faq.listed.evidence",
+          message:
+            "**Evidence:** [Kleio](https://kleioscan.com/#/mainnet/nodes) shows blocks with its CIP-0203 tag in the last 30 days, or it has published results in the [conformance suite](https://pragma-org.github.io/node-diversity-conformance).",
+        })}`,
+        `- ${translate({
+          id: "nodeDiversity.faq.listed.activity",
+          message:
+            "**Ongoing work:** public commits or releases in at least two of the last three months. For a project without public source code, regular blocks on Kleio count instead.",
+        })}`,
+        translate({
+          id: "nodeDiversity.faq.listed.review",
+          message:
+            "Entries that stop meeting these checks are removed at the next review. If a node meets them and is missing, [suggest it on GitHub](https://github.com/cardano-foundation/cardano-org/blob/staging/src/data/nodeDiversity.js).",
+        }),
+      ],
+    },
   ];
 }

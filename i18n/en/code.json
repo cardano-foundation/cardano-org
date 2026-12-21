@@ -13196,9 +13196,6 @@
   "nodeDiversity.data.tsunagi.description": {
     "message": "An experimental block producer in Zig that forges blocks on the preview testnet. Its README marks it as preview only, not for mainnet."
   },
-  "nodeDiversity.data.acropolis.description": {
-    "message": "A modular node in Rust, built from parts that can be combined into clients, services and APIs. Today it follows the chain as a data node, the goal is a full block-producing node."
-  },
   "nodeDiversity.data.gerolamo.description": {
     "message": "A lightweight node and relay in TypeScript that runs on Bun. It follows mainnet, preprod or preview. Block production is outside its scope."
   },
@@ -13240,6 +13237,21 @@
   },
   "nodeDiversity.faq.which.a": {
     "message": "Pools can signal it with a CIP-0203 tag in the headers of the blocks they produce. The tag is voluntary and set by the pool's own software, so it is an indication that nobody can verify. [Kleio](https://kleioscan.com/#/mainnet/nodes) lists the tags per pool and epoch."
+  },
+  "nodeDiversity.faq.listed.q": {
+    "message": "Which nodes are listed on this page?"
+  },
+  "nodeDiversity.faq.listed.a": {
+    "message": "A node is listed when it follows the chain on mainnet, preprod or preview, has a public repository or project page, and meets two checks that do not rely on the project's own claims:"
+  },
+  "nodeDiversity.faq.listed.evidence": {
+    "message": "**Evidence:** [Kleio](https://kleioscan.com/#/mainnet/nodes) shows blocks with its CIP-0203 tag in the last 30 days, or it has published results in the [conformance suite](https://pragma-org.github.io/node-diversity-conformance)."
+  },
+  "nodeDiversity.faq.listed.activity": {
+    "message": "**Ongoing work:** public commits or releases in at least two of the last three months. For a project without public source code, regular blocks on Kleio count instead."
+  },
+  "nodeDiversity.faq.listed.review": {
+    "message": "Entries that stop meeting these checks are removed at the next review. If a node meets them and is missing, [suggest it on GitHub](https://github.com/cardano-foundation/cardano-org/blob/staging/src/data/nodeDiversity.js)."
   },
   "stakePoolOperation.whatIsStakePool.nodeDiversity": {
     "message": "Most pools run cardano-node, the reference implementation. Several independent implementations exist as well, see [node diversity](/node-diversity)."
