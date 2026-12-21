@@ -5,7 +5,8 @@
 }
 
 .tabs {
-  background-color: rgba(5, 56, 175, 0.03);
+  background-color: var(--site-surface-card);
+  border: 1px solid var(--site-border);
   border-radius: var(--site-radius-xl);
   padding: 2.5rem var(--site-space-lg);
   position: relative;
@@ -16,7 +17,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(5, 56, 175, 0.22) 1px, transparent 1.5px);
+  background-image: radial-gradient(circle, rgba(var(--ifm-color-primary-rgb), 0.22) 1px, transparent 1.5px);
   background-size: 18px 18px;
   background-position: right center;
   -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.65) 0%, transparent 55%);
@@ -72,11 +73,11 @@
 }
 
 .tab:hover:not(.tabSelected) {
-  background-color: rgba(5, 56, 175, 0.04);
+  background-color: var(--site-tint-weak);
 }
 
-.tabSelected {
-  background-color: rgba(5, 56, 175, 0.08) !important;
+.tab.tabSelected {
+  background-color: var(--site-tint-strong);
 }
 
 .stepCircle {
@@ -95,7 +96,7 @@
   transition: background-color var(--site-duration-base) ease, color var(--site-duration-base) ease;
 }
 
-.stepCircleActive {
+.stepCircle.stepCircleActive {
   background-color: var(--ifm-color-primary);
   color: var(--site-white);
 }
@@ -136,11 +137,8 @@
 }
 
 .panelTitle {
-  font-size: 2rem;
-  font-weight: 800;
   margin-bottom: var(--site-space-sm);
   color: var(--ifm-color-emphasis-900);
-  line-height: 1.15;
 }
 
 .panelBody {
@@ -176,9 +174,6 @@
     padding: 1.25rem;
     border-radius: var(--site-radius-lg);
   }
-  .panelTitle {
-    font-size: 1.5rem;
-  }
   .tab {
     padding: var(--site-space-xs) var(--site-space-sm);
   }
@@ -189,6 +184,11 @@
 
 /* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
    step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .stepCircleActive {
+html[data-theme='dark'] .stepCircle.stepCircleActive {
   background-color: var(--ifm-color-primary-darker);
+}
+
+/* The tint is too faint on the dark card, so the selected step gets a stronger one. */
+[data-theme='dark'] .tab.tabSelected {
+  background-color: rgba(var(--ifm-color-primary-rgb), 0.24);
 }

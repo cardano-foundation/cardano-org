@@ -61,6 +61,28 @@
   min-width: 0;
 }
 
+/* The Markdown source wraps every heading in bold. */
+.document :is(h2, h3, h4, h5, h6) strong {
+  font-weight: inherit;
+}
+
+/* The site sizes for h2 and h3 are too close to show the levels of this long
+   text, so the levels below the articles step down. */
+.document h3 {
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
+}
+
+.document :is(h4, h5, h6) {
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
+}
+
+.document :is(h5, h6) {
+  font-size: var(--site-fs-small);
+}
+
 @media (max-width: 996px) {
   .layout {
     grid-template-columns: 1fr;

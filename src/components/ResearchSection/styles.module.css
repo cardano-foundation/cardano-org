@@ -1,27 +1,25 @@
 
+/* Portrait and text side by side. Both start and end at the edges of the
+   page content, on whichever side the portrait sits. */
 .container {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: center;
- 
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: var(--site-space-xl);
+  align-items: start;
 }
 
-.imageSection {
-  flex: 0.3;
-  max-width: 20rem;
-  padding: 10px;
-  display: flex; /* Add this line if not present */
-  flex-direction: column; /* Stack children vertically */
-  align-items: center; /* Center-align the children */
-  order: 1;
+.container.containerImageRight {
+  grid-template-columns: minmax(0, 1fr) 300px;
 }
 
 .imageSection img {
+  display: block;
+  width: 100%;
   border-radius: 30px; /* Round the edges of the image */
 }
 
-.imageSection img, .textSection h2 {
+.imageSection img,
+.textSection h2 {
   margin-top: 0;
   padding-top: 0;
 }
@@ -32,10 +30,7 @@
 }
 
 .textSection {
-  flex: 2;
-  padding-top: 10px;
-  padding-left: 30px;
-  order: 2; /* By default, text comes after image */
+  max-width: 850px;
 }
 
 .papers ul,
@@ -51,12 +46,23 @@
   color: var(--ifm-font-color-base); /* Adjust text color as needed */
 }
 
-.title {
-  font-size: 24px;
-  font-weight: bold;
+.textSection .title {
+  /* h4 drops to 18px on phones, too small for a Light title. */
+  font-size: max(var(--site-fs-h4), var(--site-fs-h5));
+  line-height: var(--site-type-h4-lh);
+  letter-spacing: 0;
   margin-bottom: 10px;
   color: var(--ifm-color-primary);
-  /* Add responsive font sizing if necessary */
+}
+
+/* Small list headings under the era title. */
+.papers h3,
+.specifications h3 {
+  margin: var(--site-space-md) 0 var(--site-space-2xs);
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-body-lh);
+  letter-spacing: 0;
 }
 
 .subtitle {
@@ -73,22 +79,23 @@
   /* Style as needed */
 }
 
-/* Mobile view: ensure image is always first, regardless of isImageRight flag */
-@media (max-width: 960px) {
-  /* Adjust the max-width as necessary for your breakpoint */
-  .imageSection,
-  .textSection {
-    order: 1; /* Both will stack with the image on top */
-  }
+/* The text always comes first in the grid when the portrait sits on the right. */
+.containerImageRight .imageRight {
+  order: 2;
 }
 
-/* Additional styles for when the image is on the right on large screens */
-@media (min-width: 961px) {
-  .imageRight {
-    order: 2; /* Image will be second if isImageRight is true */
+/* Narrow screens: one column with the portrait on top. */
+@media (max-width: 960px) {
+  .container.container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--site-space-md);
   }
 
-  .textRight {
-    order: 1; /* Text will be first if isImageRight is true */
+  .containerImageRight .imageRight {
+    order: 0;
+  }
+
+  .container .imageSection {
+    max-width: 300px;
   }
 }

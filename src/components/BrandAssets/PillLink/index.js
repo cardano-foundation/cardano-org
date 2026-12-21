@@ -12,7 +12,7 @@ import styles from "./styles.module.css";
 //   children  - button label
 //   fixed     - keep the light-mode colors in dark mode (for buttons that sit
 //               on a fixed Clarity card)
-//   download  - href is a file in static/ to download (an SVG or a zip)
+//   download  - href is a file in static/ to download (an SVG, a zip or a PDF)
 //   className - extra class on the link
 
 export default function PillLink({ href, children, fixed = false, download = false, className }) {

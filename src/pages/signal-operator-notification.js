@@ -36,6 +36,7 @@ const interestId = "operator";
         title={translate({id: 'signalOperator.hero.title', message: 'Signal your interest in Stake Pool Operations'})}
         description={translate({id: 'signalOperator.hero.description', message: 'Stay informed about everything related to running a Stake Pool and technical updates.'})}
         bannerType={content.bannerType}
+        titleSize="h1"
       />
 
       <BackgroundWrapper backgroundType={"zoom"}>

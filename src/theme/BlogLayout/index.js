@@ -7,6 +7,7 @@ import OpenGraphInfo from "@site/src/components/Layout/OpenGraphInfo";
 import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
 import { translate } from '@docusaurus/Translate';
+import styles from './styles.module.css';
 
 // Post, tag and author pages render their own h1 below the hero, so the hero
 // is only the page title on the main list and the archive.
@@ -30,8 +31,8 @@ export default function BlogLayout(props) {
             bannerType ='waves'
             headingLevel={heroIsPageTitle ? 1 : 0}
           />
-      <div className="container margin-vert--lg">
-        <div className="row">
+      <div className="container margin-bottom--lg">
+        <div className={clsx('row', styles.layout)}>
           <BlogSidebar sidebar={sidebar} />
           <main
             className={clsx('col', {

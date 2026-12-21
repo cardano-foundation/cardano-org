@@ -20,7 +20,7 @@ import { faqJsonLd } from "@site/src/utils/jsonLd";
  * @param {object} props
  * @param {string} props.title Page title for the meta tags.
  * @param {string} props.description Page description for the meta tags.
- * @param {{title: string, description: string, bannerType: string}} [props.hero={}] Props passed to the hero.
+ * @param {{title: string, description: string, bannerType: string, titleSize?: string}} [props.hero={}] Props passed to the hero.
  * @param {Array<{question: string, answer: string[]}>} [props.faq] FAQ entries, also emitted as FAQPage structured data.
  * @param {{title: string, buttonLabel: string, buttonLink: string}} [props.cta] Closing call-to-action band.
  * @param {string} props.pageName Open Graph image name.
@@ -35,12 +35,17 @@ export default function ExplainerPage({ title, description, hero = {}, faq, cta,
         </Head>
       )}
       <OpenGraphInfo pageName={pageName} />
-      <SiteHero title={hero.title} description={hero.description} bannerType={hero.bannerType} />
+      <SiteHero title={hero.title} description={hero.description} bannerType={hero.bannerType} titleSize={hero.titleSize} />
       <main>
         <BackgroundWrapper backgroundType="zoom">
           <BoundaryBox>
             {children}
-            {faq && <FAQSection data={faq} />}
+            {faq && (
+              <>
+                <SpacerBox size="medium" />
+                <FAQSection data={faq} />
+              </>
+            )}
             <SpacerBox size="medium" />
           </BoundaryBox>
         </BackgroundWrapper>
@@ -48,7 +53,6 @@ export default function ExplainerPage({ title, description, hero = {}, faq, cta,
           <BackgroundWrapper backgroundType="gradientDark">
             <BoundaryBox>
               <CtaOneColumn headingLevel={2} title={cta.title} buttonLabel={cta.buttonLabel} buttonLink={cta.buttonLink} />
-              <SpacerBox size="small" />
             </BoundaryBox>
           </BackgroundWrapper>
         )}

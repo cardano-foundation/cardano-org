@@ -1,4 +1,5 @@
 import React from "react";
+import clsx from "clsx";
 import Layout from "@theme/Layout";
 import BrowserOnly from "@docusaurus/BrowserOnly";
 import SiteHero from "@site/src/components/Layout/SiteHero";
@@ -51,8 +52,7 @@ export default function AccountabilityPage() {
       <main>
         <BackgroundWrapper backgroundType={"zoom"}>
           <BoundaryBox>
-            <SpacerBox size="small" />
-            <p className="black-text">
+            <p className={clsx("black-text", styles.start)}>
               {translate({
                 id: "governance.accountability.intro",
                 message:
@@ -82,11 +82,6 @@ export default function AccountabilityPage() {
         <BackgroundWrapper backgroundType={"gradientLight"}>
           <BoundaryBox>
             <TermExplainer category="governance" />
-          </BoundaryBox>
-        </BackgroundWrapper>
-
-        <BackgroundWrapper backgroundType={"gradientLight"}>
-          <BoundaryBox>
             <LinkCardRow
               items={[
                 { to: "/constitution", label: translate({ id: "governance.accountability.out.constitution", message: "Read the full Constitution" }) },
@@ -94,6 +89,7 @@ export default function AccountabilityPage() {
                 { to: "/insights/governance-actions", label: translate({ id: "governance.accountability.out.charts", message: "Explore governance action charts" }) },
               ]}
             />
+            <SpacerBox size="medium" />
           </BoundaryBox>
         </BackgroundWrapper>
       </main>

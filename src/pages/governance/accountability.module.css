@@ -1,3 +1,14 @@
+/* Space below the hero. The zoom background adds 20px of its own. */
+.start {
+  padding-top: var(--site-space-lg);
+}
+
+@media (min-width: 997px) {
+  .start {
+    padding-top: var(--site-space-xl);
+  }
+}
+
 .neutralityNote {
   font-size: 0.9rem;
   opacity: 0.75;

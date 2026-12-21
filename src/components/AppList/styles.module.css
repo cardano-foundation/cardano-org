@@ -33,7 +33,6 @@
 .categoryTitle {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 700;
   color: var(--ifm-font-color-base);
   flex: 1;
 }
@@ -93,6 +92,11 @@
   --logo-fallback-font-size: 1.5rem;
   /* The letter keeps the line height of the surrounding text. */
   --logo-fallback-line-height: var(--ifm-line-height-base);
+}
+
+/* A light plate, like the LogoTile default: many logos are dark lines. */
+html[data-theme="dark"] .iconContainer {
+  --logo-bg: var(--site-clarity);
 }
 
 .appContent {

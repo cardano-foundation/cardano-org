@@ -334,7 +334,7 @@ html .cta.cta :global(.button.button--secondary) {
     left: 0;
     width: auto;
     height: 125px;
-    margin: 60px 60px 0;
+    margin: 60px var(--site-page-margin) 0;
   }
 
   .disc {
@@ -397,24 +397,11 @@ html .cta.cta :global(.button.button--secondary) {
   }
 }
 
-@media (max-width: 576px) {
-  .payArt {
-    margin-inline: 30px;
-  }
-}
-
 /* Below 1200px, line up with BoundaryBox. */
 @media (max-width: 1200px) {
   .split,
   .wide {
-    width: calc(100% - 2 * 60px);
-  }
-}
-
-@media (max-width: 576px) {
-  .split,
-  .wide {
-    width: calc(100% - 2 * 30px);
+    width: calc(100% - 2 * var(--site-page-margin));
   }
 }
 

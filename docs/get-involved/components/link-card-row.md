@@ -1,13 +1,13 @@
 ---
 title: Link Card Row
-description: End a page with a centered row of link cards that point to related pages, using the LinkCardRow component on cardano.org.
+description: End a page with a row of link cards that point to related pages, using the LinkCardRow component on cardano.org.
 ---
 
 import LinkCardRow from '@site/src/components/Layout/LinkCardRow';
 
 ## LinkCardRow
 
-`LinkCardRow` shows a centered row of cards, each one a link to a related page. Every card is a compact [Learn Link Card](./learn-link-card.md): an arrow in the top right and the label at the bottom, with an optional number and description. The cards wrap onto more rows on narrow screens and lift slightly on hover. `/governance/accountability` and `/governance/treasury` end with one.
+`LinkCardRow` shows a row of cards of equal width, each one a link to a related page. Every card is a compact [Learn Link Card](./learn-link-card.md): an arrow in the top right and the label at the bottom, with an optional number and description. The cards wrap onto more rows on narrow screens and lift slightly on hover. `/governance/accountability` and `/governance/treasury` end with one.
 
 ## When to use
 
@@ -48,7 +48,7 @@ import { translate } from '@docusaurus/Translate';
 
 ## Notes
 
-- Cards are at least 240px and at most 411px wide, so a row holds three or four cards on a desktop screen.
+- Cards are at least 240px wide and share the row equally, so a row holds up to five cards on a desktop screen. Four cards that do not fit one row stand two by two.
 - The label is not a heading, so a row of links does not add to the page outline.
 - `to` goes through Docusaurus `Link`, so site paths and hash links work in every locale and external URLs open in a new tab.
 - The row takes `items` instead of children, because every card has the same look and only target and text change.

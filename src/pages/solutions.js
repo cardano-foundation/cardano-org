@@ -1,5 +1,4 @@
 import Layout from "@theme/Layout";
-import Link from "@docusaurus/Link";
 import SiteHero from "@site/src/components/Layout/SiteHero";
 import SolutionsSection from "@site/src/components/SolutionsSection";
 import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
@@ -30,7 +29,7 @@ export default function Solutions() {
       <OpenGraphInfo pageName="use-cases-for-enterprise" />
       <HomepageHeader />
       <main>
-        <BackgroundWrapper backgroundType={"zoom"}>
+        <BackgroundWrapper backgroundType={"zoom"} style={{ paddingTop: "clamp(var(--site-space-xl), 5.5vw, var(--site-space-2xl))" }}>
           <BoundaryBox>
             <TitleWithText headingLevel={2}
               description={[
@@ -40,22 +39,15 @@ export default function Solutions() {
 
             <SolutionsSection />
 
-            <SpacerBox size="medium" />
-
             <Divider text={translate({id: 'solutions.divider.explore', message: 'Explore Use Cases'})} id="explore" />
             <TitleWithText headingLevel={2}
               description={[
                 translate({id: 'solutions.explore.description', message: "Looking for specific blockchain applications? Explore our comprehensive use case library covering identity, finance, supply chain, and more."}),
               ]}
+              buttonLabel={translate({id: 'solutions.explore.button', message: 'View All Use Cases'})}
+              buttonLink="/use-cases"
             />
-            <p style={{ textAlign: "center", marginBottom: "var(--site-space-lg)" }}>
-              <Link
-                to="/use-cases"
-                className="button button--primary button--lg"
-              >
-                {translate({id: 'solutions.explore.button', message: 'View All Use Cases'})}
-              </Link>
-            </p>
+            <SpacerBox size="medium" />
           </BoundaryBox>
         </BackgroundWrapper>
 

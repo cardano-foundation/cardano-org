@@ -8,7 +8,7 @@
 /* The label is a small uppercase line, whatever its heading level, so it
    sets its own case and tracking instead of borrowing the h6 look. */
 .header .title {
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   margin-bottom: 10px; /* Space between title and horizontalBar */
   font-size: 1rem;
   line-height: 1.4;
@@ -53,11 +53,4 @@
 .header .title :global(.hash-link) {
   color: inherit;
   text-decoration: none;
-}
-
-/* Responsive styles */
-@media (max-width: 599px) {
-  .horizontalBar {
-    width: 50%; /* Adjust the width as needed for smaller screens */
-  }
 }

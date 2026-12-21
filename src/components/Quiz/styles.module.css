@@ -14,7 +14,6 @@
 
 .quizTitle {
   font-size: 1.5rem;
-  font-weight: 700;
   margin-bottom: var(--site-space-2xs);
   color: var(--ifm-heading-color);
 }
@@ -81,7 +80,7 @@ html[data-theme='dark'] .quizHeader {
   justify-content: center;
   gap: var(--site-space-sm);
   font-size: 1.5rem;
-  font-weight: var(--site-fw-semibold);
+  font-weight: var(--site-fw-light);
   margin-bottom: var(--site-space-md);
 }
 
@@ -123,11 +122,11 @@ html[data-theme='dark'] .quizHeader {
 }
 
 .questionText {
-  font-size: 1.25rem;
-  font-weight: var(--site-fw-semibold);
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
   margin-bottom: var(--site-space-md);
   color: var(--ifm-heading-color);
-  line-height: 1.5;
 }
 
 .optionsContainer {
@@ -145,6 +144,7 @@ html[data-theme='dark'] .quizHeader {
   background: var(--ifm-background-surface-color);
   border: 2px solid var(--ifm-color-emphasis-300);
   border-radius: var(--site-radius-lg);
+  font-family: inherit;
   font-size: 1rem;
   text-align: left;
   cursor: pointer;
@@ -153,14 +153,8 @@ html[data-theme='dark'] .quizHeader {
 }
 
 .optionButton:hover:not(:disabled) {
-  border-color: var(--ifm-color-primary);
-  background: var(--ifm-color-primary);
-  color: var(--site-white);
-}
-
-html[data-theme='dark'] .optionButton:hover:not(:disabled) {
-  border-color: var(--ifm-color-primary);
-  background: var(--ifm-color-primary);
+  border-color: var(--site-surface-brand);
+  background: var(--site-surface-brand);
   color: var(--site-white);
 }
 
@@ -169,14 +163,8 @@ html[data-theme='dark'] .optionButton:hover:not(:disabled) {
 }
 
 .optionButton.selected {
-  border-color: var(--ifm-color-primary);
-  background: var(--ifm-color-primary);
-  color: var(--site-white);
-}
-
-html[data-theme='dark'] .optionButton.selected {
-  background: var(--ifm-color-primary);
-  border-color: var(--ifm-color-primary);
+  border-color: var(--site-surface-brand);
+  background: var(--site-surface-brand);
   color: var(--site-white);
 }
 
@@ -214,12 +202,12 @@ html[data-theme='dark'] .optionButton.incorrectOption {
 
 .optionButton:hover:not(:disabled) .optionLabel {
   background: var(--ifm-color-white);
-  color: var(--ifm-color-primary);
+  color: var(--site-surface-brand);
 }
 
 .optionButton.selected .optionLabel {
   background: var(--ifm-color-white);
-  color: var(--ifm-color-primary);
+  color: var(--site-surface-brand);
 }
 
 .optionButton.correctOption .optionLabel {
@@ -250,7 +238,7 @@ html[data-theme='dark'] .explanation {
 
 .explanationTitle {
   font-size: var(--site-fs-small);
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: var(--site-space-2xs);
@@ -269,60 +257,6 @@ html[data-theme='dark'] .explanation {
   gap: var(--site-space-sm);
   justify-content: center;
   flex-wrap: wrap;
-}
-
-.checkButton,
-.primaryButton,
-.secondaryButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  /* 44px meets the mobile touch-target minimum for all four quiz action
-     buttons (Check answer, Next question/Finish quiz, Try again, and the
-     review-mistakes button), which otherwise land a couple pixels short. */
-  min-height: 44px;
-  padding: var(--site-space-xs) var(--site-space-lg);
-  border: none;
-  border-radius: var(--site-radius-md);
-  font-size: 1rem;
-  font-weight: var(--site-fw-semibold);
-  cursor: pointer;
-  transition: all var(--site-duration-base) ease;
-}
-
-.checkButton {
-  background: var(--ifm-color-emphasis-200);
-  color: var(--ifm-color-emphasis-800);
-}
-
-.checkButton:hover:not(:disabled) {
-  background: var(--ifm-color-emphasis-300);
-}
-
-.checkButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.primaryButton {
-  background: var(--ifm-color-primary);
-  color: var(--site-white);
-}
-
-.primaryButton:hover {
-  background: var(--ifm-color-primary-dark);
-  transform: translateY(var(--site-lift-xs));
-}
-
-.secondaryButton {
-  background: transparent;
-  color: var(--ifm-color-emphasis-800);
-  border: 2px solid var(--ifm-color-emphasis-300);
-}
-
-.secondaryButton:hover {
-  background: var(--ifm-color-emphasis-100);
-  border-color: var(--ifm-color-emphasis-400);
 }
 
 /* Results */
@@ -375,7 +309,6 @@ html[data-theme='dark'] .explanation {
 
 .resultTitle {
   font-size: 2rem;
-  font-weight: 700;
   margin-bottom: var(--site-space-sm);
   color: var(--ifm-heading-color);
 }
@@ -440,12 +373,17 @@ html[data-theme='dark'] .explanation {
     margin-bottom: var(--site-space-sm);
   }
 
+  /* The right margin keeps the bar clear of the dialog's close button. The
+     bar on the result screen sits lower and needs none. */
+  .questionCard .progressBar {
+    margin-right: var(--site-space-xl);
+  }
+
   .quizTitle {
     font-size: 1.5rem;
   }
 
   .questionText {
-    font-size: 1.125rem;
     margin-bottom: var(--site-space-sm);
   }
 
@@ -485,12 +423,6 @@ html[data-theme='dark'] .explanation {
     margin-top: var(--site-space-sm);
   }
 
-  .primaryButton,
-  .secondaryButton {
-    padding: var(--site-space-xs) var(--site-space-md);
-    font-size: 0.95rem;
-  }
-
   .resultCard {
     padding: var(--site-space-lg) var(--site-space-md);
   }
@@ -499,14 +431,9 @@ html[data-theme='dark'] .explanation {
     font-size: 2.5rem;
   }
 
-  .actionButtons {
+  .actionButtons,
+  .resultActions {
     flex-direction: column;
-  }
-
-  .checkButton,
-  .primaryButton,
-  .secondaryButton {
-    width: 100%;
   }
 }
 
@@ -568,10 +495,4 @@ html[data-theme='dark'] .explanation {
   display: inline-block;
   margin-top: var(--site-space-sm);
   font-weight: var(--site-fw-semibold);
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .primaryButton {
-  background-color: var(--ifm-color-primary-darker);
 }

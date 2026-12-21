@@ -77,6 +77,7 @@ function PromoCard({featured}) {
   const image = useBaseUrl(featured.image);
   const noise = useBaseUrl('/img/web2026/footer/noise.png');
   const ratio = featured.ratio ?? (featured.placement === 'end' ? '1:1' : '4:5');
+  const cta = translate({id: `navbar.mega.featured.cta.${featured.title}`, message: featured.cta});
   return (
     <Link
       className={clsx(styles.promo, ratio === '1:1' ? styles.promoSquare : styles.promoTall)}
@@ -94,10 +95,8 @@ function PromoCard({featured}) {
             {translate({id: `navbar.mega.featured.description.${featured.title}`, message: featured.description})}
           </span>
         </span>
-        <span className={clsx('button button--primary button--arrow', styles.promoCta)}>
-          <span className={styles.promoLabel}>
-            {translate({id: `navbar.mega.featured.cta.${featured.title}`, message: featured.cta})}
-          </span>
+        <span className={clsx('button button--primary button--arrow', styles.promoCta, cta.length > 20 && styles.promoCtaLong)}>
+          <span className={styles.promoLabel}>{cta}</span>
           <span className={styles.promoEnd} aria-hidden="true" />
         </span>
       </span>
@@ -237,7 +236,7 @@ function MegaDropdownNavbarItem({label, className, customProps}) {
   return (
     <li
       ref={rootRef}
-      className={clsx('web2026', styles.mega, className)}
+      className={clsx('navbar-mega', styles.mega, className)}
       data-open={open || undefined}
       data-columns={columns.length}
       onPointerEnter={(event) => armHoverIntent(event, true, HOVER_OPEN_DELAY)}

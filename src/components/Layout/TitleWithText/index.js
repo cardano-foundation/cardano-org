@@ -112,6 +112,7 @@ export default function TitleWithText({
       {title && (
         <Tag
           className={clsx(
+            styles.title,
             { headingDot: headingDot },
             titleClassName,
             isBlock ? styles.blockTitle : lookClassName,

@@ -32,7 +32,9 @@
 
 .head h2 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
   color: rgb(var(--role-accent));
 }
 
@@ -141,51 +143,6 @@
   margin-top: var(--site-space-3xs);
 }
 
-.primaryBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 0.55rem 1.1rem;
-  font-size: 0.9rem;
-  font-weight: var(--site-fw-semibold);
-  color: var(--site-white);
-  background-color: rgb(var(--role-accent));
-  border: 1px solid rgb(var(--role-accent));
-  border-radius: var(--site-radius-pill);
-  text-decoration: none;
-  transition: opacity var(--site-duration-base) ease;
-}
-
-.primaryBtn:hover {
-  color: var(--site-white);
-  opacity: 0.9;
-  text-decoration: none;
-}
-
-.secondaryBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 0.55rem 1.1rem;
-  font-size: 0.9rem;
-  font-weight: var(--site-fw-semibold);
-  color: rgb(var(--role-accent-text));
-  background-color: transparent;
-  border: 1px solid rgb(var(--role-accent) / 0.45);
-  border-radius: var(--site-radius-pill);
-  text-decoration: none;
-  transition: background-color var(--site-duration-base) ease, border-color var(--site-duration-base) ease;
-}
-
-.secondaryBtn:hover {
-  color: rgb(var(--role-accent-text));
-  background-color: rgb(var(--role-accent) / var(--role-accent-tile-alpha));
-  border-color: rgb(var(--role-accent) / 0.6);
-  text-decoration: none;
-}
-
 .sidebarFooter {
   margin: 0;
   font-size: 0.8rem;
@@ -209,15 +166,6 @@
   border-color: rgb(var(--role-accent) / 0.28);
 }
 
-/* Keep the primary button text readable on the lighter dark-mode accents. */
-[data-theme='dark'] .primaryBtn {
-  color: #06122b;
-}
-
-[data-theme='dark'] .primaryBtn:hover {
-  color: #06122b;
-}
-
 [data-theme='dark'] .accent_blue   { --role-accent: 143 177 255; }
 [data-theme='dark'] .accent_teal   { --role-accent: 80 207 207; --role-accent-text: 80 207 207; }
 [data-theme='dark'] .accent_violet { --role-accent: 146 134 255; }
@@ -236,7 +184,7 @@
   }
 
   .head h2 {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
   }
 
   .icon {

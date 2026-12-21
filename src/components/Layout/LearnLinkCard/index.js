@@ -22,7 +22,7 @@ const IMG = "/img/web2026/cards/learn-link/";
  * @param {React.ReactNode} [props.description] One line below the title.
  * @param {React.ReactNode} [props.number] Position in a learning path, for example "01".
  * @param {string} [props.variant="default"] "default" or "brand".
- * @param {boolean|string} [props.illustration=true] `true` shows the variant's own illustration, `false` none. A Hero Spot number ("01" to "30", see SpotIllustration) or an image path shows that image instead. A brand card with such an image keeps its desktop layout on phones, without the arrow, as in the Figma "Learn Mobile 390 [Expanded]" frame.
+ * @param {boolean|string} [props.illustration=true] `true` shows the variant's own illustration, `false` none. A Hero Spot number ("01" to "30", see SpotIllustration) or an image path shows that image instead. A brand card with such an image keeps its desktop layout on phones, without the arrow. In a narrow card the image shrinks from 192px to 128px, so it stays clear of the text.
  * @param {boolean} [props.compact=false] Height follows the content, for rows of short links.
  * @param {number} [props.headingLevel=3] Heading level of the title, 1 to 6, or 0 for no heading. The look stays the same.
  * @param {string} [props.className] Extra class on the card.

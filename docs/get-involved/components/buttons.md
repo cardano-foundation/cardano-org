@@ -7,7 +7,7 @@ description: Use the restyled Infima button classes on cardano.org for primary, 
 
 Buttons are plain Infima classes on a `<Link>`, `<a>`, or `<button>`, restyled in `src/css/custom.css` to match the Figma "Button" component: a 50px pill with the label in Chivo Light at the body size. Colors come from the semantic tokens, so every variant follows the light and dark theme without extra CSS.
 
-The restyle applies inside the Web 2026 scope only, the `web2026` class: the redesigned pages set it with `<Layout wrapperClassName="web2026">`, and the footer and the navbar menus carry it too. Elsewhere buttons keep the earlier Infima look until the page is redesigned, and the Accent, Ghost, and arrow variants have no styles there.
+The styles apply on every page, the docs included.
 
 There is no React component: add the classes to the element you already render.
 
@@ -47,7 +47,7 @@ Emphasis runs from Primary down to Ghost. Combine `button` with one variant clas
 
 A `.button` without a variant looks like Primary. `button--outline button--secondary` gives a neutral outline in the text color, for a secondary action next to an outline button.
 
-<div className="web2026" style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', margin: '1rem 0'}}>
+<div className="component-demo" style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', margin: '1rem 0'}}>
   <button className="button button--primary">Primary</button>
   <button className="button button--secondary">Secondary</button>
   <button className="button button--accent">Accent</button>
@@ -63,9 +63,10 @@ A `.button` without a variant looks like Primary. `button--outline button--secon
 | `button--lg` | Same as the default size. Figma has one button size, so existing `button--lg` buttons keep the 50px height. |
 | `button--sm` | Compact size for dense UI such as toolbars, table rows, and inline retry buttons. Not in Figma. |
 | `button--block` | Full width of the container. |
-| `button--pill-white` | White pill for brand-blue and navy bands, with its own size and type. Combine with `button` only. |
+| `button--pill-white` | Cream button with a dark label for brand-blue and navy bands, in both themes. Combine with `button` only. |
+| `button--pill-outline` | Light outline partner of `button--pill-white` for the second action on the same band. Combine with `button` only. |
 
-<div className="web2026" style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', margin: '1rem 0', alignItems: 'center'}}>
+<div className="component-demo" style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', margin: '1rem 0', alignItems: 'center'}}>
   <button className="button button--primary button--arrow">With arrow</button>
   <button className="button button--accent button--arrow">With arrow</button>
   <button className="button button--primary button--sm">Small</button>
@@ -75,13 +76,13 @@ A `.button` without a variant looks like Primary. `button--outline button--secon
 
 - **Hover** lays a 10% layer of the label color over the button, **active** (pressed) a 20% layer, as in the Figma states. The layer is an inset `box-shadow`, so it works on outline buttons too.
 - **Disabled** (`disabled` attribute or `.disabled` class) dims the button to 65% and blocks clicks.
-- **Focus** uses the global keyboard ring (`:focus-visible`). `button--pill-white` switches it to white for blue bands.
+- **Focus** uses the global keyboard ring (`:focus-visible`). `button--pill-white` and `button--pill-outline` switch it to white for blue bands.
 
 ## Accessibility
 
 - Use `<button>` for actions on the page and `<Link>` for navigation. Never put `button` classes on a `<div>`.
 - The arrow from `button--arrow` is a CSS pseudo-element, so screen readers do not announce it.
-- Labels wrap below 996px, so long translations do not push the page wider than the screen.
+- Labels wrap at every width when they do not fit, so long translations do not push a button past its container.
 
 ## Translation
 

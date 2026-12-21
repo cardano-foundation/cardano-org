@@ -8,20 +8,19 @@ import { translate } from "@docusaurus/Translate";
 // (ZfAuRVCOZevM91nPOh4uDo, desktop frame 1:109, mobile frame 8:61), and the
 // download links come from that file's Dev Mode annotations.
 //
-// Downloads are self-hosted: the logo kit is /downloads/cardano-brand-assets.zip
-// (every logo in blue, black and white, as SVG and PNG), and each logo button
-// downloads its SVG from static/img/brand-assets. The brandbook PDF has no
-// self-hosted copy yet, so it stays on Google Drive. Chivo links to Google
-// Fonts, and "Colors on Figma" to the Cardano Brand Kit Figma file.
+// Downloads are self-hosted: the brandbook is /downloads/cardano-brandbook.pdf,
+// the logo kit is /downloads/cardano-brand-assets.zip (every logo in blue,
+// black and white, as SVG and PNG), and each logo button downloads its SVG from
+// static/img/brand-assets. Chivo links to Google Fonts, and "Colors on Figma"
+// to the Cardano Brand Kit Figma file.
 
-const BRANDBOOK_URL =
-  "https://drive.google.com/file/d/1JfkXievZVqvoIAAl67n4pfFHv05m1nh5/view";
+const BRANDBOOK_URL = "/downloads/cardano-brandbook.pdf";
 const LOGO_KIT_URL = "/downloads/cardano-brand-assets.zip";
 const HORIZONTAL_LOGO_URL = "/img/brand-assets/cardano-horizontal-blue.svg";
 const VERTICAL_LOGO_URL = "/img/brand-assets/cardano-stacked-blue.svg";
 const STARBURST_URL = "/img/brand-assets/cardano-starburst-blue.svg";
 const FIGMA_COLORS_URL =
-  "https://www.figma.com/design/XxzZVmcnZNmHTr0c2u2EcE/Cardano-Brand-Kit--EXT-?node-id=0-1&t=cGks5KNYfnQhkjr8-1";
+  "https://www.figma.com/design/XxzZVmcnZNmHTr0c2u2EcE/Cardano-Brand-Kit--EXT-?node-id=0-1";
 const CHIVO_URL = "https://fonts.google.com/specimen/Chivo";
 
 // Search title, description, keywords, and share image are carried over from
@@ -65,6 +64,7 @@ export const HERO = {
       message: "Download the Brandbook",
     }),
     href: BRANDBOOK_URL,
+    download: true,
   },
   // Each tile links to its section. `art` picks the tile artwork in
   // src/components/BrandAssets/Hero.

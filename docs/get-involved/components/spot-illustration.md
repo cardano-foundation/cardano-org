@@ -35,7 +35,7 @@ import styles from './styles.module.css';
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: '1rem'}}>
   <SpotIllustration illustration="01" />

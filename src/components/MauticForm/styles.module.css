@@ -1,0 +1,24 @@
+/* Mautic ships its own button styles as ".mauticform-button-wrapper
+   .mauticform-button", with a third class for its color variant. index.js adds
+   the site's .button classes, and this selector restores the values Mautic's
+   rules would override. Naming the variant class too outranks Mautic's
+   [disabled] rule, which turns the button white while it sends the form. */
+.form :global(.mauticform-button-wrapper .mauticform-button.button.button--primary) {
+  display: inline-flex;
+  padding: calc(var(--ifm-button-padding-vertical) * var(--ifm-button-size-multiplier))
+    calc(var(--ifm-button-padding-horizontal) * var(--ifm-button-size-multiplier));
+  color: var(--ifm-button-color);
+  background-color: var(--ifm-button-background-color);
+  border: var(--ifm-button-border-width) solid var(--ifm-button-border-color);
+  border-radius: var(--ifm-button-border-radius);
+  font-size: calc(var(--site-fs-body) * var(--ifm-button-size-multiplier));
+  font-weight: var(--ifm-button-font-weight);
+  line-height: var(--site-type-body-lh);
+  white-space: normal;
+}
+
+/* While Mautic sends the form: the disabled look of the site's buttons. */
+.form :global(.mauticform-button-wrapper .mauticform-button.button.button--primary[disabled]) {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

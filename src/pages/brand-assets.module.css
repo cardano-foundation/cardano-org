@@ -116,7 +116,7 @@
 
 /*
  * Scaled sections. The design is 1320px wide and the page content is at most
- * 1280px (BoundaryBox wide), so these sections size their type and spacing in --ba-u, one
+ * 1280px (BoundaryBox), so these sections size their type and spacing in --ba-u, one
  * design pixel at the current content width (100cqi / 1320). That keeps the
  * Figma line breaks and proportions at any desktop width. The tablet and
  * phone rules further down switch back to fixed sizes.

@@ -1,37 +1,6 @@
-
+/* Page width: the content width and side margins come from the layout tokens,
+   so the content lines up with the hero, the navbar and the footer. */
 .boundaryBox {
-  max-width: 1200px;
-  width: calc(100% - 2*60px); /* let it grow with the screen size until max-width */
-  margin-left: auto;        /* These two auto margins center the box */
-  margin-right: auto;
-
-  /* If you ever have problems with the spacing of your components, 
-  make <BoundaryBox> visible with the next line and make sure that the 
-  components go right up to the purple border.*/
-  /* background-color: blueviolet; */
-}
-
-/* med screen sizes */
-@media screen and (max-width: 1200px) {
-  .boundaryBox {
-    margin-left: 60px;
-    margin-right: 60px
-  }
-}
-
-/* small screen sizes */
-@media screen and (max-width: 576px) {
-  .boundaryBox {
-    margin-left: 30px;
-    margin-right: 30px;
-    width: calc(100% - 2*30px);
-  }
-}
-
-/* Web 2026 page width (the wide prop): the content width and side margins
-   come from the layout tokens, so it lines up with the redesigned pages.
-   Compound selector so it wins over the media queries above in the bundle. */
-.boundaryBox.wide {
   box-sizing: border-box;
   width: 100%;
   max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));

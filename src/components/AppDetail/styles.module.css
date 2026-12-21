@@ -172,7 +172,7 @@
 
 .previewHeading {
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ifm-color-emphasis-600);
@@ -199,6 +199,11 @@
   --logo-fallback-line-height: var(--ifm-line-height-base);
 }
 
+/* A light plate, like the LogoTile default: many logos are dark lines. */
+html[data-theme="dark"] .icon {
+  --logo-bg: var(--site-clarity);
+}
+
 .headerText {
   flex: 1 1 auto;
   min-width: 0;
@@ -207,9 +212,7 @@
 .title {
   margin: 0 0 0.4rem;
   font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -0.02em;
 }
 
 .tagline {
@@ -337,36 +340,6 @@
   margin-top: var(--site-space-2xs);
 }
 
-.visitButton {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--site-space-2xs);
-  padding: 0.85rem 1.6rem;
-  border-radius: var(--site-radius-pill);
-  background: #0a1f5e;
-  color: var(--site-white);
-  font-size: 1rem;
-  font-weight: var(--site-fw-semibold);
-  text-decoration: none;
-  transition: background var(--site-duration-fast) ease, transform var(--site-duration-fast) ease;
-}
-
-.visitButton:hover {
-  background: #122a78;
-  color: var(--site-white);
-  text-decoration: none;
-  transform: translateY(var(--site-lift-xs));
-}
-
-[data-theme="dark"] .visitButton {
-  /* The darker step keeps white text at 6.8:1, the plain primary only at 3.6:1 */
-  background: var(--ifm-color-primary-darker);
-}
-
-[data-theme="dark"] .visitButton:hover {
-  background: var(--ifm-color-primary-dark);
-}
-
 .iconButton {
   display: inline-flex;
   align-items: center;
@@ -391,7 +364,9 @@
 }
 
 .sectionHeading {
-  font-size: 1.4rem;
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
   margin-top: 2.5rem;
   margin-bottom: var(--site-space-sm);
 }
@@ -456,7 +431,6 @@
 
   .visitButton {
     flex: 1 1 auto;
-    justify-content: center;
   }
 }
 

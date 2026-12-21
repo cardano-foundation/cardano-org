@@ -1,3 +1,10 @@
+/* Space below the hero, on top of the margin of the first title. */
+@media (min-width: 997px) {
+  .start {
+    padding-top: var(--site-space-md);
+  }
+}
+
 .terms {
   margin-top: var(--site-space-md);
   font-size: 0.95rem;

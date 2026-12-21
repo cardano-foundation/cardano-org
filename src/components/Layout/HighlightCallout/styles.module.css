@@ -140,6 +140,7 @@
 
 .body p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 .body p + p {
@@ -219,5 +220,35 @@
 
   .callout .artImage {
     width: min(300px, calc(100% - 40px));
+  }
+
+  /* The art covers the right 200px and rises 240px from the bottom edge. On
+     tablets the text stays left of it, on phones above it. */
+  .callout.callout.banner {
+    min-height: 260px;
+    padding-bottom: 28px;
+  }
+
+  .callout.callout.banner[data-art="none"] {
+    min-height: 0;
+  }
+
+  .callout.callout.banner:not([data-art="none"]) .content {
+    max-width: calc(100% - 200px);
+  }
+}
+
+@media (max-width: 599px) {
+  .callout.callout.banner {
+    padding-bottom: 230px;
+  }
+
+  .callout.callout.banner:not([data-art="none"]) .content {
+    max-width: none;
+  }
+
+  .callout.callout.banner[data-art="none"] {
+    min-height: 0;
+    padding-bottom: 28px;
   }
 }

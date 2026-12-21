@@ -15,7 +15,8 @@
 
 .filterTitle {
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
   margin: 0;
   color: var(--ifm-font-color-base);
 }
@@ -28,7 +29,7 @@
 .clearButton {
   background: none;
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: var(--site-radius-sm);
+  border-radius: var(--site-radius-pill);
   color: var(--ifm-color-emphasis-700);
   padding: 0.3rem var(--site-space-xs);
   font-size: 0.8rem;
@@ -60,31 +61,26 @@
   align-items: center;
   cursor: pointer;
   line-height: 1.5;
-  border-radius: var(--site-radius-sm);
-  padding: 0.35rem 0.85rem;
-  font-size: 0.85rem;
-  opacity: 0.8;
-  transition: all var(--site-duration-base) ease-out;
-  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--site-radius-pill);
+  padding: 0.35rem 0.95rem;
+  font-size: var(--site-fs-small);
+  transition: background-color var(--site-duration-base) ease-out, border-color var(--site-duration-base) ease-out, color var(--site-duration-base) ease-out;
+  border: 1px solid var(--site-border);
   background: transparent;
-  color: var(--ifm-font-color-base);
+  color: var(--site-text-primary);
   user-select: none;
 }
 
 .pill:hover {
-  opacity: 1;
-  border-color: var(--ifm-color-emphasis-500);
+  background: var(--site-tint-weak);
 }
 
-.pillActive {
-  opacity: 1;
-  background-color: var(--site-color-checkbox-checked-bg, rgba(0, 51, 173, 0.08));
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-primary-darkest);
-}
-
-.pillActive:hover {
-  opacity: 0.85;
+/* Selected: the filled brand chip of all filter pages, in both themes. */
+.pill.pillActive,
+.pill.pillActive:hover {
+  background: var(--site-surface-brand);
+  border-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
 }
 
 .resultCount {

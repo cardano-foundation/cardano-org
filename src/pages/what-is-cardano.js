@@ -329,7 +329,6 @@ export default function WhatIsCardano() {
   const faq = FAQ_KEYS.map((key) => allFaq.find((item) => item.key === key)).filter(Boolean);
   return (
     <Layout
-      wrapperClassName="web2026"
       title={translate({
         id: "whatIsCardano.meta.title",
         message: "What Is Cardano? A Beginner's Guide to the Cardano Blockchain",

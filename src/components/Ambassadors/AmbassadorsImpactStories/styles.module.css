@@ -1,3 +1,10 @@
+/* Headline 2, like the other section titles on this page. */
+.sectionHeader h2 {
+  font-size: var(--site-fs-h2);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
+}
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -45,7 +52,7 @@
 
 .featuredTitle {
   font-size: 1.25rem;
-  font-weight: 700;
+  letter-spacing: 0;
   color: #0f172a;
   line-height: 1.3;
   margin: 0;
@@ -145,7 +152,7 @@
 
 .thumbTitle {
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   color: #0f172a;
   line-height: 1.3;
 }

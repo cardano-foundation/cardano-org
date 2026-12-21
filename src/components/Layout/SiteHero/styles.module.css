@@ -190,7 +190,7 @@ html[data-theme="dark"] .theme_auto .art {
     font-size: min(var(--site-fs-display), 5rem);
   }
 
-  /* A title with a word of 15 letters or more (index.js), such as the German
+  /* A title with a word of 13 letters or more (index.js), such as the German
      "Gebühren und Transaktionsmodell", does not fit the 648px column at 110px
      and leaves "und" alone on a line. 96px fits "Gebühren und" and needs one
      hyphen. */

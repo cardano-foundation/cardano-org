@@ -82,11 +82,14 @@ html[data-theme="dark"] .icon {
   padding: 20px var(--site-space-lg) 40px;
 }
 
-/* The button label wraps inside the card (global .web2026 .button rule). A
+/* The button label wraps inside the card (global .button rule). A
    single word wider than the card, such as a long Japanese katakana phrase,
-   may break anywhere instead of running past the card edge, which clips it. */
+   may break anywhere instead of running past the card edge, which clips it.
+   The auto margin lines up the buttons of a row of cards at the bottom. */
 .cardBody .button {
+  margin-top: auto;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .withIcon .cardBody {
@@ -118,6 +121,18 @@ html[data-theme="dark"] .icon {
   color: var(--site-text-secondary);
 }
 
+/* Three narrow cards next to each other: less side padding leaves more room
+   for the button label. */
+@media (max-width: 1200px) {
+  .useCaseCard.withArt .cardBody {
+    padding-inline: 20px;
+  }
+
+  .useCaseCard.withArt .button {
+    --ifm-button-padding-horizontal: var(--site-space-xs);
+  }
+}
+
 /* Mobile: the card keeps its radius, and the art card gets 20px side
    padding, as in the What is Cardano mobile frame (Figma 891:6265). */
 @media (max-width: 996px) {
@@ -126,8 +141,8 @@ html[data-theme="dark"] .icon {
     padding: 20px var(--site-space-md) var(--site-space-md);
   }
 
-  .withArt .cardBody {
-    padding-inline: 20px;
+  .useCaseCard .iconWrapper {
+    margin: var(--site-space-md) var(--site-space-md) 0;
   }
 
   .useCaseCard .cardTitle {

@@ -75,7 +75,11 @@ const [range, setRange] = useEpochRange({ cookieName: 'my_page_epoch_range', min
 
 ## Live Preview
 
+<div className="component-demo">
+
 <SliderDemo />
+
+</div>
 
 ## Remembering the range
 

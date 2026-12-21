@@ -7,6 +7,13 @@
   --logo-fallback-spacing: -0.02em;
 }
 
+/* The same light plate as the LogoTile default. The neutral above is the page
+   color in dark mode, where dark logos disappear. */
+[data-theme="dark"] .appIconTile,
+[data-theme="dark"] .appIconRow {
+  --logo-bg: var(--site-clarity);
+}
+
 .appIconTile {
   --logo-size: 56px;
   --logo-radius: 14px;

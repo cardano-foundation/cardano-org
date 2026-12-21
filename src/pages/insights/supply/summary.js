@@ -4,6 +4,7 @@ import { useLocation } from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useColorMode } from '@docusaurus/theme-common';
 import EChart from '@site/src/components/Layout/EChart';
+import { gridColor } from '@site/src/components/TreasurySections/chartOptions';
 import Link from "@docusaurus/Link";
 import Heading from '@theme/Heading';
 import Divider from "@site/src/components/Layout/Divider";
@@ -57,12 +58,16 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
     const leftAxisColor = chartData.series.find(s => s.yAxisIndex === 0 || !s.yAxisIndex)?.color || (isDark ? '#fff' : '#000');
     const rightAxisColor = chartData.series.find(s => s.yAxisIndex === 1)?.color || (isDark ? '#fff' : '#000');
     
+    // Quiet grid lines, so the data line stays the strongest mark.
+    const splitLine = { lineStyle: { color: gridColor(isDark) } };
+
     const yAxisConfig = needsDualAxis ? [
       {
         type: 'value',
         name: yAxisName,
         nameTextStyle: { color: leftAxisColor },
         position: 'left',
+        splitLine,
         axisLine: { lineStyle: { color: leftAxisColor } },
         axisLabel: { 
           color: leftAxisColor,
@@ -74,6 +79,8 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
         name: '%',
         nameTextStyle: { color: rightAxisColor },
         position: 'right',
+        // The left axis draws the grid, a second set would not line up with it.
+        splitLine: { show: false },
         min: 0,
         max: 100,
         axisLine: { lineStyle: { color: rightAxisColor } },
@@ -86,6 +93,7 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
       type: 'value',
       name: yAxisName,
       nameTextStyle: { color: leftAxisColor },
+      splitLine,
       axisLine: { lineStyle: { color: leftAxisColor } },
       axisLabel: { 
         color: leftAxisColor,
@@ -112,15 +120,20 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
           return result;
         }
       },
+      // One scrollable row, so a narrow screen never wraps it over the axis names.
       legend: {
+        type: 'scroll',
         data: chartData.series.map(s => s.name),
         textStyle: { color: isDark ? '#fff' : '#000' },
+        pageTextStyle: { color: isDark ? '#fff' : '#000' },
         top: 10
       },
       grid: {
         left: '3%',
-        right: needsDualAxis ? '8%' : '4%',
-        bottom: '3%',
+        // Half a date label wide, so the last label is not cut off.
+        right: needsDualAxis ? '8%' : 40,
+        // Room for the axis name below the two-line epoch labels.
+        bottom: 32,
         containLabel: true
       },
       xAxis: {
@@ -128,6 +141,8 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
         boundaryGap: false,
         data: chartData.epochs,
         name: 'Epoch',
+        nameLocation: 'middle',
+        nameGap: 40,
         nameTextStyle: { color: isDark ? '#fff' : '#000' },
         axisLabel: { 
           color: isDark ? '#fff' : '#000',
@@ -550,7 +565,7 @@ function PageContent() {
           <meta name="robots" content="noindex" />
         </Head>
         <div role="alert" style={{ border: '1px solid var(--ifm-color-emphasis-300)', padding: 'var(--site-space-sm)', borderRadius: 8 }}>
-          <h3 style={{ marginTop: 0 }}>{errorInfo.title}</h3>
+          <h3 className="heading-look-h6" style={{ marginTop: 0 }}>{errorInfo.title}</h3>
           <p>{errorInfo.message}</p>
         </div>
       </>
@@ -586,12 +601,12 @@ function PageContent() {
         {currentEpochNo && (
           <>
             {isLoading && (
-              <p style={{ margin: 0, color: '#666' }}>
+              <p style={{ margin: 0, color: 'var(--ifm-color-emphasis-600)' }}>
                 {isInitialLoad ? translate({id: 'insightsSupplySummary.loading.initial', message: 'Loading all epoch data (this may take a moment)...'}) : translate({id: 'insightsSupplySummary.loading.data', message: 'Loading data...'})}
               </p>
             )}
             {!isLoading && Object.keys(allEpochData).length > 0 && (
-              <p style={{ margin: 0, fontSize: '0.85rem', color: '#666', marginTop: 'var(--site-space-2xs)' }}>
+              <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ifm-color-emphasis-600)', marginTop: 'var(--site-space-2xs)' }}>
                 {translate({id: 'insightsSupplySummary.loading.loaded', message: 'Loaded {count} epochs. Adjust the slider to filter the range.'}, {count: Object.keys(allEpochData).length})}
               </p>
             )}
@@ -658,7 +673,7 @@ function PageContent() {
             <li><strong>c)</strong> A taxation portion that goes to the common treasury to support ecosystem development</li>
           </ul>
           {rewardsChartData && <LineChartEcharts chartData={rewardsChartData} title="Distributed Rewards" yAxisMin={0} yAxisMax={25000000} />}
-          <p style={{ marginTop: 'var(--site-space-sm)', fontSize: '0.9rem', color: '#666' }}>
+          <p style={{ marginTop: 'var(--site-space-sm)', fontSize: '0.9rem', color: 'var(--ifm-color-emphasis-600)' }}>
             <em>Note: Detailed breakdown of rewards distribution to users, SPOs, and treasury requires additional data queries.</em>
           </p>
         </div>
@@ -703,7 +718,7 @@ function PageContent() {
                 <strong>{convertLovelacesToAda(filteredWithdrawals.reduce((sum, w) => sum + w.amount, 0)).toLocaleString()} ada</strong> was withdrawn.
               </p>
               <div style={{ maxHeight: '400px', overflowY: 'auto', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: 'var(--site-radius-md)' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table style={{ display: 'table', width: '100%', margin: 0, borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', position: 'sticky', top: 0 }}>
                       <th style={{ padding: 'var(--site-space-xs)', textAlign: 'left', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.epoch', message: 'Epoch'})}</th>

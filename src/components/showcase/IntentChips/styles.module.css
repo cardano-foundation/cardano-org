@@ -1,9 +1,10 @@
 .intentSection {
-  margin-top: var(--site-space-md);
+  margin-top: var(--site-space-2xl);
   margin-bottom: var(--site-space-sm);
 }
 
-.intentTitle {
+.intentSection .intentTitle {
+  margin-top: 0;
   font-size: 0.78rem;
   font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-600);
@@ -26,9 +27,9 @@
 }
 
 .intentChip {
-  background: var(--ifm-background-surface-color);
-  border: 1px solid var(--ifm-color-emphasis-300);
-  color: var(--ifm-color-emphasis-900);
+  background: transparent;
+  border: 1px solid var(--site-border);
+  color: var(--site-text-primary);
   border-radius: var(--site-radius-pill);
   padding: var(--site-space-2xs) 1.1rem;
   font-size: 0.95rem;
@@ -57,26 +58,20 @@ a.intentChip {
   outline-offset: 2px;
 }
 
-.intentChipActive {
-  background: var(--ifm-color-primary);
-  border-color: var(--ifm-color-primary-darker);
-  color: var(--ifm-color-primary-contrast-background);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-}
-
-.intentChipActive:hover {
-  background: var(--ifm-color-primary-dark);
-  border-color: var(--ifm-color-primary-darker);
-  color: var(--ifm-color-primary-contrast-background);
+.intentChip.intentChipActive,
+.intentChip.intentChipActive:hover {
+  background: var(--site-surface-brand);
+  border-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
 }
 
 /* Hero variant: translucent chips on the dark homepage header. */
-.intentSectionHero {
+.intentSection.intentSectionHero {
   margin-top: var(--site-space-lg);
   margin-bottom: 0;
 }
 
-.intentSectionHero .intentTitle {
+.intentSection.intentSectionHero .intentTitle {
   color: rgba(255, 255, 255, 0.8);
 }
 
@@ -91,6 +86,12 @@ a.intentChip {
   background: var(--site-white);
   border-color: var(--site-white);
   color: var(--ifm-color-primary);
+}
+
+@media (max-width: 996px) {
+  .intentSection {
+    margin-top: var(--site-space-xl);
+  }
 }
 
 @media (max-width: 600px) {

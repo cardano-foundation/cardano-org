@@ -1,5 +1,4 @@
 import Layout from "@theme/Layout";
-import Link from "@docusaurus/Link";
 import SiteHero from "@site/src/components/Layout/SiteHero";
 import UseCasesGrid from "@site/src/components/UseCasesGrid";
 import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
@@ -29,7 +28,7 @@ export default function Home() {
       <OpenGraphInfo pageName="use-cases-for-enterprise" />
       <HomepageHeader />
       <main>
-        <BackgroundWrapper backgroundType={"zoom"}>
+        <BackgroundWrapper backgroundType={"zoom"} style={{ paddingTop: "clamp(var(--site-space-xl), 5.5vw, var(--site-space-2xl))" }}>
           <BoundaryBox>
           <TitleWithText headingLevel={2}
               description={[
@@ -50,8 +49,6 @@ export default function Home() {
             />
 
             <UseCasesGrid />
-
-            <SpacerBox size="medium" />
 
             <Divider text={translate({id: 'useCases.divider.identity', message: 'Identity'})} id="identity" />
             <TitleWithText headingLevel={2}
@@ -196,14 +193,11 @@ export default function Home() {
               ]}
               headingDot={false}
             />
-            <p style={{ textAlign: "center", marginBottom: "var(--site-space-lg)" }}>
-              <Link
-                to="/solutions"
-                className="button button--primary button--lg"
-              >
-                View Enterprise Solutions
-              </Link>
-            </p>
+            <SpacerBox size="small" />
+            <TitleWithText headingLevel={2}
+              buttonLabel="View Enterprise Solutions"
+              buttonLink="/solutions"
+            />
           </BoundaryBox>
         </BackgroundWrapper>
         <SpacerBox size="medium" />

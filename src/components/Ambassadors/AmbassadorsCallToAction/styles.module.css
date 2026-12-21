@@ -45,7 +45,6 @@
 
 .title {
   font-size: 1.5rem;
-  font-weight: 700;
   margin: 0 0 0.35rem;
   color: var(--site-white);
   line-height: 1.25;
@@ -62,38 +61,6 @@
   display: flex;
   gap: var(--site-space-xs);
   flex-wrap: wrap;
-}
-
-.primaryButton,
-.primaryButton:hover {
-  background: var(--site-white);
-  color: #504583;
-  border-color: var(--site-white);
-  font-weight: var(--site-fw-semibold);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--site-space-2xs);
-}
-
-.primaryButton:hover {
-  background: #f5f3ff;
-  color: #3f356b;
-}
-
-.secondaryButton,
-.secondaryButton:hover {
-  background: transparent;
-  color: var(--site-white);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  font-weight: var(--site-fw-semibold);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--site-space-2xs);
-}
-
-.secondaryButton:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--site-white);
 }
 
 .buttonIcon {
@@ -113,10 +80,8 @@
   .actions {
     width: 100%;
   }
-  .primaryButton,
-  .secondaryButton {
+  .actions > a {
     flex: 1 1 auto;
-    justify-content: center;
   }
   .title {
     font-size: 1.3rem;

@@ -46,7 +46,7 @@ import Translate, { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <div style={{maxWidth: '411px'}}>
   <FeatureCard eyebrow="Consensus" number="01" title="Consensus: Ouroboros">

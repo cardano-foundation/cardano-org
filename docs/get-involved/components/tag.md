@@ -44,7 +44,7 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <div style={{display: 'flex', flexWrap: 'wrap', gap: '0.75rem'}}>
   <Tag label="Tag" variant="outline" />
@@ -62,13 +62,13 @@ import { translate } from '@docusaurus/Translate';
 | `filled` | High emphasis, the selected filter | Brand blue fill, Clarity text |
 | `outline` | Default | Accent border and text |
 | `ghost` | Default on busy surfaces | Text-color border, strong tint fill |
-| `muted` | Inactive | Purple border and text, strong tint fill |
+| `muted` | Inactive | Purple border, text in the primary color, strong tint fill |
 
 ## Accessibility
 
 - A filter tag is a real `<button type="button">` with `aria-pressed` when you pass `pressed`.
 - A tag with `to` is a Docusaurus `Link`.
-- The muted variant is for inactive items. Do not use it for text that must be read.
+- Every variant keeps its text at a readable contrast on the page, card, and raised surfaces.
 
 ## Translation
 

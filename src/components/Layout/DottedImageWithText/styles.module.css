@@ -18,6 +18,12 @@
   height: auto;
 }
 
+/* The drawings have fixed Cardano Blue lines, which disappear on the dark
+   page. This lightens the blue and keeps the coral dots coral. */
+html[data-theme="dark"] .imageWrap img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
 .textWrap {
   flex: 1;
   max-width: 50rem;
@@ -32,6 +38,7 @@
 @media (max-width: 768px) {
   .container {
     flex-direction: column;
+    padding-inline: 0;
   }
 
   .imageWrap {

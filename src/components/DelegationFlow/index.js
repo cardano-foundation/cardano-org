@@ -376,7 +376,7 @@ export default function DelegationFlow({ storageKey = DEFAULT_STORAGE_KEY }) {
                 </label>
                 <button
                   type="button"
-                  className={styles.continueButton}
+                  className="button button--primary button--sm"
                   disabled={!checked}
                   onClick={handleContinue}
                 >

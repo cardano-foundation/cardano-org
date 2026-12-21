@@ -45,23 +45,9 @@
 
 .monthLabel {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   min-width: 10ch;
   text-align: center;
-}
-
-.todayBtn {
-  padding: 0.4rem 0.9rem;
-  border-radius: var(--site-radius-md);
-  border: 1px solid var(--ifm-color-emphasis-300);
-  background: transparent;
-  color: var(--ifm-font-color-base);
-  cursor: pointer;
-  font: inherit;
-}
-
-.todayBtn:hover {
-  border-color: var(--ifm-color-primary);
 }
 
 .weekdays,
@@ -250,6 +236,8 @@
 .sidebarTitle {
   margin: 0 0 var(--site-space-xs);
   font-size: 1rem;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
 }
 
 .sidebarList {
@@ -301,6 +289,14 @@
 }
 
 @media (max-width: 640px) {
+  .nav {
+    gap: var(--site-space-3xs);
+  }
+
+  .monthLabel {
+    font-size: 1rem;
+  }
+
   .cell {
     min-height: 76px;
   }

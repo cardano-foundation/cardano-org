@@ -21,11 +21,12 @@
   margin-bottom: var(--site-space-md);
 }
 
-.heading {
+.callout .heading {
   margin: 0 0 0.6rem;
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-size: var(--site-fs-h2);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
 }
 
 .copy {
@@ -34,27 +35,4 @@
   font-size: 1rem;
   line-height: 1.55;
   color: var(--ifm-color-emphasis-700);
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: var(--site-space-xs) 1.4rem;
-  border-radius: var(--site-radius-pill);
-  border: 1px solid var(--ifm-color-emphasis-400);
-  background: transparent;
-  color: var(--ifm-color-emphasis-900);
-  font-size: 0.95rem;
-  font-weight: var(--site-fw-semibold);
-  text-decoration: none;
-  transition: border-color var(--site-duration-fast) ease, background var(--site-duration-fast) ease, transform var(--site-duration-fast) ease;
-}
-
-.button:hover {
-  border-color: var(--ifm-color-emphasis-700);
-  background: var(--ifm-color-emphasis-100);
-  color: var(--ifm-color-emphasis-900);
-  text-decoration: none;
-  transform: translateY(var(--site-lift-xs));
 }

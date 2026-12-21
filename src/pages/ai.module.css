@@ -4,21 +4,17 @@
 /* Layout primitives                                                   */
 /* ------------------------------------------------------------------ */
 
+/* The page width of BoundaryBox, the hero, navbar, and footer. */
 .wrap {
-  max-width: 1200px;
-  width: calc(100% - 2 * 60px);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media screen and (max-width: 576px) {
-  .wrap {
-    width: calc(100% - 2 * 30px);
-  }
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin-inline: auto;
+  padding-inline: var(--site-page-margin);
 }
 
 .section {
-  padding: var(--site-space-xl) 0;
+  padding: var(--site-space-2xl) 0;
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
@@ -27,13 +23,13 @@
   font-weight: var(--site-fw-semibold);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ai-blue, #1132a8);
-  margin-bottom: 0.6rem;
+  color: var(--site-text-accent);
+  margin-bottom: 14px;
 }
 
 .sectionTitle {
-  font-size: 1.8rem;
-  margin-bottom: var(--site-space-2xs);
+  margin: 0 0 var(--site-space-sm);
+  text-wrap: balance;
 }
 
 .sectionSub {
@@ -53,16 +49,33 @@
 /* HERO                                                                */
 /* ------------------------------------------------------------------ */
 
+/* The pixel field and the copy widget are this page's own art direction.
+   Surface, type and page width match SiteHero (Cardano Blue in the light
+   theme, Obsidian in the dark one). */
 .hero {
   position: relative;
-  background: var(--ai-blue, #1132a8);
-  color: var(--site-white);
-  overflow: hidden;
-  isolation: isolate;
-  min-height: calc(100vh - var(--ifm-navbar-height, 60px));
   display: flex;
   align-items: center;
+  min-height: 864px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--site-text-on-brand);
+  background-color: var(--site-surface-brand);
 }
+
+:global(html[data-theme="dark"]) .hero {
+  color: var(--site-text-on-inverse);
+  background-color: var(--site-surface-inverse);
+}
+
+.heroWrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin: 0 auto;
+  padding: 0 var(--site-page-margin);
+}
+
 .pixelCanvas {
   position: absolute;
   inset: 0;
@@ -90,7 +103,7 @@
   font-weight: var(--site-fw-semibold);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: inherit;
 }
 .heroEyebrow::before {
   content: "";
@@ -102,24 +115,22 @@
   margin-right: 28px;
 }
 
-.heroTitle {
-  font-size: clamp(2.4rem, 5.2vw, 3.7rem);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  margin: 1.1rem 0 0;
-  color: var(--site-white);
-  text-wrap: balance;
+/* Display Hero, scaled to the half-width column */
+.hero .heroTitle {
+  max-width: 100%;
+  margin: var(--site-space-lg) 0 0;
+  color: inherit;
+  font-size: min(var(--site-fs-display), 7vw);
+  overflow-wrap: anywhere;
 }
 
 .heroSub {
-  font-size: 1.1rem;
-  line-height: 1.65;
-  color: rgba(230, 238, 255, 0.78);
   max-width: 54ch;
-  margin: 1.25rem 0 0;
+  margin: var(--site-space-lg) 0 0;
+  font-weight: var(--site-fw-light);
 }
 .heroSub strong {
-  color: var(--site-white);
+  font-weight: var(--site-fw-semibold);
 }
 
 .heroLinks {
@@ -150,42 +161,44 @@
   font-weight: var(--site-fw-semibold);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
   margin: 0 0 0.9rem;
 }
 
 .snipBox {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
-  background: var(--ai-blue, #1132a8);
+  background: var(--site-obsidian);
 }
 
 .snipHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--site-space-xs) var(--site-space-sm);
-  flex-wrap: wrap;
+  gap: var(--site-space-xs);
   padding: 0.65rem 1.1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* When the tabs do not fit one line they wrap in their own column, and the
+   copy button stays beside them. */
 .snipTabs {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
+  min-width: 0;
   gap: var(--site-space-2xs) 1.1rem;
   margin: 0;
   padding: 0;
 }
 
 .snipTab {
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.85rem;
   line-height: normal;
   font-weight: var(--site-fw-semibold);
   padding: 0;
   border: none;
   background: none;
-  color: rgba(255, 255, 255, 0.72); /* 0.4 was 2.9:1 on the snippet blue */
   cursor: pointer;
 }
 .snipTab:hover {
@@ -196,6 +209,7 @@
 }
 
 .snipCopy {
+  flex-shrink: 0;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: var(--site-fw-semibold);
@@ -294,20 +308,18 @@
   font-size: var(--site-fs-xs);
   font-weight: var(--site-fw-semibold);
   letter-spacing: 0.18em;
-  color: var(--ai-blue, #1132a8);
+  color: var(--site-text-accent);
   margin: 0 0 0.7rem;
 }
 .whyNum::before {
   content: "";
   width: 9px;
   height: 9px;
-  background: var(--ai-blue, #1132a8);
+  background: var(--site-text-accent);
 }
 
 .whyTitle {
   font-size: 1.45rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
   margin: 0 0 var(--site-space-sm);
 }
 
@@ -333,12 +345,12 @@
   top: 0.52em;
   width: 8px;
   height: 8px;
-  background: var(--ai-blue, #1132a8);
+  background: var(--site-text-accent);
   opacity: 0.35;
 }
 
 .whyCares {
-  border-left: 2px solid var(--ai-blue, #1132a8);
+  border-left: 2px solid var(--site-text-accent);
   padding: 0.15rem 0 0.15rem 1.1rem;
   margin: 0;
   font-size: 1rem;
@@ -359,8 +371,8 @@
 /* ---------------- illustrations ---------------- */
 
 .ill {
-  --ill-accent: var(--ai-blue, #1132a8);
-  --ill-soft: rgba(17, 50, 168, 0.14);
+  --ill-accent: var(--site-cardano-blue);
+  --ill-soft: rgba(var(--ifm-color-primary-rgb), 0.14);
   --ill-line: var(--ifm-color-emphasis-300);
 }
 
@@ -591,7 +603,7 @@
 }
 
 .logoPlus {
-  color: var(--ai-blue, #1132a8);
+  color: var(--site-text-accent);
   font-weight: var(--site-fw-semibold);
   font-size: 1.1rem;
 }
@@ -605,9 +617,8 @@
 
 /* x402 Foundation membership note */
 .memberNote {
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
+  position: relative;
+  padding-left: 1.2rem;
   font-size: 0.85rem;
   line-height: 1.6;
   color: var(--ifm-color-emphasis-700);
@@ -617,9 +628,10 @@
   content: "";
   width: 9px;
   height: 9px;
-  background: var(--ai-blue, #1132a8);
-  flex-shrink: 0;
-  transform: translateY(1px);
+  background: var(--site-text-accent);
+  position: absolute;
+  top: 0.45em;
+  left: 0;
 }
 
 /* comparison table */
@@ -651,7 +663,7 @@
   top: 0.5em;
   width: 9px;
   height: 9px;
-  background: var(--ai-blue, #1132a8);
+  background: var(--site-text-accent);
 }
 
 .methodsList strong {
@@ -688,8 +700,8 @@
   width: 42%;
 }
 
-.thHl {
-  color: var(--ai-blue, #1132a8);
+.cmpTable .thHl {
+  color: var(--site-text-accent);
 }
 
 .cmpTable td {
@@ -704,11 +716,7 @@
 }
 
 .hlCol {
-  background: rgba(17, 50, 168, 0.045);
-}
-
-:global(html[data-theme="dark"]) .hlCol {
-  background: rgba(143, 177, 255, 0.07);
+  background: var(--site-tint-weak);
 }
 
 .featName {
@@ -738,7 +746,7 @@
 }
 
 .ckYesHl {
-  background: var(--ai-blue, #1132a8);
+  background: var(--site-cardano-blue);
   color: var(--site-white);
 }
 
@@ -761,7 +769,7 @@
   font-weight: var(--site-fw-semibold);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ai-blue, #1132a8);
+  color: var(--site-text-accent);
   background: var(--ifm-color-emphasis-100);
   padding: 0.7rem var(--site-space-sm);
 }
@@ -805,7 +813,7 @@
   transition: border-color var(--site-duration-fast) ease, transform var(--site-duration-fast) ease;
 }
 .mCard:hover {
-  border-color: var(--ai-blue, #1132a8);
+  border-color: var(--site-text-accent);
   transform: translateY(var(--site-lift));
   text-decoration: none;
   color: inherit;
@@ -835,8 +843,8 @@
 
 .closing {
   position: relative;
-  background: var(--ai-blue, #1132a8);
-  color: var(--site-white);
+  background: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
   padding: clamp(5rem, 12vh, 7.5rem) 0;
   overflow: hidden;
   isolation: isolate;
@@ -849,55 +857,18 @@
 }
 
 .closingTitle {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: var(--site-white);
-  margin: 0 0 0.9rem;
+  margin: 0 0 var(--site-space-sm);
   text-wrap: balance;
 }
 
 .closingSub {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 1.1rem;
   max-width: 54ch;
   margin: 0 auto 2.4rem;
+  text-wrap: balance;
 }
 
 .ctaCenter {
   justify-content: center;
-}
-
-.btnLight {
-  display: inline-block;
-  background: var(--site-white);
-  color: var(--ai-blue, #1132a8);
-  font-size: 0.95rem;
-  font-weight: var(--site-fw-semibold);
-  padding: 0.85rem 1.6rem;
-  border-radius: 10px;
-  transition: transform var(--site-duration-fast) ease;
-}
-.btnLight:hover {
-  transform: translateY(var(--site-lift-xs));
-  color: var(--ai-blue, #1132a8);
-  text-decoration: none;
-}
-
-.btnOutline {
-  display: inline-block;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  color: var(--site-white);
-  font-size: 0.95rem;
-  font-weight: var(--site-fw-semibold);
-  padding: 0.85rem var(--site-space-md);
-  border-radius: 10px;
-  transition: border-color var(--site-duration-fast) ease;
-}
-.btnOutline:hover {
-  border-color: var(--site-white);
-  color: var(--site-white);
-  text-decoration: none;
 }
 
 @media (max-width: 700px) {
@@ -910,20 +881,30 @@
 /* Responsive & motion                                                 */
 /* ------------------------------------------------------------------ */
 
-@media (max-width: 940px) {
-  .heroInner {
-    grid-template-columns: 1fr;
-    padding-top: var(--site-space-xl);
-    padding-bottom: 4.5rem;
+/* The code box is half the page on small desktops: smaller tabs stay on one
+   line with the copy button. */
+@media (min-width: 997px) and (max-width: 1199px) {
+  .snipHead .snipTab,
+  .snipHead .snipCopy {
+    font-size: 0.8rem;
   }
 }
 
-/* Dark mode: the AI blue (#1132a8) as text reaches only 1.7:1 on the dark page,
-   a light tint of the same blue keeps the accent at 8:1. */
-:global(html[data-theme="dark"]) .eyebrow,
-:global(html[data-theme="dark"]) .whyNum,
-:global(html[data-theme="dark"]) .logoPlus,
-:global(html[data-theme="dark"]) .thHl,
-:global(html[data-theme="dark"]) .rowDivider td {
-  color: #9db3ec;
+@media (max-width: 996px) {
+  .section {
+    padding: var(--site-space-xl) 0;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 40px 0 var(--site-space-xl);
+  }
+
+  .hero .heroTitle {
+    font-size: min(var(--site-fs-display), 14vw);
+  }
 }

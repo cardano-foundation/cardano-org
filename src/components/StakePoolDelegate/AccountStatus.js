@@ -123,7 +123,7 @@ export default function AccountStatus({
         </div>
       </div>
       {/* Disconnect stays enabled while busy: it is the escape hatch out of a wallet prompt that never settles. */}
-      <button type="button" onClick={onDisconnect} className={styles.disconnectButton}>
+      <button type="button" onClick={onDisconnect} className="button button--sm button--outline button--secondary">
         {translate({ id: "stakePoolDelegation.delegate.account.disconnect", message: "Disconnect" })}
       </button>
     </div>

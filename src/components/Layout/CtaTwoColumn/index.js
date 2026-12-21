@@ -24,7 +24,7 @@ import { getHeading } from "@site/src/utils/heading";
  * @param {string} [props.rightButtonLink] Target of the right button.
  * @param {boolean} [props.rightHeadingDot] Shows the red dot above the right title.
  * @param {string} [props.rightButtonAlign] "center" centers the right button.
- * @param {number} [props.headingLevel=1] Heading level of both titles. The look stays the same.
+ * @param {number} [props.headingLevel=1] Heading level of both titles. The look (Headline 2) stays the same.
  * @param {string} [props.className] Extra class on the wrapper.
  */
 export default function CtaTwoColumn({
@@ -59,16 +59,13 @@ export default function CtaTwoColumn({
   // Determine if the right column has text content
   const hasRightContent = rightTitle || rightText;
 
-  // Inline style for centering button
-  const centerButtonStyle = { margin: '0 auto', display: 'block' };
-
   return (
     <div className={clsx(styles.boxWrap, className)}>
       <div className={clsx("row", styles.row)}>
         {/* Adjust the col class based on whether the right column has content */}
-        <div className={clsx("col", hasRightContent ? "col--6" : "col--7", styles.leftColumn)}>
+        <div className={clsx("col", hasRightContent ? "col--6" : "col--7", styles.column)}>
           {leftTitle && (
-            <Tag className={clsx({ headingDot: leftHeadingDot }, lookClassName)}>
+            <Tag className={clsx(styles.title, { headingDot: leftHeadingDot }, lookClassName)}>
               {leftTitle}
             </Tag>
           )}
@@ -77,19 +74,19 @@ export default function CtaTwoColumn({
             <Link
               className={clsx(
                 "button button--secondary",
-                styles.buttonOnBand
+                styles.buttonOnBand,
+                leftButtonAlign === "center" && styles.buttonCentered
               )}
               to={leftButtonLink}
-              style={leftButtonAlign === "center" ? centerButtonStyle : {}}
             >
               {leftButtonLabel}
             </Link>
           )}
         </div>
        {/* Adjust the col class based on whether the right column has content */}
-       <div className={clsx("col", hasRightContent ? "col--6" : "col--5", styles.leftColumn)}>
+       <div className={clsx("col", hasRightContent ? "col--6" : "col--5", styles.column, !hasRightContent && styles.buttonOnly)}>
           {rightTitle && (
-            <Tag className={clsx({ headingDot: rightHeadingDot }, lookClassName)}>
+            <Tag className={clsx(styles.title, { headingDot: rightHeadingDot }, lookClassName)}>
               {rightTitle}
             </Tag>
           )}
@@ -98,10 +95,10 @@ export default function CtaTwoColumn({
             <Link
               className={clsx(
                 "button button--secondary",
-                styles.buttonOnBand
+                styles.buttonOnBand,
+                rightButtonAlign === "center" && styles.buttonCentered
               )}
               to={rightButtonLink}
-              style={rightButtonAlign === "center" ? centerButtonStyle : {}}
             >
               {rightButtonLabel}
             </Link>

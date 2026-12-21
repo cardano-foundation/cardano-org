@@ -89,6 +89,7 @@ Text on the left, a centered button on the right:
 
 ## Notes
 
+- Both titles use Headline 2 (36px, 28px at 996px and below) with balanced lines, so they fit the half-width columns.
 - Consumers pass already translated strings. The component contains no text of its own.
 - Unlike [Dotted Image With Text](./dotted-image-with-text.md), the text here is rendered as is. Markdown-style links or bold markers appear literally.
 - Both columns stack vertically on narrow screens through the Infima `row` and `col` classes.

@@ -47,7 +47,7 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <WorkedExample
   title="An ada-only output of about 67 bytes"

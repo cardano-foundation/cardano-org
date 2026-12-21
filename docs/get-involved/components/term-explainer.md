@@ -37,11 +37,15 @@ import TermExplainer from '@site/src/components/TermExplainer';
 
 ## Live Preview
 
+<div className="component-demo">
+
 <BackgroundWrapper backgroundType="gradientLight">
   <BoundaryBox>
     <TermExplainer category="staking" />
   </BoundaryBox>
 </BackgroundWrapper>
+
+</div>
 
 ## Notes
 

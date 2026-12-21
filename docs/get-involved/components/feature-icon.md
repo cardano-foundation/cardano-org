@@ -47,7 +47,7 @@ The module also exports `FEATURE_ICON_SETS`, an object with the names per set.
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <div style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center'}}>
   <FeatureIcon name="money" />

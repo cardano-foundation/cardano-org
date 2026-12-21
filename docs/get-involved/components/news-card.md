@@ -51,7 +51,7 @@ import NewsCard from '@site/src/components/Layout/NewsCard';
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <div style={{maxWidth: '420px'}}>
   <NewsCard

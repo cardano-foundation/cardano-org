@@ -13,10 +13,8 @@ import InsightsLayout from '@site/src/components/Layout/InsightsLayout';
 import TitleWithText from '@site/src/components/Layout/TitleWithText';
 import InsightsFooter from '@site/src/components/Layout/InsightsFooter';
 import OpenGraphInfo from '@site/src/components/Layout/OpenGraphInfo';
-import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
 import Divider from "@site/src/components/Layout/Divider";
 import GovernanceCharts from "@site/src/components/GovernanceCharts";
-import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import authors from '@site/src/data/authors.json';
 import { jsonLdString } from '@site/src/utils/jsonLd';
 
@@ -109,17 +107,14 @@ function PageContent() {
         headingDot
       />
 
-      <BoundaryBox>
-        <Divider headingLevel={2} text={translate({id: 'insightsGovernance.divider.charts', message: 'Governance Action Charts'})} id="charts" />
-        <GovernanceCharts
-          initialCategory={initialCategory}
-          initialChartId={initialChartId}
-          initialParameters={initialParameters}
-          onSelectionChange={handleSelectionChange}
-		  urlSignature={location.search || ''}
-        />
-        <SpacerBox size="medium" />
-      </BoundaryBox>
+      <Divider headingLevel={2} text={translate({id: 'insightsGovernance.divider.charts', message: 'Governance Action Charts'})} id="charts" />
+      <GovernanceCharts
+        initialCategory={initialCategory}
+        initialChartId={initialChartId}
+        initialParameters={initialParameters}
+        onSelectionChange={handleSelectionChange}
+        urlSignature={location.search || ''}
+      />
 
       <InsightsFooter lastUpdated={meta.updated} liveData={false} />
     </>

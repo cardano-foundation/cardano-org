@@ -1,11 +1,13 @@
 import React from "react";
 import clsx from "clsx";
+import Grid from "@site/src/components/Layout/Grid";
 import LearnLinkCard from "@site/src/components/Layout/LearnLinkCard";
 import styles from "./styles.module.css";
 
 /**
- * Row of link cards, centered and wrapping, for the "where to go next" links
- * at the end of a page. Each card is a compact LearnLinkCard: an arrow, the
+ * Row of link cards of equal width for the "where to go next" links at the end
+ * of a page. The cards wrap, and four cards go from one row straight to two
+ * rows of two. Each card is a compact LearnLinkCard: an arrow, the
  * label, and an optional number and description.
  *
  * @param {object} props
@@ -15,11 +17,10 @@ import styles from "./styles.module.css";
  */
 export default function LinkCardRow({ items, className }) {
   return (
-    <div className={clsx(styles.row, className)}>
+    <Grid fit className={clsx(styles.row, className)}>
       {items.map((item) => (
         <LearnLinkCard
           key={item.to}
-          className={styles.card}
           to={item.to}
           title={item.label}
           number={item.number}
@@ -28,6 +29,6 @@ export default function LinkCardRow({ items, className }) {
           compact
         />
       ))}
-    </div>
+    </Grid>
   );
 }

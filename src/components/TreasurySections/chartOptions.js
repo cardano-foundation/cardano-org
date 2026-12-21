@@ -11,6 +11,16 @@ function palette(isDark) {
   return isDark ? COLORS.dark : COLORS.light;
 }
 
+/**
+ * Color of the grid lines on the insights charts.
+ *
+ * @param {boolean} isDark Whether the dark theme is on.
+ * @returns {string} Hex color.
+ */
+export function gridColor(isDark) {
+  return palette(isDark).grid;
+}
+
 function axisColor(isDark) {
   return isDark ? "#fff" : "#000";
 }
@@ -124,6 +134,7 @@ export function outlookOption({ points, projection, isDark, labels }) {
       // so it cannot collide with the one before it.
       interval: EPOCHS_PER_TICK,
       axisLabel: { color: c, formatter: (v) => String(yearOf(v)), showMaxLabel: false, hideOverlap: true },
+      splitLine: { show: false },
     },
     yAxis: {
       type: "value",

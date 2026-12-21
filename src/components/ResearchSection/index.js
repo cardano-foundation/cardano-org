@@ -25,20 +25,17 @@ function Category({
   const imageUrl = useBaseUrl(`/img/eras/${imageName}.avif`);
 
   // Swap columns based on isImageRight flag
-  const imageColumnClass = clsx("col col--4", styles.imageSection, {
+  const imageColumnClass = clsx(styles.imageSection, {
     [styles.imageRight]: isImageRight,
-  });
-  const textColumnClass = clsx("col col--8", styles.textSection, {
-    [styles.textRight]: isImageRight,
   });
 
   return (
-    <div className={clsx("row", styles.container)}>
+    <div className={clsx(styles.container, isImageRight && styles.containerImageRight)}>
       <div className={imageColumnClass}>
         <img className={styles.imageFilter} src={imageUrl} alt={title} />
         <h2 className={clsx("slight-text", styles.subtitle)}>{subtitle}</h2>
       </div>
-      <div className={textColumnClass}>
+      <div className={styles.textSection}>
         <h2 className={styles.title}>{title}</h2>
         <p className={styles.description}>{parseMarkdownLikeText(description)}</p>
         {/* Papers section */}

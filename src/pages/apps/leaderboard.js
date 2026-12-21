@@ -4,6 +4,7 @@ import Link from "@docusaurus/Link";
 import { useColorMode } from '@docusaurus/theme-common';
 import EChart from '@site/src/components/Layout/EChart';
 
+import { gridColor } from '@site/src/components/TreasurySections/chartOptions';
 import SiteHero from "@site/src/components/Layout/SiteHero";
 import { resolveIconSrc } from '@site/src/utils/appIcon';
 import LogoTile from "@site/src/components/Layout/LogoTile";
@@ -222,6 +223,7 @@ function TopAppsChart({ data }) {
       },
       xAxis: {
         type: 'value',
+        splitLine: { lineStyle: { color: gridColor(isDark) } },
         axisLabel: {
           color: isDark ? '#fff' : '#000',
           formatter: (value) => formatShortNumber(value)
@@ -609,6 +611,7 @@ export default function LeaderboardPage() {
         title="Transaction Leaderboard"
         description={["See what's driving on-chain activity on Cardano"]}
         bannerType="fluidBlue"
+        className={styles.hero}
       />
       <main>
         <BackgroundWrapper backgroundType={"zoom"}>
@@ -616,12 +619,14 @@ export default function LeaderboardPage() {
             <div className={styles.periodToggle}>
               <button
                 className={`${styles.periodButton} ${period === '30d' ? styles.periodButtonActive : ''}`}
+                aria-pressed={period === '30d'}
                 onClick={() => setPeriod('30d')}
               >
                 30 Days
               </button>
               <button
                 className={`${styles.periodButton} ${period === '365d' ? styles.periodButtonActive : ''}`}
+                aria-pressed={period === '365d'}
                 onClick={() => setPeriod('365d')}
               >
                 1 Year
@@ -823,6 +828,8 @@ export default function LeaderboardPage() {
                 </p>
               </div>
             </Grid>
+
+            <SpacerBox size="medium" />
           </BoundaryBox>
         </BackgroundWrapper>
 

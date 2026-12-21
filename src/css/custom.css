@@ -380,29 +380,6 @@ html {
   outline-offset: 2px;
 }
 
-/* buttons */
-.button {
-  border-radius: 30px;
-  font-weight: var(--site-fw-regular);
-}
-
-/* Infima keeps button labels on one line. Long labels, especially translated
-   ones, then push the page wider than a phone screen, so let them wrap. */
-@media (max-width: 996px) {
-  .button {
-    white-space: normal;
-    max-width: 100%;
-  }
-}
-
-/* Site-wide Infima button default: brand-blue fill and border with white
-   text for a .button without a variant. */
-:root {
-  --ifm-button-background-color: var(--site-cardano-blue);
-  --ifm-button-border-color: var(--site-cardano-blue);
-  --ifm-button-color: var(--site-white);
-}
-
 /* ============================ Buttons ==================================
  * Infima's .button classes, restyled to the Figma "Button" component set:
  * pill, 50px tall, Chivo Light at the body size, colors from the semantic
@@ -415,27 +392,23 @@ html {
  * Hover and active lay a 10% / 20% state layer of the label color over the
  * fill (an inset box-shadow, so it also works on outline buttons). Add
  * .button--arrow for the trailing arrow icon.
- * The restyle applies inside .web2026 only: the redesigned pages (Layout
- * wrapperClassName="web2026"), the footer, and the navbar menus. Elsewhere
- * buttons keep the site-wide defaults above, so pages that are not
- * redesigned yet look as before.
+ * They apply on every page, docs included.
  * Selectors carry an extra html (and body) so they outrank Infima's own rules
  * by specificity, not by source order, which the production build may change.
- * :where() keeps the scope class out of the specificity, so component styles
- * still override these rules as before.
+ * To override them, a component needs more than one class in its selector.
  * Documentation: docs/get-involved/components/buttons.md
  * ===================================================================== */
 
 /* Defaults for a .button without a variant, and for markup that mirrors
    .button through the same variables (the HubSpot submit button). */
-html :where(.web2026) {
+html:root {
   --ifm-button-background-color: var(--site-surface-brand);
   --ifm-button-border-color: var(--site-surface-brand);
   --ifm-button-color: var(--site-text-on-brand);
   --ifm-button-font-weight: var(--site-fw-light);
 }
 
-html :where(.web2026) .button {
+html .button {
   --site-button-state: 0%;
   --ifm-button-border-width: 1px;
   --ifm-button-border-radius: var(--site-radius-pill);
@@ -446,8 +419,6 @@ html :where(.web2026) .button {
   justify-content: center;
   gap: 5px;
   min-height: calc(50px * var(--ifm-button-size-multiplier));
-  /* Back to Infima's variables, which the site-wide .button rule above sets
-     directly. */
   border-radius: var(--ifm-button-border-radius);
   font-family: inherit; /* <button> does not inherit the font by default */
   font-size: calc(var(--site-fs-body) * var(--ifm-button-size-multiplier));
@@ -466,28 +437,28 @@ html :where(.web2026) .button {
   transition-timing-function: var(--site-ease);
 }
 
-html :where(.web2026) .button.button--block {
+html .button.button--block {
   display: flex;
 }
 
 /* Figma has one button size: --lg is the default size, --sm a compact size
    for dense UI such as toolbars and table rows. */
-html :where(.web2026) .button.button--lg {
+html .button.button--lg {
   --ifm-button-size-multiplier: 1;
 }
 
 /* State layers. Active carries body so it wins over hover while pressed. */
-html :where(.web2026) .button:hover {
+html .button:hover {
   --site-button-state: 10%;
 }
 
-html body :where(.web2026) .button:active,
-html body :where(.web2026) .button.button--active {
+html body .button:active,
+html body .button.button--active {
   --site-button-state: 20%;
 }
 
 /* Primary: brand blue in both themes. */
-html :where(.web2026) .button.button--primary {
+html .button.button--primary {
   --ifm-button-background-color: var(--site-surface-brand);
   --ifm-button-border-color: var(--site-surface-brand);
   --ifm-button-color: var(--site-text-on-brand);
@@ -495,7 +466,7 @@ html :where(.web2026) .button.button--primary {
 
 /* Secondary: the text color as fill, so Obsidian in Light and Clarity in
    Dark. Infima sets the secondary text color directly, hence color here. */
-html :where(.web2026) .button.button--secondary {
+html .button.button--secondary {
   --ifm-button-background-color: var(--site-text-primary);
   --ifm-button-border-color: var(--site-text-primary);
   --ifm-button-color: var(--site-surface-page);
@@ -503,7 +474,7 @@ html :where(.web2026) .button.button--secondary {
 }
 
 /* Accent: Photon with Obsidian text in both themes. */
-html :where(.web2026) .button.button--accent {
+html .button.button--accent {
   --ifm-button-background-color: var(--site-photon);
   --ifm-button-border-color: var(--site-photon);
   --ifm-button-color: var(--site-obsidian);
@@ -511,26 +482,26 @@ html :where(.web2026) .button.button--accent {
 
 /* Outline and Ghost: accent text and border, brand blue in Light and Photon
    in Dark. Ghost adds the weak tint as fill. */
-html body :where(.web2026) .button.button--outline {
+html body .button.button--outline {
   --ifm-button-background-color: transparent;
   --ifm-button-border-color: var(--site-text-accent);
   --ifm-button-color: var(--site-text-accent);
 }
 
-html body :where(.web2026) .button.button--ghost {
+html body .button.button--ghost {
   --ifm-button-background-color: var(--site-tint-weak);
   --ifm-button-border-color: var(--site-text-accent);
   --ifm-button-color: var(--site-text-accent);
 }
 
 /* A neutral outline for secondary actions next to an outline button. */
-html body :where(.web2026) .button.button--outline.button--secondary {
+html body .button.button--outline.button--secondary {
   --ifm-button-border-color: var(--site-text-primary);
   --ifm-button-color: var(--site-text-primary);
 }
 
 /* Trailing arrow (Figma: Icon on), drawn in the label color. */
-html :where(.web2026) .button.button--arrow::after {
+html .button.button--arrow::after {
   content: "";
   flex-shrink: 0;
   width: calc(27px * var(--ifm-button-size-multiplier));
@@ -540,46 +511,33 @@ html :where(.web2026) .button.button--arrow::after {
   mask: url("/img/web2026/icons/arrow-right.svg") center / contain no-repeat;
 }
 
-/* White pill button for brand-blue and navy bands. Light theme: white with
-   brand-blue text. Dark theme: the lightest primary blue with navy text, so
-   the button does not glare against the dark UI. The variant sets its own
-   size and type, so combine it with .button only:
+/* Buttons for blue and navy bands, the Figma "Banner / CTA" Brand button:
+   Clarity with an Obsidian label in both themes. Size and type are those of
+   every other button. Combine it with .button only:
    className="button button--pill-white". Hover and active use the shared
    state layers. */
 .button.button--pill-white {
-  --ifm-button-background-color: var(--site-white);
-  --ifm-button-border-color: var(--site-white);
-  --ifm-button-border-width: 0;
-  --ifm-button-color: var(--site-cardano-blue);
-  padding: var(--site-space-sm) 40px;
-  border-radius: var(--site-radius-pill);
-  font-size: 15px;
-  font-weight: var(--site-fw-semibold);
-  line-height: normal;
-  white-space: normal;
+  --ifm-button-background-color: var(--site-clarity);
+  --ifm-button-border-color: var(--site-clarity);
+  --ifm-button-color: var(--site-obsidian);
 }
 
-[data-theme="dark"] .button.button--pill-white {
-  --ifm-button-background-color: var(--ifm-color-primary-lightest);
-  --ifm-button-border-color: var(--ifm-color-primary-lightest);
-  --ifm-button-color: #0a1031;
+/* The outline partner for the second action on the same band. */
+.button.button--pill-outline {
+  --ifm-button-background-color: transparent;
+  --ifm-button-border-color: currentColor;
+  --ifm-button-color: var(--site-text-on-brand);
 }
 
 /* The brand-blue focus ring is invisible on blue and navy bands. */
-.button.button--pill-white:focus-visible {
+.button.button--pill-white:focus-visible,
+.button.button--pill-outline:focus-visible {
   outline: 2px solid var(--site-white);
   outline-offset: 2px;
 }
 
 .centered-link {
   text-align: center;
-}
-
-.mauticform-button {
-  background-color: var(--ifm-color-primary) !important;
-  color: var(--site-white) !important;
-  border-radius: 30px !important;
-  font-weight: var(--site-fw-regular) !important;
 }
 
 :is(.mautic-form-container, div[id^="mautic-form-container-"]) {
@@ -626,201 +584,79 @@ body:not(:has([id^="mautic-form-container-"], .hs-form)) .grecaptcha-badge {
    headTags so the URLs stay stable (no webpack hash) and can be matched by the
    <link rel="preload"> entries in the document head. */
 
-/* Cardano Brand */
+/* Infima's container at the page width of the hero, navbar and footer. Docs
+   keep Infima's own width. */
+html:where(:not(.docs-wrapper)) .main-wrapper .container {
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  padding-inline: var(--site-page-margin);
+}
+
+/* Infima draws the close icon in half-transparent black. */
+.theme-announcement-bar .close {
+  color: inherit;
+  opacity: 1;
+}
+
+/* Cardano Brand. The variable also reaches the parts that Infima sets in its
+   own base font, such as author names. */
+html:root {
+  --ifm-font-family-base: Chivo, sans-serif;
+}
+
 body {
   font-family: Chivo, sans-serif;
 }
 
+/* Browsers set form controls in their own font (Arial). */
+:where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
 /*
- * NOTE: h1-h5 intentionally carry no font-size here. The previous values
- * (font-size: 3.4 etc.) were unit-less and therefore invalid, so headings
- * already fall back to the Infima defaults. A real typographic scale should
- * be introduced as design tokens rather than reinstated ad hoc.
+ * Headings follow the Figma text styles (Chivo Light): h1 to h4 are Headline
+ * 1 to 4, h5 and h6 share Headline 5+6. Sizes, line heights and tracking come
+ * from the type tokens, which switch to their Mobile values at 996px and
+ * below. Docs text has its own, more compact headings (see below).
  */
-h1 {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0;
-  margin: 2.75rem 0 1.05rem;
-}
-
-h2 {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.05rem;
-  margin: 2.75rem 0 1.05rem;
-}
-
-h3 {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.05rem;
-  margin: 2.75rem 0 1.05rem;
-}
-
-h4 {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-/* Long compound words in large headings, common in German, are wider than a
-   phone screen. Hyphenate by the page language on small screens, and break
-   inside a word only when no hyphenation point fits. */
-@media (max-width: 996px) {
-  h1,
-  h2,
-  h3 {
-    hyphens: auto;
-    hyphenate-limit-chars: 12 4 4; /* only long words, where supported */
-    overflow-wrap: break-word;
-  }
-}
-
-h5 {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.15rem;
-  text-transform: uppercase;
-  margin: 2.75rem 0 1.05rem;
-}
-
+h1,
+h2,
+h3,
+h4,
+h5,
 h6 {
-  font-family: Chivo, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.1rem;
-  text-transform: uppercase;
-  margin: 2.75rem 0 1.05rem;
-}
-
-/* SiteHero title rendered without heading semantics (headingLevel 0) keeps
-   the h1 typography. */
-.hero__title--text {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0;
-  margin: 2.75rem 0 1.05rem;
-}
-
-/* Keep the look of a heading level on a different element. Used through
-   src/utils/heading.js when a component's headingLevel differs from its
-   default, so the document outline can change without changing the design.
-   headingLevel 0 renders a div, which needs the shared heading typography too. */
-.heading-look-h1,
-.heading-look-h2,
-.heading-look-h3,
-.heading-look-h4,
-.heading-look-h6 {
-  font-family: Chivo, sans-serif;
-  font-weight: 700;
-}
-
-.heading-look-h1 {
-  font-size: var(--ifm-h1-font-size);
-  line-height: 1.1;
-  letter-spacing: 0;
-  text-transform: none;
-  margin: 2.75rem 0 1.05rem;
-}
-
-.heading-look-h2,
-.heading-look-h3 {
-  line-height: 1.2;
-  letter-spacing: 0.05rem;
-  text-transform: none;
-  margin: 2.75rem 0 1.05rem;
-}
-
-.heading-look-h2 {
-  font-size: var(--ifm-h2-font-size);
-}
-
-.heading-look-h3 {
-  font-size: var(--ifm-h3-font-size);
-}
-
-.heading-look-h4 {
-  font-size: var(--ifm-h4-font-size);
-  line-height: 1.2;
-  letter-spacing: normal;
-  text-transform: none;
-  margin: var(--ifm-heading-margin-top) 0 var(--ifm-heading-margin-bottom);
-}
-
-.heading-look-h6 {
-  font-size: 0.7rem;
-  line-height: 1.4;
-  letter-spacing: 0.1rem;
-  text-transform: uppercase;
-  margin: 2.75rem 0 1.05rem;
-}
-
-/*
- * Web 2026 headings, inside .web2026 only (the redesigned pages, the footer,
- * and the navbar menus; see the Buttons section). They follow the Figma text
- * styles (Chivo Light): h1 to h4 are Headline 1 to 4, h5 and h6 share
- * Headline 5+6. Sizes, line heights and tracking come from the type tokens,
- * which switch to their Mobile values at 996px and below. Infima's own heading
- * size variables point at the same tokens, for components that read them.
- * :where() keeps the scope class out of the specificity, and these rules come
- * after the site-wide ones above, so they win inside the scope while
- * component styles still override them.
- */
-:where(.web2026) {
-  --ifm-h1-font-size: var(--site-fs-h1);
-  --ifm-h2-font-size: var(--site-fs-h2);
-  --ifm-h3-font-size: var(--site-fs-h3);
-  --ifm-h4-font-size: var(--site-fs-h4);
-  --ifm-h5-font-size: var(--site-fs-h5);
-  --ifm-h6-font-size: var(--site-fs-h5);
-}
-
-:where(.web2026) h1,
-:where(.web2026) h2,
-:where(.web2026) h3,
-:where(.web2026) h4,
-:where(.web2026) h5,
-:where(.web2026) h6 {
   font-family: Chivo, sans-serif;
   font-weight: var(--site-fw-light);
 }
 
-:where(.web2026) h1 {
+h1 {
   font-size: var(--site-fs-h1);
   line-height: var(--site-type-h1-lh);
   letter-spacing: var(--site-type-h1-ls);
   margin: 2.75rem 0 1.05rem;
 }
 
-:where(.web2026) h2 {
+h2 {
   font-size: var(--site-fs-h2);
   line-height: var(--site-type-h2-lh);
   letter-spacing: var(--site-type-h2-ls);
   margin: 2.75rem 0 1.05rem;
 }
 
-:where(.web2026) h3 {
+h3 {
   font-size: var(--site-fs-h3);
   line-height: var(--site-type-h3-lh);
   letter-spacing: var(--site-type-h3-ls);
   margin: 2.75rem 0 1.05rem;
 }
 
-:where(.web2026) h4 {
+h4 {
   font-size: var(--site-fs-h4);
   line-height: var(--site-type-h4-lh);
   letter-spacing: 0;
 }
 
-:where(.web2026) h5,
-:where(.web2026) h6 {
+h5,
+h6 {
   font-size: var(--site-fs-h5);
   line-height: var(--site-type-h5-lh);
   letter-spacing: 0;
@@ -830,19 +666,21 @@ h6 {
 
 /* Long words in large headings, such as German compounds, hyphenate by the
    page language at every width: the desktop columns are narrow enough for
-   a 72px "Transaktionsmodell" too. Only words of 12 letters or more are
+   a 72px "Transaktionsmodell" too. Only words of 14 letters or more are
    hyphenated, with at least 6 letters on each side (no "Trans-" or "-dell"
-   alone on a line), so English headings keep their line breaks.
-   A word that still does not fit breaks where it would overflow. The html
-   prefix outranks the site-wide phone rule above (12 4 4), which the
-   production bundle may place later. */
-html :where(.web2026) h1,
-html :where(.web2026) h2,
-html :where(.web2026) h3,
-html :where(.web2026) .hero__title {
+   alone on a line). English words are shorter, so English does not hyphenate.
+   A word that still does not fit breaks where it would overflow. */
+html h1,
+html h2,
+html h3,
+html .hero__title {
   hyphens: auto;
-  hyphenate-limit-chars: 12 6 6;
+  hyphenate-limit-chars: 14 6 6;
   overflow-wrap: break-word;
+}
+
+html:lang(en) :is(h1, h2, h3, .hero__title) {
+  hyphens: manual;
 }
 
 /* Japanese has no spaces between words, so a line may break between any two
@@ -856,8 +694,8 @@ html :where(.web2026) .hero__title {
   line-break: strict;
 }
 
-/* html[lang] outranks the button rule above (html :where(.web2026) .button). */
-html[lang='ja'] :where(.web2026) :is(h1, h2, h3, h4, .hero__title, .button, p) {
+/* html[lang] outranks the button rule above (html .button). */
+html[lang='ja'] :is(h1, h2, h3, h4, .hero__title, .button, p) {
   text-wrap: pretty;
 }
 
@@ -872,7 +710,7 @@ html[lang='ja'] :where(.web2026) :is(h1, h2, h3, h4, .hero__title, .button, p) {
 
 /* Page hero titles use the Display Hero text style, also when SiteHero
    renders the title without heading semantics (headingLevel 0). */
-:where(.web2026) .hero__title {
+.hero__title {
   font-family: Chivo, sans-serif;
   font-size: var(--site-fs-display);
   font-weight: var(--site-fw-light);
@@ -880,7 +718,7 @@ html[lang='ja'] :where(.web2026) :is(h1, h2, h3, h4, .hero__title, .button, p) {
   letter-spacing: var(--site-type-display-ls);
 }
 
-:where(.web2026) .hero__title--text {
+.hero__title--text {
   margin: 2.75rem 0 1.05rem;
 }
 
@@ -888,49 +726,125 @@ html[lang='ja'] :where(.web2026) :is(h1, h2, h3, h4, .hero__title, .button, p) {
    src/utils/heading.js when a component's headingLevel differs from its
    default, so the document outline can change without changing the design.
    headingLevel 0 renders a div, which needs the shared heading typography too. */
-:where(.web2026) .heading-look-h1,
-:where(.web2026) .heading-look-h2,
-:where(.web2026) .heading-look-h3,
-:where(.web2026) .heading-look-h4,
-:where(.web2026) .heading-look-h6 {
+.heading-look-h1,
+.heading-look-h2,
+.heading-look-h3,
+.heading-look-h4,
+.heading-look-h6 {
   font-family: Chivo, sans-serif;
   font-weight: var(--site-fw-light);
   text-transform: none;
 }
 
-:where(.web2026) .heading-look-h1 {
+.heading-look-h1 {
   font-size: var(--site-fs-h1);
   line-height: var(--site-type-h1-lh);
   letter-spacing: var(--site-type-h1-ls);
   margin: 2.75rem 0 1.05rem;
 }
 
-:where(.web2026) .heading-look-h2 {
+.heading-look-h2 {
   font-size: var(--site-fs-h2);
   line-height: var(--site-type-h2-lh);
   letter-spacing: var(--site-type-h2-ls);
   margin: 2.75rem 0 1.05rem;
 }
 
-:where(.web2026) .heading-look-h3 {
+.heading-look-h3 {
   font-size: var(--site-fs-h3);
   line-height: var(--site-type-h3-lh);
   letter-spacing: var(--site-type-h3-ls);
   margin: 2.75rem 0 1.05rem;
 }
 
-:where(.web2026) .heading-look-h4 {
+.heading-look-h4 {
   font-size: var(--site-fs-h4);
   line-height: var(--site-type-h4-lh);
   letter-spacing: 0;
   margin: var(--ifm-heading-margin-top) 0 var(--ifm-heading-margin-bottom);
 }
 
-:where(.web2026) .heading-look-h6 {
+.heading-look-h6 {
   font-size: var(--site-fs-h5);
   line-height: var(--site-type-h5-lh);
   letter-spacing: 0;
   margin: 2.75rem 0 1.05rem;
+}
+
+/* Docs text: compact bold headings. The page is dense, and the Figma sizes for
+   h2 and h3 (36px and 34px) are too close to show the levels of a long text.
+   Live previews (className="component-demo") keep the site headings. The
+   sizes are Infima's, which .markdown raises for the first h1 and for h2 and
+   h3 directly in the text. The html prefix outranks the rules above. */
+html:where(.docs-wrapper) :where(.main-wrapper) h1:where(:not(.component-demo *)),
+html:where(.docs-wrapper) :where(.main-wrapper) h2:where(:not(.component-demo *)),
+html:where(.docs-wrapper) :where(.main-wrapper) h3:where(:not(.component-demo *)),
+html:where(.docs-wrapper) :where(.main-wrapper) h4:where(:not(.component-demo *)),
+html:where(.docs-wrapper) :where(.main-wrapper) h5:where(:not(.component-demo *)),
+html:where(.docs-wrapper) :where(.main-wrapper) h6:where(:not(.component-demo *)) {
+  font-weight: 700;
+}
+
+html:where(.docs-wrapper) :where(.main-wrapper) h1:where(:not(.component-demo *)) {
+  font-size: var(--ifm-h1-font-size);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+html:where(.docs-wrapper) :where(.main-wrapper) h2:where(:not(.component-demo *)),
+html:where(.docs-wrapper) :where(.main-wrapper) h3:where(:not(.component-demo *)) {
+  line-height: 1.2;
+  letter-spacing: 0.05rem;
+}
+
+html:where(.docs-wrapper) :where(.main-wrapper) h2:where(:not(.component-demo *)) {
+  font-size: var(--ifm-h2-font-size);
+}
+
+html:where(.docs-wrapper) :where(.main-wrapper) h3:where(:not(.component-demo *)) {
+  font-size: var(--ifm-h3-font-size);
+}
+
+html:where(.docs-wrapper) :where(.main-wrapper) h4:where(:not(.component-demo *)) {
+  font-size: var(--ifm-h4-font-size);
+  line-height: 1.2;
+}
+
+html:where(.docs-wrapper) :where(.main-wrapper) h5:where(:not(.component-demo *)),
+html:where(.docs-wrapper) :where(.main-wrapper) h6:where(:not(.component-demo *)) {
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+html:where(.docs-wrapper) :where(.main-wrapper) h5:where(:not(.component-demo *)) {
+  font-size: var(--ifm-h5-font-size);
+  letter-spacing: 0.15rem;
+}
+
+html:where(.docs-wrapper) :where(.main-wrapper) h6:where(:not(.component-demo *)) {
+  font-size: 0.7rem;
+  letter-spacing: 0.1rem;
+}
+
+/* News posts: section titles are h3 and deeper in the text, so they step down
+   from the post title. */
+html:where(.blog-wrapper) .markdown h3 {
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
+}
+
+html:where(.blog-wrapper) .markdown :is(h4, h5, h6) {
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
+}
+
+/* The archive title sits on a light surface, where Infima's inverse hero text
+   does not show. */
+html .hero--primary {
+  --ifm-hero-text-color: var(--site-text-primary);
 }
 
 a {
@@ -946,6 +860,11 @@ a {
 
 a:hover {
   color: #3b5fb7;
+}
+
+/* The light hover color is darker than the link on the dark page. */
+html[data-theme="dark"] :where(a:hover) {
+  color: var(--ifm-color-primary-lightest);
 }
 
 /*!sc*/
@@ -991,7 +910,7 @@ img {
 
 .headingDot {
   position: relative;
-  padding-top: var(--site-space-sm);
+  padding-top: var(--site-space-md);
 }
 
 .headingDot::before {

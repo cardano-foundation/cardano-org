@@ -114,7 +114,6 @@
 
 .spotlightName {
   font-size: 1.5rem;
-  font-weight: 700;
   margin: 0 0 var(--site-space-3xs);
   text-align: center;
 }
@@ -209,7 +208,7 @@
 
 @media (max-width: 768px) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--site-space-2xs);
   }
 

@@ -51,7 +51,6 @@
 
 .resultsHeader {
   font-size: 1.5rem;
-  font-weight: 700;
   margin-bottom: var(--site-space-md);
   color: var(--ifm-font-color-base);
 }
@@ -96,7 +95,6 @@
 
 .exchangeName {
   font-size: 1.25rem;
-  font-weight: 700;
   color: var(--ifm-font-color-base);
   margin: 0;
   flex: 1;
@@ -219,7 +217,6 @@
 
 .addExchangeTitle {
   font-size: 1.25rem;
-  font-weight: 700;
   color: var(--ifm-color-primary);
   margin: 0;
 }

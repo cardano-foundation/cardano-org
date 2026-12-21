@@ -87,7 +87,7 @@ export default function BrandAssets() {
   const fontOrbsUrl = img("/img/brand-assets/font-orbs.webp");
 
   return (
-    <Layout wrapperClassName="web2026" title={META.title} description={META.description}>
+    <Layout title={META.title} description={META.description}>
       <OpenGraphInfo
         title={META.title}
         description={META.description}
@@ -101,7 +101,7 @@ export default function BrandAssets() {
         <main>
           {/* Intro: title and three statements, with the orb artwork */}
           <section className={styles.introSection}>
-            <BoundaryBox wide className={styles.scaledBox}>
+            <BoundaryBox className={styles.scaledBox}>
               <div className={styles.introGrid}>
                 <div className={styles.introText}>
                   <h2 className={styles.introTitle}>{INTRO.title}</h2>
@@ -120,7 +120,7 @@ export default function BrandAssets() {
 
           {/* Tone: "Cardano is..." on the blue arcs card */}
           <section className={styles.toneSection}>
-            <BoundaryBox wide>
+            <BoundaryBox>
               <div className={styles.toneCard}>
                 <p className={styles.toneEyebrow}>{TONE.eyebrow}</p>
                 <dl className={styles.toneList}>
@@ -138,7 +138,7 @@ export default function BrandAssets() {
 
           {/* Logo */}
           <section className={styles.section}>
-            <BoundaryBox wide>
+            <BoundaryBox>
               <SectionTitle id={ANCHORS.logo}>{LOGO.title}</SectionTitle>
 
               <div className={clsx(styles.splitRow, styles.logoRow)}>
@@ -210,7 +210,7 @@ export default function BrandAssets() {
 
           {/* Individual logo downloads: blue band with a Clarity card */}
           <section className={styles.assetsBand}>
-            <BoundaryBox wide>
+            <BoundaryBox>
               <div className={styles.assetsCard}>
                 <h2 className={styles.assetsTitle}>{ASSETS.title}</h2>
                 <div className={styles.assetsLinks}>
@@ -226,7 +226,7 @@ export default function BrandAssets() {
 
           {/* Colors */}
           <section className={styles.section}>
-            <BoundaryBox wide>
+            <BoundaryBox>
               <SectionTitle id={ANCHORS.colors}>{COLORS.title}</SectionTitle>
 
               <div className={clsx(styles.splitRow, styles.colorsRow)}>
@@ -260,7 +260,7 @@ export default function BrandAssets() {
 
           {/* Font */}
           <section className={styles.section}>
-            <BoundaryBox wide>
+            <BoundaryBox>
               <SectionTitle id={ANCHORS.font}>{FONT.title}</SectionTitle>
 
               <div className={styles.fontRow}>
@@ -298,7 +298,7 @@ export default function BrandAssets() {
 
           {/* The brand in use */}
           <section className={clsx(styles.section, styles.inUseSection)}>
-            <BoundaryBox wide className={styles.scaledBox}>
+            <BoundaryBox className={styles.scaledBox}>
               <SectionTitle id={ANCHORS.inUse}>{IN_USE.title}</SectionTitle>
 
               <img

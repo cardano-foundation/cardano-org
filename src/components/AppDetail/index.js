@@ -412,7 +412,7 @@ export default function AppDetail({ app }) {
         )}
 
         <div className={styles.actions}>
-          <Link href={safeUrl(app.website)} className={styles.visitButton}>
+          <Link href={safeUrl(app.website)} className={clsx("button button--primary", styles.visitButton)}>
             {translate(
               { id: "apps.detail.visit", message: "Visit {title}" },
               { title: app.title }

@@ -26,13 +26,6 @@
   }
 }
 
-/* Responsive styles */
-@media (max-width: 599px) {
-  .horizontalBar {
-    width: 50%; /* Adjust the width as needed for smaller screens */
-  }
-}
- 
 .flexBox a {
   color: var(--site-white);
   text-decoration: underline;

@@ -368,8 +368,8 @@ html[data-theme='dark'] .columnTitle {
    Figma when the label fits the 226px body. The side padding is two spacers
    (::before and .promoEnd) that shrink from 24px to 8px before the label
    has to wrap, so "Start the curriculum" stays on one line, and a longer
-   label ("Explore AI on Cardano", most translations) wraps to two balanced
-   lines inside the pill instead of running out of it. */
+   label (some translations) wraps to two balanced lines inside the pill
+   instead of running out of it. */
 html .promoCta.promoCta {
   --ifm-button-padding-horizontal: 0px;
   gap: 0;
@@ -395,6 +395,14 @@ html .promoCta.promoCta::before,
   min-width: 0;
   margin-inline-end: 5px; /* the button's gap before the arrow */
   text-wrap: balance;
+}
+
+/* A label longer than "Start the curriculum": with a slightly smaller type
+   and arrow, "Explore AI on Cardano" fits on one line at the same 50px
+   height. */
+html .promoCta.promoCta.promoCtaLong {
+  --ifm-button-size-multiplier: 0.9;
+  min-height: 50px;
 }
 
 .promo:hover .promoCta {

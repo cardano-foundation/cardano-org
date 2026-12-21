@@ -71,7 +71,9 @@
 .title {
   margin: 0;
   font-size: 1rem;
+  font-weight: var(--site-fw-semibold);
   line-height: 1.3;
+  letter-spacing: 0;
 }
 
 .org {
@@ -107,23 +109,6 @@
 
 .cta {
   justify-self: end;
-  padding: var(--site-space-2xs) 1.1rem;
-  border: 1px solid var(--ifm-color-primary);
-  border-radius: var(--site-radius-md);
-  font-weight: var(--site-fw-semibold);
-  font-size: 0.9rem;
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-.cta:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 2px;
-}
-
-.cta:hover {
-  background: var(--ifm-color-primary);
-  color: var(--site-white);
 }
 
 /* The six-column single-row layout needs room. Below this a long title next to

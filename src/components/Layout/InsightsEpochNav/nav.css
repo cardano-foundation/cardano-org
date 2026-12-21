@@ -15,15 +15,20 @@
   border-radius: var(--site-radius-pill);
   padding: 6px 10px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-  margin-bottom: var(--site-space-2xs);
+  margin-bottom: var(--site-space-md);
 }
 
 @media (max-width: 768px) {
   .epochNavSticky {
     position: fixed;
     top: auto;
-    right: 12px;
-    bottom: 12px;
+    left: var(--site-space-xs);
+    right: var(--site-space-xs);
+    bottom: var(--site-space-xs);
+  }
+
+  .epochNavSticky .epochNav {
+    margin-bottom: 0;
   }
 }
 
@@ -118,11 +123,6 @@
     gap: var(--site-space-2xs);
   }
 
-  /* Keep Prev/Next tap-friendly */
-  .epochNav .button {
-    min-height: 36px;
-  }
-
   /* On mobile, hide desktop input by default */
   .epochJump--desktop {
     display: none;
@@ -170,6 +170,31 @@
 
   .epochNav.is-jump .epochJumpCancel {
     display: inline-flex;
+  }
+}
+
+/* The bar spans the screen on phones, so its parts must fit 320px. */
+@media (max-width: 480px) {
+  .epochNavMain,
+  .epochNavLeft {
+    gap: var(--site-space-2xs);
+  }
+
+  .epochNav .epochNavLeft .button {
+    --ifm-button-padding-horizontal: var(--site-space-xs);
+    white-space: nowrap;
+  }
+}
+
+/* The word stays available to screen readers, only the number shows. */
+@media (max-width: 400px) {
+  .epochNavLabel .epochNavLabelText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 

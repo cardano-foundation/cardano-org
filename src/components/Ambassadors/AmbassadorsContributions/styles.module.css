@@ -3,7 +3,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
   gap: var(--site-space-lg);
   align-items: start;
-  margin-top: var(--site-space-md);
+  margin-top: var(--site-space-xl);
 }
 
 .intro {
@@ -14,10 +14,8 @@
 }
 
 .title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  line-height: 1.2;
   margin: 0;
+  text-wrap: balance;
   color: #0f172a;
 }
 
@@ -76,7 +74,7 @@
 
 .tileTitle {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   color: #0f172a;
   margin-bottom: 0.35rem;
   line-height: 1.25;

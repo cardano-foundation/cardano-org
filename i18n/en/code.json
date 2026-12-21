@@ -14150,7 +14150,7 @@
     "message": "Show the words"
   },
   "home.stats.uptime.tag": {
-    "message": "Uptime"
+    "message": "Never halted"
   },
   "home.stats.uptime.text": {
     "message": "Of block production since 2017"

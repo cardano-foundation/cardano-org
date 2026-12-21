@@ -35,11 +35,11 @@
 }
 
 .questionText {
-  font-size: 1.25rem;
-  font-weight: var(--site-fw-semibold);
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
   margin-bottom: var(--site-space-md);
   color: var(--ifm-heading-color);
-  line-height: 1.5;
 }
 
 .optionsContainer {
@@ -65,25 +65,25 @@
 }
 
 .optionButton:hover {
-  border-color: var(--ifm-color-primary);
-  background: var(--ifm-color-primary);
+  border-color: var(--site-surface-brand);
+  background: var(--site-surface-brand);
   color: var(--site-white);
 }
 
 .optionButton:hover .optionLabel {
   background: var(--site-white);
-  color: var(--ifm-color-primary);
+  color: var(--site-surface-brand);
 }
 
 .optionButton.selected {
-  border-color: var(--ifm-color-primary);
-  background: var(--ifm-color-primary);
+  border-color: var(--site-surface-brand);
+  background: var(--site-surface-brand);
   color: var(--site-white);
 }
 
 .optionButton.selected .optionLabel {
   background: var(--site-white);
-  color: var(--ifm-color-primary);
+  color: var(--site-surface-brand);
 }
 
 .optionLabel {
@@ -110,28 +110,6 @@
   justify-content: center;
 }
 
-.nextButton {
-  padding: var(--site-space-xs) var(--site-space-lg);
-  border: none;
-  border-radius: var(--site-radius-md);
-  font-size: 1rem;
-  font-weight: var(--site-fw-semibold);
-  cursor: pointer;
-  transition: all var(--site-duration-base) ease;
-  background: var(--ifm-color-primary);
-  color: var(--site-white);
-}
-
-.nextButton:hover:not(:disabled) {
-  background: var(--ifm-color-primary-dark);
-  transform: translateY(var(--site-lift-xs));
-}
-
-.nextButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 /* Result */
 .resultCard {
   text-align: center;
@@ -143,7 +121,6 @@
 
 .resultTitle {
   font-size: 1.75rem;
-  font-weight: 700;
   margin-bottom: var(--site-space-sm);
   color: var(--ifm-color-primary);
 }
@@ -185,8 +162,12 @@
     padding: var(--site-space-sm);
   }
 
+  /* The right margin keeps the bar clear of the dialog's close button. */
+  .progressBar {
+    margin-right: var(--site-space-xl);
+  }
+
   .questionText {
-    font-size: 1.125rem;
     margin-bottom: var(--site-space-sm);
   }
 
@@ -210,17 +191,7 @@
     padding: var(--site-space-lg) var(--site-space-md);
   }
 
-  .nextButton {
-    width: 100%;
+  .actionButtons > button {
+    flex: 1;
   }
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .optionButton.selected {
-  background-color: var(--ifm-color-primary-darker);
-}
-
-html[data-theme='dark'] .nextButton {
-  background-color: var(--ifm-color-primary-darker);
 }

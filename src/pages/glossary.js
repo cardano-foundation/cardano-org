@@ -730,7 +730,7 @@ export default function GlossaryIndex() {
               href="https://github.com/cardano-foundation/cardano-org/issues/new?labels=glossary&title=Suggest+glossary+term%3A+"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.cantFindPrimary}
+              className="button button--primary button--sm"
             >
               {translate({ id: 'glossary.index.suggestTerm', message: 'Suggest a term' })}
             </a>

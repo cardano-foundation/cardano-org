@@ -28,7 +28,6 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <Layout
-      wrapperClassName="web2026"
       title={translate({id: 'home.meta.title', message: 'Cardano, Secure Decentralized Blockchain Platform'})}
       description={translate({id: 'home.meta.description', message: 'Cardano is a decentralized blockchain platform built through peer-reviewed research. Explore ada, staking, governance, DApps, and a global open-source community.'})}
     >
@@ -77,7 +76,7 @@ export default function Home() {
             title={translate({id: 'home.stats.title', message: 'Built and measured in the open'})}
             items={[
               {
-                tag: translate({id: 'home.stats.uptime.tag', message: 'Uptime'}),
+                tag: translate({id: 'home.stats.uptime.tag', message: 'Never halted'}),
                 description: translate({id: 'home.stats.uptime.text', message: 'Of block production since 2017'}),
                 value: translate({id: 'home.stats.uptime.value', message: '{years} years'}, {years: yearsSinceMainnetLaunch()}),
               },

@@ -45,7 +45,7 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem'}}>
   <LearnLinkCard to="/what-is-cardano" number="01" title="What is Cardano?" description="The platform in plain terms." />
@@ -59,7 +59,7 @@ import { translate } from '@docusaurus/Translate';
 
 - `default`: page background with a border, raised surface in dark mode. The border turns to the accent color on hover.
 - `brand`: Cardano Blue with grain and the brand illustration. On wide screens it has no arrow, as in Figma. Below 996px it shows the arrow and a smaller illustration.
-- `illustration="15"`: a Hero Spot instead of the built-in illustration. The Hero Spots are drawn on Cardano Blue, so they belong on the `brand` variant. `/learn` sets one per topic in `src/data/learningPath.js`, a different one for each card. A brand card with a Hero Spot keeps its wide-screen layout on phones too: no arrow, the 250px text column over the 192px illustration, as in the Figma mobile Learn frame.
+- `illustration="15"`: a Hero Spot instead of the built-in illustration. The Hero Spots are drawn on Cardano Blue, so they belong on the `brand` variant. `/learn` sets one per topic in `src/data/learningPath.js`, a different one for each card. A brand card with a Hero Spot keeps its wide-screen layout on phones too: no arrow and a text column next to the illustration. In a narrow card (under about 385px, such as on phones or in a row at 1024px) the illustration shrinks from 192px to 128px and the text wraps earlier, so the shapes stay clear of the words.
 - `compact`: no fixed height. [Link Card Row](./link-card-row.md) uses it without illustration and heading.
 
 ## Accessibility

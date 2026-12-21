@@ -172,7 +172,7 @@ export default function GetStartedMenu({ open, onClose }) {
     // restore live in useModalA11y, alongside the close button.
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div
-      className={clsx("web2026", styles.overlay)}
+      className={styles.overlay}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

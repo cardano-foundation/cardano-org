@@ -159,6 +159,16 @@ html[data-theme="dark"] .eyebrow {
   .figure:not(.compact) {
     padding: var(--site-space-sm) var(--site-space-2xs);
   }
+
+  .compact {
+    padding-inline: var(--site-space-2xs);
+  }
+
+  /* A long German label must not make its column wider than the phone. */
+  .label {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* Mobile / Card / Stat (773:8544): a row with a hairline below, value and

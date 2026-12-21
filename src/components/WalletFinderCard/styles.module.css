@@ -28,9 +28,12 @@
   --logo-fallback-font-size: 1.5rem;
 }
 
-.title {
-  font-size: 1.15rem;
-  font-weight: 700;
+/* Headline 5 at the h3 level; the compound selector outranks the global rule. */
+.card .title {
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-light);
+  line-height: 1.25;
+  letter-spacing: 0;
   color: var(--ifm-font-color-base);
   margin: 0;
   flex: 1;
@@ -67,6 +70,7 @@
 }
 
 [data-theme="dark"] .platformBadge {
+  color: var(--ifm-color-primary-lightest);
   background: rgba(0, 102, 255, 0.12);
   border-color: rgba(0, 102, 255, 0.25);
 }

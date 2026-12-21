@@ -43,7 +43,7 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <div style={{display: 'grid', gap: '1rem', maxWidth: '560px'}}>
   <StatHighlightCard size="small" tag="STAKE POOLS" description="Run by independent operators who secure the network." value="2,800+" />

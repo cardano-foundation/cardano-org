@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { translate } from "@docusaurus/Translate";
+import styles from "./styles.module.css";
 
 // reCAPTCHA v3 tokens expire after two minutes, but Mautic fetches one only
 // when the form loads. Refresh it well before it expires.
@@ -60,6 +61,21 @@ function MauticForm({ id, prefill }) {
     }
   }, [id, containerId]);
 
+  // Give Mautic's submit button the site's button classes once it renders.
+  useEffect(() => {
+    const container = document.getElementById(containerId);
+    if (!container) return undefined;
+    const styleButtons = () => {
+      container.querySelectorAll(".mauticform-button").forEach((button) => {
+        button.classList.add("button", "button--primary");
+      });
+    };
+    styleButtons();
+    const observer = new MutationObserver(styleButtons);
+    observer.observe(container, { subtree: true, childList: true });
+    return () => observer.disconnect();
+  }, [containerId]);
+
   useEffect(() => {
     const refresh = () => refreshRecaptchaTokens(document.getElementById(containerId));
     // Timers pause while a laptop sleeps, so also refresh when the tab comes back.
@@ -99,7 +115,7 @@ function MauticForm({ id, prefill }) {
     };
   }, [containerId]);
 
-  return <div id={containerId} style={{ marginTop: "var(--site-space-lg)" }} />;
+  return <div id={containerId} className={styles.form} style={{ marginTop: "var(--site-space-lg)" }} />;
 }
 
 export default MauticForm;

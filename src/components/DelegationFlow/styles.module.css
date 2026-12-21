@@ -96,8 +96,8 @@
   background-color: rgba(5, 56, 175, 0.04);
 }
 
-.stepperItemCurrent {
-  background-color: rgba(5, 56, 175, 0.08);
+.stepperItem.stepperItemCurrent {
+  background-color: var(--site-tint-strong);
 }
 
 .stepCircle {
@@ -115,12 +115,10 @@
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.stepCircleCurrent {
-  background-color: var(--ifm-color-primary);
-  color: var(--site-white);
-}
-
-.stepCircleDone {
+/* Compound selector: the production bundle may reorder rules of equal
+   specificity, and the grey .stepCircle would win. */
+.stepCircle.stepCircleCurrent,
+.stepCircle.stepCircleDone {
   background-color: var(--ifm-color-primary);
   color: var(--site-white);
 }
@@ -222,9 +220,9 @@
 }
 
 .panelTitle {
-  font-size: 1.75rem;
-  font-weight: 800;
-  line-height: 1.15;
+  font-size: var(--site-fs-h4);
+  line-height: var(--site-type-h4-lh);
+  letter-spacing: 0;
   color: var(--ifm-color-emphasis-900);
   margin: 0 0 var(--site-space-2xs) 0;
 }
@@ -342,7 +340,7 @@
 }
 
 .featureTileTitle {
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   font-size: 1rem;
   color: var(--ifm-color-emphasis-900);
   line-height: 1.25;
@@ -472,30 +470,6 @@
   color: var(--site-white);
 }
 
-.continueButton {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--site-space-2xs);
-  padding: 0.6rem 1.2rem;
-  background-color: var(--ifm-color-primary);
-  color: var(--site-white);
-  border: none;
-  border-radius: var(--site-radius-md);
-  font-weight: 700;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: background-color var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease, opacity var(--site-duration-base) ease;
-}
-
-.continueButton:hover:not(:disabled) {
-  box-shadow: 0 8px 20px rgba(5, 56, 175, 0.25);
-}
-
-.continueButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .footerStrip {
   display: flex;
   align-items: center;
@@ -533,6 +507,10 @@
   border-right-color: var(--ifm-color-emphasis-300);
 }
 
+[data-theme='dark'] .stepperItem.stepperItemCurrent {
+  background-color: rgba(var(--ifm-color-primary-rgb), 0.24);
+}
+
 [data-theme='dark'] .topBar {
   border-bottom-color: var(--ifm-color-emphasis-300);
 }
@@ -553,7 +531,7 @@
   background-color: rgba(119, 161, 255, 0.12);
 }
 
-[data-theme='dark'] .checkboxToggleChecked {
+[data-theme='dark'] .checkboxToggle.checkboxToggleChecked {
   background-color: rgba(39, 174, 96, 0.18);
   color: #7fe3a0;
 }
@@ -613,6 +591,12 @@
     display: none;
   }
 
+  /* Headline 4 drops to 18px on small screens, too small for the step title. */
+  .panelTitle {
+    font-size: var(--site-fs-h5);
+    line-height: var(--site-type-h5-lh);
+  }
+
   [data-theme='dark'] .stepperCol {
     border-bottom-color: var(--ifm-color-emphasis-300);
   }
@@ -635,10 +619,6 @@
     gap: var(--site-space-sm);
   }
 
-  .panelTitle {
-    font-size: 1.4rem;
-  }
-
   .walletChips {
     grid-template-columns: 1fr;
   }
@@ -652,23 +632,12 @@
   .checkboxToggle {
     justify-content: flex-start;
   }
-
-  .continueButton {
-    justify-content: center;
-  }
 }
 
 /* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
    step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .stepCircleCurrent {
-  background-color: var(--ifm-color-primary-darker);
-}
-
-html[data-theme='dark'] .stepCircleDone {
-  background-color: var(--ifm-color-primary-darker);
-}
-
-html[data-theme='dark'] .continueButton {
+html[data-theme='dark'] .stepCircle.stepCircleCurrent,
+html[data-theme='dark'] .stepCircle.stepCircleDone {
   background-color: var(--ifm-color-primary-darker);
 }
 

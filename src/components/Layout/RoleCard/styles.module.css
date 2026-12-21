@@ -3,6 +3,7 @@
   --role-accent-dot-alpha: 0.7;
   --role-accent-ring-alpha: 0.2;
   display: flex;
+  flex-wrap: wrap; /* the text moves below the icon when it would get too narrow */
   gap: 1.25rem;
   align-items: flex-start;
   min-width: 0; /* lets the card shrink inside its column on narrow phones */
@@ -71,7 +72,7 @@ a.card:hover {
 }
 
 .body {
-  flex: 1;
+  flex: 1 1 10rem;
   min-width: 0;
   display: flex;
   flex-direction: column;

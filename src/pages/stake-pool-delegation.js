@@ -158,7 +158,7 @@ export default function StakePoolDelegationPage() {
       <OpenGraphInfo pageName="stake-pool-delegation" />
       <Hero />
       <main>
-        <BackgroundWrapper backgroundType={"zoom"}>
+        <BackgroundWrapper backgroundType={"zoom"} style={{ paddingTop: "clamp(var(--site-space-xl), 5.5vw, var(--site-space-2xl))" }}>
           <BoundaryBox>
             <BrowserOnly fallback={loadingFallback}>
               {() => (
@@ -167,7 +167,6 @@ export default function StakePoolDelegationPage() {
                 </Suspense>
               )}
             </BrowserOnly>
-            <SpacerBox size="medium" />
 
             <Divider headingLevel={2} text={translate({ id: "stakePoolDelegation.how.divider", message: "How delegation works" })} id="how-it-works" />
             <ol className={styles.steps}>
@@ -189,7 +188,6 @@ export default function StakePoolDelegationPage() {
               {" · "}
               <Link to="/glossary/min-pool-cost">{translate({ id: "stakePoolDelegation.how.glossary.minCost", message: "Minimum pool cost" })}</Link>
             </p>
-            <SpacerBox size="medium" />
 
             <Divider headingLevel={2} text={translate({ id: "stakePoolDelegation.alt.heading", message: "Prefer another tool?" })} id="alternatives" />
             <p className="black-text">

@@ -1,12 +1,6 @@
-/* Row of link cards that wraps and centers, for the "where to go next" links at the end of a page. */
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--site-space-sm);
-  justify-content: center;
-}
-
-.card {
-  flex: 1 1 240px;
-  max-width: 411px;
+/* Four cards need 1008px (4 x 240px and three gaps) to share a row. Below that
+   the middle value turns huge and the half width applies, so they stand two by
+   two instead of three and one. Below 496px each card takes the full width. */
+.row:has(> :nth-child(4):last-child) {
+  --grid-min: clamp(240px, (1008px - 100%) * 1000, (100% - var(--site-space-sm)) / 2 - 1px);
 }

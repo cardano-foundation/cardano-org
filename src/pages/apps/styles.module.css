@@ -50,8 +50,9 @@
 
 .sectionTitle {
   margin: 0;
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
   display: inline-flex;
   align-items: center;
   gap: var(--site-space-2xs);
@@ -64,13 +65,17 @@
 
 .sectionMuted {
   margin-top: var(--site-space-xl);
-  padding-top: var(--site-space-lg);
+}
+
+/* The line spans the content, not the page margins of the container. */
+.sectionMuted::before {
+  content: "";
+  display: block;
+  margin-bottom: var(--site-space-lg);
   border-top: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .sectionTitleMuted {
-  font-size: 1.15rem;
-  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-800);
 }
 
@@ -78,10 +83,6 @@
   display: flex;
   justify-content: center;
   margin-top: var(--site-space-md);
-}
-
-.showAllButton {
-  font-weight: var(--site-fw-semibold);
 }
 
 .allAppsHeader {
@@ -111,35 +112,15 @@
   margin: 0;
 }
 
-.sectionFooter {
-  margin-top: var(--site-space-sm);
-  display: flex;
-  justify-content: flex-start;
-}
-
-.linkButton {
-  background: transparent;
-  border: 0;
-  color: var(--ifm-color-primary);
-  font-size: 0.95rem;
-  font-weight: 500;
-  cursor: pointer;
-  padding: 0;
-}
-
-.linkButton:hover {
-  text-decoration: underline;
-}
-
 .guidedPathsBanner {
   display: flex;
   align-items: center;
   gap: 1.25rem;
   flex-wrap: wrap;
   margin-bottom: 2.5rem;
-  padding: var(--site-space-sm) 1.25rem;
+  padding: var(--site-space-sm) var(--site-space-md);
   border-radius: var(--site-radius-lg);
-  background: var(--ifm-color-emphasis-100);
+  background: var(--site-surface-raised);
 }
 
 .guidedPathsHeader {
@@ -151,7 +132,8 @@
 .guidedPathsTitle {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
 }
 
 .guidedPathsSubtitle {

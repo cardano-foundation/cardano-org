@@ -47,7 +47,7 @@ export default function BrandAssetsHero({ hero }) {
   return (
     <header className={styles.hero}>
       <div className={styles.intro}>
-        <BoundaryBox wide>
+        <BoundaryBox>
           <div className={styles.introGrid}>
             <div className={styles.titleBlock}>
               <h1 className={styles.title}>{hero.title}</h1>
@@ -55,7 +55,7 @@ export default function BrandAssetsHero({ hero }) {
             </div>
             <div className={styles.lead}>
               <p className={styles.body}>{hero.body}</p>
-              <PillLink href={hero.button.href} className={styles.button}>
+              <PillLink href={hero.button.href} download={hero.button.download} className={styles.button}>
                 {hero.button.label}
               </PillLink>
             </div>
@@ -64,7 +64,7 @@ export default function BrandAssetsHero({ hero }) {
       </div>
 
       <div className={styles.band}>
-        <BoundaryBox wide>
+        <BoundaryBox>
           <nav className={styles.tiles} aria-label={hero.title}>
             {hero.tiles.map((tile) => (
               <Link

@@ -32,7 +32,8 @@ function logoLetters(name, letters, maxLetters = 1) {
 /**
  * Square or round logo tile: an image, or the name's first letters when the
  * image is missing or fails to load. Decorative, the name always sits next to
- * it as text. Size, radius, colors and fit come from CSS variables that the
+ * it as text. In dark mode a logo without `srcDark` sits on a light plate, so
+ * dark logos stay visible. Size, radius, colors and fit come from CSS variables that the
  * caller sets through `className` or `style`.
  *
  * @param {object} props
@@ -64,7 +65,7 @@ export default function LogoTile({ src, srcDark, name, letters, maxLetters = 1, 
   return (
     <span
       ref={ref}
-      className={clsx(styles.tile, !showImage && styles.withFallback, className)}
+      className={clsx(styles.tile, !showImage && styles.withFallback, srcDark && styles.withDarkImage, className)}
       style={style}
       aria-hidden="true"
     >

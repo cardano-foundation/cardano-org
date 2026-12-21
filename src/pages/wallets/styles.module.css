@@ -1,5 +1,7 @@
+/* Positioned, so the cards cover the ada sign of the section above. */
 .walletGrid {
-  margin-top: var(--site-space-sm);
+  position: relative;
+  margin-block: var(--site-space-sm) var(--site-space-lg);
   width: 100%;
 }
 
@@ -21,7 +23,7 @@
   display: flex;
   gap: var(--site-space-md);
   justify-content: center;
-  padding: var(--site-space-lg) 0;
+  padding-bottom: var(--site-space-lg);
 }
 
 .modeCard {
@@ -33,6 +35,7 @@
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: var(--site-radius-lg);
   background: var(--ifm-background-surface-color);
+  font-family: inherit; /* <button> does not inherit the font by default */
   cursor: pointer;
   transition: all var(--site-duration-base) ease;
   text-align: center;
@@ -60,7 +63,7 @@
 
 /* Beginner filter */
 .beginnerFilter {
-  padding: var(--site-space-md) 0;
+  padding-bottom: var(--site-space-md);
 }
 
 .beginnerLabel {
@@ -82,23 +85,25 @@
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  border-radius: var(--site-radius-sm);
+  border-radius: var(--site-radius-pill);
   padding: 0.45rem 1.25rem;
   font-size: 0.95rem;
-  transition: all var(--site-duration-base) ease-out;
-  border: 1px solid var(--ifm-color-emphasis-300);
+  transition: background-color var(--site-duration-base) ease-out, border-color var(--site-duration-base) ease-out, color var(--site-duration-base) ease-out;
+  border: 1px solid var(--site-border);
   background: transparent;
-  color: var(--ifm-font-color-base);
+  color: var(--site-text-primary);
 }
 
 .beginnerPill:hover {
-  border-color: var(--ifm-color-emphasis-500);
+  background: var(--site-tint-weak);
 }
 
-.beginnerPillActive {
-  background-color: var(--site-color-checkbox-checked-bg, rgba(0, 51, 173, 0.08));
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-primary-darkest);
+/* Selected: the filled brand chip of all filter pages, in both themes. */
+.beginnerPill.beginnerPillActive,
+.beginnerPill.beginnerPillActive:hover {
+  background: var(--site-surface-brand);
+  border-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
 }
 
 /* Mode switch link */

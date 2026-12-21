@@ -71,6 +71,7 @@
   background: transparent;
   border: none;
   padding: 0;
+  font-family: inherit;
   font-size: var(--site-fs-small);
   color: var(--ifm-color-emphasis-600);
   text-decoration: underline;
@@ -88,10 +89,8 @@
      six quizzes as an uneven 4 + 2. */
   grid-template-columns: repeat(3, 1fr);
   /* Default stretch: every card in a row matches the tallest one. The
-     description no longer has flex-grow (see .cardDescription), so it
-     can't be inflated past its own three-line clamp by that extra height,
-     and .cardCta's margin-top: auto absorbs the leftover space instead,
-     keeping CTAs aligned across the row. */
+     description has no flex-grow, and .cardCta's margin-top: auto absorbs
+     the leftover space, keeping CTAs aligned across the row. */
   gap: var(--site-space-md);
 }
 
@@ -127,6 +126,8 @@
 .cardTitle {
   margin: 0 0 var(--site-space-2xs);
   font-size: 1.125rem;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
   color: var(--ifm-heading-color);
 }
 
@@ -169,10 +170,6 @@
 }
 
 .cardDescription {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   margin: 0 0 var(--site-space-xs);
   line-height: 1.5;
   color: var(--ifm-color-emphasis-700);
@@ -211,42 +208,13 @@
   color: var(--site-tier-ink);
 }
 
-.cardCta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
+.card .cardCta {
   /* Pins the CTA to the bottom of the card: with the grid back on default
      stretch, every card in a row shares the tallest card's height, and this
      auto margin absorbs whatever space the shorter content above leaves,
      so CTAs line up across the row regardless of description or progress
      line length. */
-  margin: auto 0 0;
-  /* 44px meets the mobile touch-target minimum, the padding alone was a
-     couple pixels short. */
+  margin-top: auto;
+  /* 44px meets the mobile touch-target minimum, button--sm is 40px. */
   min-height: 44px;
-  padding: var(--site-space-xs) var(--site-space-sm);
-  background: var(--ifm-color-primary);
-  color: var(--ifm-color-white);
-  border: none;
-  border-radius: var(--site-radius-md);
-  font-size: 0.9375rem;
-  font-weight: var(--site-fw-semibold);
-  text-align: center;
-  cursor: pointer;
-  transition: background var(--site-duration-base) var(--site-ease);
-}
-
-.cardCta:hover {
-  background: var(--ifm-color-primary-dark);
-}
-
-.card:hover .cardCta {
-  background: var(--ifm-color-primary-dark);
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .cardCta {
-  background-color: var(--ifm-color-primary-darker);
 }

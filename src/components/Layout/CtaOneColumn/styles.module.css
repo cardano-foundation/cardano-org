@@ -1,7 +1,6 @@
 .boxWrap {
   width: 100%;
-  padding-top: var(--site-space-xl);
-  padding-bottom: var(--site-space-xl);
+  padding-block: var(--site-section-space-md);
   display: flex;
   flex-direction: column; /* Stack children vertically */
   justify-content: center; /* Center children vertically within the container */
@@ -13,6 +12,23 @@
   width: 100%; /* Ensure the row takes the full width of its container */
   display: flex;
   justify-content: center; /* Center children horizontally within the container */
+}
+
+/* The text sits below the title, not beside it. */
+.upperRow {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Headline 2 at every heading level: the title is often a full sentence,
+   which runs to three or four lines at the Headline 1 size. */
+.boxWrap .title {
+  margin-top: 0;
+  font-size: var(--site-fs-h2);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
+  text-wrap: balance;
 }
 
 /* Cream button for colored bands, the Figma "Banner / CTA" Brand button:
@@ -30,4 +46,10 @@ html .boxWrap :global(.button).buttonOnBand {
 .boxWrap .buttonOnBand:focus-visible {
   outline: 2px solid var(--site-clarity);
   outline-offset: 2px;
+}
+
+@media (max-width: 996px) {
+  .boxWrap.boxWrap {
+    padding-block: var(--site-space-xl);
+  }
 }

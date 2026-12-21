@@ -12,7 +12,8 @@ import {translate} from '@docusaurus/Translate';
 // Divider with headline
 // Image of Ada Lovelace on wide screen
 // Title on the right with red dot
-// Below some text
+// Below some text: the first paragraph, then the question (quote) and the
+// paragraphs that answer it
 
 export default function WhatIsAdaSection({
   headline,
@@ -20,11 +21,13 @@ export default function WhatIsAdaSection({
   description,
   quote,
 }) {
+  const [intro, ...answer] = [].concat(description);
+
   return (
     <div>
       <Divider text={headline} />
 
-      <div className="row">
+      <div className={clsx("row", styles.row)}>
         <div className={clsx("col col--6", styles.leftColumn)}>
           <div className={clsx(styles.adaRoundWrap, styles.mobileNotVisible)}>
             <ThemedImage
@@ -35,20 +38,17 @@ export default function WhatIsAdaSection({
               }}
             />
           </div>
-          <h2 className={clsx("red-text", styles.mobileNotVisible)}>{quote}</h2>
         </div>
         <div className={clsx("col col--6", styles.rightColumn)}>
           <h2 className={clsx("black-text", "headingDot", "heading-look-h1")}>{title}</h2>
 
-          {Array.isArray(description) ? (
-            description.map((paragraph, index) => (
-              <p key={index} className="black-text">
-                {paragraph}
-              </p>
-            ))
-          ) : (
-            <p className="black-text">{description}</p>
-          )}
+          <p className="black-text">{intro}</p>
+          {quote && <h3 className={clsx(styles.quote, "heading-look-h4")}>{quote}</h3>}
+          {answer.map((paragraph, index) => (
+            <p key={index} className="black-text">
+              {paragraph}
+            </p>
+          ))}
 
           <p>
             <Link

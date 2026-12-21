@@ -4,8 +4,6 @@
   border-radius: var(--site-radius-lg);
   padding: var(--site-space-xl);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  max-width: 1000px;
-  margin: 0 auto;
 }
 
 /* Portal hero section inside the card */
@@ -24,7 +22,6 @@
 }
 
 .portalHero h2 {
-  font-size: 2rem;
   color: var(--ifm-heading-color);
   margin-bottom: var(--site-space-2xs);
 }
@@ -222,10 +219,6 @@
 @media (max-width: 768px) {
   .showcaseCard {
     padding: var(--site-space-lg) var(--site-space-md);
-  }
-
-  .portalHero h2 {
-    font-size: 1.5rem;
   }
 
   .portalHero p {

@@ -79,11 +79,16 @@
   margin-bottom: var(--site-space-md);
 }
 
-/* The shared Divider adds a leading spacer that reads as too much gap right
-   under the events hero caret. Rather than change the shared component, pull the
-   whole content block up so the first section sits closer to the caret. The
-   value is tuned to the dots-hero geometry by eye. Scoped to /events only. */
+/* The first section starts with a Divider that has an id, whose leading space
+   (103 to 123px) is too much right below the hero. Pull the content up so it
+   starts 60 to 90px below the hero, 40 to 60px on phones. */
 .events-main {
-  margin-top: -5rem;
+  margin-top: -2.5rem;
+}
+
+@media (max-width: 996px) {
+  .events-main {
+    margin-top: -4rem;
+  }
 }
 

@@ -3,7 +3,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
   gap: var(--site-space-lg);
   align-items: start;
-  margin-top: var(--site-space-md);
+  /* The first section below the hero. */
+  margin-top: var(--site-space-2xl);
 }
 
 .intro {
@@ -18,14 +19,12 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6684ce;
+  color: var(--site-text-accent);
 }
 
 .title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  line-height: 1.2;
   margin: 0;
+  text-wrap: balance;
   color: #0f172a;
 }
 
@@ -107,6 +106,12 @@
 
 @media (max-width: 1200px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 996px) {
+  .layout {
+    margin-top: var(--site-space-xl);
+  }
 }
 
 @media (max-width: 900px) {

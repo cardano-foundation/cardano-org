@@ -115,7 +115,7 @@ const Survey = ({ surveyData, questionCount }) => {
           <button
             onClick={handleNext}
             disabled={selectedAnswer === null}
-            className={styles.nextButton}
+            className="button button--primary"
           >
             {currentQuestionIndex + 1 < totalQuestions
               ? translate({id: 'survey.ui.next', message: 'Next'})

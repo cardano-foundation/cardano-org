@@ -54,7 +54,7 @@ Start a new doc page from `docs/get-involved/components/_template.md`. Files tha
 - a live preview, or one sentence on why there is none (runtime data such as a wallet or an API response, changes to the document head, a full page or homepage hero),
 - accessibility, translation, and styling notes, and related components.
 
-Do not attribute examples to a page file ("from `src/pages/x.js`"), because those examples go stale when the page changes. Name the pages that use a component only after checking them with `git grep`. Write prop names exactly as the component destructures them, with one props table per export for a module with several exports. Live previews pass `headingLevel={2}` or a deeper level, so the doc page keeps a single `<h1>`.
+Do not attribute examples to a page file ("from `src/pages/x.js`"), because those examples go stale when the page changes. Name the pages that use a component only after checking them with `git grep`. Write prop names exactly as the component destructures them, with one props table per export for a module with several exports. Live previews pass `headingLevel={2}` or a deeper level, so the doc page keeps a single `<h1>`. Wrap a live preview in `<div className="component-demo">`: docs text has its own compact heading sizes, and the class keeps the site headings inside the preview.
 
 ## Styling: use tokens
 

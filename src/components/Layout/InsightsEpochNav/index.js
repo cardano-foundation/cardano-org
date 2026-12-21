@@ -88,7 +88,7 @@ export default function InsightsEpochNav({
           <button
             type="button"
             onClick={() => onGoEpoch(displayedEpoch - 1)}
-            className="button button--sm button--secondary"
+            className="button button--sm button--outline button--primary"
             disabled={!canGoPrev}
             aria-label={translate({ id: 'insightsEpochNav.goTo', message: 'Go to epoch {epoch}' }, { epoch: displayedEpoch - 1 })}
             title={canGoPrev ? translate({ id: 'insightsEpochNav.epochNumber', message: 'Epoch {epoch}' }, { epoch: displayedEpoch - 1 }) : translate({ id: 'insightsEpochNav.minEpoch', message: 'Min epoch is {epoch}' }, { epoch: minEpoch })}
@@ -97,14 +97,14 @@ export default function InsightsEpochNav({
           </button>
 
           <div className="epochNavLabel" aria-live="polite">
-            <span>{translate({ id: 'insightsEpochNav.label', message: 'Epoch' })}</span>
+            <span className="epochNavLabelText">{translate({ id: 'insightsEpochNav.label', message: 'Epoch' })}</span>
             <strong>{displayedEpoch}</strong>
           </div>
 
           <button
             type="button"
             onClick={() => onGoEpoch(displayedEpoch + 1)}
-            className="button button--sm button--primary"
+            className="button button--sm button--outline button--primary"
             disabled={!canGoNext}
             aria-label={translate({ id: 'insightsEpochNav.goTo', message: 'Go to epoch {epoch}' }, { epoch: displayedEpoch + 1 })}
             title={canGoNext ? translate({ id: 'insightsEpochNav.epochNumber', message: 'Epoch {epoch}' }, { epoch: displayedEpoch + 1 }) : (currentEpochNo == null ? translate({ id: 'insightsEpochNav.fetching', message: 'Fetching latest epoch…' }) : translate({ id: 'insightsEpochNav.maxEpoch', message: 'Max epoch is {epoch}' }, { epoch: currentEpochNo }))}
@@ -184,7 +184,7 @@ export default function InsightsEpochNav({
             <button
               type="button"
               onClick={() => setIsJumpMode(false)}
-              className="button button--sm button--secondary epochJumpCancel"
+              className="button button--sm button--outline button--primary epochJumpCancel"
               title={translate({ id: 'insightsEpochNav.cancel', message: 'Cancel' })}
             >
               {translate({ id: 'insightsEpochNav.cancel', message: 'Cancel' })}

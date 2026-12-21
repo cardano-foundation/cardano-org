@@ -61,6 +61,7 @@ import { translate } from '@docusaurus/Translate';
 
 ## Notes
 
+- The title uses Headline 2 (36px, 28px at 996px and below), centered with balanced lines, so a full sentence fits on two lines on desktop.
 - Consumers pass already translated strings (`translate()` calls). The component itself contains no text.
 - `text` is rendered as is. If you need links or bold text inside the paragraph, use [Title With Text](./title-with-text.md) instead, which parses markdown-like syntax.
 - The button is a `button button--secondary` with the `buttonOnBand` override: Clarity with Obsidian text in both themes, as the Brand button of the Figma "Banner / CTA". Size, hover, and pressed states come from the global [Buttons](./buttons.md). It only looks right on a dark or colored background.

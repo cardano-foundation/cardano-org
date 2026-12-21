@@ -172,7 +172,7 @@ function WalletStatus({ wallet, delegation, onDisconnect }) {
           </span>
         </div>
       </div>
-      <button type="button" onClick={onDisconnect} className={styles.disconnectButton}>
+      <button type="button" onClick={onDisconnect} className="button button--outline button--secondary button--sm">
         {translate({ id: "governance.delegate.wallet.disconnect", message: "Disconnect" })}
       </button>
     </div>
@@ -192,7 +192,7 @@ function DRepCard({ drep, onSelect, disabled }) {
       {drep.bio && <p className={styles.cardBio}>{drep.bio}</p>}
       <button
         type="button"
-        className={`button button--primary ${styles.cardCta}`}
+        className={`button button--primary button--sm ${styles.cardCta}`}
         disabled={disabled}
         onClick={() => onSelect({ dRepId: drep.drepId }, drep.name)}
       >
@@ -258,7 +258,7 @@ function UnknownIdCard({ drepId, canonicalId, status, onSelect, disabled }) {
       <p className={styles.cardBio} aria-live="polite">{unknownIdHelp(status)}</p>
       <button
         type="button"
-        className={`button button--primary ${styles.cardCta}`}
+        className={`button button--primary button--sm ${styles.cardCta}`}
         disabled={disabled || !canonicalId}
         onClick={() => onSelect({ dRepId: canonicalId }, drepId)}
       >
@@ -273,7 +273,7 @@ function SpecialOption({ label, help, onSelect, target, disabled }) {
     <div className={styles.specialOption}>
       <button
         type="button"
-        className={`button button--outline button--secondary ${styles.specialButton}`}
+        className={`button button--outline button--secondary button--sm ${styles.specialButton}`}
         disabled={disabled}
         onClick={() => onSelect(target, label)}
       >
@@ -677,7 +677,7 @@ export default function DRepDelegate() {
           {!search && (
             <button
               type="button"
-              className={`button button--secondary ${styles.shuffleButton}`}
+              className={`button button--secondary button--sm ${styles.shuffleButton}`}
               onClick={reshuffle}
             >
               {translate({ id: "governance.delegate.shuffle", message: "Shuffle DReps" })}

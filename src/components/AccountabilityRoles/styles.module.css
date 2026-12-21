@@ -9,10 +9,8 @@
 }
 
 .title {
-  font-size: 1.75rem;
-  font-weight: 800;
-  line-height: 1.2;
   margin: 0 0 0.6rem;
+  text-wrap: balance;
   color: var(--ifm-color-emphasis-900);
 }
 
@@ -57,9 +55,9 @@
   outline-offset: 2px;
 }
 
-.cardSelected {
+.card.cardSelected {
   border-color: rgb(var(--role-accent));
-  background-color: rgb(var(--role-accent) / 0.06);
+  background-color: color-mix(in srgb, rgb(var(--role-accent)) 6%, var(--site-surface-card));
   box-shadow: 0 6px 20px rgb(var(--role-accent) / 0.18);
 }
 
@@ -76,7 +74,7 @@
 }
 
 .cardTitle {
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   font-size: 1.02rem;
   line-height: 1.2;
   color: var(--ifm-color-emphasis-900);
@@ -88,6 +86,9 @@
 
 .cardTeaser {
   margin-top: auto;
+  max-width: 100%;
+  hyphens: auto;
+  overflow-wrap: break-word;
   font-size: 0.85rem;
   line-height: 1.35;
   color: var(--ifm-color-emphasis-700);
@@ -103,8 +104,9 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
-[data-theme='dark'] .cardSelected {
-  background-color: rgb(var(--role-accent) / 0.12);
+[data-theme='dark'] .card.cardSelected {
+  border-color: rgb(var(--role-accent));
+  background-color: color-mix(in srgb, rgb(var(--role-accent)) 14%, var(--site-surface-card));
 }
 
 [data-theme='dark'] .accent_blue   { --role-accent: 143 177 255; }
@@ -116,10 +118,6 @@
   .tabList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--site-space-xs);
-  }
-
-  .title {
-    font-size: 1.4rem;
   }
 
   .card {

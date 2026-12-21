@@ -17,7 +17,8 @@
  * passes behind a dot, so a hollow dot is hollow on any background. */
 
 .line {
-  margin-top: var(--site-space-lg);
+  /* First block under the hero. */
+  padding-top: var(--site-space-2xl);
   font-variant-numeric: tabular-nums;
 }
 
@@ -141,6 +142,8 @@
 
 .tick span {
   display: block;
+  /* Keeps "phase" and its number on one line. */
+  text-wrap: balance;
 }
 
 .tick b {
@@ -272,11 +275,14 @@
 .foldName {
   margin: 0;
   font-size: 1.125rem;
+  font-weight: var(--site-fw-semibold);
   line-height: 1.4;
+  letter-spacing: 0;
 }
 
-.foldNameLarge {
+.foldName.foldNameLarge {
   font-size: 1.75rem;
+  font-weight: var(--site-fw-light);
   line-height: 1.2;
 }
 
@@ -553,7 +559,7 @@
 .rowName {
   display: block;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   line-height: 1.5;
 }
 
@@ -563,6 +569,10 @@
 }
 
 @media (max-width: 996px) {
+  .line.line {
+    padding-top: var(--site-space-xl);
+  }
+
   /* Narrow screens: only where mainnet is and what comes next, as a short
    * vertical line, then a link to the rest. */
   .bands {

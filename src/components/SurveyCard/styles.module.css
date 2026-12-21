@@ -53,11 +53,6 @@
   flex-wrap: wrap;
 }
 
-.primaryButton,
-.secondaryButton {
-  white-space: nowrap;
-}
-
 .cardWithIcon .cardActions {
   flex-shrink: 0;
 }

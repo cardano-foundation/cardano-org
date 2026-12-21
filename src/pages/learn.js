@@ -104,7 +104,6 @@ export default function Learn() {
 
   return (
     <Layout
-      wrapperClassName="web2026"
       title={translate({ id: "learn.meta.title", message: "Learn Cardano, a Guided Path from Beginner to Advanced" })}
       description={translate({ id: "learn.meta.description", message: "A five-stage learning path through cardano.org: understand the basics, use Cardano safely, learn how the technology works, take part in governance and go deeper with research and courses." })}
     >

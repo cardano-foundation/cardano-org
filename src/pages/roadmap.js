@@ -35,6 +35,7 @@ export default function Roadmap() {
           message: "What the next hard fork changes and how far along it is.",
         })}
         bannerType="starburst"
+        titleSize="h1"
       />
       <main>
         <BoundaryBox>
@@ -88,6 +89,7 @@ export default function Roadmap() {
             items={[
               { to: "/governance/how-it-works", label: translate({ id: "roadmap.link.vote", message: "How a hard fork is voted on" }) },
               { to: "/ouroboros", label: translate({ id: "roadmap.link.ouroboros", message: "What Ouroboros is" }) },
+              { to: "/ledger-history", label: translate({ id: "ledgerHistory.page.title", message: "The cardano-ledger history" }) },
             ]}
           />
           <SpacerBox size="medium" />

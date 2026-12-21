@@ -1,3 +1,8 @@
+/* Even line lengths, so a wrapped title does not end on a lone word. */
+.title {
+  text-wrap: balance;
+}
+
 .titleTypeRed {
   color: rgb(255, 118, 118);
 }

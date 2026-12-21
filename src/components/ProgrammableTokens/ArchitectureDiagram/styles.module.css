@@ -85,7 +85,7 @@
 .coreTitle {
   margin: 0;
   font-size: 19px;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   line-height: 26px;
   text-align: center;
   color: var(--site-white);

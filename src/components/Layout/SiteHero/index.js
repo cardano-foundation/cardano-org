@@ -112,14 +112,14 @@ export default function SiteHero({
   titleSize = "display",
 }) {
   const TitleTag = headingLevel === 0 ? "div" : "h1";
-  // A word of 15 letters or more (a German compound such as
+  // A word of 13 letters or more (a German compound such as
   // "Transaktionsmodell") does not fit the column at Display size, so such a
-  // title is set a little smaller. English titles have no words that long.
+  // title is set a little smaller.
   // Japanese has no spaces and its own size rule, so it is left out.
   const hasLongWord =
     typeof title === "string" &&
     !/[\u3000-\u9fff\uff00-\uffef]/.test(title) &&
-    title.split(/\s+/).some((word) => word.length >= 15);
+    title.split(/\s+/).some((word) => word.length >= 13);
   const titleClassName = clsx(
     "hero__title",
     headingLevel === 0 && "hero__title--text",

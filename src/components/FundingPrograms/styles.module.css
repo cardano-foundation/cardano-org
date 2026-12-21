@@ -1,6 +1,6 @@
 .bar {
   display: flex;
-  margin: var(--site-space-md) 0 var(--site-space-lg);
+  margin: 0 0 var(--site-space-lg);
   align-items: stretch;
   justify-content: space-between;
   gap: var(--site-space-md);
@@ -87,20 +87,15 @@
   line-height: 1.55;
 }
 
-/* Persona switcher: a pill-shaped segmented control above one card grid.
-   Layout/Tabs supplies the roles, keyboard handling and panel hiding, these
-   classes give it the look. */
+/* Persona switcher: a row of filter chips above one card grid. Layout/Tabs
+   supplies the roles, keyboard handling and panel hiding, these classes give
+   it the look. */
 .tabList {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--site-space-3xs);
-  width: fit-content;
-  margin: var(--site-space-md) auto;
-  padding: var(--site-space-3xs);
-  border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: var(--site-radius-pill);
-  background: var(--ifm-background-surface-color);
-  box-shadow: var(--site-shadow-sm);
+  gap: var(--site-space-2xs);
+  margin: var(--site-space-lg) 0;
+  padding: 0;
 }
 
 .tab {
@@ -108,8 +103,9 @@
   align-items: center;
   gap: var(--site-space-2xs);
   padding: var(--site-space-2xs) var(--site-space-sm);
+  border: 1px solid var(--site-border);
   border-radius: var(--site-radius-pill);
-  color: var(--ifm-font-color-base);
+  color: var(--site-text-primary);
   font-weight: 500;
   transition: background-color var(--site-duration-fast) var(--site-ease),
     color var(--site-duration-fast) var(--site-ease);
@@ -124,20 +120,15 @@
   box-shadow: var(--site-focus-ring);
 }
 
-.tabSelected {
-  background: var(--site-tint-strong);
-  color: var(--ifm-color-primary);
-  font-weight: var(--site-fw-semibold);
+.tab.tabSelected {
+  border-color: var(--site-surface-brand);
+  background: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
 }
 
 .tabIcon {
   display: inline-flex;
   font-size: 1rem;
-  color: var(--ifm-color-emphasis-800);
-}
-
-.tabSelected .tabIcon {
-  color: var(--ifm-color-primary);
 }
 
 .panelAnchor {
@@ -220,7 +211,7 @@
   min-height: calc(2 * 1.3em);
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   line-height: 1.3;
 }
 
@@ -376,16 +367,6 @@
     width: 60%;
     height: 1px;
     margin: 0 auto;
-  }
-
-  .tabList {
-    width: 100%;
-    border-radius: var(--site-radius-lg);
-  }
-
-  .tab {
-    flex: 1 1 100%;
-    justify-content: center;
   }
 
   /* Logo above the pills and name, and room on the right for the modal's

@@ -1,0 +1,7 @@
+/* The questions under "Epoch N facts", one step below that h2. */
+.faq h3 {
+  margin: var(--site-space-lg) 0 var(--site-space-2xs);
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
+}

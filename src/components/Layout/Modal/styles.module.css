@@ -1,29 +1,3 @@
-.startButton {
-  background: var(--ifm-color-primary);
-  color: var(--site-white);
-  border: none;
-  padding: var(--site-space-sm) var(--site-space-lg);
-  font-size: 1.125rem;
-  font-weight: var(--site-fw-semibold);
-  border-radius: var(--site-radius-lg);
-  cursor: pointer;
-  transition: all var(--site-duration-base) ease;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--site-space-2xs);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  margin: var(--site-space-lg) 0;
-}
-
-.startButton:hover {
-  transform: translateY(var(--site-lift));
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.startButton:active {
-  transform: translateY(0);
-}
-
 .modalOverlay {
   position: fixed;
   top: 0;
@@ -149,10 +123,4 @@ html[data-theme='dark'] .modalOverlay {
   .closeButton:hover {
     transform: none;
   }
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .startButton {
-  background: var(--ifm-color-primary-darker);
 }

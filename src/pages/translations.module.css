@@ -1,0 +1,124 @@
+.panel {
+  margin-bottom: 20px;
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
+  background-color: var(--site-surface-card);
+}
+
+/* Progress bar */
+.track {
+  width: 100%;
+  height: 24px;
+  overflow: hidden;
+  border-radius: var(--site-radius-pill);
+  background-color: var(--site-tint-strong);
+}
+
+/* The minimum width keeps the label readable at low percentages. */
+.fill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 100%;
+  border-radius: var(--site-radius-pill);
+  background-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
+}
+
+/* Contributors table */
+.tablePanel {
+  overflow-x: auto;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
+  background-color: var(--site-surface-card);
+}
+
+/* Infima sets tables to display: block, which keeps the columns from filling
+   the width. */
+.tablePanel .table {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+
+.table :is(th, td) {
+  padding: 10px var(--site-space-sm);
+  border: 0;
+  text-align: left;
+}
+
+.table thead tr {
+  border-bottom: 1px solid var(--site-border);
+  background-color: var(--site-tint-weak);
+}
+
+.table tbody tr {
+  border-top: 0;
+  border-bottom: 1px solid var(--site-border);
+  background-color: transparent;
+}
+
+.table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.table .rank {
+  color: var(--site-text-secondary);
+  font-weight: var(--site-fw-semibold);
+}
+
+.contributor {
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  overflow-wrap: anywhere;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.table td.languages,
+.languagesInline {
+  color: var(--site-text-secondary);
+  font-size: var(--site-fs-small);
+}
+
+.languagesInline {
+  display: none;
+}
+
+.table .words {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Box with a side note inside a panel */
+.note {
+  padding: var(--site-space-sm);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-md);
+  background-color: var(--site-tint-weak);
+}
+
+/* Phones: the languages move below the name, so rank, name and words fit. */
+@media (max-width: 768px) {
+  .table .languages.languages {
+    display: none;
+  }
+
+  .languagesInline.languagesInline {
+    display: block;
+  }
+
+  .table :is(th, td) {
+    padding-inline: var(--site-space-xs);
+  }
+}

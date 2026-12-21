@@ -61,7 +61,8 @@ import InsightsEpochNav from '@site/src/components/Layout/InsightsEpochNav';
 ## Styling
 
 - The styles live in the global `nav.css` next to the component, so the class names are not hashed.
-- Wrap the component in an element with the class `epochNavSticky` to pin it below the navbar as a rounded bar. On mobile that wrapper turns it into a floating bar at the bottom of the screen.
+- Wrap the component in an element with the class `epochNavSticky` to pin it below the navbar as a rounded bar. On mobile that wrapper turns it into a floating bar across the bottom of the screen. Up to 400px the bar shows the epoch number without the word "Epoch", which stays available to screen readers.
+- Previous, next, and cancel are outline [buttons](./buttons.md), "Go" is the only filled one.
 
 ## Translation
 

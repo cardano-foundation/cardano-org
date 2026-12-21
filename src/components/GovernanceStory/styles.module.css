@@ -26,7 +26,7 @@
   align-items: center;
   gap: var(--site-space-sm);
   height: 44px;
-  padding-inline: max(60px, calc((100% - 1200px) / 2));
+  padding-inline: max(var(--site-page-margin), calc((100% - var(--site-content-max)) / 2));
   background: var(--ifm-background-surface-color);
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
@@ -197,6 +197,7 @@
 }
 
 .card h2 {
+  text-wrap: balance;
   margin: 0;
   font-size: clamp(1.6rem, 2.4vw, 2rem);
   line-height: 1.15;
@@ -393,6 +394,7 @@
 }
 
 .modHead h2 {
+  text-wrap: balance;
   margin: 0;
   font-size: clamp(2rem, 3.6vw, 2.75rem);
   line-height: 1.1;
@@ -715,6 +717,7 @@
 
 .house header {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--site-space-2xs);
@@ -728,6 +731,8 @@
   gap: var(--site-space-2xs);
   margin: 0;
   font-size: 1.2rem;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
 }
 
 .house h3::before {
@@ -1236,10 +1241,6 @@
 }
 
 @media (max-width: 480px) {
-  .bar {
-    padding-inline: 30px;
-  }
-
   .pillCountdown {
     display: none;
   }

@@ -3,7 +3,7 @@
  * The tile grid itself comes from the shared Grid, this file only arranges the map.
  */
 .page {
-  padding-top: var(--site-space-lg);
+  padding-top: var(--site-space-2xl);
   padding-bottom: var(--site-space-2xl);
 }
 
@@ -36,8 +36,16 @@
 
 .note {
   max-width: 70ch;
-  margin: 0 0 var(--site-space-lg);
+  margin: 0 0 var(--site-space-xs);
   color: var(--ifm-color-emphasis-700);
+  font-size: 0.95rem;
+}
+
+.noteLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--site-space-3xs) var(--site-space-md);
+  margin: 0 0 var(--site-space-lg);
   font-size: 0.95rem;
 }
 
@@ -54,7 +62,9 @@
   align-items: baseline;
   gap: var(--site-space-2xs);
   margin: 0 0 var(--site-space-sm);
-  font-size: 1.35rem;
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
 }
 
 .count {
@@ -85,7 +95,7 @@
   gap: var(--site-space-2xs);
   margin: 0 0 var(--site-space-xs);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -144,6 +154,12 @@
   font-weight: 500;
   line-height: 1.25;
   overflow-wrap: break-word;
+}
+
+@media (max-width: 996px) {
+  .page {
+    padding-top: var(--site-space-xl);
+  }
 }
 
 @media (max-width: 768px) {

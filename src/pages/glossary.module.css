@@ -1,7 +1,12 @@
 .page {
-  padding-top: 2.5rem;
+  padding-top: var(--site-space-xl);
   padding-bottom: var(--site-space-2xl);
-  max-width: 1080px;
+}
+
+@media (min-width: 997px) {
+  .page {
+    padding-top: var(--site-space-2xl);
+  }
 }
 
 /* === SiteHero children: search + popular pills =========================== */
@@ -32,11 +37,23 @@
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.96);
-  color: var(--ifm-color-emphasis-900);
+  /* The field stays white in both themes, and so does its dark text. */
+  color: var(--site-obsidian);
+  font-family: inherit;
   font-size: 1rem;
+  text-overflow: ellipsis;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
   transition: box-shadow var(--site-duration-fast) ease, border-color var(--site-duration-fast) ease;
   appearance: none;
+}
+
+/* No clear button while the field is empty, so the hint gets its space. */
+.heroSearchInput:placeholder-shown {
+  padding-right: var(--site-space-sm);
+}
+
+.heroSearchInput::placeholder {
+  color: var(--site-slate);
 }
 
 /* Suppress the browser's native clear-X on <input type="search"> so it
@@ -64,7 +81,7 @@
   place-items: center;
   border: none;
   background: transparent;
-  color: var(--ifm-color-emphasis-700);
+  color: var(--site-slate);
   font-size: 1.5rem;
   line-height: 1;
   border-radius: 4px;
@@ -72,8 +89,8 @@
 }
 
 .heroSearchClear:hover {
-  background: var(--ifm-color-emphasis-200);
-  color: var(--ifm-color-emphasis-900);
+  background: rgba(0, 6, 41, 0.08);
+  color: var(--site-obsidian);
 }
 
 .heroSearchDropdown {
@@ -190,10 +207,11 @@
   align-items: center;
   gap: var(--site-space-2xs);
   padding: 0.55rem 0.95rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-color-emphasis-800);
-  border-radius: 10px;
+  border: 1px solid var(--site-border);
+  background: transparent;
+  color: var(--site-text-primary);
+  border-radius: var(--site-radius-pill);
+  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
@@ -201,15 +219,14 @@
 }
 
 .chip:hover {
-  background: var(--ifm-color-emphasis-100);
+  background: var(--site-tint-weak);
 }
 
-.chipActive,
-.chipActive:hover {
-  font-weight: var(--site-fw-semibold);
-  color: var(--ifm-color-primary);
-  border-color: var(--ifm-color-primary);
-  background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+.chip.chipActive,
+.chip.chipActive:hover {
+  color: var(--site-text-on-brand);
+  border-color: var(--site-surface-brand);
+  background: var(--site-surface-brand);
 }
 
 .chipIcon {
@@ -222,9 +239,13 @@
 }
 
 .chipCount {
-  color: var(--ifm-color-emphasis-600);
+  color: var(--site-text-secondary);
   font-size: 0.8rem;
   font-weight: var(--site-fw-regular);
+}
+
+.chipActive .chipCount {
+  color: inherit;
 }
 
 /* === Learning paths ===================================================== */
@@ -310,7 +331,7 @@
 }
 
 .pathTitle {
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   font-size: 1.1rem;
   color: var(--ifm-color-emphasis-900);
   line-height: 1.25;
@@ -406,6 +427,13 @@
   transition: transform var(--site-duration-fast) ease;
 }
 
+/* Some path colors are dark blue, which disappears on the dark card. */
+html[data-theme="dark"] .pathHeadIcon,
+html[data-theme="dark"] .pathStepOutlined,
+html[data-theme="dark"] .pathArrow {
+  color: color-mix(in srgb, var(--path-color) 45%, var(--site-white));
+}
+
 .pathCard:hover .pathArrow {
   transform: translateX(var(--site-nudge));
 }
@@ -453,6 +481,7 @@
   background: transparent;
   border: none;
   color: var(--ifm-color-emphasis-700);
+  font-family: inherit;
   font-size: var(--site-fs-xs);
   font-weight: var(--site-fw-semibold);
   width: 28px;
@@ -486,10 +515,8 @@
 
 .letterHeading {
   font-size: 1.4rem;
-  font-weight: 700;
   margin: 0 0 var(--site-space-xs);
   color: var(--ifm-color-emphasis-900);
-  letter-spacing: -0.01em;
 }
 
 /* === Term cards (generic) =============================================== */
@@ -632,6 +659,10 @@
 .cantFindTitle {
   margin: 0 0 var(--site-space-3xs);
   font-size: 1.1rem;
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-h4-lh);
+  text-wrap: balance;
+  letter-spacing: 0;
   color: var(--ifm-color-emphasis-900);
 }
 
@@ -645,28 +676,6 @@
   display: flex;
   gap: 0.6rem;
   flex-wrap: wrap;
-}
-
-.cantFindPrimary {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.55rem var(--site-space-sm);
-  border-radius: var(--site-radius-md);
-  font-weight: 500;
-  font-size: 0.92rem;
-  text-decoration: none;
-  transition: background-color var(--site-duration-fast) ease, border-color var(--site-duration-fast) ease;
-}
-
-.cantFindPrimary {
-  background: var(--ifm-color-primary);
-  color: var(--site-white);
-}
-
-.cantFindPrimary:hover {
-  background: var(--ifm-color-primary-dark);
-  color: var(--site-white);
-  text-decoration: none;
 }
 
 /* === Mobile ============================================================== */
@@ -697,9 +706,5 @@
 /* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
    step of the ramp keeps it at 6.8:1. */
 html[data-theme='dark'] .alphabetLetterActive {
-  background-color: var(--ifm-color-primary-darker);
-}
-
-html[data-theme='dark'] .cantFindPrimary {
   background-color: var(--ifm-color-primary-darker);
 }

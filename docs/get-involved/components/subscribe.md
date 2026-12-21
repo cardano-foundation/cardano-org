@@ -50,7 +50,7 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <Subscribe headingLevel={3} />
 

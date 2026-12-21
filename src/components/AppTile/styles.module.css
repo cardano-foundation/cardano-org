@@ -51,7 +51,8 @@
 .title {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
   line-height: 1.25;
 }
 

@@ -25,10 +25,12 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: var(--site-space-xs);
   margin-bottom: var(--site-space-md);
 }
 
 .iconWrapper {
+  flex-shrink: 0;
   width: 48px;
   height: 48px;
   display: flex;
@@ -47,8 +49,10 @@ html[data-theme='dark'] .icon {
   filter: invert(1) brightness(2);
 }
 
-/* Outline tag. */
+/* Outline tag. A long label wraps instead of pushing against the icon. */
 .categoryBadge {
+  min-width: 0;
+  text-align: center;
   font-size: var(--site-fs-small);
   font-weight: var(--site-fw-light);
   line-height: var(--site-type-small-lh);

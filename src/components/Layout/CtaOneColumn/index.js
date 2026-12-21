@@ -16,7 +16,7 @@ import { getHeading } from "@site/src/utils/heading";
  * @param {string} [props.text] Text below the heading.
  * @param {string} props.buttonLabel Button label.
  * @param {string} props.buttonLink Button target.
- * @param {number} [props.headingLevel=1] Heading level of the title. The look stays the same.
+ * @param {number} [props.headingLevel=1] Heading level of the title. The look (Headline 2) stays the same.
  * @param {string} [props.className] Extra class on the wrapper.
  */
 export default function CtaOneColumn({ title, text, buttonLabel, buttonLink, headingLevel, className }) {
@@ -25,7 +25,7 @@ export default function CtaOneColumn({ title, text, buttonLabel, buttonLink, hea
   return (
     <div className={clsx(styles.boxWrap, className)}>
       <div className={styles.upperRow}>
-        {title && <Tag className={lookClassName}>{title}</Tag>}
+        {title && <Tag className={clsx(styles.title, lookClassName)}>{title}</Tag>}
         {text && <p>{text}</p>}
       </div>
       <div className={styles.lowerRow}>

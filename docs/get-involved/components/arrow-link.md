@@ -37,7 +37,7 @@ import Translate from '@docusaurus/Translate';
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <ArrowLink to="/news">See all news</ArrowLink>
 

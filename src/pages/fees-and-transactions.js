@@ -141,7 +141,6 @@ export default function Home() {
 
   return (
     <Layout
-      wrapperClassName="web2026"
       title={translate({
         id: "feesAndTransactions.meta.title",
         message: "Cardano Fees & Transaction Model",
@@ -230,7 +229,7 @@ export default function Home() {
           <div className={styles.split}>
             <TitleWithText
               headingLevel={2}
-              className={clsx(styles.text, styles.splitText, styles.eyebrowPrimary)}
+              className={clsx(styles.text, styles.eyebrowPrimary)}
               eyebrow={translate({
                 id: "feesAndTransactions.divider.deterministic",
                 message: "Predictable by design",
@@ -370,7 +369,7 @@ export default function Home() {
           <div className={styles.split}>
             <TitleWithText
               headingLevel={2}
-              className={clsx(styles.text, styles.splitText, styles.textSecondary)}
+              className={clsx(styles.text, styles.textSecondary)}
               eyebrow={translate({
                 id: "feesAndTransactions.divider.model",
                 message: "UTxO vs account",

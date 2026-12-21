@@ -6,6 +6,7 @@ import OpenGraphInfo from "@site/src/components/Layout/OpenGraphInfo";
 import React, { useEffect, useRef } from "react";
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { translate } from '@docusaurus/Translate';
+import styles from "./calculator.module.css";
 
 // Translation dictionary for calculator-specific content
 const translations = {
@@ -79,7 +80,7 @@ export default function Home() {
         bannerType="dots"
       />
       <main>
-        <BoundaryBox>
+        <BoundaryBox className={styles.intro}>
           <TitleWithText headingLevel={2}
             title={t.rewardTitle}
             titleType="black"

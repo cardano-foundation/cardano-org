@@ -23,6 +23,7 @@ import InsightsFooter from '@site/src/components/Layout/InsightsFooter';
 import OpenGraphInfo from '@site/src/components/Layout/OpenGraphInfo';
 import EpochNav from '@site/src/components/Layout/InsightsEpochNav';
 import authors from '@site/src/data/authors.json';
+import styles from './styles.module.css';
 
 // ────────────────────────────────────────────────────────────────────────────
 //  Page Meta
@@ -100,8 +101,10 @@ function DonutChartEcharts({ chartData }) {
         {
           name: 'ada supply',
           type: 'pie',
-          radius: ['45%', '70%'],
-          center: isMobile ? ['50%', '30%'] : ['50%', '50%'],
+          // Fixed pixels on phones, so the ring ends above the eight legend rows
+          // at the bottom of the 400px chart.
+          radius: isMobile ? [60, 95] : ['45%', '70%'],
+          center: isMobile ? ['50%', 100] : ['50%', '50%'],
           avoidLabelOverlap: true,
           label: {
             show: !isMobile,
@@ -330,15 +333,15 @@ function PageContent() {
             background: 'var(--ifm-background-surface-color)',
           }}
         >
-          <h3 style={{ marginTop: 0 }}>{errorInfo.title}</h3>
+          <h3 className="heading-look-h6" style={{ marginTop: 0 }}>{errorInfo.title}</h3>
           <p style={{ marginBottom: 8 }}>{errorInfo.message}</p>
           {errorInfo.extra && (
-            <p style={{ margin: 0, color: '#666' }}>
+            <p style={{ margin: 0, color: 'var(--ifm-color-emphasis-600)' }}>
               {errorInfo.extra}
             </p>
           )}
           {errorInfo.kind === 'input' && (
-            <p style={{ marginTop: 'var(--site-space-xs)', fontSize: '0.9rem', color: '#666' }}>
+            <p style={{ marginTop: 'var(--site-space-xs)', fontSize: '0.9rem', color: 'var(--ifm-color-emphasis-600)' }}>
               Try appending <code>?epoch={MIN_EPOCH + 1}</code> to the URL.
             </p>
           )}
@@ -517,7 +520,7 @@ function PageContent() {
       </div>
 
       {/* FAQ */}
-      <div style={{ marginTop: 'var(--site-space-lg)' }}>
+      <div className={styles.faq} style={{ marginTop: 'var(--site-space-lg)' }}>
 		<Heading as="h2" id="facts">{translate({id: 'insightsSupply.faq.heading', message: 'Epoch {epoch} facts:'}, {epoch: displayedEpoch})}</Heading>
 
 

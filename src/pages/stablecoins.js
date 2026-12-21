@@ -329,7 +329,6 @@ export default function Stablecoins() {
 
   return (
     <Layout
-      wrapperClassName="web2026"
       title={translate({
         id: "stablecoins.layout.title",
         message: "Stablecoins on Cardano",
@@ -361,7 +360,7 @@ export default function Stablecoins() {
         })}
         art="A"
       />
-      <main className={styles.page}>
+      <main>
         <IntroSection liveData={liveData} />
         <NativeSection liveData={liveData} />
         <BridgedSection />

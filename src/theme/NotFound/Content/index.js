@@ -35,10 +35,9 @@ export default function NotFoundContent({ className }) {
       />
       <span
         style={{
-          fontSize: "7rem",
-          fontWeight: 800,
+          fontSize: "var(--site-fs-display)",
+          fontWeight: "var(--site-fw-light)",
           lineHeight: 1,
-          letterSpacing: "-0.04em",
           color: "var(--ifm-color-primary)",
           opacity: 0.15,
           userSelect: "none",
@@ -48,9 +47,10 @@ export default function NotFoundContent({ className }) {
       </span>
       <h1
         style={{
-          fontSize: "1.75rem",
-          fontWeight: 700,
-          marginTop: "-0.5rem",
+          fontSize: "var(--site-fs-h2)",
+          lineHeight: "var(--site-type-h2-lh)",
+          letterSpacing: "var(--site-type-h2-ls)",
+          marginTop: 0,
           marginBottom: "var(--site-space-xs)",
         }}
       >
@@ -73,7 +73,7 @@ export default function NotFoundContent({ className }) {
       </p>
       <p
         style={{
-          color: "var(--ifm-color-emphasis-500)",
+          color: "var(--ifm-color-emphasis-700)",
           fontSize: "0.9rem",
           marginBottom: "var(--site-space-lg)",
         }}

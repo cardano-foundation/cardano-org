@@ -1,9 +1,5 @@
 import React from "react";
-import clsx from "clsx";
-import styles from "./styles.module.css";
-import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Link from "@docusaurus/Link";
-import useBaseUrl from "@docusaurus/useBaseUrl";
 import BackgroundWrapper from "@site/src/components/Layout/BackgroundWrapper";
 import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
 import Divider from "@site/src/components/Layout/Divider";
@@ -17,7 +13,7 @@ import SpacerBox from "@site/src/components/Layout/SpacerBox";
 
 export default function ProofOfStakeSection() {
   return (
-    <BackgroundWrapper backgroundType="solidGrey">
+    <BackgroundWrapper backgroundType="solidGrey" style={{ paddingBottom: "var(--site-space-3xl)" }}>
       <BoundaryBox>
         <Divider text="Proof of stake" id="proof-of-stake" />
         <TitleWithText headingLevel={2}
@@ -84,20 +80,9 @@ export default function ProofOfStakeSection() {
           ]}
         />
 
-        <div className={styles.buttonWrap}>
-          <Link
-            to="/research#byron"
-            className={clsx(
-              "button button--primary button--lg",
-              styles.buttonLink
-            )}
-          >
-            Learn more
-          </Link>
-        </div>
-
-        <SpacerBox size="medium" />
-        
+        <Link to="/research#byron" className="button button--primary button--lg">
+          Learn more
+        </Link>
       </BoundaryBox>
     </BackgroundWrapper>
 

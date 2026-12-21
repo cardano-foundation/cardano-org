@@ -1,0 +1,6 @@
+/* Together with the 44px margin of the title. */
+@media (min-width: 997px) {
+  .intro {
+    padding-top: var(--site-space-md);
+  }
+}

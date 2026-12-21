@@ -62,11 +62,12 @@ html[data-theme="dark"] .logoTile {
   --logo-bg: rgba(0, 51, 173, 0.25);
 }
 
-.name {
+.card .name {
   margin: 0;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   line-height: 1.2;
+  letter-spacing: 0;
   color: var(--ifm-heading-color);
 }
 
@@ -171,6 +172,7 @@ html[data-theme="dark"] .statusGrey {
 .cta {
   display: inline-flex;
   align-items: center;
+  gap: 0.35em;
   font-size: var(--site-fs-xs);
   font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-primary);

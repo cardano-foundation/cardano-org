@@ -309,7 +309,7 @@ export default function FlowChart({
           <Panel position="top-right">
             <button
               onClick={(e) => downloadImage(e)}
-              className={`button ${styles.downloadButton}`}
+              className="button button--primary button--sm"
               disabled={downloading}
             >
               {downloading ? translate({id: 'governanceGraphs.downloading', message: 'Downloading...'}) : translate({id: 'governanceGraphs.downloadImage', message: 'Download Image'})}

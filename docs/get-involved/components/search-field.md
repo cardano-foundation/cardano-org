@@ -49,7 +49,7 @@ const [query, setQuery] = useState('');
 
 ## Live Preview
 
-<div className="web2026">
+<div className="component-demo">
 
 <SearchField label="Search" placeholder="Search tools, SDKs, APIs, docs..." buttonLabel="Newest" buttonVariant="dark" />
 

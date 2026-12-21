@@ -310,13 +310,16 @@ export default function WhyBuildOnCardano() {
         buttonLink: PORTAL_URL,
       }}
     >
-      <HighlightCallout icon={<FaCode />}>
-        {translate({
-          id: "whyBuild.intro.callout",
-          message:
-            "This page is for developers who already know another blockchain and want to judge whether Cardano fits their project. It explains how building here differs. Tutorials and tooling are on the developer portal.",
-        })}
-      </HighlightCallout>
+      {/* With the 20px of the zoom background, the usual space below a hero. */}
+      <div style={{ paddingTop: "clamp(var(--site-space-lg), 4vw, var(--site-space-xl))" }}>
+        <HighlightCallout icon={<FaCode />}>
+          {translate({
+            id: "whyBuild.intro.callout",
+            message:
+              "This page is for developers who already know another blockchain and want to judge whether Cardano fits their project. It explains how building here differs. Tutorials and tooling are on the developer portal.",
+          })}
+        </HighlightCallout>
+      </div>
       <SpacerBox size="small" />
       <ModelSection />
       <BuiltInSection />

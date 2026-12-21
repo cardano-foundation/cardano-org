@@ -92,6 +92,7 @@
     margin-left: -1rem;
     margin-right: -1rem;
     padding-left: var(--site-space-sm);
+    scroll-padding-inline: var(--site-space-sm);
     padding-right: var(--site-space-sm);
     -webkit-mask-image: linear-gradient(
       to right,

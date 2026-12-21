@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import clsx from "clsx";
 import { translate } from "@docusaurus/Translate";
 import { useColorMode } from "@docusaurus/theme-common";
 import { EPOCHS_PER_YEAR, inEpochWindow } from "@site/src/utils/insights/treasuryMath.mjs";
@@ -92,10 +93,10 @@ export default function TreasuryIncome() {
         })}
       </p>
       <div className={styles.toggle} role="group">
-        <button type="button" className={showAll ? styles.toggleButton : styles.toggleActive} onClick={() => setShowAll(false)}>
+        <button type="button" className={clsx(styles.toggleButton, !showAll && styles.toggleActive)} onClick={() => setShowAll(false)}>
           {translate({ id: "governance.treasury.overview.income.range.recent", message: "Last two years" })}
         </button>
-        <button type="button" className={showAll ? styles.toggleActive : styles.toggleButton} onClick={() => setShowAll(true)}>
+        <button type="button" className={clsx(styles.toggleButton, showAll && styles.toggleActive)} onClick={() => setShowAll(true)}>
           {translate({ id: "governance.treasury.overview.income.range.all", message: "All epochs" })}
         </button>
       </div>

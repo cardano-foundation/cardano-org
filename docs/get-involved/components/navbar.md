@@ -5,7 +5,7 @@ description: The global cardano.org navigation bar and its mega menus, the stock
 
 ## Navbar
 
-The navbar appears at the top of every page. On desktop it shows the Cardano logo, the menu labels (Learn, Use, Build, Participate, Solutions), round icon buttons for GitHub, Discord, and the color mode, a search pill, and the language picker. A menu label opens a mega menu panel. The panel holds a promo tile with an image, title, text, and button, plus columns of links. Each link has a feature icon, a title, and a short description.
+The navbar appears at the top of every page. On desktop it shows the Cardano logo, the menu labels (Learn, Use, Build, Participate, Solutions), icon buttons for GitHub, Discord, and the color mode, a search pill, and the language picker. A menu label opens a mega menu panel. The panel holds a promo tile with an image, title, text, and button, plus columns of links. Each link has a feature icon, a title, and a short description.
 
 Between `997px` and `1439px` the bar makes room for the menu labels step by step, so long translations (German, Spanish, Vietnamese) never run into the buttons on the right. Each step applies at its width and below:
 
@@ -76,7 +76,7 @@ megaMenu({
 
 `icon` is a name from the feature icon set: `block`, `build`, `code`, `doc`, `eth`, `exchange`, `eye`, `gear`, `link`, `list`, `money`, `overview`, `profile`, `sun`, `talent`, or `wallet`. The files are `static/img/web2026/icons/feature/<name>-light.svg` and `<name>-dark.svg`, see [Feature Icon](./feature-icon.md).
 
-The round icon buttons next to the search come from `navbarIconLinks` at the end of the same file:
+The icon buttons next to the search come from `navbarIconLinks` at the end of the same file:
 
 ```js
 const navbarIconLinks = [

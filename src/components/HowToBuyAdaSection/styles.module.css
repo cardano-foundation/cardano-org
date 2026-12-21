@@ -6,8 +6,7 @@
     rgb(91, 123, 202),
     rgb(10, 56, 166)
   );
-  color: var(--site-white);
-  min-height: 25rem;
+  color: var(--site-text-on-brand);
 }
 
 [data-theme="dark"] {
@@ -17,37 +16,33 @@
 }
 
 .backgroundImageContainer {
-  display: flex; /* Enable Flexbox */
-  flex-direction: column; /* Stack flex items vertically */
-  justify-content: center; /* Center vertically */
-  align-items: center; /* Center horizontally if you have a specific layout that requires it */
-
+  padding-block: var(--site-space-3xl);
   background-image: url("/img/hero-header-zoom-full.png");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  width: 90%;
-  min-height: 35rem;
 }
 
-/* FeaturedTitleWithText */
-.leftColumn {
-  padding-top: 100px;
-  padding-left: 100px;
-  color: var(--site-white);
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: left;
+.leftColumn h2 {
+  margin-top: 0;
+  text-wrap: balance;
 }
 
 .rightColumn {
-  padding-top: 100px;
-  padding-right: 100px;
-  color: var(--site-white);
-  font-size: 18px;
+  font-size: var(--site-fs-body);
+}
+
+.rightColumn p:last-child {
+  margin-bottom: 0;
 }
 
 .rightColumn a {
-  color: var(--site-white);
+  color: inherit;
   text-decoration-line: underline;
+}
+
+@media (max-width: 996px) {
+  .backgroundImageContainer {
+    padding-block: var(--site-space-2xl);
+  }
 }

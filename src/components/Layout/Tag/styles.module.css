@@ -31,7 +31,7 @@
 .muted {
   border-color: var(--site-purple);
   background-color: var(--site-tint-strong);
-  color: var(--site-purple);
+  color: var(--site-text-primary);
 }
 
 .filled {
@@ -62,12 +62,9 @@
   color: var(--site-text-accent);
 }
 
-.ghost.interactive:hover {
-  color: var(--site-text-primary);
-}
-
+.ghost.interactive:hover,
 .muted.interactive:hover {
-  color: var(--site-purple);
+  color: var(--site-text-primary);
 }
 
 .filled.interactive:hover {

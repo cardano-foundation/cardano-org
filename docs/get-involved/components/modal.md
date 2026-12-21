@@ -34,7 +34,7 @@ const SurveyModal = ({ surveyData, buttonText = "Start", questionCount, buttonCl
 |------|------|---------|-------------|
 | `label` | `string` | - | Accessible name of the dialog (`aria-label`). Also lowercased into the close button's label, "Close quiz" for `label="Quiz"`. Required. |
 | `buttonText` | `string` \| `ReactNode` | - | Content of the trigger button. |
-| `buttonClassName` | `string` | - | Class name for the trigger button. When omitted, the built-in blue `startButton` style is used. |
+| `buttonClassName` | `string` | `"button button--primary"` | Classes of the trigger button, a shared [button](./buttons.md) style. |
 | `children` | `ReactNode` | - | The dialog content. |
 
 ## Live Preview

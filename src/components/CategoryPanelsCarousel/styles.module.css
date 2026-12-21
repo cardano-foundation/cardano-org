@@ -20,10 +20,11 @@
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
-.panelTitle {
+.panel .panelTitle {
   margin: 0;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
   color: var(--ifm-font-color-base);
 }
 

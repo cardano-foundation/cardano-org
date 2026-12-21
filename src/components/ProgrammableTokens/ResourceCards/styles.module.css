@@ -42,6 +42,11 @@
     border-color var(--site-duration-base) var(--site-ease);
 }
 
+/* In dark mode the card surface is the color of the raised band behind it. */
+html[data-theme="dark"] .card {
+  background: var(--site-surface-page);
+}
+
 .card:hover {
   transform: translateY(var(--site-lift));
   box-shadow: var(--site-shadow-lg);

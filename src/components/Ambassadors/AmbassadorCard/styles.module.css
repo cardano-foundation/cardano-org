@@ -69,7 +69,7 @@
 
 .name {
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   color: #0f172a;
   line-height: 1.25;
 }
@@ -89,6 +89,7 @@
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;

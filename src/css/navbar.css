@@ -119,7 +119,7 @@ html .navbar .theme-layout-navbar-right .navbar__link:hover {
   color: var(--site-text-accent);
 }
 
-/* ---- Icon buttons (Figma Button / Icon): 40px hit area, 28px disc ---- */
+/* ---- Icon buttons (Figma Button / Icon): 40px hit area, 28px glyph ---- */
 
 html .navbar-icon-links {
   display: flex;
@@ -150,22 +150,17 @@ html .navbar-color-mode button {
   cursor: pointer;
 }
 
-/* The disc: Figma #f2f2f2 (Light) and #ecf1ff at 20% (Dark), flagged as
-   not in the tokens; the weak tint and the dark border hairline match. */
+/* The disc shows on hover only and fills the button. At rest a disc as large
+   as the glyph would read as a thin grey ring around it. */
 html .navbar-icon-button::before,
 html .navbar-color-mode button::before {
   content: '';
   grid-area: 1 / 1;
-  width: 28px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--site-radius-pill);
-  background-color: var(--site-tint-weak);
+  background-color: transparent;
   transition: background-color var(--site-duration-fast) var(--site-ease);
-}
-
-html[data-theme='dark'] .navbar-icon-button::before,
-html[data-theme='dark'] .navbar-color-mode button::before {
-  background-color: var(--site-border);
 }
 
 html .navbar-icon-button::after,
@@ -179,10 +174,12 @@ html .navbar-color-mode button::after {
   mask: var(--nav-icon) center / contain no-repeat;
 }
 
-html .navbar-icon-button:hover::before,
-html .navbar-color-mode button:hover::before,
-html[data-theme='dark'] .navbar-icon-button:hover::before {
-  background-color: var(--site-tint-strong);
+/* A tap on a touch screen would leave the hover state on. */
+@media (hover: hover) {
+  html .navbar-icon-button:hover::before,
+  html .navbar-color-mode button:hover::before {
+    background-color: var(--site-tint-strong);
+  }
 }
 
 html .navbar-icon-button:hover,
@@ -206,9 +203,8 @@ html .navbar-icon-button--discord {
 }
 
 /* Color mode toggle: moon in Light, sun in Dark (Figma Button / Icon,
-   Theme=Dark). The sun artwork carries its own 20% disc, so the drawn disc
-   steps aside and the glyph covers the whole button. The theme's own icons
-   are hidden. */
+   Theme=Dark). The sun file is drawn at the size of the whole button. The
+   theme's own icons are hidden. */
 html .navbar-color-mode button {
   --nav-icon: url('/img/web2026/nav/moon.svg');
 }
@@ -219,10 +215,6 @@ html .navbar .navbar-color-mode button svg {
 
 html[data-theme='dark'] .navbar-color-mode button {
   --nav-icon: url('/img/web2026/nav/sun.svg');
-}
-
-html[data-theme='dark'] .navbar-color-mode button::before {
-  background-color: transparent;
 }
 
 html[data-theme='dark'] .navbar-color-mode button::after {
@@ -363,7 +355,7 @@ html .navbar .navbar-search .DocSearch-Button-Keys {
 
 /* 997 to 1180px: narrower padding around the menu labels */
 @media (min-width: 997px) and (max-width: 1180px) {
-  html .navbar .theme-layout-navbar-left li.web2026 > button {
+  html .navbar .theme-layout-navbar-left li.navbar-mega > button {
     padding-right: 12px;
     padding-left: 12px;
   }
@@ -487,6 +479,14 @@ html .navbar .navbar-search .DocSearch-Button-Keys {
   html .navbar .navbar-sidebar__item {
     padding: var(--site-space-2xs) 20px var(--site-space-lg);
     overflow-y: auto;
+  }
+
+  /* Year titles of the news list, which are h3 in the theme. */
+  html .navbar .navbar-sidebar__item h3 {
+    font-size: var(--site-fs-body);
+    font-weight: var(--site-fw-semibold);
+    line-height: var(--site-type-h4-lh);
+    letter-spacing: 0;
   }
 }
 

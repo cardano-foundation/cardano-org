@@ -2,11 +2,19 @@
   display: flex;
   flex-direction: column;
   gap: var(--site-space-md);
+  /* Space below the hero. The zoom background adds 20px of its own. */
+  padding-top: var(--site-space-lg);
+}
+
+@media (min-width: 997px) {
+  .container {
+    padding-top: var(--site-space-xl);
+  }
 }
 
 .statusLine {
   text-align: center;
-  padding: var(--site-space-lg) 0;
+  padding: 0 0 var(--site-space-lg);
   color: var(--ifm-color-emphasis-700);
 }
 
@@ -60,7 +68,9 @@
 .cardName {
   margin: 0;
   font-size: 1.05rem;
+  font-weight: var(--site-fw-semibold);
   line-height: 1.3;
+  letter-spacing: 0;
   color: var(--ifm-color-emphasis-900);
   word-break: break-word;
 }
@@ -93,6 +103,9 @@
 
 .sectionHeading {
   font-size: 1.1rem;
+  font-weight: var(--site-fw-semibold);
+  line-height: 1.3;
+  letter-spacing: 0;
   margin: 0 0 var(--site-space-xs) 0;
   color: var(--ifm-color-emphasis-900);
 }
@@ -175,18 +188,4 @@
   border-radius: 50%;
   background: #2ea44f;
   flex-shrink: 0;
-}
-
-.disconnectButton {
-  background: transparent;
-  border: 1px solid var(--ifm-color-emphasis-400);
-  border-radius: var(--site-radius-sm);
-  padding: 0.3rem 0.7rem;
-  cursor: pointer;
-  font-size: 0.85rem;
-  color: var(--ifm-color-emphasis-800);
-}
-
-.disconnectButton:hover {
-  border-color: var(--ifm-color-primary);
 }

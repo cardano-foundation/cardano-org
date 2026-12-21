@@ -9,9 +9,6 @@
 }
 
 .heroTitle {
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1.2;
   margin: 0 0 var(--site-space-xs);
   color: var(--ifm-color-emphasis-900);
 }
@@ -85,7 +82,7 @@
 
 .popularQuestion {
   grid-area: question;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   font-size: 1rem;
   line-height: 1.3;
   color: var(--ifm-color-emphasis-900);
@@ -258,10 +255,6 @@
 }
 
 @media (max-width: 768px) {
-  .heroTitle {
-    font-size: 1.5rem;
-  }
-
   .popularCard {
     padding: var(--site-space-sm) 2.5rem var(--site-space-sm) var(--site-space-sm);
   }

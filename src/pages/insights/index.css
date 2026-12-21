@@ -6,7 +6,15 @@
 
 /* Search input */
 .insights-search-container {
+  /* Space below the hero */
+  padding-top: var(--site-space-2xl);
   margin-bottom: 1.25rem;
+}
+
+@media (max-width: 996px) {
+  .insights-search-container {
+    padding-top: var(--site-space-xl);
+  }
 }
 
 .insights-search-input {
@@ -53,8 +61,8 @@
 
 .insight-filter-tag {
   font-size: 0.675rem;
-  border: 1px solid var(--ifm-color-secondary-darkest);
-  border-radius: var(--site-radius-lg);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-pill);
   display: inline-flex;
   align-items: center;
   cursor: pointer;
@@ -68,8 +76,14 @@
 }
 
 .insight-filter-tag.is-active {
-  background: var(--ifm-color-emphasis-200);
-  border-color: var(--ifm-color-emphasis-400);
+  background: var(--site-surface-brand);
+  border-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
+}
+
+/* Some tag dots are blue, the ring keeps them visible on the brand fill. */
+.insight-filter-tag.is-active .insight-tag-dot {
+  box-shadow: 0 0 0 1px var(--site-text-on-brand);
 }
 
 .insight-filter-clear {
@@ -124,12 +138,6 @@
 .insight-body {
   flex: 1 1 auto;
   min-width: 0;
-}
-
-.insight-title {
-  margin: 0 0 var(--site-space-3xs);
-  font-weight: 700;
-  line-height: 1.25;
 }
 
 .insight-desc {
@@ -211,8 +219,14 @@
 .insight-title {
   grid-area: title;
   margin: 0;
-  font-weight: 700;
-  line-height: 1.25;
+}
+
+/* A card title next to its thumbnail, so the h4 size of the scale. */
+.insight-grid .insight-title {
+  /* h4 drops to 18px on phones, too small for a Light title. */
+  font-size: max(var(--site-fs-h4), var(--site-fs-h5));
+  line-height: var(--site-type-h4-lh);
+  letter-spacing: 0;
 }
 
 .insight-tags {

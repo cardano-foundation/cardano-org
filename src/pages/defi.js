@@ -10,6 +10,10 @@ import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import CategoryPanelsCarousel from "@site/src/components/CategoryPanelsCarousel";
 import { getDefiFAQ } from "@site/src/data/defiFAQ";
 
+// Space between the hero and the first callout: 64px on desktop, 32px on phones,
+// plus the 20px padding of the BackgroundWrapper.
+const INTRO_STYLE = { paddingTop: "clamp(var(--site-space-lg), 4.5vw, var(--site-space-2xl))" };
+
 function WhatSection() {
   return (
     <>
@@ -161,6 +165,7 @@ function UsesSection() {
         headingDot={true}
       />
       <CategoryPanelsCarousel categories={USE_CATEGORIES} ariaLabel={usesTitle} />
+      <SpacerBox size="small" />
       <TitleWithText headingLevel={2}
         description={translate({
           id: "defi.uses.outro",
@@ -337,6 +342,7 @@ export default function Defi() {
         buttonLink: "/apps?tags=dex&tags=lending&tags=bridge",
       }}
     >
+      <div style={INTRO_STYLE} />
       <HighlightCallout icon={<FaCoins />}>
         {translate({
           id: "defi.intro.callout",

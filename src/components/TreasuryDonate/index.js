@@ -143,7 +143,7 @@ function WalletStatus({ wallet, onDisconnect, busy }) {
           )}
         </span>
       </div>
-      <button type="button" onClick={onDisconnect} className={styles.disconnectButton} disabled={busy}>
+      <button type="button" onClick={onDisconnect} className="button button--outline button--secondary button--sm" disabled={busy}>
         {translate({ id: "governance.treasury.wallet.disconnect", message: "Disconnect" })}
       </button>
     </div>

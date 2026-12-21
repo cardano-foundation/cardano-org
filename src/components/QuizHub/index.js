@@ -123,7 +123,7 @@ const QuizCard = ({ entry, saved, tiers, difficulties, onRecord }) => {
         onRecord={onRecord}
         academyCta={getAcademyCta(entry.academyKey, entry.id)}
         buttonText={translate({id: 'quiz.hub.start', message: 'Start quiz'})}
-        buttonClassName={styles.cardCta}
+        buttonClassName={clsx('button button--primary button--sm button--block', styles.cardCta)}
       />
     </div>
   );

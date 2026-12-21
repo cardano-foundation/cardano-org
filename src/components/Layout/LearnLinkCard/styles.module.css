@@ -182,6 +182,11 @@ html[data-theme="dark"] .default {
     0 0 14px var(--site-surface-brand);
 }
 
+/* Next to a custom illustration the text ends before the shapes start. */
+.card.brand.withCustomArt.withCustomArt .text {
+  max-width: min(250px, calc(100% - 135px));
+}
+
 /* Headline 5 at any heading level; the compound selector outranks the global
    heading rules. */
 .card .title {
@@ -265,8 +270,8 @@ html[data-theme="dark"] .default {
 
   /* A brand card with a Hero Spot or another image keeps its desktop layout
      on phones ("Learn Mobile 390 [Expanded]", 1077:7048): 28px padding, no
-     arrow, a 250px text column over the 192px illustration, the Headline 5
-     title and the 26px number. The doubled classes outrank the phone rules
+     arrow, the Headline 5 title and the 26px number. The illustration is
+     smaller than in that frame, see the container query below. The doubled classes outrank the phone rules
      above, which the production bundle may reorder. */
   .card.brand.withCustomArt {
     padding: 28px;
@@ -277,7 +282,6 @@ html[data-theme="dark"] .default {
   }
 
   .brand.withCustomArt.withCustomArt .text {
-    max-width: 250px;
     padding-right: 0;
   }
 
@@ -296,5 +300,27 @@ html[data-theme="dark"] .default {
     font-size: var(--site-fs-h5);
     font-weight: var(--site-fw-regular);
     line-height: 1.4;
+  }
+}
+
+/* A narrow card, such as three in a row at 1024px or one on a phone, has no
+   room for the text column next to the 192px illustration. The illustration
+   shrinks and the text wraps earlier, so the shapes stay clear of the words.
+   The limit is the width of the card without its padding. */
+.card.withCustomArt {
+  container-type: inline-size;
+}
+
+@container (max-width: 330px) {
+  .card.brand.withCustomArt .illustration.custom,
+  .card.withCustomArt .illustration.custom {
+    right: -5px;
+    bottom: -9px;
+    width: 128px;
+    height: 128px;
+  }
+
+  .card.brand.withCustomArt.withCustomArt .text {
+    max-width: calc(100% - 80px);
   }
 }
