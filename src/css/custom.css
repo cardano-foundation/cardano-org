@@ -676,6 +676,9 @@ html h3,
 html .hero__title {
   hyphens: auto;
   hyphenate-limit-chars: 14 6 6;
+  /* Safari has no hyphenate-limit-chars, only the letters around the hyphen. */
+  -webkit-hyphenate-limit-before: 6;
+  -webkit-hyphenate-limit-after: 5;
   overflow-wrap: break-word;
 }
 
@@ -699,9 +702,17 @@ html[lang='ja'] :is(h1, h2, h3, h4, .hero__title, .button, p) {
   text-wrap: pretty;
 }
 
-/* Vietnamese stacks diacritics above and below the letters, which collide
-   between lines at the tight Latin leading of the large text styles. */
-:root:lang(vi) {
+/* Vietnamese words are short syllables, and a compound such as "thuật ngữ" may
+   break between them. Balanced lines keep a single syllable from standing
+   alone on the last line. */
+html[lang='vi'] :is(h1, h2, h3, .hero__title) {
+  text-wrap: balance;
+}
+
+/* Vietnamese stacks diacritics above and below the letters, and Japanese
+   glyphs fill their whole square, so both collide or touch between lines at
+   the tight Latin leading of the large text styles. */
+:root:is(:lang(ja), :lang(vi)) {
   --site-type-display-lh: 1.1;
   --site-type-h1-lh: 1.2;
   --site-type-h2-lh: 1.25;
@@ -841,10 +852,48 @@ html:where(.blog-wrapper) .markdown :is(h4, h5, h6) {
   letter-spacing: 0;
 }
 
+/* Video embeds come with a fixed 560 x 315 size, which is wider than a phone. */
+.markdown iframe[width="560"] {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
 /* The archive title sits on a light surface, where Infima's inverse hero text
    does not show. */
 html .hero--primary {
   --ifm-hero-text-color: var(--site-text-primary);
+  /* The container inside has the page margin already. */
+  padding-inline: 0;
+}
+
+/* Docusaurus prints the archive title a second time as its subtitle. */
+html .hero--primary .hero__subtitle {
+  display: none;
+}
+
+/* Docusaurus keeps the desktop size of news titles down to 576px, larger than
+   the page title above them. */
+@media (max-width: 996px) {
+  html.blog-wrapper article > header :is(h1, h2) {
+    font-size: var(--site-fs-h2);
+    line-height: var(--site-type-h2-lh);
+  }
+}
+
+/* Author logos such as Cardano Scaling are black on transparent. */
+html[data-theme="dark"] .avatar__photo {
+  background-color: var(--site-clarity);
+}
+
+/* A long author name does not squeeze the round photo. */
+html .avatar__photo-link {
+  flex-shrink: 0;
+}
+
+/* The list has no bullets, so it needs no indent. */
+html.blog-authors-list-page main ul {
+  padding-left: 0;
 }
 
 a {
@@ -860,6 +909,12 @@ a {
 
 a:hover {
   color: #3b5fb7;
+}
+
+/* A link to a place on a page stops below the sticky navbar, not under it.
+   Zero specificity, so a component can set its own distance. */
+:where(main [id]) {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--site-space-md));
 }
 
 /* The light hover color is darker than the link on the dark page. */

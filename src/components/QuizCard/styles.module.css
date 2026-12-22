@@ -5,7 +5,7 @@
   border: 2px solid var(--ifm-color-emphasis-200);
   position: relative;
   overflow: hidden;
-  max-width: 400px;
+  max-width: 440px; /* fills the sidebar column on /common-scams */
 }
 
 .title {
@@ -26,8 +26,8 @@
   height: 12px;
   background: #ef4444;
   border-radius: 50%;
+  right: 1rem; /* the button is on the left */
   bottom: 1rem;
-  left: 1rem;
   opacity: 0;
   pointer-events: none;
 }

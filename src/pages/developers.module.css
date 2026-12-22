@@ -209,6 +209,10 @@
   text-decoration: none;
 }
 
+[data-theme="dark"] .inCardLink:hover {
+  color: var(--ifm-color-primary-lightest);
+}
+
 .inCardLink svg {
   width: 20px;
   height: 20px;

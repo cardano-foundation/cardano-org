@@ -194,7 +194,8 @@
 }
 
 [data-theme="dark"] .featured,
-[data-theme="dark"] .thumb {
+[data-theme="dark"] .thumb,
+[data-theme="dark"] .thumb:hover {
   background: var(--ifm-background-surface-color);
   border-color: var(--ifm-color-emphasis-300);
 }

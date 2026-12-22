@@ -14,7 +14,7 @@
   border-radius: 20px; /* Figma radius, no token */
 }
 
-.brand {
+.callout.brand {
   color: var(--site-text-on-brand);
   background-color: var(--site-surface-brand);
 }

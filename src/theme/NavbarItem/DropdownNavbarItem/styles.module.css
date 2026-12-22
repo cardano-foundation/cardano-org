@@ -140,7 +140,8 @@ html[data-theme='dark'] .panel {
 
 .column {
   display: flex;
-  flex: 0 1 322px;
+  flex: 0 1 auto;
+  width: 322px; /* a width, not a flex basis: Safari sizes the panel by it */
   flex-direction: column;
   gap: 10px;
   min-width: 220px;

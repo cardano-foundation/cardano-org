@@ -82,7 +82,8 @@
   background: var(--site-tint-weak);
 }
 
-.toggleButton.toggleActive {
+.toggleButton.toggleActive,
+.toggleButton.toggleActive:hover {
   color: var(--site-text-on-brand);
   background: var(--site-surface-brand);
   border-color: var(--site-surface-brand);

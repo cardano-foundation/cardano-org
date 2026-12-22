@@ -15,10 +15,34 @@
   color: var(--ifm-font-color-base);
 }
 
-.countrySelect {
-  width: 100%;
+/* Same select as on /contact, with an arrow that looks alike in every browser. */
+.selectWrap {
+  position: relative;
   max-width: 400px;
-  padding: var(--site-space-xs) var(--site-space-sm);
+}
+
+.selectWrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--site-text-accent);
+  border-bottom: 2px solid var(--site-text-accent);
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
+.countrySelect {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--site-space-xs) 44px var(--site-space-xs) var(--site-space-sm);
+  font-family: inherit;
+  text-overflow: ellipsis;
   font-size: 1rem;
   border: 2px solid var(--ifm-color-emphasis-300);
   border-radius: var(--site-radius-md);
@@ -164,6 +188,10 @@
 .exchangeLink:hover {
   color: var(--ifm-color-primary-dark);
   text-decoration: underline;
+}
+
+[data-theme="dark"] .exchangeLink:hover {
+  color: var(--ifm-color-primary-lightest);
 }
 
 .noResults {

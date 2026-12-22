@@ -64,15 +64,13 @@
   color: var(--ifm-font-color-base);
 }
 
-.optionButton:hover {
-  border-color: var(--site-surface-brand);
-  background: var(--site-surface-brand);
-  color: var(--site-white);
-}
-
-.optionButton:hover .optionLabel {
-  background: var(--site-white);
-  color: var(--site-surface-brand);
+/* Lighter than a selected option, so a pointer on an answer does not look
+   like a choice. */
+@media (hover: hover) {
+  .optionButton:hover:not(.selected) {
+    border-color: var(--site-text-accent);
+    background: var(--site-tint-weak);
+  }
 }
 
 .optionButton.selected {

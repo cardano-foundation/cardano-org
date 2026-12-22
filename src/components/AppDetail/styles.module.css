@@ -439,3 +439,10 @@ html[data-theme="dark"] .icon {
 [data-theme="dark"] .categoryPill {
   color: color-mix(in srgb, var(--pill-color) 45%, var(--site-white));
 }
+
+/* A long one-word name such as "NOWPayments" fits beside the icon. */
+@media (max-width: 400px) {
+  .title.title {
+    font-size: 7vw;
+  }
+}

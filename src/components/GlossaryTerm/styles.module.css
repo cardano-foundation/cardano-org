@@ -542,6 +542,17 @@
   flex-shrink: 0;
 }
 
+@media (max-width: 576px) {
+  /* Leaves room for the copy button beside a short breadcrumb. */
+  .crumbRow {
+    column-gap: var(--site-space-3xs);
+  }
+
+  .crumbRow .copyLink {
+    padding-inline: var(--site-space-2xs);
+  }
+}
+
 @media (max-width: 720px) {
   .cantFind {
     grid-template-columns: 1fr;

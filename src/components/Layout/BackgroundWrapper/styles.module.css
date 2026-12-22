@@ -15,6 +15,7 @@
 /** backgroundSolidBlue */
 
 .backgroundSolidBlue {
+  color: var(--site-text-on-brand);
   background-color: var(--site-surface-brand);
   padding-top: 20px;
   padding-bottom: 20px;
@@ -29,6 +30,9 @@
     linear-gradient(transparent, var(--site-surface-page) min(100%, 500px)),
     url("/img/hero-header-dots.webp");
   background-size: 100% 100%, 500px;
+  /* The artwork starts above the section, so none of its small dots sits right
+     behind the first label. */
+  background-position: 0 0, -150px -140px;
   background-repeat: no-repeat;
   padding-top: 20px;
   padding-bottom: 20px;
@@ -158,7 +162,12 @@
   background-repeat: no-repeat;
   padding: 20px 0;
   z-index: 0;
-  clip-path: inset(0 0 -20rem); /* the sign may bleed into the next section, not into the hero above */
+  clip-path: inset(-3rem 0 -20rem); /* the sign may bleed into the sections around it */
+}
+
+/* Directly below the hero the sign stops at the hero edge. */
+.backgroundAdaLight:first-child {
+  clip-path: inset(0 0 -20rem);
 }
 
 .backgroundAdaLight:before {

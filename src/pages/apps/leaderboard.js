@@ -216,7 +216,7 @@ function TopAppsChart({ data }) {
       },
       grid: {
         left: '3%',
-        right: '8%',
+        right: '12%',
         bottom: '3%',
         top: '3%',
         containLabel: true

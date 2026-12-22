@@ -57,7 +57,7 @@
 
 .caption {
   font-size: 0.78rem;
-  color: rgba(220, 230, 255, 0.7);
+  color: rgba(220, 230, 255, 0.85);
 }
 
 @media (max-width: 996px) {

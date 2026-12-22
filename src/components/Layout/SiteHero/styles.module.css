@@ -112,17 +112,32 @@ html[data-theme="dark"] .theme_auto .art {
    The flex column sizes the title to its content, which never shrinks below
    its longest word, so a long word (a German compound, or a Japanese phrase
    kept whole) would widen the title past the column. max-width and
-   overflow-wrap: anywhere keep it inside: the word hyphenates by the page
-   language first, and breaks only if it still does not fit. At least six
-   letters stay on each side of a hyphen, so no "Trans-" or "-dell" is left
-   on a line. */
+   overflow-wrap: anywhere keep it inside. Titles do not hyphenate, except
+   for words that are too long for the column (.titleHyphenate below). */
 .hero .title {
   max-width: 100%;
   margin: 0;
   padding: 0;
   color: inherit;
   overflow-wrap: anywhere;
-  hyphenate-limit-chars: 12 6 6;
+  hyphens: manual;
+}
+
+/* Translated titles are longer than the English ones the breaks were designed
+   for. Balanced lines keep a short last word, such as "la" or "tin", from
+   standing alone. Japanese has its own rule in custom.css. */
+.hero .title:not(:lang(en), :lang(ja)) {
+  text-wrap: balance;
+}
+
+/* A title with a word of 14 letters or more (index.js) hyphenates by the page
+   language, with at least five letters on each side: "Anwendungs-fälle". */
+.hero .title.titleHyphenate:not(:lang(en)) {
+  hyphens: auto;
+  hyphenate-limit-chars: 14 5 5;
+  text-wrap: wrap; /* balanced lines would hyphenate as early as "Anwen-" */
+  -webkit-hyphenate-limit-before: 6;
+  -webkit-hyphenate-limit-after: 5;
 }
 
 /* titleSize="h1": Headline 1 for a long, tagline-like title whose words do
@@ -190,12 +205,20 @@ html[data-theme="dark"] .theme_auto .art {
     font-size: min(var(--site-fs-display), 5rem);
   }
 
-  /* A title with a word of 13 letters or more (index.js), such as the German
-     "Gebühren und Transaktionsmodell", does not fit the 648px column at 110px
-     and leaves "und" alone on a line. 96px fits "Gebühren und" and needs one
-     hyphen. */
+
+  /* A title with a long word (index.js), such as the German "Gebühren und
+     Transaktionsmodell", does not fit the 648px column at 110px and leaves
+     "und" alone on a line. 96px fits "Gebühren und" and needs one hyphen. */
   .hero .title.titleLongWord:not(.titleH1) {
     font-size: min(var(--site-fs-display), 6rem);
+  }
+
+  /* 88px fits "La Constitución" on one line. Vietnamese titles have many short
+     words and would fill four or five lines at 110px, which pushes the text
+     onto the artwork. */
+  .hero .title.titleLongWord:not(.titleH1, :lang(en)),
+  .hero .title:not(.titleH1):lang(vi) {
+    font-size: min(var(--site-fs-display), 5.5rem);
   }
 }
 

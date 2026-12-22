@@ -1,6 +1,6 @@
 import React from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useLocation} from '@docusaurus/router';
+import {useHistorySelector} from '@docusaurus/theme-common';
 import {useAlternatePageUtils} from '@docusaurus/theme-common/internal';
 import DropdownNavbarItem from '@theme/NavbarItem/DropdownNavbarItem';
 
@@ -48,7 +48,10 @@ export default function LocaleDropdownNavbarItem({
     i18n: {currentLocale, locales, localeConfigs},
   } = useDocusaurusContext();
   const alternatePageUtils = useAlternatePageUtils();
-  const {search, hash} = useLocation();
+  // Not useLocation(): the server HTML has no query or hash, and with it the
+  // links would keep missing them after a direct load.
+  const search = useHistorySelector((history) => history.location.search);
+  const hash = useHistorySelector((history) => history.location.hash);
 
   const sortedLocales = [...locales].sort((a, b) => (translationStats[b] || 0) - (translationStats[a] || 0));
 

@@ -1142,6 +1142,18 @@
   }
 }
 
+/* A phone held sideways: the navbar and the progress box together would cover
+   more than half of the screen, so the box scrolls away with the page. */
+@media (max-width: 996px) and (max-height: 500px) {
+  .rail.rail {
+    position: static;
+  }
+
+  .station.station {
+    scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+  }
+}
+
 /* Four demo words per row need about 612px; a narrower panel (about 1281 to
    1400px wide screens) shows three, so no word breaks inside. */
 @container gs-panel (max-width: 619px) {

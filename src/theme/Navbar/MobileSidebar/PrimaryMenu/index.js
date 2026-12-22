@@ -27,6 +27,7 @@ function useMenuBehavior(menuRef) {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         toggle();
+        navbar.querySelector('.navbar__toggle')?.focus();
       }
     };
     place();

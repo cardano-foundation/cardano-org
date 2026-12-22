@@ -85,6 +85,16 @@ html[data-theme='dark'] .icon {
   color: var(--site-text-primary);
 }
 
+/* A German compound can be wider than the card on the smallest phones. */
+@media (max-width: 360px) {
+  .cardDescription {
+    hyphens: auto;
+    hyphenate-limit-chars: 20 8 8;
+    -webkit-hyphenate-limit-before: 8;
+    -webkit-hyphenate-limit-after: 8;
+  }
+}
+
 html[data-theme='dark'] .cardDescription {
   color: var(--site-text-secondary);
 }

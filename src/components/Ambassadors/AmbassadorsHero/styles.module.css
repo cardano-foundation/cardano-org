@@ -59,6 +59,7 @@ html[data-theme="dark"] .hero {
 }
 
 .heroTitleAccent {
+  display: block; /* balances its own lines */
   color: var(--site-photon);
 }
 

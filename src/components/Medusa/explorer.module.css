@@ -495,7 +495,7 @@
   }
   .legend {
     top: auto;
-    bottom: 8.5rem;
+    bottom: 11.5rem; /* clears the controls, which take two rows here */
     right: 0.5rem;
     flex-direction: row;
     flex-wrap: wrap;

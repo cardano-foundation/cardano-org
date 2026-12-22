@@ -4,7 +4,7 @@ import { useLocation } from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useColorMode } from '@docusaurus/theme-common';
 import EChart from '@site/src/components/Layout/EChart';
-import { gridColor } from '@site/src/components/TreasurySections/chartOptions';
+import { gridColor, legendAbove } from '@site/src/components/TreasurySections/chartOptions';
 import Link from "@docusaurus/Link";
 import Heading from '@theme/Heading';
 import Divider from "@site/src/components/Layout/Divider";
@@ -62,6 +62,8 @@ function LineChartEcharts({ chartData, title, yAxisName = '', hasSecondYAxis = f
     const leftAxisColor = chartData.series.find(s => s.yAxisIndex === 0 || !s.yAxisIndex)?.color || (isDark ? '#fff' : '#000');
     const rightAxisColor = chartData.series.find(s => s.yAxisIndex === 1)?.color || (isDark ? '#fff' : '#000');
 
+    const { legend, extraTop } = legendAbove({ names: chartData.series.map(s => s.name), color: isDark ? '#fff' : '#000', top: 10 });
+
     // Quiet grid lines, so the data line stays the strongest mark.
     const splitLine = { lineStyle: { color: gridColor(isDark) } };
 
@@ -108,6 +110,8 @@ function LineChartEcharts({ chartData, title, yAxisName = '', hasSecondYAxis = f
     return {
       tooltip: {
         trigger: 'axis',
+        // Keep the box inside the chart so it is never cut off on narrow screens.
+        confine: true,
         formatter: (params) => {
           const epoch = params[0].axisValue;
           const epochDate = getEpochDate(epoch);
@@ -122,15 +126,9 @@ function LineChartEcharts({ chartData, title, yAxisName = '', hasSecondYAxis = f
           return result;
         }
       },
-      // One scrollable row, so a narrow screen never wraps it over the axis names.
-      legend: {
-        type: 'scroll',
-        data: chartData.series.map(s => s.name),
-        textStyle: { color: isDark ? '#fff' : '#000' },
-        pageTextStyle: { color: isDark ? '#fff' : '#000' },
-        top: 10
-      },
+      legend,
       grid: {
+        top: 60 + extraTop,
         left: '3%',
         // Half a date label wide, so the last label is not cut off.
         right: needsDualAxis ? '8%' : 40,
@@ -256,6 +254,7 @@ function PageContent() {
         setCurrentEpochNo(tipEpoch);
       } catch (err) {
         console.warn('Failed to fetch current epoch:', err);
+        setErrorInfo(parseApiError(err));
       }
     };
     fetchCurrentEpoch();
@@ -508,6 +507,9 @@ function PageContent() {
         <div role="alert" style={{ border: '1px solid var(--ifm-color-emphasis-300)', padding: 'var(--site-space-sm)', borderRadius: 8 }}>
           <h3 className="heading-look-h6" style={{ marginTop: 0 }}>{errorInfo.title}</h3>
           <p>{errorInfo.message}</p>
+          <button type="button" className="button button--primary button--sm" onClick={() => window.location.reload()}>
+            {translate({id: 'insightsSupply.error.retry', message: 'Retry'})}
+          </button>
         </div>
       </>
     );

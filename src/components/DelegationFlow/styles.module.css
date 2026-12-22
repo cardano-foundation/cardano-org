@@ -160,6 +160,10 @@
   font-size: 0.8rem;
   color: var(--ifm-color-emphasis-700);
   margin-top: 0.1rem;
+  hyphens: auto;
+  hyphenate-limit-chars: 14 6 6;
+  -webkit-hyphenate-limit-before: 6;
+  -webkit-hyphenate-limit-after: 6;
 }
 
 .resetButton {

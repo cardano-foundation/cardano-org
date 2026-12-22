@@ -204,7 +204,7 @@
 .snipTab:hover {
   color: rgba(255, 255, 255, 0.8);
 }
-.snipTabActive {
+.snipTab.snipTabActive {
   color: var(--site-white);
 }
 
@@ -222,7 +222,7 @@
 .snipCopy:hover {
   color: var(--site-white);
 }
-.snipCopyDone {
+.snipCopy.snipCopyDone {
   color: var(--site-white);
 }
 
@@ -698,6 +698,7 @@
 .cmpTable th:first-child {
   text-align: left;
   width: 42%;
+  min-width: 12rem; /* the table scrolls sideways before the labels get this narrow */
 }
 
 .cmpTable .thHl {

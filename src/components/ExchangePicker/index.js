@@ -146,28 +146,30 @@ export default function ExchangePicker() {
         <label className={styles.selectLabel} htmlFor="country-select">
           Select your country:
         </label>
-        <select
-          id="country-select"
-          className={styles.countrySelect}
-          value={selected}
-          onChange={(e) => setSelected(e.target.value)}
-        >
-          <option value="">-- Choose a country --</option>
-          <optgroup label="Popular">
-            {topCountries.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </optgroup>
-          <optgroup label="All Countries">
-            {allCountryNames.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </optgroup>
-        </select>
+        <div className={styles.selectWrap}>
+          <select
+            id="country-select"
+            className={styles.countrySelect}
+            value={selected}
+            onChange={(e) => setSelected(e.target.value)}
+          >
+            <option value="">-- Choose a country --</option>
+            <optgroup label="Popular">
+              {topCountries.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="All Countries">
+              {allCountryNames.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </optgroup>
+          </select>
+        </div>
       </div>
 
       {selected && (

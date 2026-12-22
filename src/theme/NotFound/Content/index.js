@@ -35,11 +35,12 @@ export default function NotFoundContent({ className }) {
       />
       <span
         style={{
-          fontSize: "var(--site-fs-display)",
+          fontSize: "6.875rem",
           fontWeight: "var(--site-fw-light)",
-          lineHeight: 1,
+          lineHeight: 1.1,
+          marginBottom: "var(--site-space-2xs)",
           color: "var(--ifm-color-primary)",
-          opacity: 0.15,
+          opacity: 0.4,
           userSelect: "none",
         }}
       >

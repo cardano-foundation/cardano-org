@@ -592,8 +592,8 @@
     padding: 0 0 var(--site-space-sm) var(--site-space-md);
   }
 
-  .tickNow,
-  .tickAhead {
+  .tick.tickNow,
+  .tick.tickAhead {
     display: block;
   }
 

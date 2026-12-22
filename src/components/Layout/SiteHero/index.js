@@ -2,6 +2,7 @@ import React from "react";
 import clsx from "clsx";
 import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { translate } from "@docusaurus/Translate";
 import styles from "./styles.module.css";
 import OuroborosLogo from "@site/src/components/Layout/OuroborosLogo";
@@ -112,20 +113,25 @@ export default function SiteHero({
   titleSize = "display",
 }) {
   const TitleTag = headingLevel === 0 ? "div" : "h1";
-  // A word of 13 letters or more (a German compound such as
-  // "Transaktionsmodell") does not fit the column at Display size, so such a
-  // title is set a little smaller.
+  const {
+    i18n: { currentLocale },
+  } = useDocusaurusContext();
+  // A long word (a German compound such as "Transaktionsmodell") does not fit
+  // the column at Display size, so such a title is set a little smaller. The
+  // limit is 12 letters ("Finanzierung"), and 13 in English, where the
+  // 12-letter words fit. From 14 letters on the word may also hyphenate.
   // Japanese has no spaces and its own size rule, so it is left out.
-  const hasLongWord =
-    typeof title === "string" &&
-    !/[\u3000-\u9fff\uff00-\uffef]/.test(title) &&
-    title.split(/\s+/).some((word) => word.length >= 13);
+  const titleText = [title].flat().filter((part) => typeof part === "string").join(" ");
+  const longestWord = /[\u3000-\u9fff\uff00-\uffef]/.test(titleText)
+    ? 0
+    : Math.max(...titleText.split(/\s+/).map((word) => word.length));
   const titleClassName = clsx(
     "hero__title",
     headingLevel === 0 && "hero__title--text",
     styles.title,
     titleSize === "h1" && styles.titleH1,
-    hasLongWord && styles.titleLongWord
+    longestWord >= (currentLocale === "en" ? 13 : 12) && styles.titleLongWord,
+    longestWord >= 14 && styles.titleHyphenate
   );
   const resolvedSize = size === "large" || size === "compact" ? size : inShort ? "large" : "compact";
   const resolvedTheme = theme === "brand" || theme === "dark" ? theme : "auto";

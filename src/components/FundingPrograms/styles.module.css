@@ -120,7 +120,8 @@
   box-shadow: var(--site-focus-ring);
 }
 
-.tab.tabSelected {
+.tab.tabSelected,
+.tab.tabSelected:hover {
   border-color: var(--site-surface-brand);
   background: var(--site-surface-brand);
   color: var(--site-text-on-brand);

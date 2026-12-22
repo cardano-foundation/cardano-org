@@ -1,5 +1,6 @@
 .wrapper {
   width: 100%;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
 }
 
 .heading {

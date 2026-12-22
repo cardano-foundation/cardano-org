@@ -6,6 +6,9 @@
   flex-wrap: wrap; /* the text moves below the icon when it would get too narrow */
   gap: 1.25rem;
   align-items: flex-start;
+  align-content: flex-start; /* spare height stays below the text, so titles in a row line up */
+  box-sizing: border-box;
+  width: 100%;
   min-width: 0; /* lets the card shrink inside its column on narrow phones */
   padding: var(--site-space-md);
   background-color: var(--site-surface-page);

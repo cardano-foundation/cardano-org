@@ -42,7 +42,7 @@
   height: 7px;
   /* Centers the dot on the first line box; 1em is the eyebrow size. */
   margin-top: calc((var(--site-type-eyebrow-lh) * 1em - 7px) / 2);
-  background-color: var(--site-surface-brand);
+  background-color: var(--site-text-accent);
   border-radius: 50%;
 }
 

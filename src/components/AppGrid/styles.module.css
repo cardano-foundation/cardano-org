@@ -144,6 +144,10 @@
   text-decoration: underline;
 }
 
+[data-theme="dark"] .appLink:hover {
+  color: var(--ifm-color-primary-lightest);
+}
+
 .appLink::after {
   content: " \2192";
   display: inline-block;

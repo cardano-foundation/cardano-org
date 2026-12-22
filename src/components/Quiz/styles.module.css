@@ -152,10 +152,13 @@ html[data-theme='dark'] .quizHeader {
   color: var(--ifm-font-color-base);
 }
 
-.optionButton:hover:not(:disabled) {
-  border-color: var(--site-surface-brand);
-  background: var(--site-surface-brand);
-  color: var(--site-white);
+/* Lighter than a selected option, so a pointer on an answer does not look
+   like a choice. */
+@media (hover: hover) {
+  .optionButton:hover:not(:disabled, .selected) {
+    border-color: var(--site-text-accent);
+    background: var(--site-tint-weak);
+  }
 }
 
 .optionButton:disabled {
@@ -198,11 +201,6 @@ html[data-theme='dark'] .optionButton.incorrectOption {
   font-weight: var(--site-fw-semibold);
   flex-shrink: 0;
   transition: all var(--site-duration-base) ease;
-}
-
-.optionButton:hover:not(:disabled) .optionLabel {
-  background: var(--ifm-color-white);
-  color: var(--site-surface-brand);
 }
 
 .optionButton.selected .optionLabel {

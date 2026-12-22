@@ -114,6 +114,10 @@
   text-decoration: none;
 }
 
+.bar:hover {
+  color: var(--site-white);
+}
+
 .outside {
   background: var(--ifm-color-emphasis-100);
 }

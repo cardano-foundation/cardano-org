@@ -71,7 +71,7 @@ The tile reads these CSS variables. Set them in the class you pass as `className
 |----------|---------|--------------|
 | `--logo-size` | `48px` | Width and height of the tile. |
 | `--logo-radius` | `8px` | Corner radius while the image shows. |
-| `--logo-bg` | `transparent`, in dark mode `--site-clarity` for a logo without `srcDark` | Background behind the image. The light plate keeps dark logos on a transparent background visible in dark mode. If you set your own color, check the logos in both modes. |
+| `--logo-bg` | `transparent`, in dark mode `--site-clarity` for a logo without `srcDark` | Background behind the image. The light plate keeps dark logos on a transparent background visible in dark mode. A logo with its own background, or in pale colors, can skip the plate: add its path to `src/data/logosWithoutPlate.js`. If you set your own color, check the logos in both modes. |
 | `--logo-image-size` | `100%` | Image size inside the tile. A smaller value insets the logo, Layer 2 cards use `28px` in a `40px` tile. |
 | `--logo-fit` | `contain` | `object-fit` of the image. Use `cover` for photos. |
 | `--logo-fallback-bg` | `--logo-bg` | Background while the letters show. |

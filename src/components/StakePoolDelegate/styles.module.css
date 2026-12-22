@@ -211,6 +211,8 @@ html[data-theme="dark"] .hint {
   border-radius: 4px;
   padding: 0.1rem 0.4rem;
   cursor: pointer;
+  font-family: var(--ifm-font-family-base); /* the pool ID around it is monospace */
+  white-space: nowrap;
   font-size: var(--site-fs-xs);
   color: var(--ifm-color-emphasis-800);
 }

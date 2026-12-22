@@ -299,6 +299,7 @@ export default function FlowChart({
           onEdgesChange={onEdgesChange}
           onInit={onInit}
           fitView
+          minZoom={0.2}
           fitViewOptions={{ padding: 0.2 }}
           nodesDraggable={true}
           elementsSelectable={true}

@@ -181,3 +181,7 @@
   text-decoration: underline;
 }
 
+[data-theme="dark"] .link:hover {
+  color: var(--ifm-color-primary-lightest);
+}
+

@@ -472,6 +472,9 @@ html[data-theme="dark"] .pathArrow {
   display: flex;
   flex-direction: column;
   gap: 1px;
+  max-height: calc(100vh - var(--ifm-navbar-height) - 2rem); /* scrolls in a low window */
+  overflow-y: auto;
+  scrollbar-width: none;
   padding: 0.3rem 0;
   background: transparent;
 }

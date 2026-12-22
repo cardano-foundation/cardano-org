@@ -75,7 +75,8 @@
   background: var(--ifm-color-emphasis-100);
 }
 
-.insight-filter-tag.is-active {
+.insight-filter-tag.is-active,
+.insight-filter-tag.is-active:hover {
   background: var(--site-surface-brand);
   border-color: var(--site-surface-brand);
   color: var(--site-text-on-brand);
