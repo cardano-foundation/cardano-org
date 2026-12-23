@@ -205,7 +205,7 @@ export default function Home() {
                 translate({
                   id: "feesAndTransactions.how.description2",
                   message:
-                    "On mainnet, **a** (the per-byte component, protocol parameter minFeeA / txFeePerByte) is **44 lovelace per byte**, and **b** (the fixed component, protocol parameter minFeeB / txFeeFixed) is **155,381 lovelace**. A simple ada transfer is typically 200–300 bytes, so the fee works out to a fraction of an ada, roughly 0.16–0.17 ada.",
+                    "On mainnet, **a** (the per-byte component, protocol parameter minFeeA / txFeePerByte) is **44 lovelace per byte**, and **b** (the fixed component, protocol parameter minFeeB / txFeeFixed) is **155,381 lovelace**. A simple ada transfer is typically 200 to 300 bytes, so the fee works out to a fraction of an ada, roughly 0.16 to 0.17 ada.",
                 }),
                 translate({
                   id: "feesAndTransactions.how.description3",
@@ -436,7 +436,7 @@ export default function Home() {
           description={translate({
             id: "feesAndTransactions.cta.text",
             message:
-              "For a typical ada transfer, expect to pay a tiny, predictable fee, a fraction of an ada (around 0.16–0.17 ada at current mainnet parameters), plus the refundable minimum-ada deposit on any new output. Your wallet shows the exact fee before you sign.",
+              "For a typical ada transfer, expect to pay a tiny, predictable fee, a fraction of an ada (around 0.16 to 0.17 ada at current mainnet parameters), plus the refundable minimum-ada deposit on any new output. Your wallet shows the exact fee before you sign.",
           })}
           href="/glossary/utxo"
           buttonText={translate({
