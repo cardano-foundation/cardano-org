@@ -2006,18 +2006,12 @@ export const Showcases = [
   {
     title: "1694.io",
     description:
-      "DRep voting center & AI-powered rationale builder, private notes & CIP-179 polls w/ your delegators, governance events in your DMs, treasury analytics & in-wallet delegation.",
-    tagline: "DRep voting center, CIP-179 polls & treasury analytics",
+      "Governance platform where DReps vote, draft rationales with AI, and share notes and CIP-179 polls with delegators. Includes treasury analytics and in-wallet delegation.",
+    tagline: "DRep voting center with polls and treasury analytics",
     preview: require("./app-screenshots/1694-io.webp"),
     extraPreviews: [
-      require("./app-screenshots/1694-io-home.webp"),
       require("./app-screenshots/1694-io-voting-center.webp"),
       require("./app-screenshots/1694-io-ai-rationale.webp"),
-      require("./app-screenshots/1694-io-notifications.webp"),
-      require("./app-screenshots/1694-io-drep-timeline.webp"),
-      require("./app-screenshots/1694-io-action.webp"),
-      require("./app-screenshots/1694-io-surveys.webp"),
-      require("./app-screenshots/1694-io-pulse.webp"),
       require("./app-screenshots/1694-io-analytics.webp"),
     ],
     icon: "/img/app-icons/1694-io.png",
