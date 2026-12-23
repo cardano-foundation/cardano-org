@@ -18,7 +18,7 @@ const VARIANTS = {
     height: 900,
     core: 130,
     groupFont: 11,
-    gap: { along: 48, rings: 36, core: 38, label: 12 },
+    gap: { along: 50, rings: 36, core: 38, label: 12 },
     names: true,
     icons: [72, 34],
     footer: { height: 92, pad: 40, logo: 44, title: 34, url: 24, stamp: 17 },
