@@ -208,8 +208,8 @@ html[data-theme="dark"] .hint {
 .copyButton {
   background: transparent;
   border: 1px solid var(--ifm-color-emphasis-400);
-  border-radius: 4px;
-  padding: 0.1rem 0.4rem;
+  border-radius: var(--site-radius-pill);
+  padding: var(--site-space-3xs) var(--site-space-xs);
   cursor: pointer;
   font-family: var(--ifm-font-family-base); /* the pool ID around it is monospace */
   white-space: nowrap;

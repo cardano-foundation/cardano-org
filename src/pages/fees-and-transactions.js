@@ -1,6 +1,7 @@
 import Layout from "@theme/Layout";
 import clsx from "clsx";
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { translate } from "@docusaurus/Translate";
 import SiteHero from "@site/src/components/Layout/SiteHero";
 import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
@@ -47,7 +48,7 @@ function HomepageHeader() {
         {
           label: translate({
             id: "feesAndTransactions.hero.breadcrumb.current",
-            message: "Fees & Transactions Model",
+            message: "Fees & Transaction Model",
           }),
         },
       ]}
@@ -138,6 +139,8 @@ function MinAdaArt() {
 
 export default function Home() {
   const noise = useBaseUrl("/img/web2026/hero/noise.webp");
+  const { i18n } = useDocusaurusContext();
+  const formatNumber = (value) => new Intl.NumberFormat(i18n.currentLocale).format(value);
 
   return (
     <Layout
@@ -342,11 +345,11 @@ export default function Home() {
                   label: translate({ id: "feesAndTransactions.example.bytes", message: "Bytes in the output" }),
                 },
                 {
-                  value: "× 4,310",
+                  value: `× ${formatNumber(4310)}`,
                   label: translate({ id: "feesAndTransactions.example.perByte", message: "Lovelace per byte" }),
                 },
                 {
-                  value: "= 978,370",
+                  value: `= ${formatNumber(978370)}`,
                   label: translate({ id: "feesAndTransactions.example.locked", message: "Lovelace locked" }),
                 },
                 {

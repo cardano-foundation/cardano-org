@@ -101,13 +101,13 @@
   align-self: stretch;
 }
 
-.sectionHeading {
-  font-size: 1.1rem;
-  font-weight: var(--site-fw-semibold);
-  line-height: 1.3;
+.container .sectionHeading {
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h4-lh);
   letter-spacing: 0;
-  margin: 0 0 var(--site-space-xs) 0;
-  color: var(--ifm-color-emphasis-900);
+  margin: 0 0 var(--site-space-2xs) 0;
+  color: var(--site-text-primary);
 }
 
 .searchSection,

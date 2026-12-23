@@ -163,6 +163,22 @@
   line-height: 1.05;
 }
 
+/* The German and Japanese lines are longer than the English ones. At this size
+   each stays on one line instead of breaking into tight half lines. */
+@media (min-width: 997px) {
+  .hero:is(:lang(de), :lang(ja)) .title {
+    font-size: min(6.25rem, 7.6vw);
+  }
+
+  .hero:lang(de) .title {
+    line-height: 1;
+  }
+
+  .hero:lang(ja) .title {
+    line-height: 1.05;
+  }
+}
+
 .hero .description {
   max-width: 33.4375rem; /* 535px */
   margin: 0;

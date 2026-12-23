@@ -96,7 +96,9 @@
     display: none;
   }
   .tocToggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
     text-align: left;
     font-weight: 700;
@@ -104,6 +106,18 @@
     background: none;
     border: none;
     cursor: pointer;
+  }
+  .tocToggle::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-right: var(--site-space-3xs);
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(2px) rotate(225deg);
+  }
+  .tocCollapsed .tocToggle::after {
+    transform: translateY(-2px) rotate(45deg);
   }
   .tocCollapsed .tocList {
     display: none;

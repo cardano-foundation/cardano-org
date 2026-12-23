@@ -64,7 +64,7 @@ export const NATIVE_STABLECOINS = [
       type: translate({ id: "stablecoins.tag.fiatBacked", message: "Fiat-backed" }),
       headline: translate({
         id: "stablecoins.usdcx.row.headline",
-        message: "USDC, native on Cardano.",
+        message: "USDC liquidity, native on Cardano.",
       }),
       summary: translate({
         id: "stablecoins.usdcx.row.summary",
@@ -147,7 +147,7 @@ export const NATIVE_STABLECOINS = [
       summary: translate({
         id: "stablecoins.usdm.row.summary",
         message:
-          "Backed by US dollar reserves, with proof of reserves from Charli3. FinCEN and MiCA compliant.",
+          "Backed by US dollar reserves, with proof of reserves from Charli3. Registered with FinCEN and MiCA compliant.",
       }),
       issuer: "Moneta",
       launched: translate({
@@ -310,7 +310,7 @@ export const NATIVE_STABLECOINS = [
       summary: translate({
         id: "stablecoins.djed.row.summary",
         message:
-          "Overcollateralized at 400–800% in ada, with no custodian holding reserves.",
+          "Overcollateralized at 400 to 800% in ada, with no custodian holding reserves.",
       }),
       issuer: "COTI",
       launched: translate({

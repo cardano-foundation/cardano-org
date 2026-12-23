@@ -10,6 +10,8 @@
 .selectWrap {
   position: relative;
   flex: 1 1 260px;
+  /* The longest option must not set the width on small phones. */
+  min-width: 0;
   max-width: 420px;
 }
 

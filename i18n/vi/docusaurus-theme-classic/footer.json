@@ -79,10 +79,6 @@
     "message": "Người đóng góp",
     "description": "The label of footer link with label=Contributors linking to https://github.com/cardano-foundation/cardano-org/graphs/contributors"
   },
-  "copyright": {
-    "message": "® Cardano",
-    "description": "The footer copyright"
-  },
   "link.item.label.Learn Cardano": {
     "message": "Học về Cardano",
     "description": "The label of footer link with label=Learn Cardano linking to /learn"

@@ -13634,7 +13634,7 @@
     "message": "Governance and staking quiz"
   },
   "stablecoins.usdcx.row.headline": {
-    "message": "USDC, native on Cardano."
+    "message": "USDC liquidity, native on Cardano."
   },
   "stablecoins.usdcx.row.summary": {
     "message": "Backed 1:1 by USDC through Circle’s xReserve bridge."
@@ -13646,7 +13646,7 @@
     "message": "A Cardano-native dollar with proof of reserves."
   },
   "stablecoins.usdm.row.summary": {
-    "message": "Backed by US dollar reserves, with proof of reserves from Charli3. FinCEN and MiCA compliant."
+    "message": "Backed by US dollar reserves, with proof of reserves from Charli3. Registered with FinCEN and MiCA compliant."
   },
   "stablecoins.usdm.row.launched": {
     "message": "March 2024"
@@ -13667,7 +13667,7 @@
     "message": "Formally verified and backed by ada."
   },
   "stablecoins.djed.row.summary": {
-    "message": "Overcollateralized at 400–800% in ada, with no custodian holding reserves."
+    "message": "Overcollateralized at 400 to 800% in ada, with no custodian holding reserves."
   },
   "stablecoins.djed.row.launched": {
     "message": "January 2023"
@@ -13766,7 +13766,7 @@
     "message": "Learn"
   },
   "feesAndTransactions.hero.breadcrumb.current": {
-    "message": "Fees & Transactions Model"
+    "message": "Fees & Transaction Model"
   },
   "feesAndTransactions.hero.inShort": {
     "message": "Fees depend on a transaction’s size, not the amount it moves, so you know the price before you sign."
@@ -13964,7 +13964,7 @@
     "message": "Get Started"
   },
   "whatIsCardano.history.then.eyebrow": {
-    "message": "Then · 2015–2017"
+    "message": "Then · 2015 to 2017"
   },
   "whatIsCardano.history.then.title": {
     "message": "The genesis"

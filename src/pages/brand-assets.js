@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import Layout from "@theme/Layout";
+import ThemedImage from "@theme/ThemedImage";
 import { useBaseUrlUtils } from "@docusaurus/useBaseUrl";
 import Head from "@docusaurus/Head";
 import OpenGraphInfo from "@site/src/components/Layout/OpenGraphInfo";
@@ -62,6 +63,7 @@ function Swatch({ swatch, detailed }) {
         styles.swatch,
         swatch.tone === "dark" ? styles.swatchDark : styles.swatchLight,
         swatch.hex === "#FFFAF3" && styles.swatchClarity,
+        swatch.hex === "#000629" && styles.swatchObsidian,
       )}
       style={{ backgroundColor: swatch.hex }}
     >
@@ -82,7 +84,11 @@ export default function BrandAssets() {
   const { withBaseUrl: img } = useBaseUrlUtils();
   const horizontalLogoUrl = img("/img/brand-assets/cardano-horizontal-blue.svg");
   const safetyAreaUrl = img("/img/brand-assets/logo-safety-area.svg");
-  const starburstUrl = img("/img/brand-assets/cardano-starburst-blue.svg");
+  // Cardano Blue is hard to see on the dark page.
+  const starburstSources = {
+    light: img("/img/brand-assets/cardano-starburst-blue.svg"),
+    dark: img("/img/brand-assets/cardano-starburst-white.svg"),
+  };
   const introArtUrl = img("/img/brand-assets/intro-art.webp");
   const fontOrbsUrl = img("/img/brand-assets/font-orbs.webp");
 
@@ -196,9 +202,9 @@ export default function BrandAssets() {
                   {LOGO.starburst.title}
                 </h3>
                 <p className={clsx(styles.bodyText, styles.starburstBody)}>{LOGO.starburst.body}</p>
-                <img
+                <ThemedImage
                   className={styles.starburstImage}
-                  src={starburstUrl}
+                  sources={starburstSources}
                   alt={LOGO.starburst.imageAlt}
                   width="375"
                   height="347"

@@ -238,7 +238,7 @@ function HistorySection() {
       chapters={[
         {
           key: "then",
-          eyebrow: translate({ id: "whatIsCardano.history.then.eyebrow", message: "Then · 2015–2017" }),
+          eyebrow: translate({ id: "whatIsCardano.history.then.eyebrow", message: "Then · 2015 to 2017" }),
           title: translate({ id: "whatIsCardano.history.then.title", message: "The genesis" }),
           text: translate({
             id: "whatIsCardano.history.p1",

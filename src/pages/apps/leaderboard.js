@@ -530,7 +530,7 @@ export default function LeaderboardPage() {
   }, [unifiedData]);
 
   // Calculate category stats
-  const categoryStats = useMemo(() => {
+  const { categoryStats, categoryCount } = useMemo(() => {
     const stats = {};
     unifiedData.forEach(entry => {
       const appDetails = findAppDetails(entry);
@@ -555,7 +555,8 @@ export default function LeaderboardPage() {
         includes: rest.map(c => c.name),
       });
     }
-    return top;
+    // The cards group the small categories, the count covers all of them.
+    return { categoryStats: top, categoryCount: sorted.length };
   }, [unifiedData]);
 
   // Metadata labels sorted by tx count (verified only, ungrouped)
@@ -655,7 +656,7 @@ export default function LeaderboardPage() {
                 <span className={styles.statPeriod}>On-chain identifiable</span>
               </div>
               <div className={styles.statCard}>
-                <span className={styles.statValue}>{categoryStats.length}</span>
+                <span className={styles.statValue}>{categoryCount}</span>
                 <span className={styles.statLabel}>Categories</span>
                 <span className={styles.statPeriod}>Active on-chain</span>
               </div>

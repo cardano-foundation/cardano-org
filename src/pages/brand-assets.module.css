@@ -540,6 +540,16 @@
   box-shadow: inset 0 0 0 1px rgba(0, 6, 41, 0.12);
 }
 
+/* Obsidian sits on an Obsidian page in dark mode. The strip and the cell get
+   an edge, the swatch keeps its color. */
+:global([data-theme="dark"]) .primaryStrip {
+  border-color: rgba(255, 250, 243, 0.3);
+}
+
+:global([data-theme="dark"]) .swatch.swatchObsidian {
+  box-shadow: inset 0 0 0 1px rgba(255, 250, 243, 0.3);
+}
+
 /* ---------- Font ---------- */
 
 .fontRow {

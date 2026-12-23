@@ -540,7 +540,7 @@ function PageContent() {
           {displayedEpoch >= GOVERNANCE_EPOCH_THRESHOLD && totalTreasuryWithdrawalsCurr > 0 ? (
             // For governance epochs with withdrawals from current epoch, explain both additions and withdrawals
             <>
-              A: In epoch {displayedEpoch}, rewards and fees contributed <strong>{convertLovelacesToAda(grossTreasuryAdded).toLocaleString()} ada</strong>,
+              A: In epoch {displayedEpoch}, rewards and fees contributed <strong>{convertLovelacesToAda(grossTreasuryAdded).toLocaleString()} ada</strong>,{' '}
               {percentGrossTreasuryOfDeltaReserves}% of the overall staking rewards, to the treasury
               {netTreasuryChange > 0 ? (
                 <>
