@@ -113,6 +113,7 @@ function getNavbarItems() {
         {
           title: 'Get started',
           items: [
+            {to: '/why-build-on-cardano', label: 'Why build on Cardano?', description: 'What changes for developers and where to start'},
             {to: '/developers', label: 'Start building on Cardano', description: 'Developer resources and tooling'},
             {to: '/exchanges', label: 'Integrate Cardano', description: 'Exchange and integration guides'},
           ],
@@ -153,6 +154,7 @@ function getNavbarItems() {
             {to: '/events', label: 'Cardano Events', description: 'Join Cardano community events'},
             {to: '/docs/get-involved', label: 'Get involved in cardano.org', description: 'If you\'d like to participate, this will get you started'},
             {to: '/stake-pool-operation', label: 'Run a Stake Pool', description: 'Operate a pool and help secure the network'},
+            {to: '/node-diversity', label: 'Node Diversity', description: 'Independent node implementations for Cardano'},
           ],
         },
         {
@@ -191,6 +193,13 @@ function getNavbarItems() {
             {to: '/use-cases#identity', label: 'Identity', description: 'Credentials and verification'},
             {to: '/use-cases#finance', label: 'Finance', description: 'DeFi and stablecoins'},
             {to: '/use-cases#supply-chain', label: 'Supply Chain', description: 'Traceability and provenance'},
+          ],
+        },
+        {
+          title: 'Finance',
+          items: [
+            {to: '/stablecoins', label: 'Stablecoins', description: 'Dollar-pegged assets native to Cardano'},
+            {to: '/programmable-tokens', label: 'Programmable Tokens', description: 'Compliant tokens for regulated assets'},
           ],
         },
       ],

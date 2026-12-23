@@ -11,7 +11,7 @@ import CtaOneColumn from "@site/src/components/Layout/CtaOneColumn";
 import { faqJsonLd } from "@site/src/utils/jsonLd";
 
 // Shell shared by the explainer pages (/what-is-cardano, /how-cardano-works,
-// /smart-contracts, /defi): meta, FAQPage structured data, hero, the zoom
+// /smart-contracts, /defi, /why-build-on-cardano): meta, FAQPage structured data, hero, the zoom
 // background with the page sections, the FAQ and a dark call-to-action band.
 // Pages pass translated strings, the shell never calls translate() itself.
 /**

@@ -4,17 +4,10 @@ import {
   Showcases,
   RECENT_APPS_COUNT,
 } from "@site/src/data/apps";
+import { createTxLookup } from "@site/src/data/appStatsCore";
 
 const RECENT_SLUGS = new Set(
   Showcases.slice(-RECENT_APPS_COUNT).map((s) => s.slug)
-);
-
-const TX_BY_LABEL = new Map(
-  appStatsData.appStats.map((s) => [s.label, s])
-);
-
-const TX_BY_METADATA_LABEL = new Map(
-  (appStatsData.metadataLabelStats || []).map((s) => [s.label, s])
 );
 
 export const STATS_GENERATED_AT = appStatsData.metadata?.generated ?? null;
@@ -27,24 +20,8 @@ if (process.env.NODE_ENV !== "production") {
   });
 }
 
-function normalizeTitle(title) {
-  return title
-    .toLowerCase()
-    .replace(/\s+/g, "")
-    .replace(/dex$/i, "")
-    .trim();
-}
-
-export function getAppStats(app) {
-  if (app.statsLabel) {
-    const hit = TX_BY_LABEL.get(app.statsLabel);
-    if (hit) return hit;
-  }
-  if (typeof app.metadataLabel === "number") {
-    return TX_BY_METADATA_LABEL.get(app.metadataLabel) || null;
-  }
-  return TX_BY_LABEL.get(normalizeTitle(app.title)) || null;
-}
+// Row of an app in the transaction stats, or null. See createTxLookup for the order.
+export const getAppStats = createTxLookup(appStatsData);
 
 export function getTxCount(app) {
   return getAppStats(app)?.txCount ?? 0;

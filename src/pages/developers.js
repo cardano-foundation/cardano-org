@@ -6,7 +6,7 @@ import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
 import BackgroundWrapper from "@site/src/components/Layout/BackgroundWrapper";
 import CtaOneColumn from "@site/src/components/Layout/CtaOneColumn";
 import HighlightCallout from "@site/src/components/Layout/HighlightCallout";
-import { FaCoins } from "react-icons/fa";
+import { FaCoins, FaCompass } from "react-icons/fa";
 import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import OpenGraphInfo from "@site/src/components/Layout/OpenGraphInfo";
 import Link from "@docusaurus/Link";
@@ -332,6 +332,16 @@ export default function Home() {
 
       <BackgroundWrapper backgroundType={"zoom"}>
         <BoundaryBox>
+          <SpacerBox size="small" />
+          <HighlightCallout icon={<FaCompass />}>
+            {translate({
+              id: "developers.whyBuild.text",
+              message: "Comparing chains? See what changes when you build on Cardano, including the trade-offs.",
+            })}{" "}
+            <Link to="/why-build-on-cardano">
+              {translate({ id: "developers.whyBuild.link", message: "Why build on Cardano?" })}
+            </Link>
+          </HighlightCallout>
           <SpacerBox size="small" />
           <DeveloperShowcase />
           <SpacerBox size="small" />

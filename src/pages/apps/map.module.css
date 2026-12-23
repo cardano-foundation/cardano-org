@@ -1,0 +1,162 @@
+/*
+ * Ecosystem map: group panels that hold category blocks, which hold app tiles.
+ * The tile grid itself comes from the shared Grid, this file only arranges the map.
+ */
+.page {
+  padding-top: var(--site-space-lg);
+  padding-bottom: var(--site-space-2xl);
+}
+
+.map {
+  margin: 0 0 var(--site-space-xl);
+}
+
+.mapImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--site-radius-xl);
+  box-shadow: var(--site-shadow-xs);
+}
+
+.mapCaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--site-space-xs);
+  margin-top: var(--site-space-sm);
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}
+
+.listTitle {
+  margin-bottom: var(--site-space-xs);
+}
+
+.note {
+  max-width: 70ch;
+  margin: 0 0 var(--site-space-lg);
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.95rem;
+}
+
+.group {
+  margin-bottom: var(--site-space-md);
+  padding: var(--site-space-md);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--site-radius-xl);
+  background: var(--ifm-background-surface-color);
+}
+
+.groupTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--site-space-2xs);
+  margin: 0 0 var(--site-space-sm);
+  font-size: 1.35rem;
+}
+
+.count {
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Blocks share a row and grow with the number of apps they hold, so a category with
+   three apps does not take a full row. */
+.blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--site-space-sm);
+}
+
+.block {
+  flex: var(--block-apps) 1 0;
+  min-width: calc(min(var(--block-apps), 3) * 5.25rem + 2rem);
+  padding: var(--site-space-sm);
+  border-radius: var(--site-radius-lg);
+  background: var(--ifm-color-emphasis-100);
+}
+
+.blockTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  margin: 0 0 var(--site-space-xs);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.blockDot {
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  /* Keeps the dark category colors visible on a dark block. */
+  box-shadow: 0 0 0 1px var(--ifm-color-emphasis-400);
+}
+
+.tiles {
+  --grid-min: 5.25rem;
+  --grid-gap: var(--site-space-2xs);
+  margin: 0;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--site-space-3xs);
+  height: 100%;
+  padding: var(--site-space-2xs) var(--site-space-3xs);
+  border-radius: var(--site-radius-md);
+  color: var(--ifm-font-color-base);
+  text-align: center;
+  transition: background var(--site-duration-fast) var(--site-ease);
+}
+
+.tile:hover {
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.tile:focus-visible {
+  outline: none;
+  box-shadow: var(--site-focus-ring);
+}
+
+.tileIcon {
+  --logo-size: 48px;
+  --logo-radius: 12px;
+  box-shadow: var(--site-shadow-xs);
+}
+
+.tileName {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+  .group {
+    padding: var(--site-space-sm);
+  }
+
+  .block {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .tiles {
+    --grid-min: 4.5rem;
+  }
+}

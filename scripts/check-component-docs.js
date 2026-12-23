@@ -27,6 +27,7 @@ const WIDGETS = [
   'AppRow',
   'AppTile',
   'AppTileCarousel',
+  'CookieConsent',
   'FAQSection',
   'FundingPrograms',
   'Layer2Card',

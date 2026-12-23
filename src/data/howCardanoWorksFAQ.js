@@ -64,5 +64,15 @@ export function getHowCardanoWorksFAQ() {
         }),
       ],
     },
+    {
+      question: translate({ id: "howCardanoWorks.faq.otherNodes.q", message: "Is there only one Cardano node?" }),
+      answer: [
+        translate({
+          id: "howCardanoWorks.faq.otherNodes.a",
+          message:
+            "No. cardano-node is the reference implementation and runs most stake pools, but several independent teams build nodes in other languages, such as Rust, Go and Java, that follow the same protocol rules. Some of them already produce blocks on mainnet. See [node diversity](/node-diversity) for the full list.",
+        }),
+      ],
+    },
   ];
 }

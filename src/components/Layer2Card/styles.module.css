@@ -70,7 +70,23 @@ html[data-theme="dark"] .logoTile {
   color: var(--ifm-heading-color);
 }
 
+/* Meta line */
+
+.meta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ifm-color-emphasis-700);
+  overflow-wrap: anywhere;
+}
+
 /* Status pill */
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 
 .statusPill {
   display: inline-flex;
@@ -155,6 +171,22 @@ html[data-theme="dark"] .statusGrey {
 .cta {
   display: inline-flex;
   align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+/* Link row */
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.link {
   font-size: 12px;
   font-weight: 600;
   color: var(--ifm-color-primary);

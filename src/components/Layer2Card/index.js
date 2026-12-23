@@ -43,16 +43,43 @@ const STATUSES = {
   },
 };
 
-function StatusPill({ status }) {
-  const variant = STATUSES[status];
+// Tones for a caller-provided pill, same names as Layout/StatusPill.
+const TONES = {
+  info: styles.statusBlue,
+  success: styles.statusGreen,
+  warning: styles.statusAmber,
+  neutral: styles.statusGrey,
+};
+
+function StatusPill({ status, pill }) {
+  const variant = pill?.label
+    ? { label: pill.label, className: TONES[pill.tone] || TONES.neutral }
+    : STATUSES[status];
   if (!variant) {
     return null;
   }
   return (
     <span className={clsx(styles.statusPill, variant.className)}>
-      <span className={styles.statusDot} aria-hidden="true" />
+      {pill?.dot !== false && <span className={styles.statusDot} aria-hidden="true" />}
       {variant.label}
     </span>
+  );
+}
+
+function Pills({ status, pill }) {
+  if (!Array.isArray(pill)) {
+    return <StatusPill status={status} pill={pill} />;
+  }
+  const pills = pill.filter((p) => p?.label);
+  if (pills.length === 0) {
+    return null;
+  }
+  return (
+    <div className={styles.pills}>
+      {pills.map((p) => (
+        <StatusPill key={p.label} pill={p} />
+      ))}
+    </div>
   );
 }
 
@@ -61,8 +88,11 @@ function StatusPill({ status }) {
  *
  * @param {object} props
  * @param {string} props.name Project name (brand name, not translated).
- * @param {string} props.status Key of STATUSES, drives the pill color and label. Unknown keys hide the pill.
+ * @param {string} [props.status] Key of STATUSES, drives the pill color and label. Unknown keys hide the pill. Required unless pill is set.
  * @param {string} props.description Short paragraph describing the project.
+ * @param {string} [props.meta] Small meta line below the name, for example "Rust · PRAGMA · Apache-2.0".
+ * @param {{label: string, tone: string, dot?: boolean} | Array<{label: string, tone: string, dot?: boolean}>} [props.pill] Pill with a caller-provided, already translated label, or several in a row. Tone is "info", "success", "warning" or "neutral". `dot: false` hides the dot. Takes precedence over status.
+ * @param {Array<{label: string, href: string}>} [props.links] Link row at the bottom of the card. With links the card itself never becomes a link, even when cta.href is set.
  * @param {string} [props.logo] Path to a logo image. Falls back to a monogram.
  * @param {string} [props.monogram] Letter shown when no logo is given. Falls back to the first letter of name.
  * @param {string} [props.logoBackground] CSS color of the logo tile.
@@ -74,7 +104,10 @@ function StatusPill({ status }) {
 export default function Layer2Card({
   name,
   status,
+  pill,
+  meta,
   description,
+  links,
   logo,
   monogram,
   logoBackground,
@@ -84,7 +117,7 @@ export default function Layer2Card({
   className,
 }) {
   const { Tag, lookClassName } = getHeading(headingLevel, 3);
-  const isExternal = cta?.href && /^https?:\/\//.test(cta.href);
+  const footerLinks = (links || []).filter((link) => link?.href && link?.label);
   const tileStyle = {
     ...(logoBackground && { "--logo-bg": logoBackground }),
     ...(logoColor && { "--logo-fallback-color": logoColor }),
@@ -104,7 +137,8 @@ export default function Layer2Card({
           />
           <Tag className={clsx(styles.name, lookClassName)}>{name}</Tag>
         </div>
-        <StatusPill status={status} />
+        {meta && <p className={styles.meta}>{meta}</p>}
+        <Pills status={status} pill={pill} />
         <p className={styles.description}>{description}</p>
       </div>
       {cta?.label && (
@@ -113,15 +147,23 @@ export default function Layer2Card({
           <span aria-hidden="true"> →</span>
         </span>
       )}
+      {footerLinks.length > 0 && (
+        <div className={styles.links}>
+          {footerLinks.map((link) => (
+            <Link key={link.href} to={link.href} className={styles.link}>
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      )}
     </>
   );
 
-  if (cta?.href) {
+  if (cta?.href && footerLinks.length === 0) {
     return (
       <Link
         to={cta.href}
         className={clsx(styles.card, styles.linkCard, className)}
-        {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         {content}
       </Link>
