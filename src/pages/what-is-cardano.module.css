@@ -1,9 +1,172 @@
-.cardGrid {
-  margin: 1.5rem 0;
+/* /what-is-cardano (Figma "What is Cardano", desktop 848:5430, mobile
+   891:6024). Layout and fine-tuning around the shared components. */
+
+.page {
+  padding-top: var(--site-section-space-md);
 }
 
-.cardLink {
-  display: inline-block;
-  margin-top: 0.5rem;
-  font-weight: 600;
+/* 1280px content with the fluid page margin (80px desktop, 20px phone). */
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin-inline: auto;
+  padding-inline: var(--site-page-margin);
+}
+
+.section {
+  margin-top: var(--site-section-space-md);
+}
+
+/* ---- Intro: text left, "In plain terms" card right (Figma 935:18690).
+   Same columns as the "What is ada?" block below. ---- */
+.introRow {
+  display: grid;
+  grid-template-columns: minmax(0, 628fr) minmax(0, 519fr);
+  column-gap: clamp(var(--site-space-xl), 9.25vw, 133px);
+  align-items: start;
+}
+
+.intro > :last-child p:last-child {
+  margin-bottom: 0;
+}
+
+.intro.intro h2 {
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+/* Body Base, 12px between paragraphs. */
+.intro p,
+.startText p {
+  margin-bottom: var(--site-space-xs);
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+}
+
+.intro p a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.introRow .plainTerms {
+  max-width: none;
+  margin-top: 17px;
+}
+
+/* ---- How does Cardano work: three Card / Feature (Figma 972:26017). ---- */
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: var(--site-space-2xl);
+}
+
+/* ---- How do I start: text left, Get Started card right (Figma 848:5603). */
+.startRow {
+  display: grid;
+  grid-template-columns: minmax(0, 420fr) minmax(0, 765fr);
+  column-gap: clamp(var(--site-space-xl), 7.4vw, 95px);
+  align-items: start;
+  padding-block: var(--site-space-md) var(--site-space-3xl);
+}
+
+/* Figma: the text starts 85px below the top of the card. */
+.startText {
+  padding-top: 85px;
+}
+
+.startText.startText h2 {
+  margin-bottom: 30px;
+}
+
+.startText p {
+  color: var(--site-text-secondary);
+}
+
+/* 30px between the text and the button, as in Figma. */
+.startText.startText :global(.button) {
+  margin-top: 18px;
+}
+
+.startText p a {
+  color: var(--site-text-accent);
+  text-decoration: underline;
+}
+
+/* ---- Use cases: Cardano Blue band with three Card / Use Case
+   (Figma 972:24687). The band keeps its color in both themes. ---- */
+.useCasesBand {
+  margin-top: var(--site-section-space-md);
+  padding-block: var(--site-space-2xl);
+  background-color: var(--site-surface-brand);
+}
+
+.useCaseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: var(--site-space-2xl);
+}
+
+/* ---- FAQ and closing banner ---- */
+.faq {
+  margin-top: var(--site-section-space-md);
+}
+
+.cta.cta {
+  margin: var(--site-section-space-md) 0 var(--site-space-md);
+}
+
+@media (max-width: 996px) {
+  .page {
+    padding-top: var(--site-space-xl);
+  }
+
+  .introRow.introRow,
+  .startRow.startRow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--site-space-xl);
+  }
+
+  .introRow .plainTerms {
+    margin-top: 0;
+  }
+
+  .intro.intro h2 {
+    margin-bottom: 20px;
+  }
+
+  .section {
+    margin-top: var(--site-space-2xl);
+  }
+
+  .startRow.startRow {
+    padding-block: 0;
+  }
+
+  .startText.startText {
+    padding-top: 0;
+  }
+
+  .featureGrid.featureGrid,
+  .useCaseGrid.useCaseGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--site-space-sm);
+    margin-top: var(--site-space-lg);
+  }
+
+  .useCaseGrid.useCaseGrid {
+    gap: 20px;
+  }
+
+  .startText.startText :global(.button) {
+    width: 100%;
+  }
+
+  .useCasesBand {
+    margin-top: var(--site-space-2xl);
+    padding-block: 56px;
+  }
 }

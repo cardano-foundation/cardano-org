@@ -5,31 +5,19 @@ import SiteHero from '@site/src/components/Layout/SiteHero';
 
 import progressData from '@site/src/data/translation-progress.json';
 import contributorsData from '@site/src/data/top-translators.json';
+import styles from './translations.module.css';
+
+// The h3 titles sit in cards, so they take the smallest headline size.
+const cardTitle = {
+  fontSize: 'var(--site-fs-h5)',
+  lineHeight: 'var(--site-type-h5-lh)',
+  letterSpacing: 0,
+};
 
 function ProgressBar({ percentage }) {
   return (
-    <div style={{
-      width: '100%',
-      backgroundColor: '#e0e0e0',
-      borderRadius: '4px',
-      overflow: 'hidden',
-      height: '24px',
-    }}>
-      <div style={{
-        width: `${percentage}%`,
-        // Darker fills keep the white percentage label above 4.5:1
-        backgroundColor: percentage === 100 ? '#2e7d32' : percentage < 15 ? '#6b6b6b' : '#1565c0',
-        height: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: percentage > 8 ? 'center' : 'flex-end',
-        paddingRight: percentage <= 8 ? '6px' : 0,
-        color: 'white',
-        fontWeight: 'bold',
-        fontSize: '14px',
-        transition: 'width var(--site-duration-slow) ease',
-        minWidth: percentage > 0 ? '32px' : 0,
-      }}>
+    <div className={styles.track}>
+      <div className={styles.fill} style={{ width: `${percentage}%` }}>
         {percentage}%
       </div>
     </div>
@@ -39,18 +27,12 @@ function ProgressBar({ percentage }) {
 function LocaleCard({ language }) {
   const fmt = (n) => new Intl.NumberFormat('en-US').format(n);
   return (
-    <div style={{
-      border: '1px solid #ddd',
-      borderRadius: '8px',
-      padding: '20px',
-      marginBottom: '20px',
-      backgroundColor: 'var(--ifm-card-background-color)',
-    }}>
-      <h3 style={{ marginTop: 0, marginBottom: '12px' }}>{language.name} ({language.id})</h3>
+    <div className={styles.panel}>
+      <h3 style={{ ...cardTitle, marginTop: 0, marginBottom: 'var(--site-space-xs)' }}>{language.name} ({language.id})</h3>
 
       <ProgressBar percentage={language.translationProgress} />
 
-      <div style={{ marginTop: '8px', fontSize: '13px', color: 'var(--ifm-color-emphasis-700)' }}>
+      <div style={{ marginTop: 'var(--site-space-2xs)', fontSize: '13px', color: 'var(--ifm-color-emphasis-700)' }}>
         {fmt(language.words.translated)} / {fmt(language.words.total)} words
         {' · '}
         {fmt(language.phrases.translated)} / {fmt(language.phrases.total)} phrases
@@ -71,45 +53,37 @@ function TopContributors({ contributors }) {
       <p style={{ color: 'var(--ifm-color-emphasis-700)', marginBottom: '20px' }}>
         Recognising our most active translators by words translated.
       </p>
-      <div style={{
-        border: '1px solid #ddd',
-        borderRadius: '8px',
-        overflow: 'hidden',
-        backgroundColor: 'var(--ifm-card-background-color)',
-      }}>
-        <table style={{
-          width: '100%',
-          borderCollapse: 'collapse',
-          margin: 0,
-        }}>
+      <div className={styles.tablePanel}>
+        <table className={styles.table}>
           <thead>
-            <tr style={{ backgroundColor: 'var(--ifm-code-background)' }}>
-              <th style={{ padding: '12px 16px', textAlign: 'left', borderBottom: '1px solid #ddd' }}>#</th>
-              <th style={{ padding: '12px 16px', textAlign: 'left', borderBottom: '1px solid #ddd' }}>Contributor</th>
-              <th style={{ padding: '12px 16px', textAlign: 'left', borderBottom: '1px solid #ddd' }}>Languages</th>
-              <th style={{ padding: '12px 16px', textAlign: 'right', borderBottom: '1px solid #ddd' }}>Words</th>
+            <tr>
+              <th>#</th>
+              <th>Contributor</th>
+              <th className={styles.languages}>Languages</th>
+              <th className={styles.words}>Words</th>
             </tr>
           </thead>
           <tbody>
             {contributors.map((c) => (
-              <tr key={c.rank} style={{ borderBottom: '1px solid #eee' }}>
-                <td style={{ padding: '10px 16px', fontWeight: 'bold', color: 'var(--ifm-color-emphasis-700)' }}>{c.rank}</td>
-                <td style={{ padding: '10px 16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <tr key={c.rank}>
+                <td className={styles.rank}>{c.rank}</td>
+                <td>
+                  <div className={styles.contributor}>
                     {c.avatarUrl && (
                       <img
                         src={c.avatarUrl}
                         alt=""
-                        style={{ width: 24, height: 24, borderRadius: '50%' }}
+                        className={styles.avatar}
                       />
                     )}
-                    {c.user}
+                    <div>
+                      {c.user}
+                      <span className={styles.languagesInline}>{c.languages.join(', ')}</span>
+                    </div>
                   </div>
                 </td>
-                <td style={{ padding: '10px 16px', fontSize: '13px', color: 'var(--ifm-color-emphasis-700)' }}>
-                  {c.languages.join(', ')}
-                </td>
-                <td style={{ padding: '10px 16px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+                <td className={styles.languages}>{c.languages.join(', ')}</td>
+                <td className={styles.words}>
                   {new Intl.NumberFormat('en-US').format(c.translated)}
                 </td>
               </tr>
@@ -146,19 +120,13 @@ export default function TranslationsPage() {
         bannerType="starburst"
       />
       <BoundaryBox>
-        <div style={{ padding: '40px 0' }}>
+        <div style={{ padding: 'clamp(var(--site-space-xl), 5.5vw, var(--site-space-2xl)) 0 var(--site-space-lg)' }}>
           {hasData ? (
             <>
-              <div style={{
-                backgroundColor: 'var(--ifm-card-background-color)',
-                border: '1px solid #ddd',
-                borderRadius: '8px',
-                padding: '20px',
-                marginBottom: '32px',
-              }}>
-                <h3 style={{ marginTop: 0 }}>Overall Progress</h3>
+              <div className={styles.panel}>
+                <h3 style={{ ...cardTitle, marginTop: 0 }}>Overall Progress</h3>
                 <ProgressBar percentage={overallPercentage} />
-                <p style={{ marginTop: '12px', marginBottom: 0, color: 'var(--ifm-color-emphasis-700)' }}>
+                <p style={{ marginTop: 'var(--site-space-xs)', marginBottom: 0, color: 'var(--ifm-color-emphasis-700)' }}>
                   {overallTranslated} of {overallTotal} phrases translated across {languages.length} language{languages.length !== 1 && 's'}
                 </p>
               </div>
@@ -171,7 +139,7 @@ export default function TranslationsPage() {
               <TopContributors contributors={contributorsData.contributors} />
 
               {lastUpdated && (
-                <p style={{ fontSize: '13px', color: '#999', marginTop: '16px' }}>
+                <p style={{ fontSize: '13px', color: 'var(--ifm-color-emphasis-600)', marginTop: 'var(--site-space-sm)' }}>
                   Last updated: {new Date(lastUpdated).toLocaleDateString('en-US', {
                     year: 'numeric',
                     month: 'long',
@@ -189,14 +157,7 @@ export default function TranslationsPage() {
               )}
             </>
           ) : (
-            <div style={{
-              backgroundColor: 'var(--ifm-card-background-color)',
-              border: '1px solid #ddd',
-              borderRadius: '8px',
-              padding: '20px',
-              marginBottom: '32px',
-              textAlign: 'center',
-            }}>
+            <div className={styles.panel} style={{ textAlign: 'center' }}>
               <p style={{ marginBottom: 0, color: 'var(--ifm-color-emphasis-700)' }}>
                 Translation progress data is not yet available. Check back soon or visit{' '}
                 <a href="https://crowdin.com/project/cardano-org" target="_blank" rel="noopener noreferrer">
@@ -207,20 +168,14 @@ export default function TranslationsPage() {
             </div>
           )}
 
-          <div style={{ marginTop: '40px', padding: '24px', backgroundColor: 'var(--ifm-card-background-color)', border: '1px solid #ddd', borderRadius: '8px' }}>
+          <div className={styles.panel} style={{ marginTop: '40px' }}>
             <h2 style={{ marginTop: 0 }}>Want to help translate?</h2>
             <p>
               We welcome translation contributions from the community! Translating cardano.org helps
               make Cardano accessible to people around the world.
             </p>
 
-            <div style={{
-              marginBottom: '24px',
-              padding: '16px',
-              backgroundColor: 'var(--ifm-color-info-contrast-background)',
-              borderRadius: '4px',
-              border: '1px solid var(--ifm-color-info-dark)',
-            }}>
+            <div className={styles.note} style={{ marginBottom: 'var(--site-space-md)' }}>
               <strong>Coordinate with other translators:</strong>{' '}
               Join the discussion and track progress in{' '}
               <a href="https://github.com/cardano-foundation/cardano-org/issues/442" target="_blank" rel="noopener noreferrer">
@@ -228,7 +183,7 @@ export default function TranslationsPage() {
               </a>.
             </div>
 
-            <h3>How to contribute</h3>
+            <h3 style={cardTitle}>How to contribute</h3>
             <p>
               The easiest way to contribute translations is through our Crowdin project.
               No technical knowledge required!
@@ -255,7 +210,7 @@ export default function TranslationsPage() {
 
            
 
-            <h3>Tips for translators</h3>
+            <h3 style={cardTitle}>Tips for translators</h3>
             <ul style={{ lineHeight: '1.8' }}>
               <li>Keep the same tone and style as the original English text.</li>
               <li>Don't translate brand names, technical terms, or code examples.</li>
@@ -263,7 +218,7 @@ export default function TranslationsPage() {
               <li>When in doubt, check how other blockchain projects translate similar terms.</li>
             </ul>
 
-            <h3>Adding a new language</h3>
+            <h3 style={cardTitle}>Adding a new language</h3>
             <p>
               Want to add a language that's not listed yet? Request it on{' '}
               <a href="https://crowdin.com/project/cardano-org/discussions" target="_blank" rel="noopener noreferrer">
@@ -276,13 +231,7 @@ export default function TranslationsPage() {
               We'll help you get started!
             </p>
 
-            <div style={{
-              marginTop: '24px',
-              padding: '16px',
-              backgroundColor: 'var(--ifm-code-background)',
-              borderRadius: '4px',
-              borderLeft: '4px solid var(--ifm-color-primary)',
-            }}>
+            <div className={styles.note} style={{ marginTop: 'var(--site-space-md)' }}>
               <strong>Questions?</strong> Feel free to reach out on GitHub
               or open a GitHub issue. We appreciate every contribution!
             </div>

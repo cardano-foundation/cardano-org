@@ -54,26 +54,26 @@ Start a new doc page from `docs/get-involved/components/_template.md`. Files tha
 - a live preview, or one sentence on why there is none (runtime data such as a wallet or an API response, changes to the document head, a full page or homepage hero),
 - accessibility, translation, and styling notes, and related components.
 
-Do not attribute examples to a page file ("from `src/pages/x.js`"), because those examples go stale when the page changes. Name the pages that use a component only after checking them with `git grep`. Write prop names exactly as the component destructures them, with one props table per export for a module with several exports. Live previews pass `headingLevel={2}` or a deeper level, so the doc page keeps a single `<h1>`.
+Do not attribute examples to a page file ("from `src/pages/x.js`"), because those examples go stale when the page changes. Name the pages that use a component only after checking them with `git grep`. Write prop names exactly as the component destructures them, with one props table per export for a module with several exports. Live previews pass `headingLevel={2}` or a deeper level, so the doc page keeps a single `<h1>`. Wrap a live preview in `<div className="component-demo">`: docs text has its own compact heading sizes, and the class keeps the site headings inside the preview.
 
 ## Styling: use tokens
 
-Style with the [design tokens](./design-tokens.md) rather than hardcoded values. Put component styles in a co-located `styles.module.css` (CSS Modules), and use the shared `--site-*` and `--ifm-*` variables for color, spacing, radius, shadow, and motion.
+Style with the [design tokens](./design-tokens.md) rather than hardcoded values. Put component styles in a co-located `styles.module.css` (CSS Modules), and use the shared `--site-*` and `--ifm-*` variables for color, type, spacing, radius, layout, shadow, and motion. Reach for a semantic token first (`--site-surface-*`, `--site-text-*`, `--site-border`), because it says what the color is for and changes with the theme.
 
 `yarn test:css` fails the build on undefined variables and known breakpoint typos, so keep to the documented scales.
 
 ## Dark mode is required
 
-Every component must be legible in both light and dark mode. This is free if you use tokens and Infima's neutral scale (`--ifm-color-emphasis-*`, `--ifm-background-surface-color`), because those invert automatically.
+Every component must be legible in both light and dark mode. This is free if you use the semantic tokens (`--site-surface-*`, `--site-text-*`, `--site-border`) or Infima's neutral scale (`--ifm-color-emphasis-*`), because those switch with the theme. Pick the text token that matches the surface it sits on, for example `--site-text-on-inverse` on `--site-surface-inverse`.
 
 The common bug is a hardcoded light surface with theme-aware text:
 
 ```css
 /* Wrong: white never inverts, so text disappears in dark mode */
-.box { background: white; color: var(--ifm-color-emphasis-900); }
+.box { background: white; color: var(--site-text-primary); }
 
 /* Right: the surface inverts with the theme */
-.box { background: var(--ifm-background-surface-color); color: var(--ifm-color-emphasis-900); }
+.box { background: var(--site-surface-card); color: var(--site-text-primary); }
 ```
 
 Check your work by toggling the theme switch in the navbar.

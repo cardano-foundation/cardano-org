@@ -105,7 +105,7 @@ export const LEARNING_PATHS = [
     description: 'Start here if you are new to the ecosystem.',
     href: '/learn',
     icon: 'shapes-solid',
-    color: '#0033ad',
+    color: 'var(--site-cardano-blue)',
     audience: 'Beginner',
     steps: [
       { icon: 'wallet-solid' },

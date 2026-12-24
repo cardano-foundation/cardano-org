@@ -52,8 +52,7 @@ export default function TreasuryPage() {
       />
       <TreasuryHero />
       <main>
-        <BoundaryBox>
-          <SpacerBox size="small" />
+        <BoundaryBox className={styles.start}>
           <section id="purpose" className={styles.section}>
             <h2>{translate({ id: "governance.treasury.purpose.title", message: "What the treasury is for" })}</h2>
             <p>
@@ -163,6 +162,7 @@ export default function TreasuryPage() {
         </BackgroundWrapper>
         <BackgroundWrapper backgroundType={"gradientLight"}>
           <BoundaryBox>
+            <SpacerBox size="small" />
             <LinkCardRow
               items={[
                 { to: "/insights/treasury", label: translate({ id: "governance.treasury.out.numbers", message: "The treasury in numbers" }) },
@@ -171,6 +171,7 @@ export default function TreasuryPage() {
                 { to: "/constitution#section-7-treasury-withdrawals-action-standards", label: translate({ id: "governance.treasury.out.constitution", message: "Read the treasury rules" }) },
               ]}
             />
+            <SpacerBox size="small" />
           </BoundaryBox>
         </BackgroundWrapper>
       </main>

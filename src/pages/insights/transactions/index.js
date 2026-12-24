@@ -4,6 +4,7 @@ import { useLocation } from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useColorMode } from '@docusaurus/theme-common';
 import EChart from '@site/src/components/Layout/EChart';
+import { gridColor, legendAbove } from '@site/src/components/TreasurySections/chartOptions';
 import Link from "@docusaurus/Link";
 import Heading from '@theme/Heading';
 import Divider from "@site/src/components/Layout/Divider";
@@ -61,12 +62,18 @@ function LineChartEcharts({ chartData, title, yAxisName = '', hasSecondYAxis = f
     const leftAxisColor = chartData.series.find(s => s.yAxisIndex === 0 || !s.yAxisIndex)?.color || (isDark ? '#fff' : '#000');
     const rightAxisColor = chartData.series.find(s => s.yAxisIndex === 1)?.color || (isDark ? '#fff' : '#000');
 
+    const { legend, extraTop } = legendAbove({ names: chartData.series.map(s => s.name), color: isDark ? '#fff' : '#000', top: 10 });
+
+    // Quiet grid lines, so the data line stays the strongest mark.
+    const splitLine = { lineStyle: { color: gridColor(isDark) } };
+
     const yAxisConfig = needsDualAxis ? [
       {
         type: 'value',
         name: yAxisName,
         nameTextStyle: { color: leftAxisColor },
         position: 'left',
+        splitLine,
         axisLine: { lineStyle: { color: leftAxisColor } },
         axisLabel: {
           color: leftAxisColor,
@@ -78,6 +85,8 @@ function LineChartEcharts({ chartData, title, yAxisName = '', hasSecondYAxis = f
         name: 'ada',
         nameTextStyle: { color: rightAxisColor },
         position: 'right',
+        // The left axis draws the grid, a second set would not line up with it.
+        splitLine: { show: false },
         axisLine: { lineStyle: { color: rightAxisColor } },
         axisLabel: {
           color: rightAxisColor,
@@ -88,6 +97,7 @@ function LineChartEcharts({ chartData, title, yAxisName = '', hasSecondYAxis = f
       type: 'value',
       name: yAxisName,
       nameTextStyle: { color: leftAxisColor },
+      splitLine,
       axisLine: { lineStyle: { color: leftAxisColor } },
       axisLabel: {
         color: leftAxisColor,
@@ -100,6 +110,8 @@ function LineChartEcharts({ chartData, title, yAxisName = '', hasSecondYAxis = f
     return {
       tooltip: {
         trigger: 'axis',
+        // Keep the box inside the chart so it is never cut off on narrow screens.
+        confine: true,
         formatter: (params) => {
           const epoch = params[0].axisValue;
           const epochDate = getEpochDate(epoch);
@@ -114,15 +126,14 @@ function LineChartEcharts({ chartData, title, yAxisName = '', hasSecondYAxis = f
           return result;
         }
       },
-      legend: {
-        data: chartData.series.map(s => s.name),
-        textStyle: { color: isDark ? '#fff' : '#000' },
-        top: 10
-      },
+      legend,
       grid: {
+        top: 60 + extraTop,
         left: '3%',
-        right: needsDualAxis ? '8%' : '4%',
-        bottom: '3%',
+        // Half a date label wide, so the last label is not cut off.
+        right: needsDualAxis ? '8%' : 40,
+        // Room for the axis name below the two-line epoch labels.
+        bottom: 32,
         containLabel: true
       },
       xAxis: {
@@ -130,6 +141,8 @@ function LineChartEcharts({ chartData, title, yAxisName = '', hasSecondYAxis = f
         boundaryGap: false,
         data: chartData.epochs,
         name: 'Epoch',
+        nameLocation: 'middle',
+        nameGap: 40,
         nameTextStyle: { color: isDark ? '#fff' : '#000' },
         axisLabel: {
           color: isDark ? '#fff' : '#000',
@@ -241,6 +254,7 @@ function PageContent() {
         setCurrentEpochNo(tipEpoch);
       } catch (err) {
         console.warn('Failed to fetch current epoch:', err);
+        setErrorInfo(parseApiError(err));
       }
     };
     fetchCurrentEpoch();
@@ -490,9 +504,12 @@ function PageContent() {
         <Head>
           <meta name="robots" content="noindex" />
         </Head>
-        <div role="alert" style={{ border: '1px solid var(--ifm-color-emphasis-300)', padding: '1rem', borderRadius: 8 }}>
-          <h3 style={{ marginTop: 0 }}>{errorInfo.title}</h3>
+        <div role="alert" style={{ border: '1px solid var(--ifm-color-emphasis-300)', padding: 'var(--site-space-sm)', borderRadius: 8 }}>
+          <h3 className="heading-look-h6" style={{ marginTop: 0 }}>{errorInfo.title}</h3>
           <p>{errorInfo.message}</p>
+          <button type="button" className="button button--primary button--sm" onClick={() => window.location.reload()}>
+            {translate({id: 'insightsSupply.error.retry', message: 'Retry'})}
+          </button>
         </div>
       </>
     );
@@ -527,12 +544,12 @@ function PageContent() {
         {currentEpochNo && (
           <>
             {isLoading && (
-              <p style={{ margin: 0, color: '#666' }}>
+              <p style={{ margin: 0, color: 'var(--ifm-color-emphasis-600)' }}>
                 {isInitialLoad ? translate({ id: 'insightsTransactions.loading.initial', message: 'Loading all epoch data (this may take a moment)...' }) : translate({ id: 'insightsTransactions.loading.data', message: 'Loading data...' })}
               </p>
             )}
             {!isLoading && Object.keys(allEpochData).length > 0 && (
-              <p style={{ margin: 0, fontSize: '0.85rem', color: '#666', marginTop: '0.5rem' }}>
+              <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ifm-color-emphasis-600)', marginTop: 'var(--site-space-2xs)' }}>
                 {translate({ id: 'insightsTransactions.loading.loaded', message: 'Loaded {count} epochs. Adjust the slider to filter the range.' }, { count: Object.keys(allEpochData).length })}
               </p>
             )}
@@ -544,19 +561,19 @@ function PageContent() {
       {/* Current Epoch Notice */}
       {epochData.length > 0 && endEpoch === currentEpochNo && (
         <div style={{
-          margin: '1rem 0',
-          padding: '1rem',
-          backgroundColor: 'rgba(255, 165, 0, 0.1)',
-          border: '1px solid #ffa500',
-          borderRadius: 8,
+          margin: 'var(--site-space-sm) 0',
+          padding: 'var(--site-space-sm)',
+          backgroundColor: 'color-mix(in srgb, var(--site-warning) 10%, transparent)',
+          border: '1px solid var(--site-warning)',
+          borderRadius: 'var(--site-radius-md)',
           display: 'flex',
           alignItems: 'center',
-          gap: '0.75rem'
+          gap: 'var(--site-space-xs)'
         }}>
           <span style={{ fontSize: '1.5rem' }}>&#9888;</span>
           <div>
-            <strong style={{ color: '#ffa500' }}>{translate({ id: 'insightsTransactions.notice.inProgressTitle', message: 'Current Epoch In Progress' })}</strong>
-            <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.9rem' }}>
+            <strong>{translate({ id: 'insightsTransactions.notice.inProgressTitle', message: 'Current Epoch In Progress' })}</strong>
+            <p style={{ margin: 'var(--site-space-3xs) 0 0 0', fontSize: '0.9rem' }}>
               {translate({ id: 'insightsTransactions.notice.inProgressDescription', message: 'Epoch {epoch} is currently in progress. Data for this epoch is incomplete and will appear lower than completed epochs. The final values will be available once the epoch ends. In-progress data points are marked with an orange indicator on the charts.' }, { epoch: currentEpochNo })}
             </p>
           </div>
@@ -565,7 +582,7 @@ function PageContent() {
 
       {/* Table of Contents */}
       {epochData.length > 0 && (
-        <div style={{ margin: '2rem 0' }}>
+        <div style={{ margin: 'var(--site-space-lg) 0' }}>
           <Heading as="h2">{translate({ id: 'insightsTransactions.toc.title', message: 'Contents' })}</Heading>
           <ul>
             <li><Link href="#transactions">{translate({ id: 'insightsTransactions.toc.transactions', message: 'Transaction Volume' })}</Link></li>
@@ -579,7 +596,7 @@ function PageContent() {
 
       {/* Transaction Count Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({ id: 'insightsTransactions.transactions.divider', message: 'Transaction Volume' })} id="transactions" />
           <p>
             Transaction volume measures the total number of transactions processed by the Cardano network each epoch.
@@ -588,7 +605,7 @@ function PageContent() {
           </p>
           {txCountChartData && <LineChartEcharts chartData={txCountChartData} title="Transactions" yAxisName="transactions" currentEpoch={currentEpochNo} />}
           {txStats && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}),{' '}
                 the network processed <strong>{txStats.totalTx.toLocaleString()}</strong> transactions in total.
@@ -605,7 +622,7 @@ function PageContent() {
 
       {/* Fees Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({ id: 'insightsTransactions.fees.divider', message: 'Transaction Fees' })} id="fees" />
           <p>
             Transaction fees are paid by users to have their transactions included in blocks. On Cardano, fees are
@@ -614,7 +631,7 @@ function PageContent() {
           </p>
           {feesChartData && <LineChartEcharts chartData={feesChartData} title="Fees" yAxisName="ada" currentEpoch={currentEpochNo} />}
           {feesStats && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}),{' '}
                 the network collected <strong>{convertLovelacesToAda(feesStats.totalFees).toLocaleString()} ada</strong> in transaction fees.
@@ -631,7 +648,7 @@ function PageContent() {
 
       {/* Average Fee per Transaction Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({ id: 'insightsTransactions.avgFee.divider', message: 'Average Fee per Transaction' })} id="avg-fee" />
           <p>
             The average fee per transaction shows how much users pay on average for each transaction.
@@ -641,7 +658,7 @@ function PageContent() {
           </p>
           {avgFeeChartData && <LineChartEcharts chartData={avgFeeChartData} title="Avg Fee" yAxisName="ada" currentEpoch={currentEpochNo} />}
           {avgFeeStats && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}),{' '}
                 the average fee per transaction was <strong>{(avgFeeStats.overallAvg / 1_000_000).toFixed(6)} ada</strong>.
@@ -657,7 +674,7 @@ function PageContent() {
 
       {/* Block Count Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({ id: 'insightsTransactions.blocks.divider', message: 'Block Production' })} id="blocks" />
           <p>
             Blocks are produced by stake pools every 20 seconds on average (one slot leader per slot). Each epoch
@@ -666,7 +683,7 @@ function PageContent() {
           </p>
           {blockCountChartData && <LineChartEcharts chartData={blockCountChartData} title="Blocks" yAxisName="blocks" currentEpoch={currentEpochNo} />}
           {blockStats && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}),{' '}
                 the network produced <strong>{blockStats.totalBlocks.toLocaleString()}</strong> blocks.
@@ -683,7 +700,7 @@ function PageContent() {
 
       {/* Combined Chart Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({ id: 'insightsTransactions.combined.divider', message: 'Transactions & Fees Combined' })} id="combined" />
           <p>
             This chart shows transaction volume and fees collected together, allowing you to observe the relationship

@@ -14,6 +14,7 @@ import scamsQuizDataEn from "@site/src/data/quiz-scams.json";
 import scamsQuizDataDe from "@site/src/data/quiz-scams.de.json";
 import {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import styles from "./common-scams.module.css";
 
 
 
@@ -39,7 +40,7 @@ export default function Home() {
       <OpenGraphInfo pageName="common-scams" />
       <HomepageHeader />
       <BackgroundWrapper backgroundType={"zoom"}>
-        <BoundaryBox>
+        <BoundaryBox className={styles.page}>
           <TwoColumnLayout
             sidebar={
               <QuizCard
@@ -55,6 +56,7 @@ export default function Home() {
             }
           >
             <TitleWithText headingLevel={2}
+              className={styles.intro}
               title={translate({id: 'commonScams.intro.title', message: 'Protecting your ada from scammers'})}
               description={[
                 translate({id: 'commonScams.intro.description1', message: 'The cryptocurrency space is full of opportunities, but it\'s also a playground for scammers. Cardano (ada), one of the most popular blockchains, isn\'t immune to these threats. From fake giveaways to phishing attacks, scammers are constantly innovating new ways to exploit users. As artificial intelligence continues to improve, these scams are also becoming more sophisticated. This page outlines the most common scams in the Cardano ecosystem and how you can protect yourself.'}),

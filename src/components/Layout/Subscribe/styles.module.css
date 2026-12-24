@@ -1,0 +1,160 @@
+/*
+ * Newsletter band, Figma "Subscribe" (1440px) and "Mobile / Subscribe"
+ * (390px). Semantic tokens carry Theme=Light and Theme=Dark. Off-scale
+ * distances from Figma (14, 17, 25, 43px) are written as is.
+ */
+
+/* Figma: 72px above the content, 17px below the divider. */
+.subscribe {
+  padding: calc(var(--site-space-2xl) + var(--site-space-2xs)) var(--site-space-xl) 17px;
+  background-color: var(--site-surface-page);
+  color: var(--site-text-primary);
+  font-family: Chivo, sans-serif;
+  font-weight: var(--site-fw-light);
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--site-space-lg);
+}
+
+.intro {
+  display: flex;
+  flex: 0 1 650px;
+  flex-direction: column;
+  gap: var(--site-space-sm);
+  min-width: 0;
+}
+
+.subscribe .title {
+  margin: 0;
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-primary);
+}
+
+.subscribe .description {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-secondary);
+}
+
+.form {
+  display: flex;
+  flex: 0 1 650px;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+
+.subscribe .label {
+  font-size: var(--site-fs-eyebrow);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-secondary);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.input {
+  flex: 0 1 489px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 50px;
+  padding: 0 var(--site-space-md);
+  border: 1px solid var(--site-text-secondary);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--site-text-primary);
+  font-family: inherit;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  letter-spacing: 0.015em;
+}
+
+.input::placeholder {
+  color: var(--site-text-secondary);
+  opacity: 1;
+}
+
+/* The button is the shared Accent button (button button--accent). */
+.button {
+  flex: none;
+}
+
+.subscribe .note {
+  margin: 0;
+  font-size: var(--site-fs-small);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-secondary);
+}
+
+.subscribe .divider {
+  margin: 43px 0 0;
+  border: 0;
+  border-top: 1px solid var(--site-border);
+}
+
+/* ---- Mobile / Subscribe ---- */
+
+@media (max-width: 996px) {
+  .subscribe {
+    padding: var(--site-space-xl) var(--site-page-margin) 0;
+  }
+
+  .content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--site-space-md);
+  }
+
+  .intro {
+    flex-basis: auto;
+    gap: var(--site-space-md);
+  }
+
+  .form {
+    flex-basis: auto;
+    gap: var(--site-space-xs);
+  }
+
+  .subscribe .label {
+    letter-spacing: -0.01em;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--site-space-xs);
+  }
+
+  /* 16px keeps iOS Safari from zooming into the field on focus. */
+  .input {
+    flex-basis: auto;
+    padding: 0 20px;
+    border-radius: var(--site-radius-pill);
+    font-size: var(--site-fs-body);
+  }
+
+  .subscribe .note {
+    font-size: var(--site-fs-xs);
+    font-weight: var(--site-fw-regular);
+    line-height: var(--site-type-xs-lh);
+    letter-spacing: 0.02em;
+  }
+
+  .subscribe .divider {
+    margin-top: var(--site-space-xl);
+  }
+}

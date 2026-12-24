@@ -23,6 +23,7 @@ import InsightsFooter from '@site/src/components/Layout/InsightsFooter';
 import OpenGraphInfo from '@site/src/components/Layout/OpenGraphInfo';
 import EpochNav from '@site/src/components/Layout/InsightsEpochNav';
 import authors from '@site/src/data/authors.json';
+import styles from './styles.module.css';
 
 // ────────────────────────────────────────────────────────────────────────────
 //  Page Meta
@@ -100,8 +101,10 @@ function DonutChartEcharts({ chartData }) {
         {
           name: 'ada supply',
           type: 'pie',
-          radius: ['45%', '70%'],
-          center: isMobile ? ['50%', '30%'] : ['50%', '50%'],
+          // Fixed pixels on phones, so the ring ends above the eight legend rows
+          // at the bottom of the 400px chart.
+          radius: isMobile ? [60, 95] : ['45%', '70%'],
+          center: isMobile ? ['50%', 100] : ['50%', '50%'],
           avoidLabelOverlap: true,
           label: {
             show: !isMobile,
@@ -325,24 +328,24 @@ function PageContent() {
           role="alert"
           style={{
             border: '1px solid var(--ifm-color-emphasis-300)',
-            padding: '1rem',
+            padding: 'var(--site-space-sm)',
             borderRadius: 8,
             background: 'var(--ifm-background-surface-color)',
           }}
         >
-          <h3 style={{ marginTop: 0 }}>{errorInfo.title}</h3>
+          <h3 className="heading-look-h6" style={{ marginTop: 0 }}>{errorInfo.title}</h3>
           <p style={{ marginBottom: 8 }}>{errorInfo.message}</p>
           {errorInfo.extra && (
-            <p style={{ margin: 0, color: '#666' }}>
+            <p style={{ margin: 0, color: 'var(--ifm-color-emphasis-600)' }}>
               {errorInfo.extra}
             </p>
           )}
           {errorInfo.kind === 'input' && (
-            <p style={{ marginTop: '0.75rem', fontSize: '0.9rem', color: '#666' }}>
+            <p style={{ marginTop: 'var(--site-space-xs)', fontSize: '0.9rem', color: 'var(--ifm-color-emphasis-600)' }}>
               Try appending <code>?epoch={MIN_EPOCH + 1}</code> to the URL.
             </p>
           )}
-          <div style={{ marginTop: '0.75rem' }}>
+          <div style={{ marginTop: 'var(--site-space-xs)' }}>
             <button
               className="button button--primary button--sm"
               onClick={fetchData}
@@ -487,14 +490,14 @@ function PageContent() {
         <DonutChartEcharts chartData={chartData} />
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'center', margin: '1rem 0' }}>
+      <div style={{ display: 'flex', justifyContent: 'center', margin: 'var(--site-space-sm) 0' }}>
         <table style={{ borderCollapse: 'collapse', margin: '0 auto', fontSize: '0.8em' }}>
           <thead>
             <tr>
-              <th style={{ padding: '8px', textAlign: 'right' }}>{translate({id: 'insightsSupply.table.category', message: 'Category'})}</th>
-              <th style={{ padding: '8px', textAlign: 'right' }}>{translate({id: 'insightsSupply.table.ada', message: 'ada'})}</th>
-              <th style={{ padding: '8px', textAlign: 'right' }}>%</th>
-              <th style={{ padding: '8px', textAlign: 'left' }}>{translate({id: 'insightsSupply.table.description', message: 'Description'})}</th>
+              <th style={{ padding: 'var(--site-space-2xs)', textAlign: 'right' }}>{translate({id: 'insightsSupply.table.category', message: 'Category'})}</th>
+              <th style={{ padding: 'var(--site-space-2xs)', textAlign: 'right' }}>{translate({id: 'insightsSupply.table.ada', message: 'ada'})}</th>
+              <th style={{ padding: 'var(--site-space-2xs)', textAlign: 'right' }}>%</th>
+              <th style={{ padding: 'var(--site-space-2xs)', textAlign: 'left' }}>{translate({id: 'insightsSupply.table.description', message: 'Description'})}</th>
             </tr>
           </thead>
           <tbody>
@@ -503,12 +506,12 @@ function PageContent() {
               const boldStyle = !d.show_in_donut ? { fontWeight: 'bold' } : {};
               return (
                 <tr key={d.label} style={{ borderBottom: '1px solid #dee2e6', ...boldStyle }}>
-                  <td style={{ padding: '8px', textAlign: 'left', ...boldStyle }}>{d.label}</td>
-                  <td style={{ padding: '8px', textAlign: 'right', ...boldStyle }}>
+                  <td style={{ padding: 'var(--site-space-2xs)', textAlign: 'left', ...boldStyle }}>{d.label}</td>
+                  <td style={{ padding: 'var(--site-space-2xs)', textAlign: 'right', ...boldStyle }}>
                     {convertLovelacesToAda(d.value).toLocaleString()} ada
                   </td>
-                  <td style={{ padding: '8px', textAlign: 'right', ...boldStyle }}>{pct}%</td>
-                  <td style={{ padding: '8px', textAlign: 'left', fontWeight: 'normal' }}>{d.context_info}</td>
+                  <td style={{ padding: 'var(--site-space-2xs)', textAlign: 'right', ...boldStyle }}>{pct}%</td>
+                  <td style={{ padding: 'var(--site-space-2xs)', textAlign: 'left', fontWeight: 'normal' }}>{d.context_info}</td>
                 </tr>
               );
             })}
@@ -517,7 +520,7 @@ function PageContent() {
       </div>
 
       {/* FAQ */}
-      <div style={{ marginTop: '2rem' }}>
+      <div className={styles.faq} style={{ marginTop: 'var(--site-space-lg)' }}>
 		<Heading as="h2" id="facts">{translate({id: 'insightsSupply.faq.heading', message: 'Epoch {epoch} facts:'}, {epoch: displayedEpoch})}</Heading>
 
 
@@ -537,7 +540,7 @@ function PageContent() {
           {displayedEpoch >= GOVERNANCE_EPOCH_THRESHOLD && totalTreasuryWithdrawalsCurr > 0 ? (
             // For governance epochs with withdrawals from current epoch, explain both additions and withdrawals
             <>
-              A: In epoch {displayedEpoch}, rewards and fees contributed <strong>{convertLovelacesToAda(grossTreasuryAdded).toLocaleString()} ada</strong>,
+              A: In epoch {displayedEpoch}, rewards and fees contributed <strong>{convertLovelacesToAda(grossTreasuryAdded).toLocaleString()} ada</strong>,{' '}
               {percentGrossTreasuryOfDeltaReserves}% of the overall staking rewards, to the treasury
               {netTreasuryChange > 0 ? (
                 <>
@@ -611,7 +614,7 @@ function PageContent() {
                   ? `There was 1 treasury withdrawal`
                   : `There were ${withdrawalsCurrRes.length} treasury withdrawals`} totaling <strong>{convertLovelacesToAda(totalTreasuryWithdrawalsCurr).toLocaleString()} ada</strong>.
                 {displayedEpoch >= GOVERNANCE_EPOCH_THRESHOLD && withdrawalsCurrRes.length > 0 && (
-                  <ul style={{ marginTop: '0.5rem', marginBottom: 0 }}>
+                  <ul style={{ marginTop: 'var(--site-space-2xs)', marginBottom: 0 }}>
                     {withdrawalsCurrRes.map((w, idx) => {
                       // Parse amount - handle string, number, or null/undefined
                       // Use Number() instead of parseInt() to handle large numbers correctly
@@ -627,7 +630,7 @@ function PageContent() {
                         ? `https://explorer.cardano.org/governance-action/${w.proposal_id}`
                         : null;
                       return (
-                        <li key={`withdrawal-${displayedEpoch}-${idx}`} style={{ marginBottom: '0.25rem' }}>
+                        <li key={`withdrawal-${displayedEpoch}-${idx}`} style={{ marginBottom: 'var(--site-space-3xs)' }}>
                           <strong>{w.title || 'Untitled withdrawal'}</strong>: {adaAmount.toLocaleString()} ada
                           {explorerUrl && (
                             <> {' '}

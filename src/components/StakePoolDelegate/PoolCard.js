@@ -154,7 +154,7 @@ export default function PoolCard({ pool, isCurrent, disabled, busy, locale, onDe
       {!retired && (
         <button
           type="button"
-          className={`button button--primary ${styles.cardCta}`}
+          className={`button button--sm button--primary ${styles.cardCta}`}
           disabled={disabled || busy || isCurrent || retiring}
           onClick={() => onDelegate(pool)}
         >

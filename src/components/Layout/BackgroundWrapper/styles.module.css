@@ -8,43 +8,48 @@
 /** backgroundSolidGrey */
 
 .backgroundSolidGrey {
-  background-color: #f5f5f5;
-  /*padding: 20px;*/
-}
-
-[data-theme="dark"] {
-  .backgroundSolidGrey {
-    background-color: #242526;
-  }
+  display: flow-root; /* keeps the margins of SpacerBox children inside the band */
+  background-color: var(--site-surface-raised);
 }
 
 /** backgroundSolidBlue */
 
 .backgroundSolidBlue {
-  background-color: #5281f7;
+  color: var(--site-text-on-brand);
+  background-color: var(--site-surface-brand);
   padding-top: 20px;
   padding-bottom: 20px;
 }
 
-[data-theme="dark"] {
-  .backgroundSolidBlue {
-    background-color: #5281f7; /* fixme: darker */
-  }
-}
-
 /** backgroundZoom */
 
+/* The gradient fades the artwork into the page color before the section ends,
+   so a short section does not cut it off in a straight line. */
 .backgroundZoom {
-  background-image: url("/img/hero-header-dots.webp");
-  background-size: 500px;
+  background-image:
+    linear-gradient(transparent, var(--site-surface-page) min(100%, 500px)),
+    url("/img/hero-header-dots.webp");
+  background-size: 100% 100%, 500px;
+  /* The artwork starts above the section, so none of its small dots sits right
+     behind the first label. */
+  background-position: 0 0, -150px -140px;
   background-repeat: no-repeat;
   padding-top: 20px;
   padding-bottom: 20px;
 }
 
+/* Dark mode draws the transparent light artwork under a veil of the page
+   color. Where there is no shape the veil matches the page, so the artwork
+   has no visible edge, and the shapes show through faintly. The gradient has
+   no size of its own, so it covers the artwork's full height. */
 [data-theme="dark"] {
   .backgroundZoom {
-    background-image: url("/img/hero-header-dots-dark.jpg");
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--site-surface-page) 94%, transparent),
+        color-mix(in srgb, var(--site-surface-page) 94%, transparent)
+      ),
+      url("/img/hero-header-dots.webp");
   }
 }
 
@@ -130,7 +135,7 @@
   background-image: linear-gradient(rgb(0, 51, 173) 0%, rgb(51, 92, 190) 100%);
   background-size: contain;
   background-repeat: no-repeat;
-  padding: 20px;
+  padding: 20px 0;
   z-index: 0;
   overflow: hidden; /* don't let the ada Logo bleed into other boxes, although the effect can be nice */
 }
@@ -155,9 +160,14 @@
   position: relative;
   background-size: contain;
   background-repeat: no-repeat;
-  padding: 20px;
+  padding: 20px 0;
   z-index: 0;
-  /*overflow: hidden;*/  /* no overflow to let it bleed */
+  clip-path: inset(-3rem 0 -20rem); /* the sign may bleed into the sections around it */
+}
+
+/* Directly below the hero the sign stops at the hero edge. */
+.backgroundAdaLight:first-child {
+  clip-path: inset(0 0 -20rem);
 }
 
 .backgroundAdaLight:before {

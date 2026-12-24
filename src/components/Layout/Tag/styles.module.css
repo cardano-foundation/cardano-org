@@ -1,0 +1,72 @@
+/* Figma "Tag": 35px pill, Body Small in Chivo Light. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--site-radius-pill);
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.outline {
+  border-color: var(--site-text-accent);
+  color: var(--site-text-accent);
+}
+
+.ghost {
+  border-color: var(--site-text-primary);
+  background-color: var(--site-tint-strong);
+  color: var(--site-text-primary);
+}
+
+.muted {
+  border-color: var(--site-purple);
+  background-color: var(--site-tint-strong);
+  color: var(--site-text-primary);
+}
+
+.filled {
+  border-color: var(--site-surface-brand);
+  background-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
+}
+
+/* Links and buttons get the same state layer as the buttons: 10% of the
+   text color on hover, 20% while pressed. */
+.interactive {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor var(--tag-state, 0%), transparent);
+  transition: box-shadow var(--site-duration-fast) var(--site-ease);
+}
+
+.interactive:hover {
+  --tag-state: 10%;
+  text-decoration: none;
+}
+
+.tag.interactive:active {
+  --tag-state: 20%;
+}
+
+/* Keep the variant color on links, over the global link hover color. */
+.outline.interactive:hover {
+  color: var(--site-text-accent);
+}
+
+.ghost.interactive:hover,
+.muted.interactive:hover {
+  color: var(--site-text-primary);
+}
+
+.filled.interactive:hover {
+  color: var(--site-text-on-brand);
+}

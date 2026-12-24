@@ -13,10 +13,10 @@ import { translate } from "@docusaurus/Translate";
  * @param {object} props
  * @param {string} props.label Accessible name of the dialog, also used in the close button label.
  * @param {React.ReactNode} props.buttonText Content of the trigger button.
- * @param {string} [props.buttonClassName] Class of the trigger button. Replaces the default button style.
+ * @param {string} [props.buttonClassName="button button--primary"] Classes of the trigger button.
  * @param {React.ReactNode} [props.children] Dialog content.
  */
-const Modal = ({ label, buttonText, buttonClassName, children }) => {
+const Modal = ({ label, buttonText, buttonClassName = "button button--primary", children }) => {
   const [isOpen, setIsOpen] = useState(false);
   const handleClose = () => setIsOpen(false);
   const dialogRef = useModalA11y(isOpen, handleClose);
@@ -63,7 +63,7 @@ const Modal = ({ label, buttonText, buttonClassName, children }) => {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className={buttonClassName || styles.startButton}
+        className={buttonClassName}
       >
         {buttonText}
       </button>

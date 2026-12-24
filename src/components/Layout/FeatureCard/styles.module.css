@@ -1,0 +1,113 @@
+/* Card / Feature (Figma 594:2740) and Mobile / Card / Feature (773:8561). */
+.card {
+  --card-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+  padding: 40px var(--site-space-lg);
+  color: var(--site-text-primary);
+  background-color: var(--site-surface-page);
+  border: 1px solid var(--site-border);
+  border-radius: var(--card-radius);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+  /* Figma: the eyebrow row is 60px tall, so the title starts 90px below its top. */
+  min-height: 60px;
+}
+
+/* The dot sits beside the first line, so a label that wraps keeps it in
+   place instead of centering it between the lines. */
+.eyebrow {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 15px 0 0 var(--site-space-xs);
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  /* Centers the dot on the first line box; 1em is the eyebrow size. */
+  margin-top: calc((var(--site-type-eyebrow-lh) * 1em - 7px) / 2);
+  background-color: var(--site-text-accent);
+  border-radius: 50%;
+}
+
+.number {
+  margin-left: auto;
+  font-size: var(--site-fs-h3);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h3-lh);
+  letter-spacing: var(--site-type-h3-ls);
+  color: var(--site-text-accent);
+}
+
+/* Headline 4 at any heading level; the compound selector outranks the global
+   heading rules. */
+/* Pretty wrapping keeps one short word from ending up alone on the last
+   line of a translated title ("tiền pháp / định"). */
+.card .title {
+  margin: 0;
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h4-lh);
+  letter-spacing: 0;
+  color: var(--site-text-primary);
+  text-wrap: pretty;
+}
+
+/* Body in the secondary text color in both themes, as Figma sets it on the
+   What is Cardano page; bodyTone="primary" for the Stablecoins cards. */
+.body {
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-secondary);
+}
+
+.body.bodyPrimary {
+  color: var(--site-text-primary);
+}
+
+.body > :last-child {
+  margin-bottom: 0;
+}
+
+/* A long translated label wraps between its words, never inside a word
+   ("CONSENSU / S"); the label keeps the width of its longest word. */
+.eyebrowText {
+  min-width: min-content;
+}
+
+@media (max-width: 996px) {
+  .card {
+    --card-radius: 10px;
+    gap: var(--site-space-sm);
+    padding: 28px var(--site-space-md);
+  }
+
+  .top {
+    min-height: 0;
+  }
+
+  .top {
+    align-items: center;
+  }
+
+  .eyebrow {
+    padding: 0;
+  }
+}

@@ -341,13 +341,13 @@ const Quiz = ({
 
           <div className={styles.resultActions}>
             {isHubMode && missedQuestions.length > 0 && (
-              <button onClick={handlePracticeMistakes} className={styles.secondaryButton}>
+              <button onClick={handlePracticeMistakes} className="button button--outline button--primary">
                 {isPractice
                   ? translate({id: 'quiz.ui.practiceRemaining', message: 'Review remaining mistakes'})
                   : translate({id: 'quiz.ui.practiceMistakes', message: 'Review your mistakes'})}
               </button>
             )}
-            <button onClick={handleRestartQuiz} className={styles.primaryButton}>
+            <button onClick={handleRestartQuiz} className="button button--primary">
               {isPractice
                 ? translate({id: 'quiz.ui.backToQuiz', message: 'Take the full quiz again'})
                 : translate({id: 'quiz.ui.tryAgain', message: 'Try again'})}
@@ -464,17 +464,17 @@ const Quiz = ({
 
         <div className={styles.actionButtons}>
           {!isAnswered ? (
-            <button onClick={handleCheckAnswer} disabled={selectedAnswer === null} className={styles.checkButton}>
+            <button onClick={handleCheckAnswer} disabled={selectedAnswer === null} className="button button--primary">
               {translate({id: 'quiz.ui.checkAnswer', message: 'Check answer'})}
             </button>
           ) : (
             <>
               {isIncorrect && allowRetry && (
-                <button onClick={handleTryAgain} className={styles.secondaryButton}>
+                <button onClick={handleTryAgain} className="button button--outline button--primary">
                   {translate({id: 'quiz.ui.tryAgain', message: 'Try again'})}
                 </button>
               )}
-              <button onClick={handleNextQuestion} className={styles.primaryButton}>
+              <button onClick={handleNextQuestion} className="button button--primary">
                 {currentQuestionIndex + 1 < totalQuestions
                   ? translate({id: 'quiz.ui.nextQuestion', message: 'Next question'})
                   : translate({id: 'quiz.ui.finishQuiz', message: 'Finish quiz'})}

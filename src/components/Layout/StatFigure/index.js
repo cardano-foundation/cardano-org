@@ -9,21 +9,64 @@ import styles from "./styles.module.css";
  * optional line of context below. Count-up and number formatting stay with
  * the caller (`useCountUp`), because the formats differ between pages.
  *
+ * With `variant="card"` it renders the Figma Card / Stat: an uppercase
+ * eyebrow at the top, the value and the label at the bottom of a tall card.
+ * Below 996px the card turns into a row with a hairline below, made to be
+ * stacked without gaps.
+ *
+ * With `variant="strip"` it renders one cell of a stat strip, as in the
+ * stablecoins intro: eyebrow, a Headline 1 value and a secondary label,
+ * between hairlines and divided from its neighbors by vertical hairlines.
+ * Put the cells in a StatStrip; it drops its gap for them. Below 996px the
+ * cells stack as rows with a hairline below.
+ *
  * @param {object} props
  * @param {React.ReactNode} props.value The formatted value.
  * @param {React.ReactNode} props.label Short label below the value, one to three words.
  * @param {React.ReactNode} [props.sub] Optional line of context below the label.
+ * @param {React.ReactNode} [props.eyebrow] Uppercase line above the value. Used by the card variant.
+ * @param {string} [props.variant="figure"] "figure" for a centered figure in a strip, "card" for the Card / Stat look, "strip" for a cell of a divided stat strip.
  * @param {boolean} [props.loading=false] Shows "..." instead of the value.
  * @param {string} [props.href] Turns the figure into a link with a hover surface.
  * @param {boolean} [props.compact=false] Less inner padding, the same on all screen sizes.
  * @param {string} [props.className] Extra class on the figure.
  */
-export default function StatFigure({ value, label, sub, loading = false, href, compact = false, className }) {
-  const classes = clsx(styles.figure, compact && styles.compact, href && styles.link, className);
-  const content = (
+export default function StatFigure({
+  value,
+  label,
+  sub,
+  eyebrow,
+  variant = "figure",
+  loading = false,
+  href,
+  compact = false,
+  className,
+}) {
+  const isCard = variant === "card";
+  const classes = clsx(
+    styles.figure,
+    isCard && styles.card,
+    variant === "strip" && styles.stripItem,
+    compact && styles.compact,
+    href && styles.link,
+    className
+  );
+  const valueNode = <span className={styles.value}>{loading ? "..." : value}</span>;
+  const labelNode = <span className={styles.label}>{label}</span>;
+  const content = isCard ? (
     <>
-      <span className={styles.value}>{loading ? "..." : value}</span>
-      <span className={styles.label}>{label}</span>
+      {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
+      <span className={styles.body}>
+        {valueNode}
+        {labelNode}
+        {sub && <span className={styles.sub}>{sub}</span>}
+      </span>
+    </>
+  ) : (
+    <>
+      {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
+      {valueNode}
+      {labelNode}
       {sub && <span className={styles.sub}>{sub}</span>}
     </>
   );
@@ -44,6 +87,8 @@ export default function StatFigure({ value, label, sub, loading = false, href, c
  * @param {Function} props.format Formats the animated number for display.
  * @param {React.ReactNode} props.label Short label below the value.
  * @param {React.ReactNode} [props.sub] Optional line of context below the label.
+ * @param {React.ReactNode} [props.eyebrow] Uppercase line above the value.
+ * @param {string} [props.variant="figure"] "figure", "card", or "strip".
  * @param {string} [props.href] Turns the figure into a link.
  * @param {boolean} [props.compact=false] Less inner padding.
  * @param {string} [props.className] Extra class on the figure.

@@ -3,7 +3,7 @@
   flex-direction: column;
   list-style: none;
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   overflow: hidden;
   background: var(--ifm-background-surface-color);
   transition: transform 0.08s ease, box-shadow var(--site-duration-base) ease;
@@ -41,7 +41,7 @@
 .placeholder {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #0033ad, #1e5fff);
+  background: linear-gradient(135deg, var(--site-cardano-blue), #1e5fff);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,11 +57,11 @@
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
+  padding: var(--site-space-3xs) 0.6rem;
+  border-radius: var(--site-radius-pill);
   font-size: 0.72rem;
-  font-weight: 600;
-  color: #fff;
+  font-weight: var(--site-fw-semibold);
+  color: var(--site-white);
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(2px);
 }
@@ -70,19 +70,21 @@
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  padding: 1rem 1.1rem 1.2rem;
+  padding: var(--site-space-sm) 1.1rem 1.2rem;
 }
 
 .date {
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-primary);
 }
 
 .title {
   margin: 0;
   font-size: 1.1rem;
+  font-weight: var(--site-fw-semibold);
   line-height: 1.3;
+  letter-spacing: 0;
 }
 
 .meta {
@@ -93,5 +95,5 @@
 
 .cta {
   margin-top: 0.4rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }

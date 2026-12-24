@@ -38,9 +38,8 @@ export default function WhatIsAWallet() {
         bannerType="starburst"
       />
       <main>
-        <BackgroundWrapper backgroundType="adaLight">
+        <BackgroundWrapper backgroundType="adaLight" style={{ paddingTop: "clamp(var(--site-space-2xs), 1.5vw, 20px)" }}>
           <BoundaryBox>
-            <SpacerBox size="medium" />
             <TitleWithText headingLevel={2}
               title={translate({ id: "whatIsAWallet.intro.title", message: "Your keys, not your coins" })}
               description={[
@@ -63,9 +62,7 @@ export default function WhatIsAWallet() {
         </BackgroundWrapper>
 
         <BoundaryBox>
-          <SpacerBox size="large" />
           <Divider text={translate({ id: "whatIsAWallet.types.divider", message: "Wallet types" })} />
-          <SpacerBox size="medium" />
 
           <TitleWithText headingLevel={2}
             title={translate({ id: "whatIsAWallet.hotcold.title", message: "Hot wallets vs cold wallets" })}
@@ -132,14 +129,11 @@ export default function WhatIsAWallet() {
             titleType="black"
             headingDot={true}
           />
-          <SpacerBox size="large" />
         </BoundaryBox>
 
         <BackgroundWrapper backgroundType="adaLight">
           <BoundaryBox>
-            <SpacerBox size="large" />
             <Divider text={translate({ id: "whatIsAWallet.keys.divider", message: "Keys and recovery" })} />
-            <SpacerBox size="medium" />
             <TitleWithText headingLevel={2}
               title={translate({ id: "whatIsAWallet.recovery.title", message: "Your recovery phrase is the master key" })}
               description={[
@@ -162,9 +156,7 @@ export default function WhatIsAWallet() {
         </BackgroundWrapper>
 
         <BoundaryBox>
-          <SpacerBox size="large" />
           <Divider text={translate({ id: "whatIsAWallet.security.divider", message: "Staying secure" })} />
-          <SpacerBox size="medium" />
           <TitleWithText headingLevel={2}
             title={translate({ id: "whatIsAWallet.security.title", message: "Security basics" })}
             description={{
@@ -188,10 +180,8 @@ export default function WhatIsAWallet() {
             titleType="black"
             headingDot={true}
           />
-          <SpacerBox size="large" />
-
+          <SpacerBox size="small" />
           <Divider text={translate({ id: "whatIsAWallet.dapps.divider", message: "Wallets and apps" })} />
-          <SpacerBox size="medium" />
           <TitleWithText headingLevel={2}
             title={translate({ id: "whatIsAWallet.dapps.title", message: "Connecting to apps" })}
             description={[
@@ -214,7 +204,6 @@ export default function WhatIsAWallet() {
             titleType="black"
             headingDot={true}
           />
-          <SpacerBox size="large" />
         </BoundaryBox>
 
         <BackgroundWrapper backgroundType="adaLight">
@@ -251,7 +240,6 @@ export default function WhatIsAWallet() {
         </BackgroundWrapper>
 
         <BoundaryBox>
-          <SpacerBox size="large" />
           <FAQSection
             data={[
               {

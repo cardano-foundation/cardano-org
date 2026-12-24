@@ -35,29 +35,32 @@ export default function EventHeroControls({ value, onChange }) {
         onChange={(e) => set({ query: e.target.value })}
       />
       <div className={styles.pills}>
-        {timeOptions.map((opt) => (
-          <button
-            key={opt.key}
-            type="button"
-            className={`${styles.pill} ${value.time === opt.key ? styles.active : ''}`}
-            aria-pressed={value.time === opt.key}
-            onClick={() => set({ time: opt.key })}
-          >
-            {opt.label}
-          </button>
-        ))}
-        <span className={styles.divider} aria-hidden />
-        {placeOptions.map((opt) => (
-          <button
-            key={opt.key}
-            type="button"
-            className={`${styles.pill} ${value.place === opt.key ? styles.active : ''}`}
-            aria-pressed={value.place === opt.key}
-            onClick={() => set({ place: value.place === opt.key ? 'all' : opt.key })}
-          >
-            {opt.label}
-          </button>
-        ))}
+        <div className={styles.pillGroup}>
+          {timeOptions.map((opt) => (
+            <button
+              key={opt.key}
+              type="button"
+              className={`${styles.pill} ${value.time === opt.key ? styles.active : ''}`}
+              aria-pressed={value.time === opt.key}
+              onClick={() => set({ time: opt.key })}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        <div className={styles.pillGroup}>
+          {placeOptions.map((opt) => (
+            <button
+              key={opt.key}
+              type="button"
+              className={`${styles.pill} ${value.place === opt.key ? styles.active : ''}`}
+              aria-pressed={value.place === opt.key}
+              onClick={() => set({ place: value.place === opt.key ? 'all' : opt.key })}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

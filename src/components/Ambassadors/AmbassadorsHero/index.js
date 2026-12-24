@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import clsx from "clsx";
 import Link from "@docusaurus/Link";
 import { translate } from "@docusaurus/Translate";
 import styles from "./styles.module.css";
@@ -52,6 +53,21 @@ function shuffled(array) {
   return out;
 }
 
+const BRAND = "Cardano";
+
+// Japanese joins the brand name and the next word without a space. The
+// optional break lets the title wrap between them, not inside the word.
+function renderTitle(title) {
+  if (!title.startsWith(BRAND) || title[BRAND.length] === " ") return title;
+  return (
+    <>
+      {BRAND}
+      <wbr />
+      {title.slice(BRAND.length)}
+    </>
+  );
+}
+
 const AMBASSADORS_COUNT = ambassadorsData.length;
 const COUNTRIES_COUNT = new Set(ambassadorsData.map((a) => a.country)).size;
 const FEATURED_POOL = buildFeaturedPool();
@@ -75,8 +91,8 @@ export default function AmbassadorsHero() {
             <span className={styles.eyebrow}>
               {translate({ id: "ambassadors.hero.eyebrow", message: "Since 2018" })}
             </span>
-            <h1 className={styles.heroTitle}>
-              {translate({ id: "ambassadors.hero.titleNew", message: "Cardano Ambassadors" })}
+            <h1 className={clsx("hero__title", styles.heroTitle)}>
+              {renderTitle(translate({ id: "ambassadors.hero.titleNew", message: "Cardano Ambassadors" }))}
               <br />
               <span className={styles.heroTitleAccent}>
                 {translate({ id: "ambassadors.hero.titleAccent", message: "in action" })}
@@ -90,12 +106,12 @@ export default function AmbassadorsHero() {
               })}
             </p>
             <div className={styles.heroCtas}>
-              <Link to="#directory" className={styles.primaryCta}>
+              <Link to="#directory" className="button button--pill-white">
                 {translate({ id: "ambassadors.hero.cta.directory", message: "View directory" })}
               </Link>
               <Link
                 to="https://forum.cardano.org/t/cardano-ambassadors-roles-and-responsibilities/154055"
-                className={styles.secondaryCta}
+                className="button button--pill-outline"
               >
                 {translate({ id: "ambassadors.hero.cta.join", message: "Become an Ambassador" })}
               </Link>

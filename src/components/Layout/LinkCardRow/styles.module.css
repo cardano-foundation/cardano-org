@@ -1,36 +1,6 @@
-/* Row of link cards that wraps and centers, for the "where to go next" links at the end of a page. */
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--site-space-sm);
-  justify-content: center;
-}
-
-.card {
-  flex: 1 1 220px;
-  max-width: 320px;
-  padding: var(--site-space-sm) 1.25rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-align: center;
-  color: var(--ifm-font-color-base);
-  background-color: var(--ifm-background-surface-color, #fff);
-  border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: var(--site-radius-lg);
-  text-decoration: none;
-  transition-property: transform, box-shadow, border-color;
-  transition-duration: var(--site-duration-base);
-  transition-timing-function: ease;
-}
-
-.card:hover {
-  transform: translateY(var(--site-lift));
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-  border-color: var(--ifm-color-primary);
-  text-decoration: none;
-  color: var(--ifm-font-color-base);
-}
-
-[data-theme='dark'] .card {
-  border-color: var(--ifm-color-emphasis-300);
+/* Four cards need 1008px (4 x 240px and three gaps) to share a row. Below that
+   the middle value turns huge and the half width applies, so they stand two by
+   two instead of three and one. Below 496px each card takes the full width. */
+.row:has(> :nth-child(4):last-child) {
+  --grid-min: clamp(240px, (1008px - 100%) * 1000, (100% - var(--site-space-sm)) / 2 - 1px);
 }

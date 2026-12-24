@@ -75,7 +75,7 @@ function TechnicalIssueForm() {
 function SponsorshipForm() {
   return (
     <div>
-      <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/LNXdLDhsQmA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <iframe className={styles.video} width="560" height="315" src="https://www.youtube-nocookie.com/embed/LNXdLDhsQmA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       <TitleWithText headingLevel={2}
         title={translate({id: 'contact.sponsorship.title', message: 'Event sponsorship'})}
         description={[
@@ -126,23 +126,27 @@ export default function Home() {
           <Divider text={translate({id: 'contact.divider.hereToHelp', message: 'Here to help'})} />
           <TitleWithText headingLevel={2} title={translate({id: 'contact.helpSection.title', message: 'What Can We Help You With?'})} headingDot={true} />
           {/* Topic Selection, each topic will render a different component */}
-          {translate({id: 'contact.select.prefix', message: 'I have'})}
-          <select
-            className={styles.selectField}
-            onChange={handleTopicChange}
-            value={selectedTopic ?? ""}
-            aria-label={translate({id: 'contact.select.label', message: 'What can we help you with?'})}
-          >
-            <option value="">{translate({id: 'contact.select.placeholder', message: 'not yet decided (please select)'})}</option>
-            <option value="iog">
-              {translate({id: 'contact.select.option.technicalIssue', message: 'a technical issue with Daedalus or Lace'})}
-            </option>
-            <option value="intersect">{translate({id: 'contact.select.option.intersect', message: 'the intention to join Intersect'})}</option>
-            <option value="sponsor">
-              {translate({id: 'contact.select.option.sponsor', message: 'the desire to sponsor a Cardano event'})}
-            </option>
-            <option value="different">{translate({id: 'contact.select.option.different', message: 'another inquiry'})}</option>
-          </select>
+          <div className={styles.topic}>
+            <span>{translate({id: 'contact.select.prefix', message: 'I have'})}</span>
+            <span className={styles.selectWrap}>
+              <select
+                className={styles.selectField}
+                onChange={handleTopicChange}
+                value={selectedTopic ?? ""}
+                aria-label={translate({id: 'contact.select.label', message: 'What can we help you with?'})}
+              >
+                <option value="">{translate({id: 'contact.select.placeholder', message: 'not yet decided (please select)'})}</option>
+                <option value="iog">
+                  {translate({id: 'contact.select.option.technicalIssue', message: 'a technical issue with Daedalus or Lace'})}
+                </option>
+                <option value="intersect">{translate({id: 'contact.select.option.intersect', message: 'the intention to join Intersect'})}</option>
+                <option value="sponsor">
+                  {translate({id: 'contact.select.option.sponsor', message: 'the desire to sponsor a Cardano event'})}
+                </option>
+                <option value="different">{translate({id: 'contact.select.option.different', message: 'another inquiry'})}</option>
+              </select>
+            </span>
+          </div>
           <SpacerBox size="small" />
           {/* Conditional rendering based on user selection */}
           {selectedTopic === "iog" && <TechnicalIssueForm />}

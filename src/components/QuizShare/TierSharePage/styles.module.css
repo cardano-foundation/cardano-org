@@ -5,7 +5,7 @@
   gap: var(--site-space-sm);
   max-width: 40rem;
   margin: 0 auto;
-  padding: var(--site-space-xl) var(--site-space-md);
+  padding: var(--site-space-xl) 0;
   text-align: center;
 }
 
@@ -14,35 +14,15 @@
   padding: var(--site-space-2xs) var(--site-space-lg);
   border-radius: var(--site-radius-pill);
   font-size: 2rem;
-  font-weight: 900;
+  font-weight: var(--site-fw-semibold);
 }
 
 .tier_gold { background: var(--site-tier-gold); color: var(--site-tier-ink); }
 .tier_silver { background: var(--site-tier-silver); color: var(--site-tier-ink); }
 .tier_bronze { background: var(--site-tier-bronze); color: var(--site-tier-ink); }
 
-.cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  /* 44px meets the mobile touch-target minimum, matching the rest of the
-     quiz hub's buttons and links. */
-  min-height: 44px;
-  padding: var(--site-space-2xs) var(--site-space-lg);
-  border-radius: var(--site-radius-pill);
-  background: var(--ifm-color-primary);
-  color: var(--ifm-color-white);
-  font-weight: 600;
-}
-
-.cta:hover {
-  background: var(--ifm-color-primary-dark);
-  color: var(--ifm-color-white);
-  text-decoration: none;
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .cta {
-  background-color: var(--ifm-color-primary-darker);
+@media (max-width: 996px) {
+  .tierPage.tierPage {
+    padding-block: var(--site-space-lg);
+  }
 }

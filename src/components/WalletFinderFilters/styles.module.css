@@ -1,5 +1,5 @@
 .filtersContainer {
-  padding: 1.5rem 0;
+  padding: var(--site-space-md) 0;
 }
 
 .filterSection {
@@ -10,27 +10,28 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--site-space-xs);
 }
 
 .filterTitle {
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
   margin: 0;
   color: var(--ifm-font-color-base);
 }
 
 .filterCount {
-  font-weight: 400;
+  font-weight: var(--site-fw-regular);
   color: var(--ifm-color-emphasis-600);
 }
 
 .clearButton {
   background: none;
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 6px;
+  border-radius: var(--site-radius-pill);
   color: var(--ifm-color-emphasis-700);
-  padding: 0.3rem 0.75rem;
+  padding: 0.3rem var(--site-space-xs);
   font-size: 0.8rem;
   cursor: pointer;
   transition: all var(--site-duration-base) ease;
@@ -43,15 +44,15 @@
 
 .filterLabel {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-700);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--site-space-2xs);
   display: block;
 }
 
 .pillGroup {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   flex-wrap: wrap;
 }
 
@@ -60,35 +61,30 @@
   align-items: center;
   cursor: pointer;
   line-height: 1.5;
-  border-radius: 6px;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.85rem;
-  opacity: 0.8;
-  transition: all var(--site-duration-base) ease-out;
-  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--site-radius-pill);
+  padding: 0.35rem 0.95rem;
+  font-size: var(--site-fs-small);
+  transition: background-color var(--site-duration-base) ease-out, border-color var(--site-duration-base) ease-out, color var(--site-duration-base) ease-out;
+  border: 1px solid var(--site-border);
   background: transparent;
-  color: var(--ifm-font-color-base);
+  color: var(--site-text-primary);
   user-select: none;
 }
 
 .pill:hover {
-  opacity: 1;
-  border-color: var(--ifm-color-emphasis-500);
+  background: var(--site-tint-weak);
 }
 
-.pillActive {
-  opacity: 1;
-  background-color: var(--site-color-checkbox-checked-bg, rgba(0, 51, 173, 0.08));
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-primary-darkest);
-}
-
-.pillActive:hover {
-  opacity: 0.85;
+/* Selected: the filled brand chip of all filter pages, in both themes. */
+.pill.pillActive,
+.pill.pillActive:hover {
+  background: var(--site-surface-brand);
+  border-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
 }
 
 .resultCount {
   font-size: 0.95rem;
   color: var(--ifm-color-emphasis-600);
-  margin-top: 0.5rem;
+  margin-top: var(--site-space-2xs);
 }

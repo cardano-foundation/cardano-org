@@ -1,12 +1,16 @@
+/* A list of Row / Stablecoin rows: a hairline above the first row, each row
+   has its own hairline below. */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-top: 1px solid var(--site-border);
 }
 
-@media (max-width: 768px) {
+/* Phones: Mobile / Card / Stablecoin cards with gaps between them. */
+@media (max-width: 996px) {
   .grid {
-    grid-template-columns: 1fr;
+    gap: var(--site-space-xs);
+    border-top: 0;
   }
 }

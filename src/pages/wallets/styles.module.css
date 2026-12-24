@@ -1,38 +1,41 @@
+/* Positioned, so the cards cover the ada sign of the section above. */
 .walletGrid {
-  margin-top: 1rem;
+  position: relative;
+  margin-block: var(--site-space-sm) var(--site-space-lg);
   width: 100%;
 }
 
 .noResults {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: var(--site-space-xl) var(--site-space-sm);
   color: var(--ifm-color-emphasis-600);
   font-size: 1.1rem;
 }
 
 .noResultsTitle {
   font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-weight: var(--site-fw-semibold);
+  margin-bottom: var(--site-space-2xs);
 }
 
 /* Mode selector */
 .modeSelector {
   display: flex;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
   justify-content: center;
-  padding: 2rem 0;
+  padding-bottom: var(--site-space-lg);
 }
 
 .modeCard {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  padding: 1.5rem 2.5rem;
+  gap: var(--site-space-2xs);
+  padding: var(--site-space-md) 2.5rem;
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   background: var(--ifm-background-surface-color);
+  font-family: inherit; /* <button> does not inherit the font by default */
   cursor: pointer;
   transition: all var(--site-duration-base) ease;
   text-align: center;
@@ -47,7 +50,7 @@
 
 .modeCardTitle {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-font-color-base);
   margin: 0;
 }
@@ -60,20 +63,20 @@
 
 /* Beginner filter */
 .beginnerFilter {
-  padding: 1.5rem 0;
+  padding-bottom: var(--site-space-md);
 }
 
 .beginnerLabel {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-font-color-base);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--site-space-xs);
   display: block;
 }
 
 .beginnerOptions {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   align-items: center;
   flex-wrap: wrap;
 }
@@ -82,23 +85,25 @@
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--site-radius-pill);
   padding: 0.45rem 1.25rem;
   font-size: 0.95rem;
-  transition: all var(--site-duration-base) ease-out;
-  border: 1px solid var(--ifm-color-emphasis-300);
+  transition: background-color var(--site-duration-base) ease-out, border-color var(--site-duration-base) ease-out, color var(--site-duration-base) ease-out;
+  border: 1px solid var(--site-border);
   background: transparent;
-  color: var(--ifm-font-color-base);
+  color: var(--site-text-primary);
 }
 
 .beginnerPill:hover {
-  border-color: var(--ifm-color-emphasis-500);
+  background: var(--site-tint-weak);
 }
 
-.beginnerPillActive {
-  background-color: var(--site-color-checkbox-checked-bg, rgba(0, 51, 173, 0.08));
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-primary-darkest);
+/* Selected: the filled brand chip of all filter pages, in both themes. */
+.beginnerPill.beginnerPillActive,
+.beginnerPill.beginnerPillActive:hover {
+  background: var(--site-surface-brand);
+  border-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
 }
 
 /* Mode switch link */
@@ -122,9 +127,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   text-align: center;
-  padding: 2rem 0;
+  padding: var(--site-space-lg) 0;
 }
 
 .learnTeaserText {

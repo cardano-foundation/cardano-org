@@ -1,15 +1,15 @@
 .layout {
   display: grid;
   grid-template-columns: 1fr 300px;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
   align-items: start;
 }
 
 .calendar {
   min-width: 0;
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
-  padding: 1rem;
+  border-radius: var(--site-radius-lg);
+  padding: var(--site-space-sm);
   background: var(--ifm-background-surface-color);
 }
 
@@ -17,14 +17,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: var(--site-space-sm);
+  margin-bottom: var(--site-space-sm);
 }
 
 .nav {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
 }
 
 .navBtn {
@@ -45,23 +45,9 @@
 
 .monthLabel {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: var(--site-fw-semibold);
   min-width: 10ch;
   text-align: center;
-}
-
-.todayBtn {
-  padding: 0.4rem 0.9rem;
-  border-radius: 8px;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  background: transparent;
-  color: var(--ifm-font-color-base);
-  cursor: pointer;
-  font: inherit;
-}
-
-.todayBtn:hover {
-  border-color: var(--ifm-color-primary);
 }
 
 .weekdays,
@@ -71,9 +57,9 @@
 }
 
 .weekday {
-  padding: 0.5rem 0.25rem;
+  padding: var(--site-space-2xs) var(--site-space-3xs);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--ifm-color-emphasis-600);
@@ -95,7 +81,7 @@
   padding: 0.35rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--site-space-3xs);
   overflow: hidden;
 }
 
@@ -118,14 +104,18 @@
   margin: 0 2px;
   padding: 0 0.4rem;
   border-radius: 4px;
-  color: #fff;
+  color: var(--site-white);
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   line-height: 18px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   text-decoration: none;
+}
+
+.bar:hover {
+  color: var(--site-white);
 }
 
 .outside {
@@ -138,7 +128,7 @@
 
 .today .dayNum {
   background: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 .dayNum {
@@ -150,7 +140,7 @@
   justify-content: center;
   border-radius: 50%;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .entries {
@@ -194,7 +184,7 @@
 
 .entryTitle {
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -210,7 +200,7 @@
 
 .more {
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-color-emphasis-700);
   padding-left: 0.2rem;
 }
@@ -218,8 +208,8 @@
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.1rem;
-  margin-top: 1rem;
+  gap: var(--site-space-xs) 1.1rem;
+  margin-top: var(--site-space-sm);
   font-size: 0.78rem;
   color: var(--ifm-color-emphasis-800);
 }
@@ -235,21 +225,23 @@
 }
 
 .tzNote {
-  margin: 1rem 0 0;
+  margin: var(--site-space-sm) 0 0;
   font-size: 0.78rem;
   color: var(--ifm-color-emphasis-600);
 }
 
 .sidebar {
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
+  border-radius: var(--site-radius-lg);
+  padding: var(--site-space-sm) 1.1rem;
   background: var(--ifm-background-surface-color);
 }
 
 .sidebarTitle {
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--site-space-xs);
   font-size: 1rem;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
 }
 
 .sidebarList {
@@ -280,7 +272,7 @@
 }
 
 .sidebarEvent {
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-font-color-base);
   text-decoration: none;
 }
@@ -301,6 +293,14 @@
 }
 
 @media (max-width: 640px) {
+  .nav {
+    gap: var(--site-space-3xs);
+  }
+
+  .monthLabel {
+    font-size: 1rem;
+  }
+
   .cell {
     min-height: 76px;
   }

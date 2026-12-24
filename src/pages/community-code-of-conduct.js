@@ -5,6 +5,7 @@ import TitleWithText from "@site/src/components/Layout/TitleWithText";
 import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import OpenGraphInfo from "@site/src/components/Layout/OpenGraphInfo";
 import {translate} from '@docusaurus/Translate';
+import styles from "./community-code-of-conduct.module.css";
 
 function HomepageHeader() {
   const { siteTitle } = "useDocusaurusContext()";
@@ -27,8 +28,7 @@ export default function Home() {
       <OpenGraphInfo pageName="community-code-of-conduct" />
       <HomepageHeader />
       <main>
-        <BoundaryBox>
-          <SpacerBox size="small" />
+        <BoundaryBox className={styles.page}>
           <TitleWithText headingLevel={2}
               description={[
                 translate({id: 'codeOfConduct.intro.description', message: "The Cardano community consists of people from all over the world, who have come together to grow and safeguard the spirit and the future of Cardano. All participants in the community are expected to act lawfully, honestly, ethically and in the best interest of the project. This Code of Conduct offers rules and guidelines designed to aid judgment within our community and keep it a clean and well-lighted place for civilised public discourse about the project. By joining and participating in any of the official Cardano community channels, you confirm that you agree to be bound by the Code of Conduct."}),

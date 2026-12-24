@@ -1,0 +1,41 @@
+/* Space between the hero and the two columns. Their first titles drop the
+   heading margin, so they start on the same line. */
+.layout {
+  padding-top: var(--site-space-2xl);
+}
+
+.layout main > h1:first-child,
+.layout main > header:first-child > h1:first-child,
+.layout main > article:first-child > header > :is(h1, h2):first-child {
+  margin-top: 0;
+}
+
+/* No single word on the last line of a post title. The narrow list does not
+   balance, which would break names such as CIP-68 at the hyphen. */
+.layout main > article > header > :is(h1, h2) {
+  text-wrap: balance;
+}
+
+.layout aside li {
+  text-wrap: pretty;
+}
+
+@media (max-width: 996px) {
+  .layout {
+    padding-top: var(--site-space-xl);
+  }
+}
+
+/* The recent posts list is the theme's BlogSidebar, which takes no class names,
+   so its two titles are styled by element: the title of the list, and the year
+   above each group of posts, which would otherwise be a full size Headline 3. */
+.layout aside nav > div:first-child {
+  font-weight: var(--site-fw-light);
+}
+
+.layout aside h3 {
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-h4-lh);
+  letter-spacing: 0;
+}

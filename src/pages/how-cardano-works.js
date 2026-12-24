@@ -8,6 +8,7 @@ import HighlightCallout from "@site/src/components/Layout/HighlightCallout";
 import DottedImageWithText from "@site/src/components/Layout/DottedImageWithText";
 import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import { getHowCardanoWorksFAQ } from "@site/src/data/howCardanoWorksFAQ";
+import styles from "./how-cardano-works.module.css";
 
 function BlockchainSection() {
   return (
@@ -401,13 +402,15 @@ export default function HowCardanoWorks() {
         buttonLink: "/quiz",
       }}
     >
-      <HighlightCallout icon={<FaCogs />}>
-        {translate({
-          id: "howCardanoWorks.intro.callout",
-          message:
-            "Stake pools produce the blocks, a UTXO ledger records who owns what, tokens and smart contracts run on that ledger, and the whole system upgrades through hard forks that the community decides on.",
-        })}
-      </HighlightCallout>
+      <div className={styles.start}>
+        <HighlightCallout icon={<FaCogs />}>
+          {translate({
+            id: "howCardanoWorks.intro.callout",
+            message:
+              "Stake pools produce the blocks, a UTXO ledger records who owns what, tokens and smart contracts run on that ledger, and the whole system upgrades through hard forks that the community decides on.",
+          })}
+        </HighlightCallout>
+      </div>
       <SpacerBox size="small" />
       <BlockchainSection />
       <ConsensusSection />

@@ -4,14 +4,15 @@
 
 /* ---------- Frame: sticky bar, sticky canvas, chapters on top ---------- */
 .story {
+  /* The site navbar is sticky: the chapter bar and the stage stick below it,
+     and every offset below counts the navbar plus the bar. */
+  --story-top: var(--ifm-navbar-height, 0px);
   position: relative;
 }
 
-/* The site navbar scrolls away (position: relative), so the chapter bar
-   sticks to the very top and every offset below counts only the bar. */
 .chrome {
   position: sticky;
-  top: 0;
+  top: var(--story-top);
   z-index: 3;
   height: 0;
 }
@@ -25,7 +26,7 @@
   align-items: center;
   gap: var(--site-space-sm);
   height: 44px;
-  padding-inline: max(60px, calc((100% - 1200px) / 2));
+  padding-inline: max(var(--site-page-margin), calc((100% - var(--site-content-max)) / 2));
   background: var(--ifm-background-surface-color);
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
@@ -155,9 +156,9 @@
 
 .stage {
   position: sticky;
-  top: 0;
+  top: var(--story-top);
   z-index: 0;
-  height: 100vh;
+  height: calc(100vh - var(--story-top));
   pointer-events: none;
 }
 
@@ -170,7 +171,7 @@
 .steps {
   position: relative;
   z-index: 1;
-  margin-top: -100vh;
+  margin-top: calc(var(--story-top) - 100vh);
 }
 
 /* ---------- Chapters ---------- */
@@ -179,7 +180,7 @@
   align-items: center;
   min-height: 120vh;
   padding-block: 14vh;
-  scroll-margin-top: 44px;
+  scroll-margin-top: calc(var(--story-top) + 44px);
 }
 
 .card {
@@ -196,6 +197,7 @@
 }
 
 .card h2 {
+  text-wrap: balance;
   margin: 0;
   font-size: clamp(1.6rem, 2.4vw, 2rem);
   line-height: 1.15;
@@ -271,7 +273,7 @@
   background: transparent;
   font-family: inherit;
   font-size: 2rem;
-  font-weight: 300;
+  font-weight: var(--site-fw-light);
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
   color: var(--ifm-font-color-base);
@@ -378,8 +380,8 @@
 .module {
   position: relative;
   z-index: 1;
-  scroll-margin-top: 44px;
-  padding-block: clamp(4rem, 8vw, 7rem);
+  scroll-margin-top: calc(var(--story-top) + 44px);
+  padding-block: clamp(var(--site-space-2xl), 8vw, 7rem);
   background: var(--ifm-color-emphasis-100);
 }
 
@@ -392,6 +394,7 @@
 }
 
 .modHead h2 {
+  text-wrap: balance;
   margin: 0;
   font-size: clamp(2rem, 3.6vw, 2.75rem);
   line-height: 1.1;
@@ -496,7 +499,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--site-space-md);
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, var(--site-space-lg));
 }
 
 .panelHead {
@@ -554,7 +557,7 @@
 
 .gaugeText {
   font-size: 26px;
-  font-weight: 300;
+  font-weight: var(--site-fw-light);
   fill: var(--ifm-font-color-base);
 }
 
@@ -605,7 +608,7 @@
 
 .simSide {
   position: sticky;
-  top: calc(44px + var(--site-space-md));
+  top: calc(var(--story-top) + 44px + var(--site-space-md));
   display: flex;
   flex-direction: column;
   gap: var(--site-space-md);
@@ -714,6 +717,7 @@
 
 .house header {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--site-space-2xs);
@@ -727,6 +731,8 @@
   gap: var(--site-space-2xs);
   margin: 0;
   font-size: 1.2rem;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
 }
 
 .house h3::before {
@@ -905,7 +911,7 @@
 
 .meterValue {
   font-size: 1.75rem;
-  font-weight: 300;
+  font-weight: var(--site-fw-light);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -1010,7 +1016,7 @@
 
 .verdictSig {
   font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 300;
+  font-weight: var(--site-fw-light);
   line-height: 1;
 }
 
@@ -1084,7 +1090,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--site-space-sm);
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, var(--site-space-lg));
 }
 
 .roleCard h3 {
@@ -1235,10 +1241,6 @@
 }
 
 @media (max-width: 480px) {
-  .bar {
-    padding-inline: 30px;
-  }
-
   .pillCountdown {
     display: none;
   }

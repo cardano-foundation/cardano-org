@@ -1,0 +1,496 @@
+/*
+ * Navbar menus, Figma "Navigation - Cardano.org": NavSelect (menu label in
+ * the Navbar set), Submenu / Developers | Operators | Ecosystem (panel),
+ * Submenu / Item (link row), Card / Promo (promo tile), and the open state
+ * of Mobile / Navbar (accordion).
+ *
+ * Figma values without a token are written in px with their source.
+ */
+
+/* ---- Feature icons: both theme variants render, CSS picks one ---- */
+
+.iconLight,
+.iconDark {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+/* The hide rules outrank the base rule: the production bundle may reorder
+   rules of equal specificity. */
+html:not([data-theme='dark']) .iconDark,
+html[data-theme='dark'] .iconLight {
+  display: none;
+}
+
+/* ---- Desktop menu label (Figma NavSelect) ---- */
+
+.mega {
+  position: relative;
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-3xs);
+  /* Figma NavSelect: 9.95px x 19.9px padding */
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--site-radius-pill);
+  background: transparent;
+  color: var(--site-text-primary);
+  font-family: inherit;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-regular);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--site-duration-fast) var(--site-ease);
+}
+
+.trigger:hover,
+.mega[data-open] .trigger {
+  background-color: var(--site-tint-weak);
+}
+
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--site-focus-ring);
+}
+
+/* Figma chevron: 10px frame, 1px stroke, drawn in the label color */
+.chevron {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url('/img/web2026/nav/chevron-down.svg') center / contain no-repeat;
+  mask: url('/img/web2026/nav/chevron-down.svg') center / contain no-repeat;
+  transition: transform var(--site-duration-fast) var(--site-ease);
+}
+
+.mega[data-open] .chevron {
+  transform: rotate(180deg);
+}
+
+/* ---- Panel (Figma Submenu / *) ----
+   Centered under its trigger, kept in the DOM so it can animate. Width
+   comes from its content (promo plus 322px columns). --mega-menu-shift is
+   set by the component when the centered position would cross a viewport
+   edge. */
+.panel {
+  position: absolute;
+  /* Starts at the bottom edge of the 85px bar: (85 - 40 trigger) / 2 */
+  top: calc(100% + 22px);
+  left: 50%;
+  z-index: var(--ifm-z-index-dropdown);
+  width: max-content;
+  /* 32px = 2 * VIEWPORT_MARGIN in index.js */
+  max-width: calc(100vw - 32px);
+  /* Figma: 20px x 30px */
+  padding: 20px 30px;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
+  background: var(--site-surface-page);
+  box-shadow: var(--site-shadow-md);
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(calc(-50% + var(--mega-menu-shift, 0px)), 6px);
+  pointer-events: none;
+  transition: opacity var(--site-duration-fast) var(--site-ease),
+    transform var(--site-duration-fast) var(--site-ease),
+    visibility var(--site-duration-fast);
+}
+
+/* Dark: the panel lifts to the card surface (Figma Theme=Dark) */
+html[data-theme='dark'] .panel {
+  background: var(--site-surface-card);
+}
+
+.mega[data-open] .panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(calc(-50% + var(--mega-menu-shift, 0px)), 0);
+  pointer-events: auto;
+}
+
+/* Invisible bridge over the bar-to-panel gap so the pointer can travel
+   down without the hover-close timer firing mid-way */
+.panel::before {
+  content: '';
+  position: absolute;
+  top: -24px;
+  left: 0;
+  right: 0;
+  height: 24px;
+}
+
+.panelInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* ---- Column ---- */
+
+.column {
+  display: flex;
+  flex: 0 1 auto;
+  width: 322px; /* a width, not a flex basis: Safari sizes the panel by it */
+  flex-direction: column;
+  gap: 10px;
+  min-width: 220px;
+}
+
+/* Figma Headline 6: Chivo Medium 12px, uppercase labels */
+.columnTitle {
+  color: var(--site-text-secondary);
+  font-size: var(--site-fs-xs);
+  font-weight: 500;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+html[data-theme='dark'] .columnTitle {
+  color: var(--site-text-primary);
+}
+
+.columnList,
+.mobileList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Link row (Figma Submenu / Item) ---- */
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 70px;
+  padding: var(--site-space-2xs) 10px;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-md);
+  color: var(--site-text-primary);
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color var(--site-duration-fast) var(--site-ease),
+    border-color var(--site-duration-fast) var(--site-ease);
+}
+
+/* Figma State=Hover: strong tint fill and border, page-colored icon tile */
+.item:hover,
+.item:focus-visible {
+  border-color: transparent;
+  background-color: var(--site-tint-strong);
+  color: var(--site-text-primary);
+  text-decoration: none;
+}
+
+.item:focus-visible {
+  outline: none;
+  box-shadow: var(--site-focus-ring);
+}
+
+.itemIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--site-radius-sm);
+  background-color: var(--ifm-color-emphasis-200);
+  transition: background-color var(--site-duration-fast) var(--site-ease);
+}
+
+.item:hover .itemIcon,
+.item:focus-visible .itemIcon {
+  background-color: var(--site-surface-page);
+}
+
+.itemText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--site-space-3xs);
+  min-width: 0;
+}
+
+.itemTitle {
+  font-size: var(--site-fs-xs);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Figma Body XS Legal: 12px, 1.4, +2% tracking */
+.itemDescription {
+  color: var(--site-text-secondary);
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-regular);
+  line-height: var(--site-type-xs-lh);
+  letter-spacing: 0.02em;
+}
+
+/* ---- Promo tile (Figma Card / Promo), dark in both themes ---- */
+
+.promo {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 260px;
+  overflow: hidden;
+  border-radius: var(--site-radius-md);
+  background-color: var(--site-surface-inverse);
+  color: var(--site-text-on-inverse);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.promoTall {
+  height: 325px;
+}
+
+.promoSquare {
+  height: 260px;
+}
+
+.promo:hover,
+.promo:focus-visible {
+  color: var(--site-text-on-inverse);
+  text-decoration: none;
+}
+
+.promo:focus-visible {
+  outline: none;
+  box-shadow: var(--site-focus-ring);
+}
+
+.promoArt {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--site-duration-slow) var(--site-ease);
+}
+
+.promo:hover .promoArt {
+  transform: scale(1.03);
+}
+
+/* Figma: 182px gradient from transparent to Obsidian behind the text */
+.promoScrim {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -2;
+  height: 182px;
+  background: linear-gradient(180deg, transparent 0%, var(--site-surface-inverse) 100%);
+}
+
+.promoSquare .promoScrim {
+  height: 100%;
+}
+
+/* Figma Noise layer: soft light at 40% of 40% */
+.promoNoise {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-position: center;
+  background-size: cover;
+  mix-blend-mode: soft-light;
+  opacity: 0.16;
+}
+
+.promoBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  /* Figma: 17px inset */
+  padding: 17px;
+}
+
+/* The scrim follows the text block, so a longer translated description or a
+   wrapped button never sits on the bare artwork. In English the block is
+   about as tall as the 182px Figma scrim, which stays as the minimum. */
+.promoBody::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 0%, var(--site-surface-inverse) 100%);
+}
+
+.promoText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-2xs);
+}
+
+.promoTitle {
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: 1;
+}
+
+.promoSquare .promoTitle {
+  font-size: var(--site-fs-h5);
+}
+
+.promoDescription {
+  color: var(--site-text-on-inverse-secondary);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-regular);
+  line-height: normal;
+}
+
+.promoSquare .promoDescription {
+  color: var(--site-text-on-inverse);
+}
+
+/* The CTA is a styled span (the whole tile is the link), one line as in
+   Figma when the label fits the 226px body. The side padding is two spacers
+   (::before and .promoEnd) that shrink from 24px to 8px before the label
+   has to wrap, so "Start the curriculum" stays on one line, and a longer
+   label (some translations) wraps to two balanced lines inside the pill
+   instead of running out of it. */
+html .promoCta.promoCta {
+  --ifm-button-padding-horizontal: 0px;
+  gap: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
+html .promoCta.promoCta::before,
+.promoEnd {
+  content: '';
+  /* Shrinks so much faster than the label that the label keeps its width
+     until both spacers are at their minimum. */
+  flex: 0 100000 auto;
+  width: var(--site-space-md);
+  min-width: var(--site-space-2xs);
+}
+
+.promoEnd {
+  order: 1;
+}
+
+.promoLabel {
+  min-width: 0;
+  margin-inline-end: 5px; /* the button's gap before the arrow */
+  text-wrap: balance;
+}
+
+/* A label longer than "Start the curriculum": with a slightly smaller type
+   and arrow, "Explore AI on Cardano" fits on one line at the same 50px
+   height. */
+html .promoCta.promoCta.promoCtaLong {
+  --ifm-button-size-multiplier: 0.9;
+  min-height: 50px;
+}
+
+.promo:hover .promoCta {
+  --site-button-state: 10%;
+}
+
+/* Below 1100px the widest panel (three columns) cannot fit its promo, so
+   the tile yields and the columns keep their width. */
+@media (max-width: 1100px) {
+  .mega[data-columns='3'] .promo {
+    display: none;
+  }
+}
+
+/* The mobile menu takes over below 997px */
+@media (max-width: 996px) {
+  .mega {
+    display: none;
+  }
+}
+
+/* ---- Mobile menu section (Figma Mobile / Navbar, State=Open) ---- */
+
+.mobileSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-sm);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--site-border);
+  list-style: none;
+}
+
+/* Figma Headline 4 (Mobile): Chivo Light 18px, 1.3 */
+.mobileRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--site-text-primary);
+  font-family: inherit;
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobileRow:focus-visible {
+  outline: none;
+  border-radius: var(--site-radius-sm);
+  box-shadow: var(--site-focus-ring);
+}
+
+.mobileChevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url('/img/web2026/nav/chevron-down-20.svg') center / contain no-repeat;
+  mask: url('/img/web2026/nav/chevron-down-20.svg') center / contain no-repeat;
+  transition: transform var(--site-duration-fast) var(--site-ease);
+}
+
+.mobileRow[aria-expanded='true'] .mobileChevron {
+  transform: rotate(180deg);
+}
+
+.mobileList {
+  gap: var(--site-space-2xs);
+}
+
+.mobileList[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .chevron,
+  .mobileChevron,
+  .promoArt {
+    transition: none;
+  }
+
+  .promo:hover .promoArt {
+    transform: none;
+  }
+}

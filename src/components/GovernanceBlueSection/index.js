@@ -1,13 +1,12 @@
 import React from "react";
-import clsx from "clsx";
 import {translate} from '@docusaurus/Translate';
 import styles from "./styles.module.css";
 
 export default function GovernanceBlueSection({}) {
 
   return (
-    <div className={clsx("container", styles.sectionWrapper)}>
-      <h2 className={clsx(styles.title, "heading-look-h1")}>
+    <div className={styles.sectionWrapper}>
+      <h2 className={styles.title}>
         {translate({id: 'governance.blue.title', message: 'A Model To Marginalize None, And Give Power To All.'})}
       </h2>
       <p className={styles.text}>

@@ -30,6 +30,9 @@ import CtaTwoColumn from "@site/src/components/Layout/CtaTwoColumn";
 import OpenGraphInfo from "@site/src/components/Layout/OpenGraphInfo";
 
 const CARD_COL_STYLE = { marginBottom: "1.5rem", display: "flex" };
+// Space between the hero and the intro: 64px on desktop, 32px on phones, plus
+// the 20px padding of the BackgroundWrapper.
+const INTRO_STYLE = { paddingTop: "clamp(var(--site-space-lg), 4.5vw, var(--site-space-2xl))" };
 
 function HomepageHeader() {
   return (
@@ -64,23 +67,21 @@ export default function Home() {
       <OpenGraphInfo pageName="integrate-cardano" />
       <HomepageHeader />
       <main>
-        <BoundaryBox>
-          <SpacerBox size="small" />
-          <TitleWithText headingLevel={2}
-            titleType="black"
-            headingDot={true}
-            description={[
-              translate({
-                id: "exchanges.intro.p1",
-                message:
-                  "Integrating Cardano means accepting ada deposits, processing withdrawals, and monitoring the chain for customer activity. Cardano also supports [native tokens](https://developers.cardano.org/docs/build/integrate/exchange-integrations/#native-assets) directly at the ledger level, so an integration covers both ada and a wide range of other assets.",
-              }),
-            ]}
-          />
-        </BoundaryBox>
-
         <BackgroundWrapper backgroundType={"zoom"}>
           <BoundaryBox>
+            <div style={INTRO_STYLE}>
+              <TitleWithText headingLevel={2}
+                titleType="black"
+                headingDot={true}
+                description={[
+                  translate({
+                    id: "exchanges.intro.p1",
+                    message:
+                      "Integrating Cardano means accepting ada deposits, processing withdrawals, and monitoring the chain for customer activity. Cardano also supports [native tokens](https://developers.cardano.org/docs/build/integrate/exchange-integrations/#native-assets) directly at the ledger level, so an integration covers both ada and a wide range of other assets.",
+                  }),
+                ]}
+              />
+            </div>
             <Divider headingLevel={2}
               text={translate({
                 id: "exchanges.movingParts.divider",
@@ -252,32 +253,26 @@ export default function Home() {
             </Link>
           </p>
           <SpacerBox size="small" />
-        </BoundaryBox>
-
-        <BackgroundWrapper backgroundType={"gradientLight"}>
-          <BoundaryBox>
-            <SpacerBox size="small" />
-            <HighlightCallout icon={<FaCoins style={{ color: "#ffffff" }} />}>
-              <span style={{ color: "#ffffff" }}>
+          <HighlightCallout icon={<FaCoins />}>
+            <span>
+              {translate({
+                id: "exchanges.nativeAssets.text",
+                message:
+                  "Cardano supports native tokens directly at the ledger level, with no smart contract required. Deposit addresses can receive ada and tokens in the same transaction, so an integration should be ready to recognize and credit both. ",
+              })}
+              <Link
+                to="https://developers.cardano.org/docs/build/integrate/exchange-integrations/#native-assets"
+                style={{ textDecoration: "underline" }}
+              >
                 {translate({
-                  id: "exchanges.nativeAssets.text",
-                  message:
-                    "Cardano supports native tokens directly at the ledger level, with no smart contract required. Deposit addresses can receive ada and tokens in the same transaction, so an integration should be ready to recognize and credit both. ",
+                  id: "exchanges.nativeAssets.linkLabel",
+                  message: "Learn how to handle native assets",
                 })}
-                <Link
-                  to="https://developers.cardano.org/docs/build/integrate/exchange-integrations/#native-assets"
-                  style={{ color: "#ffffff", textDecoration: "underline" }}
-                >
-                  {translate({
-                    id: "exchanges.nativeAssets.linkLabel",
-                    message: "Learn how to handle native assets",
-                  })}
-                </Link>
-              </span>
-            </HighlightCallout>
-            <SpacerBox size="small" />
-          </BoundaryBox>
-        </BackgroundWrapper>
+              </Link>
+            </span>
+          </HighlightCallout>
+          <SpacerBox size="medium" />
+        </BoundaryBox>
 
         <BackgroundWrapper backgroundType={"gradientLight"}>
           <BoundaryBox>

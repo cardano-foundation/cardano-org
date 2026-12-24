@@ -14,9 +14,9 @@ import { translate } from "@docusaurus/Translate";
  * @param {number} [props.passingScore=60] Percentage needed for the success result.
  * @param {Function} [props.onRecord=null] Called with `(score, total)` after a scored run. Turns on hub mode.
  * @param {object} [props.academyCta=null] Academy link shown in hub mode, see Quiz.
- * @param {string} [props.buttonClassName] Extra class on the open button.
+ * @param {string} [props.buttonClassName="button button--primary"] Classes of the open button.
  */
-const QuizModal = ({ quizData, buttonText = translate({ id: "quizModal.buttonText", message: "Test Your Knowledge" }), questionCount = 5, allowRetry = true, passingScore = 60, onRecord = null, academyCta = null, buttonClassName }) => (
+const QuizModal = ({ quizData, buttonText = translate({ id: "quizModal.buttonText", message: "Test Your Knowledge" }), questionCount = 5, allowRetry = true, passingScore = 60, onRecord = null, academyCta = null, buttonClassName = "button button--primary" }) => (
   <Modal label={translate({ id: "quizModal.label", message: "Quiz" })} buttonText={buttonText} buttonClassName={buttonClassName}>
     <Quiz
       quizData={quizData}

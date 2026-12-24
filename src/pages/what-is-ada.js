@@ -50,6 +50,7 @@ export default function Home() {
           <TitleWithText headingLevel={2}
             description={translate({id: 'whatIsAda.section.platformLink', message: "New to the platform itself? Read [what Cardano is](/what-is-cardano). Ready to put your ada to work? [Delegate it to a stake pool](/stake-pool-delegation) and [delegate your voting power](/governance/delegate)."})}
           />
+          <SpacerBox size="medium" />
         </BoundaryBox>
         <HowToBuyAdaSection />
         <BoundaryBox>

@@ -15,8 +15,8 @@
   box-sizing: border-box;
 }
 
-.tableHeader {
-  background-color: rgb(31, 55, 166);
-  color: #ffffff;
+.statsTable .tableHeader {
+  background-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
 }
  

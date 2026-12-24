@@ -1,19 +1,27 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--site-space-md);
+  /* Space below the hero. The zoom background adds 20px of its own. */
+  padding-top: var(--site-space-lg);
+}
+
+@media (min-width: 997px) {
+  .container {
+    padding-top: var(--site-space-xl);
+  }
 }
 
 .statusLine {
   text-align: center;
-  padding: 2rem 0;
+  padding: 0 0 var(--site-space-lg);
   color: var(--ifm-color-emphasis-700);
 }
 
 .poolHeader {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   align-items: center;
   justify-content: space-between;
 }
@@ -31,17 +39,17 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   padding: 1.25rem;
-  background: var(--ifm-card-background-color, white);
+  background: var(--ifm-card-background-color, var(--site-white));
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .cardHeader {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   align-items: center;
 }
 
@@ -60,7 +68,9 @@
 .cardName {
   margin: 0;
   font-size: 1.05rem;
+  font-weight: var(--site-fw-semibold);
   line-height: 1.3;
+  letter-spacing: 0;
   color: var(--ifm-color-emphasis-900);
   word-break: break-word;
 }
@@ -91,10 +101,13 @@
   align-self: stretch;
 }
 
-.sectionHeading {
-  font-size: 1.1rem;
-  margin: 0 0 0.75rem 0;
-  color: var(--ifm-color-emphasis-900);
+.container .sectionHeading {
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h4-lh);
+  letter-spacing: 0;
+  margin: 0 0 var(--site-space-2xs) 0;
+  color: var(--site-text-primary);
 }
 
 .searchSection,
@@ -105,7 +118,7 @@
 
 .searchEmpty {
   margin: 0;
-  padding: 1.5rem 0;
+  padding: var(--site-space-md) 0;
   text-align: center;
   color: var(--ifm-color-emphasis-700);
 }
@@ -113,7 +126,7 @@
 .specialOption {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .specialButton {
@@ -130,18 +143,18 @@
 .walletSection {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
 }
 
 .walletStatus {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   align-items: center;
   justify-content: space-between;
   padding: 0.6rem 0.85rem;
   background: var(--ifm-color-emphasis-100);
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   font-size: 0.9rem;
 }
 
@@ -175,18 +188,4 @@
   border-radius: 50%;
   background: #2ea44f;
   flex-shrink: 0;
-}
-
-.disconnectButton {
-  background: transparent;
-  border: 1px solid var(--ifm-color-emphasis-400);
-  border-radius: 6px;
-  padding: 0.3rem 0.7rem;
-  cursor: pointer;
-  font-size: 0.85rem;
-  color: var(--ifm-color-emphasis-800);
-}
-
-.disconnectButton:hover {
-  border-color: var(--ifm-color-primary);
 }

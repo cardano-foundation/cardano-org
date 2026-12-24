@@ -20,7 +20,7 @@ export default function NotFoundContent({ className }) {
         justifyContent: "center",
         textAlign: "center",
         minHeight: "60vh",
-        padding: "2rem",
+        padding: "var(--site-space-lg)",
       }}
     >
       <img
@@ -30,17 +30,17 @@ export default function NotFoundContent({ className }) {
           width: 56,
           height: 56,
           opacity: 0.1,
-          marginBottom: "0.5rem",
+          marginBottom: "var(--site-space-2xs)",
         }}
       />
       <span
         style={{
-          fontSize: "7rem",
-          fontWeight: 800,
-          lineHeight: 1,
-          letterSpacing: "-0.04em",
+          fontSize: "6.875rem",
+          fontWeight: "var(--site-fw-light)",
+          lineHeight: 1.1,
+          marginBottom: "var(--site-space-2xs)",
           color: "var(--ifm-color-primary)",
-          opacity: 0.15,
+          opacity: 0.4,
           userSelect: "none",
         }}
       >
@@ -48,10 +48,11 @@ export default function NotFoundContent({ className }) {
       </span>
       <h1
         style={{
-          fontSize: "1.75rem",
-          fontWeight: 700,
-          marginTop: "-0.5rem",
-          marginBottom: "0.75rem",
+          fontSize: "var(--site-fs-h2)",
+          lineHeight: "var(--site-type-h2-lh)",
+          letterSpacing: "var(--site-type-h2-ls)",
+          marginTop: 0,
+          marginBottom: "var(--site-space-xs)",
         }}
       >
         <Translate id="theme.NotFound.title" description="The title of the 404 page">
@@ -64,7 +65,7 @@ export default function NotFoundContent({ className }) {
           color: "var(--ifm-color-emphasis-700)",
           fontSize: "1.05rem",
           lineHeight: 1.6,
-          marginBottom: "0.5rem",
+          marginBottom: "var(--site-space-2xs)",
         }}
       >
         <Translate id="notFound.description" description="404 page description text">
@@ -73,9 +74,9 @@ export default function NotFoundContent({ className }) {
       </p>
       <p
         style={{
-          color: "var(--ifm-color-emphasis-500)",
+          color: "var(--ifm-color-emphasis-700)",
           fontSize: "0.9rem",
-          marginBottom: "2rem",
+          marginBottom: "var(--site-space-lg)",
         }}
       >
         <Translate id="notFound.hint" description="404 page hint text">

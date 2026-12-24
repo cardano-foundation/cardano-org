@@ -294,10 +294,11 @@ function SearchBar() {
     }
   }, [location]);
 
-  const debouncedHistoryPush = useMemo(
+  // Replace, not push: see AppFilterPanel.
+  const debouncedHistoryReplace = useMemo(
     () =>
       _debounce((newSearchString) => {
-        history.push({
+        history.replace({
           ...location,
           search: newSearchString,
           state: { isSearch: true },
@@ -314,7 +315,7 @@ function SearchBar() {
     if (currentInputValue) {
       newSearch.set(SearchNameQueryKey, currentInputValue);
     }
-    debouncedHistoryPush(newSearch.toString());
+    debouncedHistoryReplace(newSearch.toString());
   };
 
   return (
@@ -489,30 +490,32 @@ function GuidedPathsBanner() {
     },
   ];
   return (
-    <section className={clsx("container", styles.guidedPathsBanner)}>
-      <div className={styles.guidedPathsHeader}>
-        <h2 className={styles.guidedPathsTitle}>
-          {translate({
-            id: "apps.guidedPaths.label",
-            message: "Guided paths",
-          })}
-        </h2>
-        <span className={styles.guidedPathsSubtitle}>
-          {translate({
-            id: "apps.guidedPaths.subtitle",
-            message: "Step-by-step on cardano.org",
-          })}
-        </span>
+    <section className="container">
+      <div className={styles.guidedPathsBanner}>
+        <div className={styles.guidedPathsHeader}>
+          <h2 className={styles.guidedPathsTitle}>
+            {translate({
+              id: "apps.guidedPaths.label",
+              message: "Guided paths",
+            })}
+          </h2>
+          <span className={styles.guidedPathsSubtitle}>
+            {translate({
+              id: "apps.guidedPaths.subtitle",
+              message: "Step-by-step on cardano.org",
+            })}
+          </span>
+        </div>
+        <ul className={styles.guidedPathChipList}>
+          {paths.map((p) => (
+            <li key={p.to}>
+              <Link to={p.to} className={styles.guidedPathChip}>
+                {p.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className={styles.guidedPathChipList}>
-        {paths.map((p) => (
-          <li key={p.to}>
-            <Link to={p.to} className={styles.guidedPathChip}>
-              {p.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -585,7 +588,7 @@ function AllAppsReveal() {
     <section className={clsx("container", styles.section, styles.allAppsReveal)}>
       <button
         type="button"
-        className={clsx("button button--secondary", styles.showAllButton)}
+        className="button button--secondary"
         onClick={() => setShown(true)}
       >
         {translate(

@@ -9,6 +9,7 @@ import LinkCardRow from "@site/src/components/Layout/LinkCardRow";
 import { CompletedHardFork, Explanation, HardFork, Section, VersionLine, openEntry, versionOf } from "@site/src/components/Roadmap";
 import { getCompletedChanges, getHardForks, getResearch } from "@site/src/data/roadmap";
 import { getHardForkHistory } from "@site/src/data/hardforks";
+import LedgerHistoryTeaser from "@site/src/components/Medusa/LedgerHistoryTeaser";
 import useHashTarget from "@site/src/utils/useHashTarget";
 
 export default function Roadmap() {
@@ -35,6 +36,7 @@ export default function Roadmap() {
           message: "What the next hard fork changes and how far along it is.",
         })}
         bannerType="starburst"
+        titleSize="h1"
       />
       <main>
         <BoundaryBox>
@@ -54,6 +56,8 @@ export default function Roadmap() {
               <CompletedHardFork key={item.epoch} item={item} changes={completedChanges[versionOf(item)]} />
             ))}
           </Section>
+          <SpacerBox size="medium" />
+          <LedgerHistoryTeaser />
           <Section id="about" title={translate({ id: "roadmap.section.about", message: "About hard forks" })}>
             <Explanation
               id="hard-fork"

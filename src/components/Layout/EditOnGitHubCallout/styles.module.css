@@ -1,7 +1,7 @@
 /* Closing callout that invites readers to fix the page on GitHub. */
 .callout {
-  margin-top: 4rem;
-  padding: 3rem 1.5rem;
+  margin-top: var(--site-space-2xl);
+  padding: var(--site-space-xl) var(--site-space-md);
   border-top: 1px solid var(--ifm-color-emphasis-200);
   text-align: center;
   display: flex;
@@ -18,14 +18,15 @@
   justify-content: center;
   background: var(--ifm-color-emphasis-100);
   color: var(--ifm-color-emphasis-900);
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
 }
 
-.heading {
+.callout .heading {
   margin: 0 0 0.6rem;
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-size: var(--site-fs-h2);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
 }
 
 .copy {
@@ -34,27 +35,4 @@
   font-size: 1rem;
   line-height: 1.55;
   color: var(--ifm-color-emphasis-700);
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.75rem 1.4rem;
-  border-radius: 999px;
-  border: 1px solid var(--ifm-color-emphasis-400);
-  background: transparent;
-  color: var(--ifm-color-emphasis-900);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color var(--site-duration-fast) ease, background var(--site-duration-fast) ease, transform var(--site-duration-fast) ease;
-}
-
-.button:hover {
-  border-color: var(--ifm-color-emphasis-700);
-  background: var(--ifm-color-emphasis-100);
-  color: var(--ifm-color-emphasis-900);
-  text-decoration: none;
-  transform: translateY(var(--site-lift-xs));
 }

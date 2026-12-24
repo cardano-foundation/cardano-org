@@ -6,8 +6,10 @@
  * The logos spread across the full content width at every screen size,
  * whatever their number, with the first and last aligned to the content
  * edges and equal gaps in between. Each slot is as wide as its logo (up to
- * 200px, so the widest wordmarks reach the full 44px height). On phones the logos get smaller and may wrap; each row is then
- * spaced evenly so a shorter last row stays balanced.
+ * 200px, so the widest wordmarks reach the full 44px height). Below 1200px
+ * the logos and gaps shrink with the screen, so they stay in one row. On
+ * phones they wrap, and each row is spaced evenly so a shorter last row
+ * stays balanced.
  */
 .strip {
   display: flex;
@@ -61,13 +63,23 @@
 
 /* Scoped under .strip so these win however the production bundle orders the
    media block relative to the base rules. */
-@media (max-width: 480px) {
+@media (max-width: 1199px) {
+  ul.strip {
+    column-gap: var(--site-space-sm);
+  }
+
+  .strip .slot {
+    height: clamp(28px, 3.6vw, 44px);
+  }
+}
+
+@media (max-width: 640px) {
   ul.strip {
     justify-content: space-evenly;
     gap: var(--site-space-md) var(--site-space-xs);
   }
 
-  .strip .slot {
+  ul.strip .slot {
     height: 32px;
   }
 }

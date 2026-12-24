@@ -3,8 +3,15 @@
 .appIconRow {
   --logo-bg: var(--ifm-color-emphasis-100);
   --logo-fit: cover;
-  --logo-fallback-color: #fff;
+  --logo-fallback-color: var(--site-white);
   --logo-fallback-spacing: -0.02em;
+}
+
+/* The same light plate as the LogoTile default. The neutral above is the page
+   color in dark mode, where dark logos disappear. */
+[data-theme="dark"] .appIconTile,
+[data-theme="dark"] .appIconRow {
+  --logo-bg: var(--site-clarity);
 }
 
 .appIconTile {

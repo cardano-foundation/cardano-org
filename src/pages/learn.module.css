@@ -1,74 +1,88 @@
-.cardGrid {
-  margin: 1.5rem 0;
+/* /learn, Figma "Learn Desktop 1440 [Expanded]" (1074:20024) and
+   "Learn Mobile 390 [Expanded]" (1077:7048). */
+.page {
+  background-color: var(--site-surface-page);
 }
 
-.card {
+.inner {
+  width: min(100% - 2 * var(--site-page-margin), var(--site-content-max));
+  margin-inline: auto;
+}
+
+.overviewSection {
+  padding: var(--site-space-xl) 0;
+}
+
+.stagesSection {
+  padding: var(--site-space-2xl) 0 var(--site-section-space-lg);
+}
+
+/* Divider above the first stage; every stage draws the one below it. */
+.stages {
+  border-top: 1px solid var(--site-border);
+}
+
+/* Three equal columns: the quiz in the first, the topic cards in two
+   columns across the other two, as in Figma (411px + 2 x 411px). */
+.panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--site-space-md);
+  align-items: start;
+}
+
+/* Exactly two topic columns on desktop. A minimum column width would drop
+   to one column at 997px, where the two columns are 0.4px too narrow. */
+.topics.topics {
+  --grid-gap: var(--site-space-md);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-column: span 2;
+  margin: 0;
+}
+
+.topics .topic {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.25rem;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: var(--ifm-global-radius);
-  background: var(--ifm-background-surface-color);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color var(--site-duration-fast) ease, transform var(--site-duration-fast) ease;
+  margin: 0;
 }
 
-.card:hover,
-.card:focus-visible {
-  border-color: var(--ifm-color-primary);
-  transform: translateY(var(--site-lift));
-  color: inherit;
-  text-decoration: none;
+/* The card fills its cell, so the cards in a row end on one line when one
+   of them has a longer title or description. */
+.topics .topic > * {
+  flex: 1 0 auto;
 }
 
-.cardIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  font-size: 1.1rem;
-  color: var(--ifm-color-primary);
-  background: rgba(0, 51, 173, 0.1);
+.ctaSection {
+  padding: var(--site-space-xl) 0;
 }
 
-.cardTitle {
-  font-weight: 700;
-  color: var(--ifm-color-primary);
-}
+@media (max-width: 996px) {
+  .overviewSection {
+    padding: var(--site-space-lg) 0 var(--site-space-2xs);
+  }
 
-.cardText {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--ifm-color-emphasis-800);
-}
+  /* With the banner's own 48px margin, 56px above and below it. */
+  .stagesSection {
+    padding: var(--site-space-md) 0 var(--site-space-2xs);
+  }
 
-[data-theme='dark'] .cardIcon {
-  color: #8fb1ff;
-  background: rgba(119, 161, 255, 0.18);
-}
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px; /* Figma gap, no token */
+  }
 
-[data-theme='dark'] .cardTitle {
-  color: #8fb1ff;
-}
+  /* The last stage has no quiz, so its empty column goes away. */
+  .quizColumn:empty {
+    display: none;
+  }
 
-.stageMeta {
-  display: inline-block;
-  margin-bottom: 0.75rem;
-  padding: 0.2rem 0.7rem;
-  border-radius: var(--site-radius-pill);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ifm-color-primary);
-  background: rgba(0, 51, 173, 0.1);
-}
+  .topics.topics {
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: auto;
+    --grid-gap: var(--site-space-xs);
+  }
 
-[data-theme='dark'] .stageMeta {
-  color: #8fb1ff;
-  background: rgba(119, 161, 255, 0.18);
+  .ctaSection {
+    padding: 0 0 var(--site-space-2xs);
+  }
 }

@@ -1,7 +1,18 @@
+/* Space below the hero, on top of the 20px of the zoom background. */
+.hub {
+  padding-top: var(--site-space-2xl);
+}
+
+@media (max-width: 996px) {
+  .hub.hub {
+    padding-top: var(--site-space-lg);
+  }
+}
+
 .learnLink {
   margin: 0 0 var(--site-space-md);
   text-align: center;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .academyBanner {
@@ -17,29 +28,6 @@
 
 .academyBanner p {
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-heading-color);
-}
-
-.academyBannerButton {
-  max-width: 100%;
-  padding: var(--site-space-2xs) var(--site-space-md);
-  border-radius: var(--site-radius-pill);
-  background: var(--ifm-color-primary);
-  color: var(--ifm-color-white);
-  font-weight: 600;
-  text-align: center;
-  white-space: normal;
-}
-
-.academyBannerButton:hover {
-  background: var(--ifm-color-primary-dark);
-  color: var(--ifm-color-white);
-  text-decoration: none;
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .academyBannerButton {
-  background-color: var(--ifm-color-primary-darker);
 }

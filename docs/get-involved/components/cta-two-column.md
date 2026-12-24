@@ -1,6 +1,6 @@
 ---
 title: CTA Two Column
-description: Render a two-column call to action with independent title, text, and white button per column using the CtaTwoColumn component on cardano.org.
+description: Render a two-column call to action with independent title, text, and cream button per column using the CtaTwoColumn component on cardano.org.
 ---
 
 import BackgroundWrapper from '@site/src/components/Layout/BackgroundWrapper';
@@ -9,7 +9,7 @@ import CtaTwoColumn from '@site/src/components/Layout/CtaTwoColumn';
 
 ## CtaTwoColumn
 
-Two side-by-side columns, each with an optional heading, optional text, and an optional white button. Every part is controlled separately through `left*` and `right*` props. The wrapper sets white text, so place it inside a dark or colored [Background Wrapper](./background-wrapper.md).
+Two side-by-side columns, each with an optional heading, optional text, and an optional cream button (Clarity with Obsidian text, as the Brand button of the Figma "Banner / CTA"). Every part is controlled separately through `left*` and `right*` props. The wrapper sets light text (`--site-text-on-brand`), so place it inside a dark or colored [Background Wrapper](./background-wrapper.md).
 
 The column split adapts to the content. When the right column has a title or text, both columns are `col--6`. When the right column only holds a button (or nothing), the left column widens to `col--7` and the right narrows to `col--5`.
 
@@ -58,13 +58,13 @@ Text on the left, a centered button on the right:
 |------|------|---------|-------------|
 | `leftTitle` | `string` | - | Optional title in the left column, an `<h1>` by default (see `headingLevel`). |
 | `leftText` | `string` \| `string[]` | - | Optional text in the left column. A string renders one `<p>`, an array renders one `<p>` per entry. Plain strings, no markdown parsing. |
-| `leftButtonLabel` | `string` | - | Optional. When set, a white button renders in the left column. |
+| `leftButtonLabel` | `string` | - | Optional. When set, a cream button renders in the left column. |
 | `leftButtonLink` | `string` | - | Target of the left button. |
 | `leftHeadingDot` | `boolean` | - | Adds the `headingDot` class to the left title. |
 | `leftButtonAlign` | `string` | - | `'center'` centers the left button. Any other value keeps the default left alignment. |
 | `rightTitle` | `string` | - | Optional title in the right column, an `<h1>` by default (see `headingLevel`). |
 | `rightText` | `string` \| `string[]` | - | Optional text in the right column, same rules as `leftText`. |
-| `rightButtonLabel` | `string` | - | Optional. When set, a white button renders in the right column. |
+| `rightButtonLabel` | `string` | - | Optional. When set, a cream button renders in the right column. |
 | `rightButtonLink` | `string` | - | Target of the right button. |
 | `rightHeadingDot` | `boolean` | - | Adds the `headingDot` class to the right title. |
 | `rightButtonAlign` | `string` | - | `'center'` centers the right button. Any other value keeps the default left alignment. |
@@ -89,6 +89,7 @@ Text on the left, a centered button on the right:
 
 ## Notes
 
+- Both titles use Headline 2 (36px, 28px at 996px and below) with balanced lines, so they fit the half-width columns.
 - Consumers pass already translated strings. The component contains no text of its own.
 - Unlike [Dotted Image With Text](./dotted-image-with-text.md), the text here is rendered as is. Markdown-style links or bold markers appear literally.
 - Both columns stack vertically on narrow screens through the Infima `row` and `col` classes.

@@ -19,7 +19,11 @@ import AppGrid from '@site/src/components/AppGrid';
 
 import AppGrid from '@site/src/components/AppGrid';
 
+<div className="component-demo">
+
 <AppGrid categories={['dex']} limit={4} />
+
+</div>
 
 ---
 

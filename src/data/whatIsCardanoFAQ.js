@@ -1,10 +1,12 @@
 import { translate } from "@docusaurus/Translate";
 
 // Same shape as the JSON FAQ files, but as literal translate() calls so the
-// strings reach Crowdin. FAQSection renders it through its data prop.
+// strings reach Crowdin. FAQSection renders it through its data prop. The
+// `key` lets a page pick entries; /what-is-cardano shows all but "speed".
 export function getWhatIsCardanoFAQ() {
   return [
     {
+      key: "crypto",
       question: translate({ id: "whatIsCardano.faq.crypto.q", message: "Is Cardano a cryptocurrency?" }),
       answer: [
         translate({
@@ -15,6 +17,7 @@ export function getWhatIsCardanoFAQ() {
       ],
     },
     {
+      key: "pos",
       question: translate({ id: "whatIsCardano.faq.pos.q", message: "Is Cardano proof of stake?" }),
       answer: [
         translate({
@@ -25,6 +28,7 @@ export function getWhatIsCardanoFAQ() {
       ],
     },
     {
+      key: "slashing",
       question: translate({ id: "whatIsCardano.faq.slashing.q", message: "Can I lose my ada by staking?" }),
       answer: [
         translate({
@@ -35,6 +39,7 @@ export function getWhatIsCardanoFAQ() {
       ],
     },
     {
+      key: "speed",
       question: translate({ id: "whatIsCardano.faq.speed.q", message: "How long does a transaction take?" }),
       answer: [
         translate({
@@ -45,6 +50,7 @@ export function getWhatIsCardanoFAQ() {
       ],
     },
     {
+      key: "control",
       question: translate({ id: "whatIsCardano.faq.control.q", message: "Who controls Cardano?" }),
       answer: [
         translate({
@@ -55,6 +61,7 @@ export function getWhatIsCardanoFAQ() {
       ],
     },
     {
+      key: "build",
       question: translate({ id: "whatIsCardano.faq.build.q", message: "What can I build on Cardano?" }),
       answer: [
         translate({

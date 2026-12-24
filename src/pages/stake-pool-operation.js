@@ -19,6 +19,7 @@ import { translate } from '@docusaurus/Translate';
 function HomepageHeader() {
   return (
     <SiteHero
+      titleSize="h1"
       title={[
         translate({ id: 'stakePoolOperation.hero.title1', message: 'Designed For Mass Participation' }),
         <br key="line1" />, /*FIXME: too hacky */
@@ -40,7 +41,7 @@ export default function Home() {
       <OpenGraphInfo pageName="stake-pool-operation" />
       <HomepageHeader />
       <main>
-        <BackgroundWrapper backgroundType={"solidGrey"}>
+        <BackgroundWrapper backgroundType={"solidGrey"} style={{ paddingBottom: "var(--site-space-xl)" }}>
           <BoundaryBox>
             <Divider headingLevel={2} text={translate({ id: 'stakePoolOperation.whatIsStaking.divider', message: 'What is staking?' })} />
             {/* TwoColumnBox renders plain strings, so the glossary links are parsed here */}
@@ -96,7 +97,7 @@ export default function Home() {
           </BoundaryBox>
         </BackgroundWrapper>
 
-        <BackgroundWrapper backgroundType={"solidBlue"}>
+        <BackgroundWrapper backgroundType={"ada"}>
           <BoundaryBox>
             <CtaTwoColumn headingLevel={2}
               leftTitle={translate({ id: 'stakePoolOperation.setupCta.title', message: 'How do I set up a stake pool?' })}
@@ -109,11 +110,6 @@ export default function Home() {
               rightButtonLink={"https://developers.cardano.org/docs/operators/"}
               rightButtonAlign={"center"}
             />
-          </BoundaryBox>
-        </BackgroundWrapper>
-
-        <BackgroundWrapper backgroundType={"ada"}>
-          <BoundaryBox>
             <CtaOneColumn headingLevel={2}
               title={translate({ id: 'stakePoolOperation.calculatorCta.title', message: 'Try our staking calculator to see how much ada you could receive by running a stake pool.' })}
               buttonLabel={translate({ id: 'stakePoolOperation.calculatorCta.buttonLabel', message: 'Try Out' })}

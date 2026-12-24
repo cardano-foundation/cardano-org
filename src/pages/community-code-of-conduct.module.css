@@ -1,0 +1,9 @@
+.page {
+  padding-top: var(--site-space-2xl);
+}
+
+@media (max-width: 996px) {
+  .page {
+    padding-top: var(--site-space-xl);
+  }
+}

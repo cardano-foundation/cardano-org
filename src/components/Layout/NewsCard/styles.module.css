@@ -1,0 +1,371 @@
+/* Card / News Article (Figma 1052:6205), Card / News (594:2746), and their
+   mobile versions (1052:6313, 773:8608). */
+.card {
+  display: flex;
+  min-width: 0;
+  color: var(--site-text-primary);
+  text-decoration: none;
+}
+
+.card:hover {
+  color: var(--site-text-primary);
+  text-decoration: none;
+}
+
+.card:hover .title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.imageFrame {
+  display: block;
+  overflow: hidden;
+  background-color: var(--site-surface-inverse);
+}
+
+/* In dark mode a hairline in the divider color keeps dark thumbnails from
+   melting into the page. */
+html[data-theme="dark"] .imageFrame {
+  border: 1px solid var(--site-border);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--site-duration-slow) var(--site-ease);
+}
+
+.card:hover .image {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .image {
+    transform: none;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Source, rule, date, and category in the accent color. The meta clips its
+   left edge only, to hide the separator slot that starts a line (below). */
+.meta {
+  clip-path: inset(-100vh -100vw -100vh 0);
+  font-size: var(--site-fs-small);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-accent);
+}
+
+/* Meta line. Every item starts with a separator slot of the same width,
+   --meta-sep: the gap, the rule or bullet, and the gap again. The first item
+   gets an empty slot. The line is shifted left by one slot, so the slot of
+   whichever item starts a line falls outside the clipped .meta, and a line
+   break never leaves a rule or bullet at the start or end of a line. */
+.metaLine {
+  --meta-gap: 10px;
+  --meta-rule: 40px;
+  --meta-dot: 0.4em;
+  --meta-sep: calc(2 * var(--meta-gap) + var(--meta-rule));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--site-space-3xs);
+  margin-inline-start: calc(-1 * var(--meta-sep));
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.metaItem:first-child {
+  padding-inline-start: var(--meta-sep);
+}
+
+.source,
+.category {
+  font-weight: var(--site-fw-semibold);
+}
+
+.date {
+  font-weight: var(--site-fw-light);
+}
+
+.rule {
+  flex-shrink: 0;
+  width: var(--meta-rule);
+  margin-inline: var(--meta-gap);
+  border-top: 0.5px solid currentColor;
+}
+
+/* The bullet sits at the end of a slot as wide as the rule's, one gap before
+   the category, so it is clipped the same way at the start of a line. Inside
+   a line, the item before it is pulled closer (below), so the bullet has one
+   gap on each side, like the rule. It is drawn as generated content, so a
+   clipped bullet is not page text. */
+.bullet {
+  display: none;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  width: var(--meta-sep);
+  padding-inline-end: var(--meta-gap);
+}
+
+.bullet::before {
+  content: "\2022";
+  width: var(--meta-dot);
+  text-align: center;
+}
+
+.card .title {
+  margin: 0;
+  font-weight: var(--site-fw-light);
+  color: var(--site-text-primary);
+}
+
+.excerpt {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+}
+
+/* ---------- Article ---------- */
+.article {
+  flex-direction: column;
+  gap: 28px;
+}
+
+.article .imageFrame {
+  aspect-ratio: 420 / 236;
+  border-radius: var(--site-radius-lg);
+}
+
+.article .source,
+.article .date {
+  text-transform: uppercase;
+}
+
+/* The article meta line shows source and date only; the tags carry the topic. */
+.article .categoryItem {
+  display: none;
+}
+
+.article .title {
+  font-size: var(--site-fs-h4);
+  line-height: 1.25;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.tagsLabel {
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-small-bold-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-accent);
+}
+
+/* Outline tag. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 35px;
+  padding: 0 14px;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-accent);
+  border: 1px solid var(--site-text-accent);
+  border-radius: var(--site-radius-pill);
+}
+
+/* ---------- Row ---------- */
+.card.row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 420fr) minmax(0, 420fr);
+  gap: 40px;
+  padding-top: 31px;
+  border-top: 1px solid var(--site-text-primary);
+}
+
+/* One column: source, a short rule, date, and category, 10px apart. */
+.row .metaLine {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-inline-start: 0;
+}
+
+.row .metaItem {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.row .metaItem:first-child {
+  padding-inline-start: 0;
+}
+
+.row .rule {
+  width: 22px;
+  margin-inline: 0;
+}
+
+.row .date,
+.row .category {
+  text-transform: uppercase;
+}
+
+/* Category sits on its own line below the date, without the bullet. */
+.row .bullet {
+  display: none;
+}
+
+.row .date {
+  margin-bottom: -6px;
+}
+
+.row .content {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.row .imageFrame {
+  grid-column: 3;
+  grid-row: 1;
+  aspect-ratio: 420 / 236;
+  border-radius: 14px;
+}
+
+.row .title {
+  font-size: var(--site-fs-h3);
+  line-height: var(--site-type-h3-lh);
+  letter-spacing: var(--site-type-h3-ls);
+}
+
+/* The row meta is Purple in dark mode, as in Figma. */
+html[data-theme="dark"] .row .meta {
+  color: var(--site-purple);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 996px) {
+  .card.article,
+  .card.row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--site-space-sm);
+    padding: var(--site-space-md) 0;
+  }
+
+  .content {
+    gap: 10px;
+  }
+
+  /* 350 x 197 at 390px, the same shape on wider screens. */
+  .article .imageFrame {
+    aspect-ratio: 350 / 197;
+  }
+
+  .article .metaLine {
+    --meta-gap: var(--site-space-2xs);
+    --meta-rule: var(--site-space-sm);
+  }
+
+  .article .rule {
+    border-top-width: 1px;
+  }
+
+  .article .metaLine .categoryItem,
+  .article .metaLine .bullet {
+    display: flex;
+  }
+
+  /* Takes back the part of the bullet slot the dot does not use. When the
+     category wraps, this item ends its line and may reach up to that much
+     (about 10px) past the column, which .meta leaves visible. */
+  .article .metaLine .metaItem:has(+ .categoryItem) {
+    margin-inline-end: calc(var(--meta-dot) - var(--meta-rule));
+  }
+
+  .article .category {
+    text-transform: uppercase;
+  }
+
+  .article .title {
+    font-size: var(--site-fs-h3);
+    line-height: var(--site-type-h3-lh);
+    letter-spacing: var(--site-type-h3-ls);
+  }
+
+  .article .excerpt {
+    font-size: var(--site-fs-small);
+    line-height: var(--site-type-small-lh);
+    letter-spacing: 0.015em;
+  }
+
+  .tags {
+    display: none;
+  }
+
+  /* Mobile / Card / News: rule on top, square image, then meta and text. */
+  .card.row {
+    padding: var(--site-space-md) 0 var(--site-space-lg);
+  }
+
+  .row .imageFrame {
+    order: -1;
+    aspect-ratio: auto;
+    height: 197px;
+    border-radius: 0;
+  }
+
+  /* No separators on the phone row, so a plain gap. */
+  .row .meta .metaLine,
+  .row .meta .metaItem {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .row .meta .metaLine {
+    gap: var(--site-space-xs);
+  }
+
+  .row .rule {
+    display: none;
+  }
+
+  .row .date,
+  .row .category {
+    margin: 0;
+    font-size: var(--site-fs-xs);
+    font-weight: var(--site-fw-regular);
+    line-height: var(--site-type-xs-lh);
+    letter-spacing: 0.02em;
+    color: var(--site-text-secondary);
+  }
+
+  .row .title {
+    font-size: var(--site-fs-h2);
+    line-height: var(--site-type-h2-lh);
+    letter-spacing: var(--site-type-h2-ls);
+  }
+}

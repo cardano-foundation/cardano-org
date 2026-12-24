@@ -129,7 +129,9 @@ export default function AmbassadorsImpactStories() {
 
   return (
     <section id="stories">
-      <TitleWithText headingLevel={2}
+      <TitleWithText
+        className={styles.sectionHeader}
+        headingLevel={2}
         title={translate({
           id: "ambassadors.stories.title",
           message: "Real stories from Ambassadors making a difference",

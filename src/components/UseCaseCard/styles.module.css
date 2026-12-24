@@ -1,43 +1,67 @@
+/* Card / Use Case (Figma 594:2743) and Mobile / Card / Use Case (773:8607).
+   With an icon instead of artwork the card keeps a border, so a grid of
+   them still reads as cards on the page surface. */
 .useCaseCard {
+  --card-radius: 14px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 1.25rem;
-  border-radius: 12px;
-  background: var(--ifm-card-background-color);
-  border: 1px solid var(--ifm-color-emphasis-200);
-  transition: transform var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease, border-color var(--site-duration-base) ease;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--site-text-primary);
+  background-color: var(--site-surface-page);
+  border-radius: var(--card-radius);
+  transition-property: transform, box-shadow, border-color;
+  transition-duration: var(--site-duration-base);
+  transition-timing-function: var(--site-ease);
+}
+
+.withIcon {
+  border: 1px solid var(--site-border);
 }
 
 .useCaseCard.clickable {
   text-decoration: none;
-  color: inherit;
   cursor: pointer;
 }
 
-.useCaseCard.clickable:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 2px;
+.useCaseCard.clickable:hover {
+  color: var(--site-text-primary);
+  text-decoration: none;
+  transform: translateY(var(--site-lift));
+  box-shadow: var(--site-shadow-sm);
 }
 
-.useCaseCard.clickable:hover {
-  transform: translateY(var(--site-lift-lg));
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  border-color: var(--ifm-color-primary);
-  text-decoration: none;
-  color: inherit;
+.withIcon.clickable:hover {
+  border-color: var(--site-text-accent);
+}
+
+/* Header artwork, cropped to 228px as in Figma. */
+.artFrame {
+  position: relative;
+  height: 228px;
+  overflow: hidden;
+}
+
+/* Figma places the art 426.6 x 228 in a 411px card: it fills the header
+   height and overflows the sides a little. On wider cards it grows with the
+   card and is cropped at the bottom. */
+.art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(103.8%, calc(228px * 859 / 459.12));
+  transform: translateX(-50%);
 }
 
 .iconWrapper {
-  width: 48px;
-  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f0f4ff;
-  border-radius: 10px;
-  margin-bottom: 0.75rem;
+  width: 48px;
+  height: 48px;
+  margin: var(--site-space-lg) var(--site-space-lg) 0;
+  background-color: var(--site-tint-strong);
+  border-radius: var(--site-radius-lg);
 }
 
 .icon {
@@ -45,32 +69,87 @@
   height: 24px;
 }
 
-html[data-theme='dark'] .icon {
+html[data-theme="dark"] .icon {
   filter: invert(1) brightness(2);
 }
 
-html[data-theme='dark'] .iconWrapper {
-  background: rgba(var(--ifm-color-primary-rgb), 0.15);
-}
-
 .cardBody {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 20px var(--site-space-lg) 40px;
 }
 
-.cardTitle {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 0 0 0.25rem 0;
-  color: var(--ifm-heading-color);
+/* The button label wraps inside the card (global .button rule). A
+   single word wider than the card, such as a long Japanese katakana phrase,
+   may break anywhere instead of running past the card edge, which clips it.
+   The auto margin lines up the buttons of a row of cards at the bottom. */
+.cardBody .button {
+  margin-top: auto;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.withIcon .cardBody {
+  padding-bottom: var(--site-space-lg);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Headline 4 in the accent color; the compound selector outranks the global
+   h3 rule. */
+.useCaseCard .cardTitle {
+  margin: 0;
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--site-text-accent);
 }
 
 .cardSummary {
-  font-size: 0.813rem;
-  line-height: 1.4;
-  color: var(--ifm-color-emphasis-700);
   margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-secondary);
 }
 
-html[data-theme='dark'] .useCaseCard.clickable:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+/* Three narrow cards next to each other: less side padding leaves more room
+   for the button label. */
+@media (max-width: 1200px) {
+  .useCaseCard.withArt .cardBody {
+    padding-inline: 20px;
+  }
+
+  .useCaseCard.withArt .button {
+    --ifm-button-padding-horizontal: var(--site-space-xs);
+  }
+}
+
+/* Mobile: the card keeps its radius, and the art card gets 20px side
+   padding, as in the What is Cardano mobile frame (Figma 891:6265). */
+@media (max-width: 996px) {
+  .cardBody {
+    gap: 20px;
+    padding: 20px var(--site-space-md) var(--site-space-md);
+  }
+
+  .useCaseCard .iconWrapper {
+    margin: var(--site-space-md) var(--site-space-md) 0;
+  }
+
+  .useCaseCard .cardTitle {
+    line-height: 1.3;
+  }
+
+  .withArt .button {
+    width: 100%;
+  }
 }

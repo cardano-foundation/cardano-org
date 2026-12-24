@@ -61,10 +61,10 @@ export default function AccountabilityRole({ role }) {
 
           <div className={styles.sidebarButtons}>
             {role.verifyAndAct.map((a, i) => (
-              <Link key={i} to={a.href} className={styles.primaryBtn}>{a.label}</Link>
+              <Link key={i} to={a.href} className="button button--primary button--sm">{a.label}</Link>
             ))}
             {role.benchmarks.checkIndividuals && (
-              <Link to={role.benchmarks.checkIndividuals.href} className={styles.secondaryBtn}>
+              <Link to={role.benchmarks.checkIndividuals.href} className="button button--outline button--primary button--sm">
                 {role.benchmarks.checkIndividuals.label}
               </Link>
             )}

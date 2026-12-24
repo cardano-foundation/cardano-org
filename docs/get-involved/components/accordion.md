@@ -5,7 +5,7 @@ description: Show a list of expandable questions and answers with accessible tog
 
 ## Accordion
 
-The `Accordion` component renders a list of expandable question and answer rows: a semibold question on the left, a plus or minus icon on the right, and the answer revealed underneath when the row is open. Rows sit directly on the page background and are separated by hairlines. It powers the FAQ on the [Programmable Tokens](/programmable-tokens) page, every [FAQ Section](../faq-component.md), and the FAQ on the [Governance](/governance#faq) page, and works for any short list of disclosures.
+The `Accordion` component renders a list of expandable question and answer rows, following the Figma component "Accordion / Item": a Headline 4 question on the left, a plus or close icon on the right, and the answer in the secondary text color underneath when the row is open. Rows sit directly on the page background, each with a hairline above it and one hairline below the list. Below 996px the rows follow "Mobile / Accordion / Item": smaller type, tighter rows, and a plus or minus icon. It powers the FAQ on the [Programmable Tokens](/programmable-tokens) page, every [FAQ Section](../faq-component.md), and the FAQ on the [Governance](/governance#faq) page, and works for any short list of disclosures.
 
 ## Features
 
@@ -15,8 +15,8 @@ The `Accordion` component renders a list of expandable question and answer rows:
 - **Single-open by default** - opening a row closes the others; pass `allowMultiple` to keep several open at once
 - **Optional starting state** - `defaultOpenIndex` opens one row on first render
 - **Rich answers** - string arrays support `- ` bullet lines, `[text](url)` links, and `**bold**`, or pass any React node
-- **Dark mode support** - text, borders, and icons use theme-aware tokens, and there is no card surface to invert
-- **Reduced motion** - the open and close transition and the hover color change are turned off for users who prefer reduced motion, so rows open instantly
+- **Dark mode support** - text, borders, and icons use the semantic tokens, and there is no card surface to invert
+- **Reduced motion** - the open and close transition and the hover color change run on the motion tokens, which drop to zero for users who prefer reduced motion, so rows open instantly
 
 ## Basic Usage
 
@@ -147,22 +147,22 @@ export const LEVEL_ITEMS = [
 
 The component uses CSS modules. Override styles by targeting these classes:
 
-- `.accordion` - the wrapper around all rows
-- `.item` - one question and answer row (`.itemOpen` is added while it is expanded)
+- `.accordion` - the wrapper around all rows, draws the hairline below the last row
+- `.item` - one question and answer row with the hairline above it (`.itemOpen` is added while it is expanded)
 - `.heading` - the `<h3>` around the trigger button
 - `.trigger` - the toggle button
 - `.question` - the question text inside the button
-- `.icon` - the plus or minus icon
+- `.icon` - the 34px icon box; the plus and close glyphs (`/img/web2026/blocks/accordion-*.svg`) are CSS masks filled with `--site-text-secondary`, so they follow the theme
 - `.panel` - the answer region; its grid row animates between closed and open
 - `.panelInner` - clips the answer while the panel is collapsing or expanding
-- `.panelContent` - the answer text (type, color, and the 940px width cap)
+- `.panelContent` - the answer text (Body Base, `--site-text-secondary`, and the 682px width cap)
 
 These class names are hashed by CSS modules, so a page cannot target them by name. To restyle a single instance, pass a `className` and target element types under it from the page's CSS module (for example `.faq h3 button`). Such element selectors depend on the heading level: `h3 button` only matches with the default `headingLevel`. All FAQs on the site use the default look, so prefer changing it here over a page override.
 
 ## Notes
 
 - Answers use the same string-array format as the FAQ JSON files in `src/data/` (for example `operationFAQ.json`), so existing FAQ data can be passed to `items` unchanged.
-- [`FAQSection`](../faq-component.md) renders this accordion below a "FAQ" Divider heading with a `#faq` anchor, with several answers open at once. Use `Accordion` directly when the section has its own heading.
+- [`FAQSection`](../faq-component.md) renders this accordion next to a large "FAQ" title (the Figma "Block / FAQ"), with a `#faq` anchor and several answers open at once. Use `Accordion` directly when the section has its own heading.
 - Rows render as `<h3>` elements by default, so place the component under a section heading rather than directly under the page title. Set `headingLevel` to match the outline. Use `0` only when the questions are not part of the page outline, the buttons keep their accessible names either way.
 - To scroll to a row right after another row above it closes, wait for `whenSettled(element)` (a named export) first. It resolves once the transitions inside `element` have finished, so the scroll target no longer moves. `GovernanceFAQ` does this for its popular questions.
 - Provide questions and answers through `@docusaurus/Translate` so they remain translatable.

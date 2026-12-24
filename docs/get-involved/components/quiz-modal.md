@@ -39,7 +39,7 @@ Hub mode, from `src/components/QuizHub/index.js`:
   onRecord={onRecord}
   academyCta={getAcademyCta(entry.academyKey, entry.id)}
   buttonText={translate({ id: 'quiz.hub.start', message: 'Start quiz' })}
-  buttonClassName={styles.cardCta}
+  buttonClassName={clsx('button button--primary button--sm button--block', styles.cardCta)}
 />
 ```
 
@@ -54,7 +54,7 @@ Hub mode, from `src/components/QuizHub/index.js`:
 | `passingScore` | `number` | `60` | Forwarded to `Quiz`. Minimum percentage to pass. |
 | `onRecord` | `function` | `null` | Forwarded to `Quiz`. `(correct, total) => void`, switches the quiz into hub mode. |
 | `academyCta` | `object` | `null` | Forwarded to `Quiz`. Follow-up link shown on the hub mode result screen. |
-| `buttonClassName` | `string` | - | Forwarded to `Modal`. Replaces the default trigger button style. |
+| `buttonClassName` | `string` | `"button button--primary"` | Forwarded to `Modal`. Classes of the trigger button, a shared [button](./buttons.md) by default. |
 
 ## Live Preview
 

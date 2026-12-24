@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
+import clsx from "clsx";
 import { ReactFlowProvider } from "@xyflow/react";
+import { FaChevronDown } from "react-icons/fa";
 import GovernanceGraphs from "@site/src/components/GovernanceGraphs";
 import {translate} from '@docusaurus/Translate';
 import styles from "./styles.module.css";
@@ -359,13 +361,15 @@ export default function GovernanceCharts({
             className={styles.searchInput}
           />
           <button
-            className={styles.parametersButton}
+            className={`button button--primary button--sm ${styles.parametersButton}`}
             onClick={toggleParametersDropdown}
             ref={parametersButtonRef}
             aria-haspopup="true"
             aria-expanded={parametersDropdownOpen}
           >
-            {translate({id: 'governanceCharts.parametersButton', message: 'Parameters ▼'})}
+            {/* The translations end in a text triangle that sits off the baseline, so an icon takes its place. */}
+            {translate({id: 'governanceCharts.parametersButton', message: 'Parameters ▼'}).replace(/\s*▼$/, '')}
+            <FaChevronDown className={styles.parametersIcon} aria-hidden="true" />
           </button>
         </div>
 
@@ -419,7 +423,7 @@ export default function GovernanceCharts({
             ))}
             {selectedParameters.length > 1 && (
               <button
-                className={`button ${styles.clearTagsButton}`}
+                className="button button--outline button--secondary button--sm"
                 onClick={clearAllTags}
               >
                 {translate({id: 'governanceCharts.clearAll', message: 'Clear All'})}
@@ -436,9 +440,9 @@ export default function GovernanceCharts({
           {Object.values(CATEGORIES).map((category) => (
             <button
               key={category}
-              className={`button ${styles.categoryButton} ${
-                activeCategory === category ? styles.active : ""
-              }`}
+              type="button"
+              className={clsx(styles.categoryButton, activeCategory === category && styles.active)}
+              aria-pressed={activeCategory === category}
               onClick={() => handleCategorySelect(category)}
             >
               {category}
@@ -463,9 +467,7 @@ export default function GovernanceCharts({
                 <div
                   key={index}
                   ref={activeChartId === graph.id ? activeChartRef : null}
-                  className={`${styles.graphItem} ${
-                    index % 2 === 0 ? styles.even : styles.odd
-                  }`}
+                  className={styles.graphItem}
                 >
                   <div
                     className={styles.trigger}
@@ -537,9 +539,7 @@ export default function GovernanceCharts({
               <div
                 key={index}
                 ref={activeChartId === graph.id ? activeChartRef : null}
-                className={`${styles.graphItem} ${
-                  index % 2 === 0 ? styles.even : styles.odd
-                }`}
+                className={styles.graphItem}
               >
                 <div
                   className={styles.trigger}

@@ -4,14 +4,28 @@
 }
 
 .flowGrid {
-  padding: 1rem 0 0.5rem;
+  --stat-cols: 5;
+  padding: var(--site-space-sm) 0 var(--site-space-2xs);
   /* Five figures share one row, a smaller size keeps "-230.0M ada" on one line. */
   --stat-value-size: 1.6rem;
-  --stat-value-size-mobile: 1.4rem;
+  --stat-value-size-mobile: min(1.4rem, 5.8vw);
+}
+
+/* Below the page width five columns are too narrow for "+143.1M ada". */
+@media (max-width: 1240px) {
+  .flowGrid {
+    --stat-value-size: 1.35rem;
+  }
+}
+
+@media (max-width: 996px) {
+  .flowGrid {
+    --stat-cols: 3;
+  }
 }
 
 .fundingGrid {
-  padding: 1rem 0 0.5rem;
+  padding: var(--site-space-sm) 0 var(--site-space-2xs);
 }
 
 /* Reserves its line so the sentence appearing after load does not shift the page. */
@@ -24,19 +38,19 @@
 .fundedList {
   list-style: none;
   padding: 0;
-  margin: 1rem 0;
+  margin: var(--site-space-sm) 0;
 }
 
 .fundedItem {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  padding: 0.75rem 0;
+  padding: var(--site-space-xs) 0;
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .fundedTitle {
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .fundedMeta {
@@ -46,34 +60,44 @@
 
 .toggle {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: var(--site-space-2xs);
+  margin-bottom: var(--site-space-sm);
 }
 
-.toggleButton,
-.toggleActive {
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: var(--ifm-global-radius);
-  padding: 0.35rem 0.9rem;
-  background: transparent;
-  color: var(--ifm-font-color-base);
-  cursor: pointer;
+.toggleButton {
+  min-height: 40px;
+  padding: var(--site-space-2xs) var(--site-space-sm);
   font: inherit;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  color: var(--site-text-primary);
+  background: transparent;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-pill);
+  cursor: pointer;
 }
 
-.toggleActive {
-  background: var(--ifm-color-primary);
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-white);
+.toggleButton:hover {
+  background: var(--site-tint-weak);
+}
+
+.toggleButton.toggleActive,
+.toggleButton.toggleActive:hover {
+  color: var(--site-text-on-brand);
+  background: var(--site-surface-brand);
+  border-color: var(--site-surface-brand);
 }
 
 .outlookGrid {
-  margin-top: 1rem;
+  margin-top: var(--site-space-sm);
 }
 
 .subTitle {
-  margin: 1.5rem 0 0.25rem;
+  margin: var(--site-space-md) 0 var(--site-space-3xs);
   font-size: 1rem;
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0;
 }
 
 .skeleton {
@@ -84,12 +108,6 @@
 .errorBox {
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: var(--ifm-global-radius);
-  padding: 1rem;
-  margin: 1.5rem 0;
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .toggleActive {
-  background-color: var(--ifm-color-primary-darker);
+  padding: var(--site-space-sm);
+  margin: var(--site-space-md) 0;
 }

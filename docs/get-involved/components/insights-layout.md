@@ -64,6 +64,8 @@ export default function InsightsTemplate() {
 
 ## Notes
 
+- The hero title uses the Headline 1 size (`titleSize="h1"`), because the page titles are long.
+- The layout adds the space between the hero and the content, so do not start the children with a [Spacer Box](./spacer-box.md). It also sets the page width, so do not add another [Boundary Box](./boundary-box.md) inside it.
 - All `meta` strings are `translate()` calls in the page file so Crowdin can extract them. The layout itself contains no text.
 - Put [Insights Footer](./insights-footer.md) at the end of the children to show the last-updated line.
 - The insights index only lists pages whose `meta.indexed` is not `false`, so set it to `false` for drafts and templates.

@@ -1,6 +1,6 @@
 import React from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useLocation} from '@docusaurus/router';
+import {useHistorySelector} from '@docusaurus/theme-common';
 import {useAlternatePageUtils} from '@docusaurus/theme-common/internal';
 import DropdownNavbarItem from '@theme/NavbarItem/DropdownNavbarItem';
 
@@ -24,7 +24,7 @@ function MiniProgressBar({ percentage }) {
       height: '3px',
       backgroundColor: 'var(--ifm-color-emphasis-300)',
       borderRadius: '2px',
-      marginTop: '4px',
+      marginTop: 'var(--site-space-3xs)',
       overflow: 'hidden',
     }}>
       <div style={{
@@ -48,7 +48,10 @@ export default function LocaleDropdownNavbarItem({
     i18n: {currentLocale, locales, localeConfigs},
   } = useDocusaurusContext();
   const alternatePageUtils = useAlternatePageUtils();
-  const {search, hash} = useLocation();
+  // Not useLocation(): the server HTML has no query or hash, and with it the
+  // links would keep missing them after a direct load.
+  const search = useHistorySelector((history) => history.location.search);
+  const hash = useHistorySelector((history) => history.location.hash);
 
   const sortedLocales = [...locales].sort((a, b) => (translationStats[b] || 0) - (translationStats[a] || 0));
 
@@ -67,7 +70,7 @@ export default function LocaleDropdownNavbarItem({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '8px',
+            gap: 'var(--site-space-2xs)',
           }}>
             <span>{localeConfigs[locale].label}</span>
             <span style={{

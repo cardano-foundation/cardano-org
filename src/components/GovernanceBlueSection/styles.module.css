@@ -1,13 +1,13 @@
 .sectionWrapper {
-  color: #ffffff;
+  padding-block: var(--site-space-xl);
+  color: var(--site-text-on-brand);
 }
 
-.title {
-  padding-top: 20px;
+.sectionWrapper .title {
+  margin: 0 0 var(--site-space-sm);
 }
 
-.text {
-  width: 60%;
-  text-align: left;
-  padding-bottom: 20px;
+.sectionWrapper .text {
+  max-width: var(--site-measure);
+  margin: 0;
 }
