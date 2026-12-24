@@ -13193,6 +13193,9 @@
   "nodeDiversity.data.scarab.description": {
     "message": "A block-producing node in Scala 3, written to be easy to read and reason about. It is a pre-release meant for testnets, devnets and following mainnet, not for production stake pools."
   },
+  "nodeDiversity.data.tonic.description": {
+    "message": "A pure-Elixir Cardano node running on the Erlang VM. Built with AI-assisted coding."
+  },
   "nodeDiversity.data.tsunagi.description": {
     "message": "An experimental block producer in Zig that forges blocks on the preview testnet. Its README marks it as preview only, not for mainnet."
   },
