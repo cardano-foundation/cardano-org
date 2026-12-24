@@ -19,7 +19,7 @@ const { createSitemapItemsHook } = require('./scripts/sitemap-hreflang');
 const getNavbarItems = require('./src/data/navbar');
 
 // enable or disable the announcement header bar (see 'announcementBar' section below)
-const isAnnouncementActive = true;
+const isAnnouncementActive = false;
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
