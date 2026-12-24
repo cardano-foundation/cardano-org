@@ -2027,10 +2027,16 @@ export const Showcases = [
   {
     title: "1694.io",
     description:
-      "DRep campaign platform on Cardano where DReps build profiles, share updates, and connect with delegators, with live voting history and CIP-1694 resources.",
-    tagline: "DRep campaign profiles and delegator connection hub",
+      "Governance platform where DReps vote, draft rationales with AI, and share notes and CIP-179 polls with delegators. Includes treasury analytics and in-wallet delegation.",
+    tagline: "DRep voting center with polls and treasury analytics",
     preview: require("./app-screenshots/1694-io.webp"),
+    extraPreviews: [
+      require("./app-screenshots/1694-io-voting-center.webp"),
+      require("./app-screenshots/1694-io-ai-rationale.webp"),
+      require("./app-screenshots/1694-io-analytics.webp"),
+    ],
     icon: "/img/app-icons/1694-io.png",
+    metadataLabel: 16940,
     website: "https://www.1694.io",
     source: "https://github.com/lidonation/www.1694.io",
     category: "governance",
