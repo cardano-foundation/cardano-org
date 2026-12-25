@@ -2092,6 +2092,21 @@ export const Showcases = [
     ],
     maintainerPick: false,
   },
+  {
+    title: "Nightlane",
+    description:
+      "Free carrier and broker checks for trucking. Each check's FMCSA facts are fingerprinted and saved on Cardano as a permanent record anyone can verify.",
+    tagline: "Tamper-proof trucking carrier checks",
+    preview: require("./app-screenshots/nightlane.webp"),
+    metadataLabel: 8420,
+    website: "https://www.nightlaneloads.com",
+    source: "https://github.com/Robariano/midnight-loadboard-app",
+    category: "notary",
+    properties: [
+      "opensource",
+    ],
+    maintainerPick: false,
+  },
 ];
 
 export const TagList = Object.keys(Tags);
