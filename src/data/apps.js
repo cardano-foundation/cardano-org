@@ -2101,6 +2101,7 @@ export const Showcases = [
     extraPreviews: [
       require("./app-screenshots/ping-modes.webp"),
       require("./app-screenshots/ping-parquet.webp"),
+      require("./app-screenshots/ping-pitch.webp"),
       require("./app-screenshots/ping-gauntlet.webp"),
       require("./app-screenshots/ping-breakout.webp"),
     ],
