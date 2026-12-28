@@ -2092,6 +2092,18 @@ export const Showcases = [
     ],
     maintainerPick: false,
   },
+  {
+    title: "PassimPay",
+    description: "B2B crypto payment gateway for accepting ada and 74+ cryptocurrencies via API, invoices, and plugins, with auto-conversion to stablecoins and pre-credit AML checks.",
+    tagline: "B2B crypto payment gateway supporting ada checkout",
+    preview: require("./app-screenshots/passimpay.webp"),
+    icon: "/img/app-icons/passimpay.png",
+    website: "https://passimpay.io",
+    source: null,
+    category: "other",
+    properties: [],
+    maintainerPick: false,
+  },
 ];
 
 export const TagList = Object.keys(Tags);
