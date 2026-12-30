@@ -611,7 +611,7 @@
     "message": "Was kann ich mit Ada machen?"
   },
   "howToBuyAda.title": {
-    "message": "How do I buy or sell ada?"
+    "message": "Wie kaufe oder verkaufe ich ada?"
   },
   "howToBuyAda.description1": {
     "message": "Es gibt viele Wege, Ada zu bekommen und Cardano zu nutzen. Mehr dazu unter {whereToGetAdaLink}"
@@ -1463,7 +1463,7 @@
     "description": "Mega menu item label"
   },
   "navbar.mega.label.Why build on Cardano?": {
-    "message": "Why build on Cardano?",
+    "message": "Warum auf Cardano entwickeln?",
     "description": "Mega menu item label"
   },
   "navbar.mega.label.Start building on Cardano": {
@@ -9793,7 +9793,7 @@
     "message": "Rank {rank}"
   },
   "apps.grid.last30Days": {
-    "message": "Last 30 days"
+    "message": "Letzte 30 Tage"
   },
   "apps.grid.txCount": {
     "message": "{count} tx",
@@ -9806,7 +9806,7 @@
     "message": "More Apps"
   },
   "apps.list.transactions": {
-    "message": "transactions"
+    "message": "Transaktionen"
   },
   "apps.list.title": {
     "message": "Apps"
@@ -10214,7 +10214,7 @@
     "message": "103,000 ada withdrawal"
   },
   "governance.howItWorks.role.delegate.time": {
-    "message": "Five minutes"
+    "message": "Fünf Minuten"
   },
   "governance.howItWorks.role.delegate.who": {
     "message": "Most holders"
