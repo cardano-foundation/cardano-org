@@ -1,0 +1,12 @@
+/* Together with the 44px margin of the title. */
+@media (min-width: 997px) {
+  .intro {
+    padding-top: var(--site-space-md);
+  }
+}
+
+/* The embedded calculator is at most 1216px wide, so the text above it starts
+   at the same edge. */
+.intro.intro {
+  max-width: calc(1216px + 2 * var(--site-page-margin));
+}

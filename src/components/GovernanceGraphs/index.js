@@ -39,7 +39,7 @@ export default function FlowChart({
 
     const colorMap = {
       light: {
-        background: "#fff",
+        background: "#fffaf3",
         text: "#000",
         nodeColors: {
           "#e6f7ff": "#e6f7ff",
@@ -65,7 +65,7 @@ export default function FlowChart({
         },
       },
       dark: {
-        background: "#1b1b1d",
+        background: "#000629",
         text: "#ffffff",
         nodeColors: {
           "#e6f7ff": "#173a59",
@@ -214,7 +214,8 @@ export default function FlowChart({
         });
 
         toPng(flowElement, {
-          backgroundColor: isDarkMode ? "#1b1b1d" : "#fff",
+          // The exported image takes the page color of the current theme.
+          backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--site-surface-page").trim(),
           pixelRatio: 2,
           quality: 1,
           style: {
@@ -298,6 +299,7 @@ export default function FlowChart({
           onEdgesChange={onEdgesChange}
           onInit={onInit}
           fitView
+          minZoom={0.2}
           fitViewOptions={{ padding: 0.2 }}
           nodesDraggable={true}
           elementsSelectable={true}
@@ -308,7 +310,7 @@ export default function FlowChart({
           <Panel position="top-right">
             <button
               onClick={(e) => downloadImage(e)}
-              className={`button ${styles.downloadButton}`}
+              className="button button--primary button--sm"
               disabled={downloading}
             >
               {downloading ? translate({id: 'governanceGraphs.downloading', message: 'Downloading...'}) : translate({id: 'governanceGraphs.downloadImage', message: 'Download Image'})}

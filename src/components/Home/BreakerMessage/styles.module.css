@@ -1,0 +1,190 @@
+/*
+ * Breaker Message (Figma 878:10019, 1440 x 598; mobile 963:16780). Four
+ * 300px discs centered 18px above the middle of the band: Obsidian, brand
+ * blue, a frosted purple glass disc, and Photon. The copy starts at 50% +
+ * 20px. A 40% film grain in soft light covers the band.
+ *
+ * The discs keep their 1440px layout: below 1440px the whole row scales
+ * down with the band (--breaker-unit), so the discs never drift apart or
+ * slide under the copy, and wider screens show it at full size.
+ */
+.breaker {
+  --breaker-unit: min(1px, 100cqw / 1440);
+  --breaker-disc: calc(300 * var(--breaker-unit));
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 598px;
+  overflow: hidden;
+  background-color: var(--site-surface-page);
+}
+
+.breaker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--breaker-noise);
+  background-size: 500px 517px;
+  mix-blend-mode: soft-light;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.circles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.circle {
+  position: absolute;
+  top: calc(50% - 18px - var(--breaker-disc) / 2);
+  width: var(--breaker-disc);
+  height: var(--breaker-disc);
+  border-radius: 50%;
+}
+
+/* In dark mode the Obsidian disc would vanish into the page, so it turns
+   Purple. */
+.obsidian {
+  left: calc(2.41 * var(--breaker-unit) - var(--breaker-disc) / 2);
+  background-color: var(--site-surface-inverse);
+}
+
+html[data-theme="dark"] .obsidian {
+  background-color: var(--site-purple);
+}
+
+.blue {
+  left: calc(197.82 * var(--breaker-unit) - var(--breaker-disc) / 2);
+  border: 1.7px solid var(--site-cardano-blue);
+  background-color: var(--site-surface-brand);
+}
+
+/* Frosted disc: blurs the blue disc behind it, clear in the middle and
+   purple toward the rim (Figma: radial purple at 40%), with the light edge
+   of the Figma Glass effect. */
+.glass {
+  left: calc(408.09 * var(--breaker-unit) - var(--breaker-disc) / 2);
+  background: radial-gradient(
+    circle at 58.5% 57.4%,
+    transparent 0,
+    color-mix(in srgb, var(--site-purple) 40%, transparent) 76%
+  );
+  box-shadow:
+    inset 2px 2px 2px -1px color-mix(in srgb, var(--site-clarity) 80%, transparent),
+    inset -1px -1px 2px -1px color-mix(in srgb, var(--site-clarity) 40%, transparent);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+/* On the dark page the clear middle would show only the page, so the glass
+   gets a light frost. */
+html[data-theme="dark"] .glass {
+  background:
+    radial-gradient(
+      circle at 58.5% 57.4%,
+      transparent 0,
+      color-mix(in srgb, var(--site-purple) 40%, transparent) 76%
+    ),
+    color-mix(in srgb, var(--site-clarity) 16%, transparent);
+}
+
+.photon {
+  left: calc(513.01 * var(--breaker-unit) - var(--breaker-disc) / 2);
+  background-color: var(--site-photon);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  margin: 0 auto;
+  padding: var(--site-space-2xl) var(--site-page-margin);
+}
+
+/* Second column: at 1440 it starts at 50% + 20px, as in Figma. */
+.copy {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 650px;
+}
+
+/* Headline 1 at the h2 level. */
+/* Figma breaks the desktop title after "the"; 10em keeps "future needs"
+   on the second line. Phones are narrower than that anyway. */
+.copy .title {
+  max-width: 10em;
+  margin: 0;
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-primary);
+}
+
+.text {
+  max-width: 523px;
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-primary);
+}
+
+/* Mobile: 165px discs in a 170px strip, the copy below. */
+@media (max-width: 996px) {
+  .breaker {
+    --breaker-unit: 1px;
+    --breaker-disc: 165px;
+    display: block;
+    min-height: 0;
+    padding: 56px 0 64px;
+  }
+
+  .circles {
+    position: relative;
+    inset: auto;
+    height: 170px;
+  }
+
+  .circle {
+    top: 0;
+  }
+
+  .obsidian {
+    left: -65.94px;
+  }
+
+  .blue {
+    left: 41.54px;
+  }
+
+  .glass {
+    left: 157.69px;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .photon {
+    left: 214.89px;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px var(--site-page-margin) 0;
+  }
+
+  .copy {
+    grid-column: 1;
+    gap: 20px;
+    max-width: none;
+  }
+}

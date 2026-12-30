@@ -36,7 +36,7 @@ export default function AmbassadorsCallToAction() {
       <div className={styles.actions}>
         <Link
           to={FORUM_URL}
-          className={`button button--lg ${styles.primaryButton}`}
+          className="button button--pill-white"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -48,7 +48,7 @@ export default function AmbassadorsCallToAction() {
         </Link>
         <Link
           to={JOIN_URL}
-          className={`button button--lg ${styles.secondaryButton}`}
+          className="button button--pill-outline"
           target="_blank"
           rel="noopener noreferrer"
         >

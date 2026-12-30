@@ -48,7 +48,8 @@ export default function ShowcaseSort() {
       } else {
         next.set(SortQueryStringKey, e.target.value);
       }
-      history.push({ ...location, search: next.toString() });
+      // Replace, not push: see AppFilterPanel.
+      history.replace({ ...location, search: next.toString(), state: undefined });
     },
     [location, history]
   );

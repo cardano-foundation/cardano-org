@@ -1,109 +1,78 @@
+/* Ambassadors hero: the map is this page's own artwork. Surface, type, page
+   width and buttons match SiteHero (Cardano Blue in the light theme, Obsidian
+   in the dark one). */
 .hero {
   position: relative;
-  background: radial-gradient(1200px 600px at 80% -100px, rgba(102, 132, 206, 0.35), transparent 60%),
-              linear-gradient(180deg, #0a1330 0%, #0f1d4a 60%, #112255 100%);
-  color: #ffffff;
-  padding: 4rem 0 3rem;
+  padding: var(--site-space-2xl) 0;
   overflow: hidden;
+  color: var(--site-text-on-brand);
+  background-color: var(--site-surface-brand);
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-  pointer-events: none;
-  opacity: 0.7;
+html[data-theme="dark"] .hero {
+  color: var(--site-text-on-inverse);
+  background-color: var(--site-surface-inverse);
 }
 
 .heroInner {
   position: relative;
-  max-width: 1200px;
+  box-sizing: border-box;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 var(--site-page-margin);
 }
 
 .heroGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--site-space-lg);
   align-items: center;
 }
 
-.eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #6684ce;
-  margin-bottom: 1rem;
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--site-space-lg);
 }
 
-.heroTitle {
-  font-size: 2.6rem;
-  font-weight: 800;
-  line-height: 1.05;
-  margin: 0 0 1.25rem;
-  color: #ffffff;
-  white-space: nowrap;
+.eyebrow {
+  font-size: var(--site-fs-eyebrow);
+  line-height: var(--site-type-eyebrow-lh);
+}
+
+/* Display Hero, scaled so that "Ambassadors" fits the text column, which
+   stops growing at 594px. */
+.hero .heroTitle {
+  max-width: 100%;
+  margin: 0;
+  color: inherit;
+  font-size: min(var(--site-fs-display), 6.25vw, 5.625rem);
+  overflow-wrap: anywhere;
+}
+
+/* Seven full-width characters fill the column at this size, so the word for
+   ambassadors stays whole on its own line. */
+.hero .heroTitle:lang(ja) {
+  font-size: min(var(--site-fs-display), 5.4vw, 4.875rem);
+  word-break: keep-all;
 }
 
 .heroTitleAccent {
-  color: #6684ce;
+  display: block; /* balances its own lines */
+  color: var(--site-photon);
 }
 
 .heroLede {
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: rgba(220, 230, 255, 0.85);
-  margin: 0 0 1.75rem;
+  max-width: 40.5rem;
+  margin: 0;
+  font-weight: var(--site-fw-light);
 }
 
 .heroCtas {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.primaryCta,
-.primaryCta:hover {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.65rem 1.1rem;
-  background: linear-gradient(135deg, #3a5fd6 0%, #5b80ff 100%);
-  color: #ffffff;
-  border-radius: 8px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: transform var(--site-duration-fast) ease, box-shadow var(--site-duration-fast) ease;
-}
-
-.primaryCta:hover {
-  transform: translateY(var(--site-lift-xs));
-  box-shadow: 0 8px 18px rgba(91, 128, 255, 0.4);
-}
-
-.secondaryCta,
-.secondaryCta:hover {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.65rem 1.1rem;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--site-duration-fast) ease;
-}
-
-.secondaryCta:hover {
-  background: rgba(255, 255, 255, 0.14);
+  gap: var(--site-space-sm);
 }
 
 .heroVisual {
@@ -117,24 +86,40 @@
   margin: 0 -3rem -1.5rem -5rem;
 }
 
-@media (max-width: 996px) {
-  .hero {
-    padding: 3rem 0 2.5rem;
-  }
+/* The two buttons need 446px to stay on one line. */
+@media (min-width: 997px) and (max-width: 1199px) {
   .heroGrid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  .heroTitle {
-    font-size: 2.4rem;
-  }
-  .heroVisual {
-    min-height: auto;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
 }
 
-@media (max-width: 480px) {
-  .heroTitle {
-    font-size: 1.9rem;
+@media (max-width: 996px) {
+  .hero {
+    padding: 40px 0 var(--site-space-lg);
+  }
+
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroCopy {
+    gap: calc(var(--site-space-sm) + var(--site-space-3xs));
+  }
+
+  .hero .heroTitle {
+    font-size: min(var(--site-fs-display), 13vw);
+  }
+
+  .hero .heroTitle:lang(ja) {
+    font-size: min(var(--site-fs-display), 11.5vw);
+  }
+
+  .heroVisual {
+    min-height: auto;
+  }
+
+  /* The map bleeds to the screen edges. */
+  .heroVisual .heroMap {
+    margin: 0 calc(-1 * var(--site-page-margin));
   }
 }

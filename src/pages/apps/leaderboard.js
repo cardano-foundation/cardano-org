@@ -4,6 +4,7 @@ import Link from "@docusaurus/Link";
 import { useColorMode } from '@docusaurus/theme-common';
 import EChart from '@site/src/components/Layout/EChart';
 
+import { gridColor } from '@site/src/components/TreasurySections/chartOptions';
 import SiteHero from "@site/src/components/Layout/SiteHero";
 import { resolveIconSrc } from '@site/src/utils/appIcon';
 import LogoTile from "@site/src/components/Layout/LogoTile";
@@ -215,13 +216,14 @@ function TopAppsChart({ data }) {
       },
       grid: {
         left: '3%',
-        right: '8%',
+        right: '12%',
         bottom: '3%',
         top: '3%',
         containLabel: true
       },
       xAxis: {
         type: 'value',
+        splitLine: { lineStyle: { color: gridColor(isDark) } },
         axisLabel: {
           color: isDark ? '#fff' : '#000',
           formatter: (value) => formatShortNumber(value)
@@ -528,7 +530,7 @@ export default function LeaderboardPage() {
   }, [unifiedData]);
 
   // Calculate category stats
-  const categoryStats = useMemo(() => {
+  const { categoryStats, categoryCount } = useMemo(() => {
     const stats = {};
     unifiedData.forEach(entry => {
       const appDetails = findAppDetails(entry);
@@ -553,7 +555,8 @@ export default function LeaderboardPage() {
         includes: rest.map(c => c.name),
       });
     }
-    return top;
+    // The cards group the small categories, the count covers all of them.
+    return { categoryStats: top, categoryCount: sorted.length };
   }, [unifiedData]);
 
   // Metadata labels sorted by tx count (verified only, ungrouped)
@@ -609,6 +612,7 @@ export default function LeaderboardPage() {
         title="Transaction Leaderboard"
         description={["See what's driving on-chain activity on Cardano"]}
         bannerType="fluidBlue"
+        className={styles.hero}
       />
       <main>
         <BackgroundWrapper backgroundType={"zoom"}>
@@ -616,12 +620,14 @@ export default function LeaderboardPage() {
             <div className={styles.periodToggle}>
               <button
                 className={`${styles.periodButton} ${period === '30d' ? styles.periodButtonActive : ''}`}
+                aria-pressed={period === '30d'}
                 onClick={() => setPeriod('30d')}
               >
                 30 Days
               </button>
               <button
                 className={`${styles.periodButton} ${period === '365d' ? styles.periodButtonActive : ''}`}
+                aria-pressed={period === '365d'}
                 onClick={() => setPeriod('365d')}
               >
                 1 Year
@@ -650,7 +656,7 @@ export default function LeaderboardPage() {
                 <span className={styles.statPeriod}>On-chain identifiable</span>
               </div>
               <div className={styles.statCard}>
-                <span className={styles.statValue}>{categoryStats.length}</span>
+                <span className={styles.statValue}>{categoryCount}</span>
                 <span className={styles.statLabel}>Categories</span>
                 <span className={styles.statPeriod}>Active on-chain</span>
               </div>
@@ -818,11 +824,13 @@ export default function LeaderboardPage() {
                 >
                   Transaction Rankings Guide
                 </Link>
-                <p style={{ marginTop: '1rem' }}>
+                <p style={{ marginTop: 'var(--site-space-sm)' }}>
                   You can also explore network-wide <Link to="/insights/transactions/">transaction trends</Link>.
                 </p>
               </div>
             </Grid>
+
+            <SpacerBox size="medium" />
           </BoundaryBox>
         </BackgroundWrapper>
 

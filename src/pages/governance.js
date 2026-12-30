@@ -392,7 +392,9 @@ export default function Governance() {
       <main>
         <BackgroundWrapper backgroundType={"zoom"}>
           <BoundaryBox>
-            <GovernancePulse />
+            <div className={styles.pulse}>
+              <GovernancePulse />
+            </div>
             <GovernanceRolesSection />
             <SpacerBox size="small" />
           </BoundaryBox>

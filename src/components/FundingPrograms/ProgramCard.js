@@ -39,7 +39,7 @@ export default function ProgramCard({ program }) {
       <Modal
         label={program.name}
         buttonText={translate({ id: "funding.card.details", message: "Details" })}
-        buttonClassName={clsx("button button--outline button--primary", styles.cardButton)}
+        buttonClassName={clsx("button button--outline button--primary button--sm", styles.cardButton)}
       >
         <ProgramDetails program={program} />
       </Modal>

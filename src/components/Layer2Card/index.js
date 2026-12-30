@@ -144,7 +144,7 @@ export default function Layer2Card({
       {cta?.label && (
         <span className={styles.cta}>
           {cta.label}
-          <span aria-hidden="true"> →</span>
+          <span aria-hidden="true">→</span>
         </span>
       )}
       {footerLinks.length > 0 && (

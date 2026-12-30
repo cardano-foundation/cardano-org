@@ -1,0 +1,95 @@
+/* Figma "Band / Paths Bar": brand-blue band, title block on the left, steps
+   with arrows on the right. Brand blue in both themes. */
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--site-space-md) var(--site-space-xl);
+  min-height: 120px;
+  padding: var(--site-space-md) var(--site-space-xl);
+  border-radius: var(--site-radius-lg);
+  background-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* The module classes set the full type, so the global heading styles do not
+   apply to this title. */
+.intro .title {
+  margin: 0;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: var(--site-fw-semibold);
+  line-height: normal;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--site-fw-regular);
+  line-height: 20px;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0;
+}
+
+.arrow {
+  flex-shrink: 0;
+}
+
+.link {
+  color: inherit;
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-regular);
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+/* Clarity ring on the blue band. */
+.link:focus-visible {
+  outline-color: var(--site-text-on-brand);
+}
+
+@media (max-width: 996px) {
+  .band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--site-space-md);
+  }
+
+  .link {
+    font-size: var(--site-fs-body);
+    white-space: normal;
+  }
+}

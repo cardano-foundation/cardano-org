@@ -109,7 +109,9 @@ export default function AmbassadorsDirectory() {
 
   return (
     <section id="directory">
-      <TitleWithText headingLevel={2}
+      <TitleWithText
+        className={styles.sectionHeader}
+        headingLevel={2}
         title={translate({
           id: "ambassadors.directory.title",
           message: "Search and filter the global network of Ambassadors",
@@ -124,7 +126,7 @@ export default function AmbassadorsDirectory() {
             { count: total, countries: countryOptions.length }
           ),
         ]}
-        titleType="red"
+        titleType="black"
         headingDot={false}
       />
 
@@ -226,7 +228,7 @@ export default function AmbassadorsDirectory() {
               message: "No Ambassadors match your filters.",
             })}
           </p>
-          <button type="button" className={styles.clearButton} onClick={clearFilters}>
+          <button type="button" className="button button--outline button--primary button--sm" onClick={clearFilters}>
             {translate({ id: "ambassadors.directory.clear", message: "Clear filters" })}
           </button>
         </div>
@@ -246,7 +248,7 @@ export default function AmbassadorsDirectory() {
         <div className={styles.loadMoreWrap}>
           <button
             type="button"
-            className={styles.loadMore}
+            className="button button--outline button--primary"
             onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
           >
             {translate({ id: "ambassadors.directory.loadMore", message: "Load more" })}

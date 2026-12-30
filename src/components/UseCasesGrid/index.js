@@ -11,7 +11,7 @@ export default function UseCasesGrid() {
       {UseCaseCategories.map((category) => (
         <div key={category.id} className={styles.categoryBlock}>
           <Divider headingLevel={2} text={category.title} id={category.id} />
-          <Grid stackOnMobile className={styles.grid}>
+          <Grid minItemWidth="280px" stackOnMobile className={styles.grid}>
             {category.useCases.map((useCase) => (
               <UseCaseCard key={useCase.title} {...useCase} />
             ))}

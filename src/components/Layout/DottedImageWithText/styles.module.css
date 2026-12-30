@@ -2,7 +2,7 @@
   display: flex;
   align-items: flex-start;
   padding: 20px;
-  gap: 24px;
+  gap: var(--site-space-md);
 }
 
 .imageWrap {
@@ -16,6 +16,12 @@
 .imageWrap img {
   max-width: 100%;
   height: auto;
+}
+
+/* The drawings have fixed Cardano Blue lines, which disappear on the dark
+   page. This lightens the blue and keeps the coral dots coral. */
+html[data-theme="dark"] .imageWrap img {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 .textWrap {
@@ -32,6 +38,7 @@
 @media (max-width: 768px) {
   .container {
     flex-direction: column;
+    padding-inline: 0;
   }
 
   .imageWrap {

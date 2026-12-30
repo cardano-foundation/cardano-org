@@ -1,84 +1,23 @@
 .solutionsSection {
-  padding: 3rem 0;
-  margin: 2rem 0;
+  padding-top: var(--site-space-xl);
 }
 
-.sectionHeader {
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-
-.sectionTitle {
-  font-size: 2rem;
-  font-weight: 700;
-  margin: 0;
-  color: var(--ifm-heading-color);
+.solutionsSection .sectionTitle {
+  margin: 0 0 var(--site-space-lg);
 }
 
 .cardsGrid {
   --grid-gap: var(--site-space-md);
-  margin-bottom: 2.5rem;
+  margin-bottom: var(--site-space-xl);
 }
 
-.ctaWrapper {
-  text-align: center;
-}
-
-.ctaLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 2rem;
-  background: var(--ifm-color-primary);
-  color: white;
-  border-radius: 8px;
-  font-weight: 500;
-  font-size: 1rem;
-  text-decoration: none;
-  transition: background-color var(--site-duration-base) ease, transform var(--site-duration-base) ease;
-}
-
-.ctaLink:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 2px;
-}
-
-.ctaLink:hover {
-  background: var(--ifm-color-primary-dark);
-  color: white;
-  text-decoration: none;
-  transform: translateY(var(--site-lift));
-}
-
-.arrowIcon {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
-}
-
-/* Responsive adjustments */
 @media (max-width: 768px) {
   .solutionsSection {
-    padding: 2rem 0;
-    margin: 1.5rem 0;
-  }
-
-  .sectionTitle {
-    font-size: 1.5rem;
+    padding-top: var(--site-space-md);
   }
 
   .cardsGrid {
     --grid-gap: var(--site-space-sm);
+    margin-bottom: var(--site-space-lg);
   }
-
-  .ctaLink {
-    padding: 0.875rem 1.5rem;
-    font-size: 0.875rem;
-  }
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .ctaLink {
-  background-color: var(--ifm-color-primary-darker);
 }

@@ -33,7 +33,7 @@ export default function EditOnGitHubCallout({ title, description, href, buttonLa
       </div>
       <Tag className={styles.heading}>{title}</Tag>
       <p className={styles.copy}>{description}</p>
-      <Link href={href} className={styles.button}>
+      <Link href={href} className="button button--outline button--primary">
         <GitHubIcon />
         {buttonLabel}
       </Link>

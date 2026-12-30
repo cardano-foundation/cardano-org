@@ -56,6 +56,8 @@ A markdown-style link inside the text, from `src/pages/ouroboros.js`:
 
 ## Live Preview
 
+<div className="component-demo">
+
 <DottedImageWithText
   imageName="proof-of-stake"
   title="Consensus: Ouroboros"
@@ -65,6 +67,8 @@ A markdown-style link inside the text, from `src/pages/ouroboros.js`:
   ]}
   headingDot={true}
 />
+
+</div>
 
 ## Notes
 

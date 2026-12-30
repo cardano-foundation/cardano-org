@@ -41,7 +41,6 @@ export default function GovernanceHowItWorksPage() {
               buttonLabel={translate({ id: "governance.howItWorks.cta.button", message: "Delegate your vote" })}
               buttonLink={"/governance/delegate"}
             />
-            <SpacerBox size="small" />
           </BoundaryBox>
         </BackgroundWrapper>
       </main>

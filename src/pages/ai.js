@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import clsx from "clsx";
 import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
 import Translate, { translate } from "@docusaurus/Translate";
@@ -208,7 +209,7 @@ function IllIdentity() {
         <path
           d="M242 48 L248 54 L259 42"
           fill="none"
-          stroke="#fff"
+          stroke="var(--site-white)"
           strokeWidth="3.5"
           strokeLinecap="square"
         />
@@ -534,13 +535,13 @@ export default function AiPage() {
         {/* ------------------------------------------------ HERO */}
         <header className={styles.hero}>
           <PixelField />
-          <div className="container">
+          <div className={styles.heroWrap}>
             <div className={styles.heroInner}>
               <div>
                 <span className={styles.heroEyebrow}>
                   <Translate id="ai.hero.eyebrow">Cardano × AI</Translate>
                 </span>
-                <h1 className={styles.heroTitle}>
+                <h1 className={clsx("hero__title", styles.heroTitle)}>
                   <Translate id="ai.hero.title">Why AI Needs Cardano</Translate>
                 </h1>
                 <p className={styles.heroSub}>
@@ -859,10 +860,10 @@ export default function AiPage() {
               </Translate>
             </p>
             <div className={`${styles.ctaRow} ${styles.ctaCenter}`}>
-              <Link className={styles.btnLight} to="https://developers.cardano.org">
+              <Link className="button button--pill-white" to="https://developers.cardano.org">
                 <Translate id="ai.closing.build">Start building</Translate>
               </Link>
-              <Link className={styles.btnOutline} to="#get-started">
+              <Link className="button button--pill-outline" to="#get-started">
                 <Translate id="ai.closing.skills">Give your agent Cardano skills</Translate>
               </Link>
             </div>

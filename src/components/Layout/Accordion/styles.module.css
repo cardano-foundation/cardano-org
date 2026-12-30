@@ -1,20 +1,20 @@
 /*
  * Accordion: plain rows on the page background, separated by hairlines.
- * Based on the FAQ block of the /sustainability design (Figma node 544:337),
- * with the 16px question and brand-blue icon of the /programmable-tokens FAQ:
- * semibold question, plus / minus icon on the right, 14px / 23px muted answer
- * capped at 940px. No rule above the first row, because the section heading
- * above it (Divider, SectionHeader) already draws one. No card surface, so it
- * inverts for free in dark mode.
+ * Figma "Accordion / Item" (607:3176) and "Mobile / Accordion / Item"
+ * (774:809): Headline 4 question, a plus / close icon on the right, and a
+ * Body Base answer in the secondary text color, capped at 682px. Each row
+ * draws the rule above it and the list draws the rule below the last row.
+ * No card surface, so it inverts for free in dark mode.
  */
 .accordion {
   display: flex;
   flex-direction: column;
   width: 100%;
+  border-bottom: 1px solid var(--site-border);
 }
 
 .item {
-  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  border-top: 1px solid var(--site-border);
 }
 
 /* The heading is only there for document structure, the button carries the
@@ -26,51 +26,44 @@
   font-size: inherit;
   font-weight: inherit;
   line-height: inherit;
+  letter-spacing: inherit;
 }
 
 /* Same long-word handling as the global h3 rule, for every level. */
-@media (max-width: 996px) {
-  .heading {
-    hyphens: auto;
-    hyphenate-limit-chars: 12 4 4;
-    overflow-wrap: break-word;
-  }
+.heading {
+  hyphens: manual;
+  overflow-wrap: break-word;
 }
 
 .trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--site-space-sm);
+  gap: 46px;
   width: 100%;
-  padding: 22px 0;
+  padding: var(--site-space-lg) 0;
   background: none;
   border: none;
   cursor: pointer;
   text-align: left;
   font: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-  color: var(--ifm-color-emphasis-900);
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--site-text-primary);
   transition:
     color var(--site-duration-base) var(--site-ease),
     padding var(--site-duration-slow) var(--site-ease);
 }
 
 .trigger:hover {
-  color: var(--ifm-color-primary);
+  color: var(--site-text-accent);
 }
 
-/* Expanded row: pull the answer closer to its question (the design shows a
-   14px gap between the two rather than the full row padding). */
+/* Expanded row: 16px between the question and its answer. */
 .itemOpen .trigger {
-  padding-bottom: var(--site-space-xs);
-}
-
-.trigger:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 2px;
+  padding-bottom: var(--site-space-sm);
 }
 
 .question {
@@ -78,13 +71,21 @@
   min-width: 0;
 }
 
+/* 34px round hit area with the 12px plus or close glyph from Figma. The
+   glyph is a mask, so it takes the theme's secondary text color. */
 .icon {
   flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  color: var(--ifm-color-primary);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--site-radius-pill);
+  background-color: var(--site-text-secondary);
+  mask: url("/img/web2026/blocks/accordion-plus.svg") center / 12px 12px no-repeat;
+  -webkit-mask: url("/img/web2026/blocks/accordion-plus.svg") center / 12px 12px no-repeat;
+}
+
+.itemOpen .icon {
+  mask-image: url("/img/web2026/blocks/accordion-close.svg");
+  -webkit-mask-image: url("/img/web2026/blocks/accordion-close.svg");
 }
 
 /*
@@ -116,11 +117,12 @@
 }
 
 .panelContent {
-  max-width: 940px;
-  padding: 0 0 22px;
-  font-size: 14px;
-  line-height: 23px;
-  color: var(--ifm-color-emphasis-700);
+  max-width: 682px;
+  padding: 0 0 var(--site-space-lg);
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-secondary);
 }
 
 .panelContent p {
@@ -137,12 +139,35 @@
   margin-bottom: 0;
 }
 
-@media (max-width: 768px) {
-  .trigger {
-    padding: var(--site-space-sm) 0;
+/* Mobile / Accordion / Item: 20px rows, Headline 4 (Mobile) question, and a
+   20px plus / minus glyph in the primary text color. */
+@media (max-width: 996px) {
+  .accordion .trigger {
+    align-items: flex-start;
+    gap: var(--site-space-sm);
+    padding: 20px 0;
+    line-height: 1.3;
   }
 
-  .panelContent {
-    padding-bottom: var(--site-space-sm);
+  .accordion .itemOpen .trigger {
+    padding-bottom: var(--site-space-xs);
+  }
+
+  .accordion .icon {
+    width: 20px;
+    height: 20px;
+    background-color: var(--site-text-primary);
+    mask: url("/img/web2026/blocks/accordion-plus-mobile.svg") center / 20px 20px no-repeat;
+    -webkit-mask: url("/img/web2026/blocks/accordion-plus-mobile.svg") center / 20px 20px no-repeat;
+  }
+
+  .accordion .itemOpen .icon {
+    mask-image: url("/img/web2026/blocks/accordion-minus-mobile.svg");
+    -webkit-mask-image: url("/img/web2026/blocks/accordion-minus-mobile.svg");
+  }
+
+  .accordion .panelContent {
+    max-width: none;
+    padding-bottom: 20px;
   }
 }

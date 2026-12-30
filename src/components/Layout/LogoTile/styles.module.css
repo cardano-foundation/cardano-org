@@ -17,6 +17,14 @@
   --logo-fallback-spacing: normal;
 }
 
+/* Dark mode puts a light plate behind the logos, because many of them are dark
+   lines on a transparent background. A logo with its own dark variant or its
+   own background (src/data/logosWithoutPlate.js) needs none. Zero specificity again, so a caller that sets --logo-bg keeps its
+   own color. */
+:where([data-theme="dark"] .tile:not(.withFallback, .withDarkImage, .withoutPlate)) {
+  --logo-bg: var(--site-clarity);
+}
+
 .tile {
   display: inline-flex;
   align-items: center;

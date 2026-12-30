@@ -1,0 +1,83 @@
+/*
+ * Mobile menu, Figma "Mobile / Navbar" (State=Open). The mega menu sections
+ * style themselves (DropdownNavbarItem/styles.module.css); this file styles
+ * the list around them, the locale section, and the icon row at the bottom
+ * (custom-iconLinks, drawn in src/css/navbar.css).
+ */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+html .menu :global(.menu__list) {
+  margin: 0;
+  padding: 0;
+}
+
+/* The menu fills the space below the bar, so the icon row can sit at the
+   bottom (Figma: 24px above it at least). */
+html .menu > :global(.menu__list) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+/* Locale picker and any other plain dropdown: same row as a menu section */
+html .menu > :global(.menu__list) > :global(.menu__list-item) {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--site-border);
+}
+
+html .menu > :global(.menu__list) > :global(.menu__list-item) > :global(.menu__list-item-collapsible) > :global(.menu__link) {
+  padding: 0;
+  background: transparent;
+  color: var(--site-text-primary);
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.3;
+}
+
+html .menu :global(.menu__list-item-collapsible):hover {
+  background: transparent;
+}
+
+/* Infima's caret points right when collapsed; use the menu sections'
+   20px chevron instead: down when collapsed, up when open. */
+html .menu :global(.menu__caret) {
+  padding: 0 0 0 var(--site-space-xs);
+  background: transparent;
+}
+
+html .menu :global(.menu__caret)::before {
+  width: 20px;
+  height: 20px;
+  background: var(--site-text-primary);
+  filter: none;
+  -webkit-mask: url('/img/web2026/nav/chevron-down-20.svg') center / contain no-repeat;
+  mask: url('/img/web2026/nav/chevron-down-20.svg') center / contain no-repeat;
+  transform: rotate(180deg);
+  transition: transform var(--site-duration-fast) var(--site-ease);
+}
+
+html .menu :global(.menu__list-item--collapsed) :global(.menu__caret)::before {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .menu :global(.menu__caret)::before {
+    transition: none;
+  }
+}
+
+html .menu > :global(.menu__list) > :global(.menu__list-item) :global(.menu__list) {
+  margin-top: var(--site-space-xs);
+}
+
+/* Icon buttons and the color mode toggle: the last row, at the bottom */
+html .menu > :global(.menu__list) > :global(.menu__list-item.navbar-icon-links--mobile) {
+  margin-top: auto;
+  padding: var(--site-space-md) 0 0 0;
+  border-bottom: 0;
+}

@@ -149,7 +149,8 @@ function ImplementationsSection() {
       {groups.map((group) => (
         <React.Fragment key={group.role}>
           <SpacerBox size="small" />
-          <TitleWithText headingLevel={3} title={group.title} />
+          <TitleWithText variant="block" tone="primary" headingLevel={3} title={group.title} />
+          <SpacerBox size="small" />
           <Grid minItemWidth="320px">
             {implementations.filter((impl) => impl.role === group.role).map(toCard)}
           </Grid>
@@ -217,8 +218,11 @@ function InvolvedSection() {
         title={translate({ id: "nodeDiversity.involved.title", message: "How you can help" })}
         headingDot={true}
       />
+      <SpacerBox size="small" />
       <Grid fit minItemWidth="320px">
         <TitleWithText
+          variant="block"
+          tone="primary"
           headingLevel={3}
           title={translate({ id: "nodeDiversity.involved.spo.title", message: "For stake pool operators" })}
           description={[
@@ -245,6 +249,8 @@ function InvolvedSection() {
           ]}
         />
         <TitleWithText
+          variant="block"
+          tone="primary"
           headingLevel={3}
           title={translate({ id: "nodeDiversity.involved.dev.title", message: "For developers" })}
           description={[

@@ -1,21 +1,68 @@
-/* Topic select */
-.selectField {
-  padding: 10px;
-  margin: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  min-width: 260px;
-  max-width: calc(100% - 20px); /* long translated options must not widen the page */
-  font-size: 16px;
+/* Topic select. The select takes the full width below the "I have" label on
+   phones and sits next to it from tablets up. */
+.topic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--site-space-2xs) var(--site-space-sm);
+}
+
+.selectWrap {
+  position: relative;
+  flex: 1 1 260px;
+  /* The longest option must not set the width on small phones. */
+  min-width: 0;
+  max-width: 420px;
+}
+
+/* Chevron: two borders of a small rotated square */
+.selectWrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--site-text-accent);
+  border-bottom: 2px solid var(--site-text-accent);
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
+.selectWrap .selectField {
+  display: block;
+  width: 100%;
+  min-height: 50px; /* same height as the buttons */
+  margin: 0;
+  padding: var(--site-space-2xs) 44px var(--site-space-2xs) 20px;
+  overflow: hidden;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--site-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-color: var(--site-surface-card);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-pill);
+  cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
 }
 
-.selectField:hover {
-  border-color: #888;
+.selectWrap .selectField:hover {
+  border-color: var(--site-text-accent);
 }
 
-.selectField:focus {
-  outline: none;
-  border-color: #555;
+@media (max-width: 576px) {
+  .selectWrap {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+/* Event video of the sponsorship topic, 560px wide at most */
+.video {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
 }

@@ -19,7 +19,7 @@ export default function InsightsFooter({ lastUpdated, liveData = true }) {
     text = translate({id: 'insights.footer.textStatic', message: 'Last updated: {lastUpdated}.'}, {lastUpdated});
   }
   return (
-    <footer style={{ marginTop: '3rem', borderTop: '1px solid var(--ifm-toc-border-color)', paddingTop: '1rem', fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)' }}>
+    <footer style={{ marginTop: 'var(--site-space-xl)', borderTop: '1px solid var(--ifm-toc-border-color)', paddingTop: 'var(--site-space-sm)', fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)' }}>
       <p>{text}</p>
     </footer>
   );

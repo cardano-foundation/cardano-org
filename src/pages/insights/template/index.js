@@ -44,7 +44,7 @@ const EXAMPLE_DONUT = {
 };
 
 export function ExampleDonutChart() {
-  return <EChart option={EXAMPLE_DONUT} height={300} style={{ width: 300 }} />;
+  return <EChart option={EXAMPLE_DONUT} height={300} style={{ width: 300, maxWidth: "100%" }} />;
 }
 
 function PageContent() {

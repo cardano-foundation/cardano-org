@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { translate } from '@docusaurus/Translate';
 import Link from '@docusaurus/Link';
 import { detectWallets, enableWallet, firstRewardAddressBech32, firstAddressBech32, loadEvolution } from '@site/src/utils/cardano/wallet';
 import { parseCardanoAddress, shortenAddress } from '@site/src/utils/cardano/address.mjs';
 import { formatAda } from '@site/src/utils/cardano/lovelace.mjs';
-import { TabsRoot, TabList, Tab, TabPanel } from '@site/src/components/Layout/Tabs';
 import styles from './styles.module.css';
 
 const MAINNET = 1;
@@ -46,16 +45,16 @@ function activityText(status, lastResult, locale, checking) {
 function ResultCard({ account, status, lastResult, locale, checking, forget }) {
   const confirmed = account.ownership === 'wallet-confirmed';
   return (
-    <div className={styles.proof}>
-      <h3>{confirmed
+    <div className={styles.resultCard}>
+      <h3 className={styles.panelTitle}>{confirmed
         ? translate({ id: 'getStarted.connect.result.you', message: 'This is you' })
         : translate({ id: 'getStarted.connect.result.tracking', message: 'Tracking this address' })}</h3>
       <p className={styles.mono}>{shortenAddress(account.stakeAddress)}</p>
       {!confirmed && (
-        <p>{translate({ id: 'getStarted.connect.result.unverified', message: 'Pasting an address does not prove it is yours. Connect the wallet to confirm.' })}</p>
+        <p className={styles.panelNote}>{translate({ id: 'getStarted.connect.result.unverified', message: 'Pasting an address does not prove it is yours. Connect the wallet to confirm.' })}</p>
       )}
-      <p>{activityText(status, lastResult, locale, checking)}</p>
-      <p>
+      <p className={styles.resultText}>{activityText(status, lastResult, locale, checking)}</p>
+      <p className={styles.resultLinks}>
         <Link href={`${EXPLORER_STAKE_URL}${account.stakeAddress}`} target="_blank" rel="noopener noreferrer">
           {translate({ id: 'getStarted.connect.result.explorer', message: 'View on an explorer' })}
         </Link>
@@ -68,27 +67,23 @@ function ResultCard({ account, status, lastResult, locale, checking, forget }) {
   );
 }
 
-// Tab keys in display order.
-const TABS = ['wallet', 'paste'];
-
 export default function ConnectStation({ account, setAccount, forget, status, lastResult, checking, locale }) {
-  const [tab, setTab] = useState('wallet');
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [wallets, setWallets] = useState(null);
   const [walletError, setWalletError] = useState(null);
   const [busy, setBusy] = useState(false);
   const [input, setInput] = useState('');
   const [inputError, setInputError] = useState(null);
+  const pickerId = useId();
 
   useEffect(() => {
     let cancelled = false;
     detectWallets().then((found) => {
       if (cancelled) return;
       setWallets(found);
-      if (found.length === 0) setTab('paste');
     });
     return () => { cancelled = true; };
   }, []);
-
   const handleConnect = async (walletId) => {
     setBusy(true);
     setWalletError(null);
@@ -159,59 +154,60 @@ export default function ConnectStation({ account, setAccount, forget, status, la
   );
 
   return (
-    <TabsRoot
-      selectedIndex={TABS.indexOf(tab)}
-      onSelect={(index) => setTab(TABS[index])}
-      forceRenderTabPanel={false}
-    >
-      <TabList className={styles.tabs} aria-label={translate({ id: 'getStarted.connect.tabsLabel', message: 'How to identify your account' })}>
-        <Tab className={styles.tab}>
+    <>
+      <div className={styles.connectWallet}>
+        <button
+          type="button"
+          className={`button button--primary ${styles.panelButton}`}
+          aria-expanded={pickerOpen}
+          aria-controls={pickerId}
+          onClick={() => setPickerOpen((open) => !open)}
+        >
           {translate({ id: 'getStarted.connect.tab.wallet', message: 'Connect wallet' })}
-        </Tab>
-        <Tab className={styles.tab}>
-          {translate({ id: 'getStarted.connect.tab.paste', message: 'Paste address' })}
-        </Tab>
-      </TabList>
-
-      <TabPanel>
-        {wallets === null && <p>{translate({ id: 'getStarted.connect.detecting', message: 'Looking for wallets in this browser.' })}</p>}
-        {wallets && wallets.length === 0 && (
-          <p>{translate({ id: 'getStarted.connect.noWallet', message: "No wallet extension found in this browser. On a phone, open this page in your wallet's browser, or paste your address." })}</p>
-        )}
-        {wallets && wallets.length > 0 && (
-          <p className={styles.fieldNote}>
-            {translate({ id: 'getStarted.connect.detected', message: 'These wallets are installed in this browser. Pick the one you set up in step 1:' })}
-          </p>
-        )}
-        {wallets && wallets.length > 0 && (
-          <div className={styles.walletButtons}>
-            {wallets.map((w) => (
-              <button key={w.id} type="button" className={styles.walletButton} disabled={busy} onClick={() => handleConnect(w.id)}>
-                {w.icon && <img src={w.icon} alt="" />}
-                <span>{w.name}</span>
-              </button>
-            ))}
-          </div>
-        )}
+        </button>
+        <div id={pickerId} hidden={!pickerOpen} className={styles.walletPicker}>
+          {wallets === null && <p className={styles.panelNote}>{translate({ id: 'getStarted.connect.detecting', message: 'Looking for wallets in this browser.' })}</p>}
+          {wallets && wallets.length === 0 && (
+            <p className={styles.panelNote}>{translate({ id: 'getStarted.connect.noWallet', message: "No wallet extension found in this browser. On a phone, open this page in your wallet's browser, or paste your address." })}</p>
+          )}
+          {wallets && wallets.length > 0 && (
+            <p className={styles.panelNote}>
+              {translate({ id: 'getStarted.connect.detected', message: 'These wallets are installed in this browser. Pick the one you set up in step 1:' })}
+            </p>
+          )}
+          {wallets && wallets.length > 0 && (
+            <div className={styles.walletButtons}>
+              {wallets.map((w) => (
+                <button key={w.id} type="button" className={styles.walletButton} disabled={busy} onClick={() => handleConnect(w.id)}>
+                  {w.icon && <img src={w.icon} alt="" />}
+                  <span>{w.name}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         {walletError && <p className={styles.fieldError} role="alert">{walletError}</p>}
-        {privacy}
-      </TabPanel>
+      </div>
 
-      <TabPanel>
-        <form onSubmit={handlePaste}>
-          <label htmlFor="connect-address">{translate({ id: 'getStarted.connect.pasteLabel', message: 'Receiving address or stake address' })}</label>
-          <div className={styles.addressForm}>
-            <input id="connect-address" className={styles.addressInput} value={input} onChange={(e) => setInput(e.target.value)}
-              placeholder="addr1… or stake1…" autoComplete="off" spellCheck="false"
-              aria-invalid={inputError ? 'true' : undefined} aria-describedby={inputError ? 'connect-address-error' : undefined} />
-            <button type="submit" className="button button--primary" disabled={busy || !input.trim()}>
-              {translate({ id: 'getStarted.connect.pasteButton', message: 'Track this address' })}
-            </button>
-          </div>
-          {inputError && <p id="connect-address-error" className={styles.fieldError} role="alert">{inputError}</p>}
-          {privacy}
-        </form>
-      </TabPanel>
-    </TabsRoot>
+      <div className={styles.or} aria-hidden="true">
+        <span className={styles.orRule} />
+        <span>{translate({ id: 'getStarted.connect.or', message: 'or' })}</span>
+        <span className={styles.orRule} />
+      </div>
+
+      <form onSubmit={handlePaste} className={styles.addressField}>
+        <label htmlFor="connect-address" className={styles.fieldLabel}>{translate({ id: 'getStarted.connect.pasteReceiving', message: 'Paste a receiving address' })}</label>
+        <div className={styles.addressForm}>
+          <input id="connect-address" className={styles.addressInput} value={input} onChange={(e) => setInput(e.target.value)}
+            placeholder="addr1…" autoComplete="off" spellCheck="false"
+            aria-invalid={inputError ? 'true' : undefined} aria-describedby={inputError ? 'connect-address-error' : undefined} />
+          <button type="submit" className="button button--primary" disabled={busy || !input.trim()}>
+            {translate({ id: 'getStarted.connect.pasteButton', message: 'Track this address' })}
+          </button>
+        </div>
+        {inputError && <p id="connect-address-error" className={styles.fieldError} role="alert">{inputError}</p>}
+      </form>
+      {privacy}
+    </>
   );
 }

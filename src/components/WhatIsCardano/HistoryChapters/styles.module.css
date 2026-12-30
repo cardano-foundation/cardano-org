@@ -1,0 +1,135 @@
+/* History - C: Two chapters (Figma 1020:33342, mobile 1030:42757). The
+   split keeps the 420 : 765 columns of the design, as Proof Points List does. */
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 420fr) minmax(0, 765fr);
+  column-gap: clamp(var(--site-space-xl), 10.75vw, 155px);
+  align-items: start;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Eyebrow / Dot. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-primary);
+}
+
+.eyebrowDot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  background-color: var(--site-text-accent);
+  border-radius: var(--site-radius-pill);
+}
+
+/* Headline 1 for every heading level; the compound selector keeps it above
+   the global heading margins. */
+.intro .title {
+  margin: 0;
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-primary);
+}
+
+.chapters {
+  min-width: 0;
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 40px 0;
+}
+
+.chapter + .chapter {
+  border-top: 1px solid var(--site-border);
+}
+
+.chapter:first-child {
+  padding-top: var(--site-space-lg);
+}
+
+/* Headline All-Caps in the accent color. */
+.chapter .chapterEyebrow {
+  margin: 0;
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-accent);
+}
+
+/* Headline 3 for every heading level. */
+.chapter .chapterTitle {
+  margin: 0;
+  font-size: var(--site-fs-h3);
+  font-weight: var(--site-fw-light);
+  line-height: 1.15;
+  letter-spacing: var(--site-type-h3-ls);
+  color: var(--site-text-primary);
+}
+
+.chapter .chapterText {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-secondary);
+}
+
+.chapter .chapterText a {
+  color: var(--site-text-accent);
+  text-decoration: underline;
+}
+
+.action {
+  padding-top: var(--site-space-2xs);
+}
+
+@media (max-width: 996px) {
+  .block.block {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--site-space-lg);
+  }
+
+  .block .chapter {
+    gap: 14px;
+    padding: 33px 0;
+  }
+
+  .block .chapter:first-child {
+    padding-top: 0;
+  }
+
+  .block .chapter .chapterTitle {
+    line-height: 1.15;
+  }
+
+  .block .action {
+    align-self: stretch;
+    padding-top: 10px;
+  }
+
+  .block .button {
+    width: 100%;
+  }
+}

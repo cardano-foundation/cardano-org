@@ -6,47 +6,53 @@ import ThemedImage from "@theme/ThemedImage";
 import { ADOPTERS } from "@site/src/data/adopterLogos";
 import styles from "./styles.module.css";
 
-// Optical sizing: every logo gets roughly the same visual area, so a long
-// wordmark is wider and flatter than a square emblem. Capped in height for
-// tall emblems and in width for very long wordmarks. `scale` in the data can
-// nudge a single logo that still looks too heavy or too light.
-const LOGO_AREA = 18; // rem²
-const MAX_HEIGHT = 2.75; // rem
-const MAX_WIDTH = 9; // rem
+// The logos in the Figma "Block / Logo Strip", in its order. Names and
+// source links come from src/data/adopterLogos.js. Every file in
+// static/img/web2026/partners/ is a 140 x 60 slot with the logo already sized
+// and centered in it, in full color. The files in dark/ are for dark surfaces:
+// the same logos with black or navy ink turned Clarity white and the brand
+// colors kept, as on static/img/adopters/dark/.
+const STRIP = [
+  "cob",
+  "petrobras",
+  "uzh",
+  "unb",
+  "serviceplan",
+  "undp",
+  "mastercard",
+  "syngenta-foundation-india",
+];
 
-function logoWidth({ ratio = 3, scale = 1 }) {
-  return Math.min(Math.sqrt(LOGO_AREA * ratio), MAX_HEIGHT * ratio, MAX_WIDTH) * scale;
-}
+const BY_ID = Object.fromEntries(ADOPTERS.map((org) => [org.id, org]));
 
-// Static logo bar, no marquee: a moving row is hard to read and ignores
-// reduced motion. Logos keep their original colours in the files. Light
-// mode shows them monochrome until hovered, dark mode in full colour, with a
-// dark variant where the original ink is too dark (see styles and data).
-// Logos with a public source link to it.
+// Static logo strip, no marquee: a moving row is hard to read and ignores
+// reduced motion. On small screens the row scrolls sideways, as in the
+// mobile design. Logos with a public source link to it.
 export default function AdopterLogos() {
   const { withBaseUrl } = useBaseUrlUtils();
   return (
-    <section className={styles.bar} aria-labelledby="adopter-logos-title">
+    <section className={styles.strip} aria-labelledby="adopter-logos-title">
       <h2 id="adopter-logos-title" className={styles.title}>
         {translate({ id: "home.activity.adopters.title", message: "Working with Cardano" })}
       </h2>
       <ul className={styles.list}>
-        {ADOPTERS.map((org) => {
-          const light = withBaseUrl(`/img/adopters/${org.id}.svg`);
+        {STRIP.filter((id) => BY_ID[id]).map((id) => {
+          const org = BY_ID[id];
           const logo = (
             <ThemedImage
               className={styles.logo}
               sources={{
-                light,
-                dark: org.dark ? withBaseUrl(`/img/adopters/dark/${org.id}.svg`) : light,
+                light: withBaseUrl(`/img/web2026/partners/${id}.svg`),
+                dark: withBaseUrl(`/img/web2026/partners/dark/${id}.svg`),
               }}
               alt={org.name}
-              style={{ "--logo-width": `${logoWidth(org).toFixed(2)}rem` }}
+              width={140}
+              height={60}
               loading="lazy"
             />
           );
           return (
-            <li key={org.id} className={styles.item}>
+            <li key={id} className={styles.item}>
               {org.source ? (
                 <Link to={org.source} className={styles.link}>
                   {logo}

@@ -43,7 +43,11 @@ import { translate } from '@docusaurus/Translate';
 
 ## Live Preview
 
+<div className="component-demo">
+
 <ComponentName title="Sample title" headingLevel={2} />
+
+</div>
 
 Without a live preview, replace this section with one sentence that says why.
 

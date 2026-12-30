@@ -9,6 +9,7 @@ import DottedImageWithText from "@site/src/components/Layout/DottedImageWithText
 import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import CategoryPanelsCarousel from "@site/src/components/CategoryPanelsCarousel";
 import { getSmartContractsFAQ } from "@site/src/data/smartContractsFAQ";
+import styles from "./smart-contracts.module.css";
 
 function WhatSection() {
   return (
@@ -225,6 +226,7 @@ function BuiltSection() {
         headingDot={true}
       />
       <CategoryPanelsCarousel categories={BUILT_CATEGORIES} ariaLabel={builtTitle} />
+      <SpacerBox size="small" />
       <TitleWithText headingLevel={2}
         description={translate({
           id: "smartContracts.built.outro",
@@ -282,6 +284,7 @@ export default function SmartContracts() {
           message: "What a smart contract is, how Cardano runs it, and what people build with it.",
         }),
         bannerType: "braidBlue",
+        titleSize: "h1",
       }}
       faq={faq}
       cta={{
@@ -290,7 +293,7 @@ export default function SmartContracts() {
         buttonLink: "/quiz",
       }}
     >
-      <HighlightCallout icon={<FaFileContract />}>
+      <HighlightCallout className={styles.intro} icon={<FaFileContract />}>
         {translate({
           id: "smartContracts.intro.callout",
           message:

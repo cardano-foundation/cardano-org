@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import Link from "@docusaurus/Link";
+import BoundaryBox from "@site/src/components/Layout/BoundaryBox";
 import styles from "./styles.module.css";
 import Translate, {translate} from '@docusaurus/Translate';
 
@@ -8,8 +9,7 @@ export default function HowToBuyAdaSection() {
   return (
     <section className={styles.container}>
       <div className={styles.backgroundImageContainer}>
-        {/* FeaturedTitleWithText */}
-        <div className="container">
+        <BoundaryBox>
           <div className="row">
             <div className={clsx("col col--6", styles.leftColumn)}>
               <h2 className="headingDot heading-look-h1">{translate({id: 'howToBuyAda.title', message: "How do I buy or sell ada?"})}</h2>
@@ -36,7 +36,7 @@ export default function HowToBuyAdaSection() {
               </p>
             </div>
           </div>
-        </div>
+        </BoundaryBox>
       </div>
     </section>
   );

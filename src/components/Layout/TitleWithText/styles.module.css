@@ -1,3 +1,8 @@
+/* Even line lengths, so a wrapped title does not end on a lone word. */
+.title {
+  text-wrap: balance;
+}
+
 .titleTypeRed {
   color: rgb(255, 118, 118);
 }
@@ -20,4 +25,108 @@ html[data-theme="dark"] {
   list-style-type: disc; /* This makes standard bullets */
   margin-left: 20px; /* Adjust indentation of the list */
   padding-left: 10px; 
+}
+
+/* Headline All-Caps eyebrow above the title. The accent token turns Photon
+   yellow in dark mode, as in Figma. */
+.eyebrow {
+  margin: 0 0 var(--site-space-3xs);
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-accent);
+}
+
+/* The eyebrow sits 14px above the title. */
+.titleAfterEyebrow.titleAfterEyebrow {
+  margin-top: 14px;
+}
+
+/*
+ * variant="block": Block / Two Column (Figma 594:2752) and its mobile
+ * version (773:8477). Headline 3 title in the accent color (primary text in
+ * dark mode), Body Base text capped at 628px, button 30px below the text.
+ */
+.block {
+  max-width: 628px;
+}
+
+.block .blockTitle {
+  margin: 0 0 30px;
+  font-size: var(--site-fs-h3);
+  font-weight: var(--site-fw-light);
+  line-height: 1.15;
+  letter-spacing: var(--site-type-h3-ls);
+  color: var(--site-text-accent);
+}
+
+.block .eyebrow + .blockTitle {
+  margin-top: 14px;
+}
+
+html[data-theme="dark"] .block .blockTitle {
+  color: var(--site-text-primary);
+}
+
+.block p:not(.eyebrow) {
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-primary);
+}
+
+html[data-theme="dark"] .block p:not(.eyebrow) {
+  color: var(--site-text-secondary);
+}
+
+/* A title with nothing below it keeps no bottom margin. */
+.block.block .blockTitle:last-child {
+  margin-bottom: 0;
+}
+
+/* tone="primary": title in the primary text color; the text keeps the
+   default block colors. */
+.block.block.primary .blockTitle {
+  color: var(--site-text-primary);
+}
+
+/* tone="neutral": title in the primary text color, text in the secondary
+   color, in both themes. The doubled class outranks the dark theme rules
+   above. */
+.block.block.neutral .blockTitle {
+  color: var(--site-text-primary);
+}
+
+.block.block.neutral p:not(.eyebrow),
+.block.block.neutral li {
+  color: var(--site-text-secondary);
+}
+
+/* tone="inverse": on the Cardano Blue band, which keeps its color in both
+   themes. Photon eyebrow, title and text in the on-brand color. */
+.block.block.inverse .eyebrow {
+  color: var(--site-photon);
+}
+
+.block.block.inverse .blockTitle,
+.block.block.inverse p:not(.eyebrow),
+.block.block.inverse li {
+  color: var(--site-text-on-brand);
+}
+
+/* 20px paragraph margin plus 12px: about the 30px of the design. */
+.block .blockButton {
+  margin-top: var(--site-space-xs);
+}
+
+@media (max-width: 996px) {
+  .block.block .blockTitle {
+    margin-bottom: 20px;
+  }
+
+  .block.block .blockButton {
+    width: 100%;
+  }
 }

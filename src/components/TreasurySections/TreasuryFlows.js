@@ -58,7 +58,7 @@ export default function TreasuryFlows() {
 
   return (
     <>
-      <StatStrip columns={5} mobileColumns={2} className={styles.flowGrid}>
+      <StatStrip mobileColumns={2} className={styles.flowGrid}>
         <AdaFigure loading={loading} value={balance} label={translate({ id: "governance.treasury.flows.balance", message: "Treasury balance" })} />
         <AdaFigure loading={loading} value={flows?.netChange} signed label={translate({ id: "governance.treasury.flows.change", message: "12-month change" })} />
         <AdaFigure

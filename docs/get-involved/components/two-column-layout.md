@@ -33,7 +33,7 @@ import TwoColumnLayout from '@site/src/components/Layout/TwoColumnLayout';
 | `children` | `ReactNode` | *required* | Main content for the left column |
 | `sidebar` | `ReactNode` | *required* | Content for the right sidebar |
 | `sidebarSticky` | `boolean` | `true` | Whether the sidebar should stick when scrolling |
-| `sidebarTop` | `string` | `'2rem'` | Top offset for sticky sidebar (CSS value) |
+| `sidebarTop` | `string` | `'calc(var(--ifm-navbar-height) + 2rem)'` | Top offset for sticky sidebar (CSS value). The default keeps it 2rem below the sticky navbar. |
 | `ratio` | `string` | `'2:1'` | Column width ratio (e.g., '2:1', '3:1') |
 | `centerVertically` | `boolean` | `false` | Vertically center the two columns relative to each other |
 

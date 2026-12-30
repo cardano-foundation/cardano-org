@@ -11,7 +11,8 @@ export default function ConstitutionToc({ content }) {
     [content]
   );
   const [activeSlug, setActiveSlug] = useState(null);
-  const [collapsed, setCollapsed] = useState(false);
+  // Only small screens can fold the list, the desktop sidebar always shows it.
+  const [collapsed, setCollapsed] = useState(true);
 
   useEffect(() => {
     if (!items.length) return undefined;

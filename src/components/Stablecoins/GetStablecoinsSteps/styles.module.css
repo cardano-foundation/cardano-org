@@ -1,136 +1,129 @@
-.row {
-  margin: 1.5rem 0;
-}
-
-.leftCol,
-.rightCol {
-  padding: 1rem;
-}
-
-.colHeading {
-  margin: 0 0 1.2rem 0;
-  font-size: 1.4rem;
-  font-weight: 500;
-  color: #0033AD;
-}
-
-[data-theme='dark'] .colHeading {
-  /* The dark-mode primary reaches only 2.5:1 on the emphasis-200 panel */
-  color: #b3c5f5;
-}
-
-.steps {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+/*
+ * How to get stablecoins (Figma 928:16543): subhead, the step timeline, and
+ * the routes band (928:16554) on the raised surface. Mobile (931:7434,
+ * 931:7460): inline steps and a bordered band on the page surface.
+ */
+.wrap {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--site-space-2xl);
 }
 
-.step {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-}
-
-.badge {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background-color: #0033AD;
-  color: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-top: 2px;
-}
-
-.stepBody {
-  flex: 1;
-  min-width: 0;
-}
-
-.stepTitle {
-  margin: 0 0 0.35rem 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--ifm-color-emphasis-900);
-}
-
-.stepText {
+/* Headline 4 in the accent color; the compound selector outranks the
+   global h3 rule. */
+.wrap .subhead {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--ifm-color-emphasis-700);
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--site-text-accent);
 }
 
-.panel {
-  background-color: var(--ifm-color-emphasis-100);
-  border-radius: 16px;
-  padding: 2rem;
-  height: 100%;
-}
-
-[data-theme='dark'] .panel {
-  background-color: var(--ifm-color-emphasis-200);
-}
-
-.panelLead {
-  margin: -1rem 0 1.5rem 0;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--ifm-color-emphasis-900);
-}
-
-.directList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.routes {
+  /* The routes list picks its columns from the band's content width. */
+  container: routes / inline-size;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 40px;
+  padding: 56px var(--site-space-xl);
+  background-color: var(--site-surface-raised);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-xl);
 }
 
-.directItem {
+.routesHeading {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--site-space-2xs) var(--site-space-md);
 }
 
-.directTitle {
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: #0033AD;
-  text-decoration: none;
-}
-
-[data-theme='dark'] .directTitle {
-  /* The dark-mode primary reaches only 2.5:1 on the emphasis-200 panel */
-  color: #b3c5f5;
-}
-
-.directTitle:hover {
-  text-decoration: underline;
-}
-
-.directBody {
+.routes .routesTitle {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--ifm-color-emphasis-700);
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--site-text-primary);
 }
 
-@media (max-width: 768px) {
-  .leftCol,
-  .rightCol {
-    padding: 0.5rem;
+.routesLead {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-body-bold-lh);
+  letter-spacing: 0.02em;
+  color: var(--site-text-primary);
+}
+
+.routesList {
+  --grid-gap: var(--site-space-md);
+  margin: 0;
+}
+
+/*
+ * Four route cards go 1, 2x2, then 4 across, never 3 plus 1. Each card needs
+ * about 263px for its one-line link ("Go to moneta.global" plus the chevron
+ * and the card padding), so four columns start only once the list is 1140px
+ * wide (1440px viewports and up) and two once it is 500px wide. The doubled
+ * class outranks the Grid template.
+ */
+.routesList.routesList {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container routes (min-width: 500px) {
+  .routesList.routesList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container routes (min-width: 1140px) {
+  .routesList.routesList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 996px) {
+  .wrap {
+    gap: var(--site-space-sm);
   }
 
-  .panel {
-    padding: 1.5rem;
+  .wrap .subhead {
+    font-size: 1.125rem;
+    font-weight: var(--site-fw-semibold);
+    line-height: 1.4;
+    color: var(--site-text-primary);
+  }
+
+  /* Tighter inline steps on phones, as in the mobile frame. The tripled
+     class outranks the mobileLayout rules of NumberedSteps. */
+  .steps.steps.steps {
+    gap: var(--site-space-sm);
+    margin-bottom: var(--site-space-xl);
+  }
+
+  .routes {
+    gap: var(--site-space-sm);
+    padding: 28px 20px;
+    background-color: var(--site-surface-page);
+  }
+
+  .routes .routesTitle {
+    font-size: var(--site-fs-h4);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .routesLead {
+    font-size: 1rem;
+    font-weight: var(--site-fw-light);
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+
+  .routesList {
+    --grid-gap: var(--site-space-sm);
   }
 }

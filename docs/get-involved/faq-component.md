@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: Create a FAQ Section
-description: Use the FAQSection component on cardano.org. Data sources, JSON file structure, and how the accordion renders.
+description: Use the FAQSection component on cardano.org, a large FAQ title next to an accordion. Data sources, JSON file structure, and props.
 ---
 
 ## Create a FAQ Section
@@ -72,13 +72,17 @@ Strings in a JSON file never reach Crowdin, so they stay English on `/de/`, `/ja
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `jsonFileName` | `string` | none | Key of a registered JSON file in `faqData`. There is no default, and an unregistered name renders an empty section (just the divider), so always pass one of the registered keys or use `data`. |
+| `jsonFileName` | `string` | none | Key of a registered JSON file in `faqData`. There is no default, and an unregistered name renders an empty block (just the title), so always pass one of the registered keys or use `data`. |
 | `data` | `array` | none | The question array inline, for example `<FAQSection data={myFaqArray} />`. When `data` is given it takes precedence over `jsonFileName`. |
+| `title` | `string` | "FAQ" | Title of the block. The default is translated (`faqSection.title`). |
+| `id` | `string` | `"faq"` | Anchor id of the block, so the FAQ can be linked as `/page#faq`. Change it when a page has two FAQ blocks. |
+| `headingLevel` | `number` | `2` | Heading level of the title, 1 to 6. The questions render one level below it. The look stays the same. |
+| `className` | `string` | - | Extra class on the `<section>`. |
 
-:::note Built-in divider
-`FAQSection` renders its own `<Divider text="FAQ" id="faq" />` above the questions, so the section already has a heading and a `#faq` anchor. Do not add another `Divider` in front of it.
+:::note Built-in title
+`FAQSection` follows the Figma "Block / FAQ": a large "FAQ" title (an `<h2>`, Headline 1 look) on the left and the questions in an 845px column on the right. Below 996px the title sits above the questions. The section carries the `#faq` anchor, so do not add a `Divider` or another heading in front of it. The block has a top padding (48px, 32px below 996px) so the title clears the content above it. The page sets any further spacing, for example with a [Spacer Box](./components/spacer-box.md).
 
-The questions render with the [Accordion](./components/accordion.md) component: rows separated by hairlines, each question an `<h3>` with a plus or minus icon, and several answers can be open at once.
+The questions render with the [Accordion](./components/accordion.md) component: rows separated by hairlines, each question an `<h3>` with a plus or close icon, and several answers can be open at once.
 :::
 
 ## Add the FAQ component

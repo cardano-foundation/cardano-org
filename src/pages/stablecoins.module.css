@@ -1,188 +1,357 @@
-.twoColIntro {
-  margin-bottom: 1.5rem;
+/*
+ * /stablecoins (Figma "Sub Page Exploration", frames 917:16526 and 931:7050).
+ * Section spacing and the page-level layout around the shared components.
+ * Overrides of shared components use doubled classes, so they do not depend
+ * on the order of the bundled stylesheets.
+ */
+
+/* ---- Sections ---- */
+.section {
+  padding-top: var(--site-section-space-lg);
 }
 
-.twoColIntroRight {
+.intro {
+  padding-top: 60px;
+}
+
+.native {
+  padding-top: 60px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.stackTight {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* "What is a stablecoin?": the text below the lead is in the secondary
+   color, as in Figma. */
+.introBlock.introBlock p + div p {
+  color: var(--site-text-secondary);
+}
+
+/* ---- Section headings (TitleWithText variant="block" tone="neutral") ----
+   The tone sets the primary title and secondary text. Desktop: Headline 2
+   title, as in the desktop frame. */
+@media (min-width: 997px) {
+  .sectionHead.sectionHead {
+    max-width: 720px;
+  }
+
+  .sectionHead.sectionHead h2 {
+    margin-bottom: var(--site-space-sm);
+    font-size: var(--site-fs-h2);
+    line-height: 1.1;
+    letter-spacing: var(--site-type-h2-ls);
+  }
+
+  .sectionHead.sectionHead h2 ~ p,
+  .sectionHead.sectionHead h2 ~ div p {
+    margin: 0;
+  }
+
+  /* "How to get stablecoins": full width, Headline 5 lead. */
+  .wideHead.wideHead {
+    max-width: none;
+  }
+
+  .wideHead.wideHead h2 ~ p {
+    font-size: var(--site-fs-h5);
+    font-weight: var(--site-fw-regular);
+    line-height: 1.4;
+  }
+
+  /* "Why Cardano": 760px, a semibold lead, then the text. */
+  .whyHead.whyHead {
+    max-width: 760px;
+  }
+
+  .whyHead.whyHead h2 {
+    margin-bottom: 20px;
+  }
+
+  .whyHead.whyHead h2 ~ div {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Tripled class: outranks the neutral tone of TitleWithText. */
+  .whyHead.whyHead.whyHead h2 ~ div p:first-child {
+    font-weight: var(--site-fw-semibold);
+    letter-spacing: 0.02em;
+    color: var(--site-text-primary);
+  }
+
+  /* "Understand stablecoins": Headline 1 title, 24px below the eyebrow. */
+  .understandHeading.understandHeading h2 {
+    margin: var(--site-space-md) 0 0;
+    font-size: var(--site-fs-h1);
+    line-height: var(--site-type-h1-lh);
+    letter-spacing: var(--site-type-h1-ls);
+  }
+}
+
+/* ---- Two-column intros: heading left, text right ---- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 620fr) minmax(0, 580fr);
+  column-gap: 80px;
+  align-items: start;
+}
+
+.understandIntro {
+  grid-template-columns: minmax(0, 480fr) minmax(0, 720fr);
+}
+
+.split .splitHeading,
+.split .understandHeading {
+  max-width: none;
+}
+
+.splitCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-xs);
+}
+
+.understandIntro .splitCopy {
+  gap: var(--site-space-md);
+}
+
+.splitCopy p {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+}
+
+.splitCopy .splitLeadBold {
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0.02em;
+  color: var(--site-text-primary);
+}
+
+.splitCopy .splitLead {
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-regular);
+  line-height: 1.4;
+  color: var(--site-text-primary);
+}
+
+.splitCopy .splitText {
+  color: var(--site-text-secondary);
+}
+
+/* ---- Native stablecoins ---- */
+.sourceNote {
+  margin: 56px 0 0;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-regular);
+  line-height: var(--site-type-xs-lh);
+  letter-spacing: 0.02em;
+  color: var(--site-text-secondary);
+}
+
+/* ---- Understand stablecoins ---- */
+.understand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-3xl);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: var(--site-border);
+}
+
+.whatIs {
   display: flex;
   align-items: flex-start;
-  padding-top: 3.7rem;
+  gap: 80px;
 }
 
-.lead {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin: 0 0 1rem 0;
-}
-
-.centeredHeader {
-  margin: 0 auto 3rem auto;
-  text-align: center;
-}
-
-.bridgesGrid {
-  padding: 80px 0;
-}
-
-.pullQuoteBox {
-  position: relative;
-  background-color: #0033AD;
-  background-image: url("/img/hero-dots-decoration.svg");
-  background-repeat: no-repeat;
-  background-position: right 0rem top;
-  background-size: 160px auto;
-  border-radius: 16px;
-  overflow: hidden;
-  padding: 3rem;
-  margin: 2rem 0;
-}
-
-@media (max-width: 768px) {
-  .pullQuoteBox {
-    background-size: 100px auto;
-    background-position: right 1rem center;
-    padding: 2rem 1.5rem;
-  }
-}
-
-
-.getStartedHeader h2 {
-  color: #0033AD;
-}
-
-.getStartedHeader p {
-  font-size: 1.3rem;
-  line-height: 1.4;
-}
-
-[data-theme="dark"] .getStartedHeader h2 {
-  color: var(--ifm-color-primary);
-}
-
-@media (max-width: 996px) {
-  .bridgesGrid {
-    padding: 40px 0;
-  }
-}
-
-.centeredHeader h2 {
-  margin: 0 0 1rem 0;
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.threeTypesTitle {
-  margin: 0 0 2rem 0;
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--ifm-color-emphasis-900);
-  text-align: left;
-}
-
-.bridgesQBox {
-  max-width: 560px;
-  margin: 0 auto;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 16px;
-  padding: 2rem;
-  background-color: var(--ifm-background-surface-color);
-}
-
-.bridgesQTitle {
-  margin: 0 0 0.75rem 0;
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--ifm-color-emphasis-900);
-  line-height: 1.2;
-}
-
-.bridgesQBody {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--ifm-color-emphasis-800);
-}
-
-@media (max-width: 768px) {
-  .bridgesQBox {
-    padding: 1.5rem;
-  }
-
-  .bridgesQTitle {
-    font-size: 1.4rem;
-  }
-}
-
-.twoColExplainer {
-  align-items: stretch;
-  margin: 1.5rem 0;
-}
-
-.explainerImageCol {
+.whatIsCopy {
   display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding-top: 3.5rem;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--site-space-md);
+  min-width: 0;
+}
+
+.whatIsCopy p {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-secondary);
+}
+
+/* Headline 3; the compound selector outranks the global h3 rule. */
+.whatIsCopy .whatIsTitle {
+  margin: 0;
+  font-size: var(--site-fs-h3);
+  font-weight: var(--site-fw-light);
+  line-height: 1.15;
+  letter-spacing: var(--site-type-h3-ls);
+  color: var(--site-text-primary);
+}
+
+/* Body Base Bold kicker, 8px below the title. */
+.whatIsCopy .whatIsKicker {
+  margin-top: calc(var(--site-space-2xs) - var(--site-space-md));
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0.02em;
+  color: var(--site-text-accent);
+}
+
+/* The last two paragraphs sit 12px apart, as one text block. */
+.whatIsCopy p + p + p + p {
+  margin-top: calc(var(--site-space-xs) - var(--site-space-md));
+}
+
+/* ---- The three types of stablecoins ---- */
+.types {
+  padding: 84px 0;
+}
+
+/* Headline 1 at the h2 level. */
+.types .typesTitle {
+  margin: 0;
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-primary);
+}
+
+/* ---- Stablecoin bridges explainer ---- */
+.explainerBand {
+  padding: 54px 0;
+}
+
+/* ---- Closing call to action ---- */
+.cta.cta {
+  margin: var(--site-space-md) 0;
 }
 
 @media (max-width: 996px) {
-  .explainerImageCol {
-    padding-top: 0rem;
-  }
-}
-
-.subhead {
-  margin-top: 2rem;
-  margin-bottom: 0.25rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--ifm-color-emphasis-900);
-}
-
-.eyebrow {
-  margin: 0 0 0.75rem 0;
-  font-size: 0.95rem;
-  font-style: italic;
-  color: var(--ifm-color-emphasis-700);
-}
-
-@media (max-width: 996px) {
-  .twoColIntroRight {
-    padding-top: 0;
-    margin-top: 1rem;
+  .section {
+    padding-top: var(--site-section-space-md);
   }
 
-  .explainerImageCol {
-    margin-top: 1.5rem;
+  .intro {
+    padding-top: 56px;
   }
-}
 
-.whyCardano {
-  padding: 1rem 0px;
-}
+  .native {
+    padding-top: var(--site-section-space-md);
+  }
 
-.dataAttribution {
-  margin: 3rem auto 1.5rem auto;
-  text-align: center;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--ifm-color-emphasis-600);
-}
+  .stack {
+    gap: var(--site-space-xl);
+  }
 
-.dataAttribution a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--ifm-color-emphasis-400);
-  text-underline-offset: 2px;
-}
+  .stackTight {
+    gap: var(--site-space-sm);
+  }
 
-.dataAttribution a:hover {
-  color: var(--ifm-color-emphasis-800);
-  text-decoration-color: currentColor;
-}
+  .split,
+  .understandIntro {
+    grid-template-columns: minmax(0, 1fr);
+    /* Space between the stacked title and the copy. */
+    row-gap: var(--site-space-sm);
+  }
 
-.dataAttributionFresh {
-  margin-top: 0.25rem;
-  font-size: 0.8rem;
-  color: var(--ifm-color-emphasis-500);
+  .splitCopy {
+    gap: 20px;
+  }
+
+  .splitCopy .splitLeadBold {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .splitCopy p,
+  .splitCopy .splitLead {
+    font-size: 1rem;
+    font-weight: var(--site-fw-light);
+    line-height: 1.6;
+  }
+
+  .understandIntro .splitCopy p {
+    color: var(--site-text-primary);
+  }
+
+  .understandIntro.understandIntro .splitCopy {
+    gap: var(--site-space-xl);
+  }
+
+  .sourceNote {
+    margin-top: var(--site-space-xs);
+  }
+
+  .understand {
+    gap: var(--site-space-2xl);
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .whatIs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--site-space-xl);
+  }
+
+  .whatIsCopy {
+    gap: 20px;
+  }
+
+  .whatIsCopy p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--site-text-primary);
+  }
+
+  .whatIsCopy .whatIsTitle {
+    font-size: var(--site-fs-h1);
+    line-height: var(--site-type-h1-lh);
+    letter-spacing: var(--site-type-h1-ls);
+  }
+
+  /* The designer's review asks for a regular weight lead on phones. */
+  .whatIsCopy.whatIsCopy .whatIsKicker {
+    margin-top: 0;
+    font-weight: var(--site-fw-regular);
+    letter-spacing: 0;
+    color: var(--site-text-primary);
+  }
+
+  /* The phone frame sets the second text paragraph 48px below the first. */
+  .whatIsCopy.whatIsCopy p + p + p {
+    margin-top: calc(var(--site-space-xl) - 20px);
+  }
+
+  .whatIsCopy.whatIsCopy p + p + p + p {
+    margin-top: calc(var(--site-space-xs) - 20px);
+  }
+
+  .types {
+    padding: var(--site-space-xl) 0 56px;
+  }
+
+  .explainerBand {
+    padding: 0 0 56px;
+  }
 }

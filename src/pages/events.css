@@ -5,7 +5,7 @@
 .event-content {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  gap: var(--site-space-sm);
 }
 
 @media (max-width: 768px) {
@@ -36,15 +36,15 @@
 .platform-card img {
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   display: block;
 }
 
 .platform-card figcaption {
-  margin-top: 0.5rem;
+  margin-top: var(--site-space-2xs);
   text-align: center;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 /* Interactive hover/focus states for platform cards */
@@ -74,16 +74,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--site-space-sm);
   flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
 }
 
-/* The shared Divider adds a leading spacer that reads as too much gap right
-   under the events hero caret. Rather than change the shared component, pull the
-   whole content block up so the first section sits closer to the caret. The
-   value is tuned to the dots-hero geometry by eye. Scoped to /events only. */
+/* The first section starts with a Divider that has an id, whose leading space
+   (103 to 123px) is too much right below the hero. Pull the content up so it
+   starts 60 to 90px below the hero, 40 to 60px on phones. */
 .events-main {
-  margin-top: -5rem;
+  margin-top: -2.5rem;
+}
+
+@media (max-width: 996px) {
+  .events-main {
+    margin-top: -4rem;
+  }
 }
 

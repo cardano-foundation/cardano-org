@@ -1,46 +1,69 @@
 .boxWrap {
   width: 100%;
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-block: var(--site-section-space-md);
   display: flex;
   align-items: center;
-  color: #ffffff;
+  color: var(--site-text-on-brand);
 }
 
-.leftColumn {
-  display: flex; /* Establish flex container */
-  flex-direction: column; /* Stack children vertically */
-  justify-content: center; /* Center children vertically within the container */
-  align-items: left; /* Center children horizontally */
+/* Two columns with text start on one line, and their buttons share the bottom
+   line. */
+.column {
+  display: flex;
+  flex-direction: column;
 }
 
-.rightColumn {
-  display: flex; /* Establish flex container */
-  flex-direction: column; /* Stack children vertically */
-  justify-content: center; /* Center children vertically within the container */
-  align-items: left; /* Center children horizontally */
+.column .buttonOnBand {
+  margin-top: auto;
 }
 
-/* white style cta button */
+/* A right column with only a button centers it next to the text. */
+.buttonOnly {
+  justify-content: center;
+}
 
-.buttonWhite {
-  background-color: #fdfdfb;
-  color: #1c1e21;
-  border: none;
-  font-weight: normal;
+.buttonOnly .buttonOnBand {
+  margin-top: 0;
+}
+
+/* Headline 2 at every heading level, like CtaOneColumn: Headline 1 is too
+   large for a half-width column. */
+.boxWrap .title {
+  margin-top: 0;
+  font-size: var(--site-fs-h2);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
+  text-wrap: balance;
+}
+
+/* Cream button for colored bands, the Figma "Banner / CTA" Brand button:
+   Clarity with Obsidian text in both themes. Size, hover and pressed states
+   come from the global button. */
+html .boxWrap :global(.button).buttonOnBand {
+  --ifm-button-background-color: var(--site-clarity);
+  --ifm-button-border-color: var(--site-clarity);
+  --ifm-button-color: var(--site-obsidian);
   max-width: fit-content;
+  color: var(--site-obsidian);
 }
 
-.buttonWhite:hover,
-.buttonWhite:focus-visible {
-  background-color: #cbcbc9;
-  color: #1c1e21;
-  border: none;
-  font-weight: normal;
+html .boxWrap .buttonCentered {
+  align-self: center;
 }
 
-.align-button-center {
-  margin: 0 auto; /* Center the button within its flex container */
-  display: flex; /* If not already flex */
-  justify-content: center; /* Center horizontally */
+/* The global focus ring is brand blue, which disappears on blue bands. */
+.boxWrap .buttonOnBand:focus-visible {
+  outline: 2px solid var(--site-clarity);
+  outline-offset: 2px;
+}
+
+@media (max-width: 996px) {
+  .boxWrap.boxWrap {
+    padding-block: var(--site-space-xl);
+  }
+
+  /* Stacked: the title no longer brings its own space above. */
+  .column + .column:not(.buttonOnly) {
+    margin-top: var(--site-space-xl);
+  }
 }

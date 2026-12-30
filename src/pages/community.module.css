@@ -1,3 +1,15 @@
+/* The divider brings 122px of its own, too much right below the hero. */
+.firstDivider {
+  margin-top: calc(-1 * var(--site-space-xl));
+}
+
+/* flow-root keeps the divider's top space inside the band. The bottom equals
+   the 102px that the divider adds at the top. */
+.involved {
+  display: flow-root;
+  padding-bottom: 102px;
+}
+
 .heroButtons {
   display: flex;
   flex-wrap: wrap;
@@ -116,22 +128,23 @@
 .rowLabel {
   margin: 1.5rem 0 0.75rem;
   font-weight: 600;
-  text-align: center;
   color: var(--ifm-color-emphasis-800);
 }
 
 .moreLink {
   margin: 1.5rem 0 0;
-  text-align: center;
 }
 
 .events {
   margin: 1.5rem 0;
 }
 
-.ownLanguage {
+h3.ownLanguage {
   margin: 1.5rem 0 0;
   font-size: 1.1rem;
+  font-weight: var(--site-fw-semibold);
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
 .localGrid {
@@ -157,7 +170,7 @@
 }
 
 .involvedGrid {
-  margin: 1.5rem 0;
+  margin: 1.5rem 0 0;
 }
 
 .safetyList {
@@ -180,6 +193,12 @@
 
 [data-theme='dark'] .localItem {
   border-color: var(--ifm-color-emphasis-300);
+}
+
+@media (max-width: 996px) {
+  .firstDivider {
+    margin-top: calc(-1 * var(--site-space-2xl));
+  }
 }
 
 @media (max-width: 768px) {

@@ -1,15 +1,117 @@
-.leftColumn {
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: left;
+/*
+ * Block / Intro (Figma 594:2749) and Mobile / Block / Intro (773:8449).
+ * Desktop: a 72px light title in a 420px column, 40px gap, and a 650px
+ * column with lead (Headline 5), body (Body Base), and button. The columns
+ * keep that ratio when the container is narrower or wider.
+ */
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 420fr) minmax(0, 650fr);
+  column-gap: 40px;
+  align-items: start;
 }
 
-.rightColumn {
-  padding-top: 30px;
-  padding-left: 30px;
-  padding-bottom: 30px;
+/* 72px has no type token: the Intro title sits between Headline 1 (56px)
+   and Display (110px). The compound selector keeps it above the global
+   h1 to h6 rules for every heading level. Just above 996px the title column
+   is too narrow for a 72px word like "calculated" or the German "So wird
+   die", so the size scales down with the viewport until 1143px. */
+.block .title {
+  margin: 0;
+  font-size: min(4.5rem, 6.3vw);
+  font-weight: var(--site-fw-light);
+  line-height: 1;
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-primary);
 }
 
-.quote {
-  margin-bottom: 40px;
+/* In the narrow desktop column the title wraps to three or four lines, and
+   balanced lines keep a short word from standing alone ("How the fee / is /
+   calculated"). From 1240px the titles take one or two lines, as in Figma. */
+@media (min-width: 997px) and (max-width: 1239px) {
+  .block .title {
+    text-wrap: balance;
+  }
+}
+
+/* titleSize="h1": Headline 1 (56px), as in Block / Worked Example. On
+   phones both sizes use Headline 1. */
+.block .title.titleH1 {
+  font-size: var(--site-fs-h1);
+  line-height: var(--site-type-h1-lh);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+  min-width: 0;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  color: var(--site-text-primary);
+}
+
+/* Headline 5: lead above the text and the highlighted line below it. */
+.lead {
+  margin: 0;
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-regular);
+  line-height: 1.4;
+}
+
+.body p {
+  margin: 0 0 var(--site-space-xs);
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+}
+
+.body p:last-child {
+  margin-bottom: 0;
+}
+
+.body a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.body a:hover {
+  color: var(--site-text-accent);
+}
+
+@media (max-width: 996px) {
+  .block.block {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+
+  .block.block .title {
+    font-size: var(--site-fs-h1);
+    letter-spacing: var(--site-type-h1-ls);
+  }
+
+  .block .content {
+    gap: 20px;
+  }
+
+  .block .copy {
+    gap: 20px;
+  }
+
+  /* Headline 5 (Mobile) is 18px semibold; the Viewport collection has no
+     mobile value for --site-fs-h5 yet. */
+  .block .lead {
+    font-size: 1.125rem;
+    font-weight: var(--site-fw-semibold);
+  }
+
+  .block .button {
+    width: 100%;
+  }
 }

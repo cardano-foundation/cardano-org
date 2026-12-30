@@ -1,16 +1,17 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-  gap: 2rem;
+  gap: var(--site-space-lg);
   align-items: start;
-  margin-top: 1.5rem;
+  /* The first section below the hero. */
+  margin-top: var(--site-space-2xl);
 }
 
 .intro {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  padding-top: 0.5rem;
+  padding-top: var(--site-space-2xs);
 }
 
 .eyebrow {
@@ -18,14 +19,12 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6684ce;
+  color: var(--site-text-accent);
 }
 
 .title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  line-height: 1.2;
   margin: 0;
+  text-wrap: balance;
   color: #0f172a;
 }
 
@@ -39,7 +38,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--site-space-sm);
 }
 
 .card {
@@ -47,7 +46,7 @@
   flex-direction: column;
   gap: 0.4rem;
   padding: 1.25rem;
-  background: #ffffff;
+  background: var(--site-white);
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   box-shadow: 0 4px 14px rgba(0, 51, 173, 0.06);
@@ -67,12 +66,12 @@
   justify-content: center;
   border-radius: 10px;
   font-size: 1.2rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--site-space-3xs);
 }
 
 .label {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: #475569;
 }
 
@@ -107,6 +106,12 @@
 
 @media (max-width: 1200px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 996px) {
+  .layout {
+    margin-top: var(--site-space-xl);
+  }
 }
 
 @media (max-width: 900px) {

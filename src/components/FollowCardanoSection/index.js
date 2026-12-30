@@ -16,7 +16,7 @@ export default function FollowCardanoSection() {
           <FollowCardano headingLevel={2}
             title={translate({id: 'home.follow.title', message: 'Get Involved'})}
             iconForegroundColor="#0136AE"
-            iconBackgroundColor="#ffffff"
+            iconBackgroundColor="var(--site-white)"
           />
         </div>
         </BoundaryBox>

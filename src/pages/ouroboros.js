@@ -40,7 +40,8 @@ export default function Home() {
               description={translate({id: 'ouroboros.vision.description', message: 'A proof-of-stake protocol that provides and improves the security guarantees of proof-of-work at a fraction of the energy cost. Ouroboros applies cryptography, combinatorics, and mathematical game theory to guarantee the protocol\'s integrity, longevity, and performance, and that of the distributed networks that depend upon it.'})}
               headingDot={true}
             />
-        <FeaturedTitleWithText headingLevel={2}
+        <SpacerBox size="medium" />
+        <FeaturedTitleWithText headingLevel={2} titleSize="h1"
             title={translate({id: 'ouroboros.whatIs.title', message: 'What Is Ouroboros?'})}
             description={[
               translate({id: 'ouroboros.whatIs.description1', message: "Ouroboros is the first provably secure proof-of-stake protocol, and the first blockchain protocol to be based on peer-reviewed research. It combines cryptography with mathematically verified mechanisms that draw on game theory and economics to keep the blockchains that depend on it secure and sustainable. The result is a protocol with proven security guarantees that supports global, permissionless networks with minimal energy requirements. Cardano was the first of them."}),
@@ -50,7 +51,7 @@ export default function Home() {
             quote={translate({id: 'ouroboros.whatIs.quote', message: 'Ouroboros exists to define the parameters of the new world: a protocol more secure, scalable, and energy-efficient than anything that has come before.'})}
             buttonLabel={translate({id: 'ouroboros.whatIs.buttonLabel', message: 'Explore the research'})}
             buttonLink="/research#byron"
-            headingDot={false}
+            headingDot={true}
         />
 
         <Divider text={translate({id: 'ouroboros.divider.features', message: 'Features'})} />
@@ -97,6 +98,7 @@ export default function Home() {
         <TitleWithText headingLevel={2}
           description={translate({id: 'ouroboros.vision.backLink', message: 'Back to the big picture: [What is Cardano?](/what-is-cardano), or see [how Cardano works](/how-cardano-works) end to end.'})}
         />
+        <SpacerBox size="medium" />
         </BoundaryBox>
       </BackgroundWrapper>
 
@@ -107,7 +109,6 @@ export default function Home() {
               buttonLabel={translate({id: 'ouroboros.cta.buttonLabel', message: 'Play the game'})}
               buttonLink={"https://ouroboros.iohk.io/ouroboros-game/"}
             />
-            <SpacerBox size="small" />
           </BoundaryBox>
         </BackgroundWrapper>
 

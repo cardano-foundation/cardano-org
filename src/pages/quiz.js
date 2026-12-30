@@ -28,7 +28,9 @@ export default function QuizPage() {
       />
       <BackgroundWrapper backgroundType="zoom">
         <BoundaryBox>
-          <QuizHub />
+          <div className={styles.hub}>
+            <QuizHub />
+          </div>
           <SpacerBox size="medium" />
           <p className={styles.learnLink}>
             <Link to="/learn">
@@ -40,7 +42,7 @@ export default function QuizPage() {
             {/* The paragraph above already names the Academy, so the button
                 stays short. aria-label carries the destination for anyone
                 reading links out of context. */}
-            <Link to={academy.href} className={styles.academyBannerButton} aria-label={academy.ariaLabel}>
+            <Link to={academy.href} className="button button--primary" aria-label={academy.ariaLabel}>
               {translate({id: 'quiz.hub.academyBannerCta', message: 'Go deeper'})}
             </Link>
           </div>

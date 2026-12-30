@@ -61,6 +61,7 @@ export default function Layer2() {
             message:
               "Discover the growing ecosystem of state channels, rollups, and partner chains that enhance Cardano's performance. These scaling solutions offer resilience, data flexibility, and lower costs together with higher rates of transaction speed.",
           })}
+          titleSize="h1"
         />
       </div>
 
@@ -87,6 +88,7 @@ export default function Layer2() {
           <BoundaryBox>
             <CategoryHeader category={Sidechains} />
             <CardGrid projects={Sidechains.projects} />
+            <SpacerBox size="small" />
           </BoundaryBox>
           <BoundaryBox>
             <TitleWithText headingLevel={2}
@@ -111,18 +113,18 @@ export default function Layer2() {
           <div className={styles.ctaContainer}>
             <div className={styles.cta}>
               <h2 className={styles.ctaText}>
-                <span className={styles.ctaLine1}>
+                <span>
                   {translate({
                     id: "layer2.cta.line1",
                     message: "Build the future of trustless infrastructure.",
                   })}
                 </span>
-                <span className={styles.ctaLine2}>
+                <span>
                   {translate({ id: "layer2.cta.line2", message: "Use Cardano." })}
                 </span>
               </h2>
               <Link
-                className={styles.ctaButton}
+                className="button button--pill-white"
                 to="https://developers.cardano.org/"
                 target="_blank"
                 rel="noopener noreferrer"

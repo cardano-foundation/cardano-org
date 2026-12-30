@@ -18,20 +18,21 @@
 /*
  * Section header. TitleWithText renders a heading with the global top margin,
  * which would stack on top of the section padding, so it is zeroed here and
- * set to the design's 30px.
+ * set to the shared Headline 2 size.
  */
-.sectionHeader h2 {
+.sectionHeader.sectionHeader h2 {
   max-width: 900px;
   margin: 0;
-  font-size: 30px;
-  line-height: 1.2;
+  font-size: var(--site-fs-h2);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
 }
 
 /* Shared paragraph styles */
 
 .muted {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
@@ -53,16 +54,16 @@
 
 .subheading {
   margin: 0;
-  font-size: 21px;
-  line-height: 30px;
+  font-size: var(--site-fs-h4);
+  line-height: var(--site-type-h4-lh);
   letter-spacing: 0;
   color: var(--ifm-color-emphasis-900);
 }
 
-/* "Why" intro: title on the left (440px), two paragraphs on the right. */
+/* "Why" intro: title on the left, two paragraphs on the right. */
 .introColumns {
   display: grid;
-  grid-template-columns: 440px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: var(--site-space-2xl);
   align-items: start;
 }
@@ -75,7 +76,7 @@
 
 .introText p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
@@ -100,7 +101,13 @@
   margin: 0;
   font-size: 26px;
   line-height: 38px;
+  text-wrap: balance;
   color: var(--ifm-color-primary);
+}
+
+/* In dark mode the light panel color is the page color. */
+html[data-theme="dark"] .pullQuote {
+  background: var(--site-surface-raised);
 }
 
 /* Context paragraphs between the pull quote and the jurisdiction table. */
@@ -113,7 +120,7 @@
 
 .context p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
@@ -123,7 +130,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--site-space-lg);
-  align-items: start;
 }
 
 .proseCard {
@@ -132,9 +138,14 @@
   background: var(--ifm-background-surface-color);
   border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: var(--site-radius-xl);
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
+}
+
+/* In dark mode the card surface is the color of the raised band behind it. */
+html[data-theme="dark"] .proseCard {
+  background: var(--site-surface-page);
 }
 
 /*
@@ -149,7 +160,7 @@
 .capabilitiesSection {
   position: relative;
   overflow: hidden;
-  background-color: #0033ad;
+  background-color: var(--site-cardano-blue);
   background-image:
     radial-gradient(circle closest-side, rgba(255, 255, 255, 0.16) 99.5%, transparent 100%),
     radial-gradient(circle closest-side, rgba(255, 255, 255, 0.12) 99.5%, transparent 100%),
@@ -163,17 +174,17 @@
     620px 620px,
     480px 480px,
     360px 360px;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .invertedTitle {
   max-width: 900px;
   margin: 0;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0;
-  color: #ffffff;
+  font-size: var(--site-fs-h2);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
+  text-wrap: balance;
+  color: var(--site-white);
 }
 
 .invertedIntro {
@@ -187,15 +198,15 @@
 .invertedIntro p,
 .invertedClosing {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: rgba(255, 255, 255, 0.82);
 }
 
 .invertedClosing {
   font-size: 16px;
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: var(--site-fw-semibold);
+  color: var(--site-white);
 }
 
 /* Closing line and "Create Your Module" button under the capability cards. */
@@ -228,9 +239,10 @@
 .glassTitle {
   margin: 0;
   font-size: 18px;
+  font-weight: var(--site-fw-semibold);
   line-height: 25px;
   letter-spacing: 0;
-  color: #ffffff;
+  color: var(--site-white);
 }
 
 .glassBody {
@@ -256,7 +268,7 @@
 
 .architectureText p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
@@ -272,14 +284,14 @@
 .regulatoryIntro p,
 .regulatoryConclusion p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--site-fs-small);
   line-height: 23px;
   color: var(--ifm-color-emphasis-700);
 }
 
 /* Illustrative-purposes note above the jurisdiction tabs. */
 .regulatoryIntro .disclaimer {
-  font-size: 12px;
+  font-size: var(--site-fs-xs);
   line-height: 19px;
   font-style: italic;
 }
@@ -327,9 +339,20 @@
   padding: 44px 0;
 }
 
-@media (max-width: 996px) {
-  .introColumns,
+/* Below this width the text column next to the diagram gets too narrow. */
+@media (max-width: 1199px) {
   .architectureColumns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--site-space-lg);
+  }
+
+  .architectureText {
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 996px) {
+  .introColumns {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--site-space-lg);
   }
@@ -347,11 +370,6 @@
   .section {
     gap: var(--site-space-lg);
     padding: var(--site-space-xl) 0;
-  }
-
-  .sectionHeader h2,
-  .invertedTitle {
-    font-size: 26px;
   }
 
   .invertedIntro,

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
+import clsx from "clsx";
 import Link from "@docusaurus/Link";
 import { translate } from "@docusaurus/Translate";
 import { HiX } from "react-icons/hi";
@@ -7,6 +8,7 @@ import AmbassadorAvatar, { Flag } from "@site/src/components/Ambassadors/Ambassa
 import { present } from "@site/src/utils/ambassadorLanguages";
 import { ambassadorHref } from "@site/src/utils/ambassadorSlug";
 import { VIEW_W, VIEW_H } from "@site/src/utils/mapProjection";
+import { cardOpensUpward } from "@site/src/components/Ambassadors/AmbassadorsMap";
 import styles from "./FeaturedCard.module.css";
 
 const ROTATE_MS = 5000;
@@ -26,10 +28,13 @@ function positionStyle(item) {
     CLAMP_X_MIN_PCT,
     Math.min(CLAMP_X_MAX_PCT, (item.x / VIEW_W) * 100),
   );
-  const yPct = ((item.y + CARD_OFFSET_VIEWBOX_Y) / VIEW_H) * 100;
+  const offsetY = cardOpensUpward(item.y) ? -CARD_OFFSET_VIEWBOX_Y : CARD_OFFSET_VIEWBOX_Y;
+  const yPct = ((item.y + offsetY) / VIEW_H) * 100;
+  // Custom properties, so the stylesheet can ignore them where the card sits
+  // below the map.
   return {
-    left: `${xPct}%`,
-    top: `${yPct}%`,
+    "--card-x": `${xPct}%`,
+    "--card-y": `${yPct}%`,
   };
 }
 
@@ -96,7 +101,11 @@ export default function FeaturedCard({ items, onActiveChange, onLineHiddenChange
 
   return (
     <aside
-      className={`${styles.card} ${fading ? styles.fading : ""}`}
+      className={clsx(
+        styles.card,
+        cardOpensUpward(current.y) && styles.above,
+        fading && styles.fading
+      )}
       style={positionStyle(current)}
       aria-label={translate({
         id: "ambassadors.hero.featured.aria",

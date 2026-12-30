@@ -1,0 +1,57 @@
+/* Block / Stats (Figma 959:3702) and Mobile / Block / Stats (959:4763). The
+   page provides the horizontal margins, for example with BoundaryBox. */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-xl);
+  padding: var(--site-space-3xl) 0;
+}
+
+/* Headline 1 at any heading level. The compound selector outranks the global
+   h1 to h6 rules. */
+.block .title {
+  margin: 0;
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-primary);
+}
+
+/* Large card and a column of small cards, 705 : 535 on a 1280px row. */
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 705fr) minmax(0, 535fr);
+  gap: 40px;
+  align-items: stretch;
+}
+
+.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-md);
+}
+
+.side > * {
+  flex: 1;
+}
+
+@media (max-width: 996px) {
+  .block {
+    gap: var(--site-space-sm);
+    padding: var(--site-space-xl) 0;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--site-space-sm);
+  }
+
+  .side {
+    gap: var(--site-space-sm);
+  }
+}

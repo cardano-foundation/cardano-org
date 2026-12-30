@@ -23,6 +23,12 @@
   font-size: 0.875rem;
 }
 
+/* The banner would cover the open mobile menu. It comes back when the menu
+   closes. */
+:global(body:has(.navbar-sidebar--show)) .banner {
+  visibility: hidden;
+}
+
 .text p {
   margin: 0 0 var(--site-space-2xs);
 }

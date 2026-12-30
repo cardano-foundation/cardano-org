@@ -84,7 +84,7 @@ function CategoryPanelsCarousel({ categories, ariaLabel, limit = 5 }) {
       prevLabel={translate({ id: "apps.carousel.prev", message: "Previous" })}
       nextLabel={translate({ id: "apps.carousel.next", message: "Next" })}
       gap="1rem"
-      itemWidth="340px"
+      itemWidth="336px"
       itemWidthMobile="280px"
     >
       {categories.map((cat) => (

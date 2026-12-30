@@ -1,0 +1,94 @@
+/* "What is ada?" media + text block (Figma 935:18720 art, 935:18694 text).
+   The art is 628 x 712 at 1440px and keeps that ratio; the text column is
+   519px. The columns match the intro row above it on the page. */
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 628fr) minmax(0, 519fr);
+  column-gap: clamp(var(--site-space-xl), 9.25vw, 133px);
+  align-items: center;
+}
+
+/* The art keeps its colors in both themes. Obsidian stands in for the
+   #070B2E frame fill, which has no token. */
+.art {
+  position: relative;
+  aspect-ratio: 628 / 712;
+  overflow: hidden;
+  background-color: var(--site-obsidian);
+  border-radius: 20px; /* Figma radius, no token */
+}
+
+/* The Figma group, 949 x 1621 with its origin at (-321, -24) of the art. */
+.stage {
+  position: absolute;
+  top: -3.371%;
+  left: -51.115%;
+  width: 151.115%;
+  height: 227.714%;
+}
+
+.layer {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.outer {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ring1 {
+  top: 6.535%;
+  left: 11.056%;
+  width: 77.861%;
+  height: 86.972%;
+}
+
+.ring2 {
+  top: 13.028%;
+  left: 22.206%;
+  width: 55.597%;
+  height: 73.944%;
+}
+
+.ring3 {
+  top: 19.543%;
+  left: 33.324%;
+  width: 33.357%;
+  height: 60.919%;
+}
+
+.ring4 {
+  top: 26.056%;
+  left: 44.445%;
+  width: 11.118%;
+  height: 47.891%;
+}
+
+/* The disc is bound to the page surface in Figma. */
+.dot {
+  position: absolute;
+  top: 32.722%;
+  left: 44.529%;
+  width: 11.049%;
+  aspect-ratio: 1;
+  background-color: var(--site-surface-page);
+  border-radius: var(--site-radius-pill);
+}
+
+.text {
+  min-width: 0;
+}
+
+@media (max-width: 996px) {
+  .block.block {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .block.block .art {
+    display: none;
+  }
+}

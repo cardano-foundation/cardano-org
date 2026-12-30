@@ -1,0 +1,159 @@
+/* Card / Get Started List (WIP), Figma 988:3989, and its mobile version
+   1043:11376. Card surface, Cardano Blue header band, numbered steps with a
+   Headline 1 number, Headline 4 title, Body Small text, and a round arrow. */
+.card {
+  width: 100%;
+  max-width: 765px;
+  overflow: hidden;
+  background-color: var(--site-surface-card);
+  border-radius: 20px; /* Figma radius, no token */
+  /* The design's soft drop shadow: a 55% black rectangle blurred by 60px,
+     lower than the card. */
+  box-shadow: -16px 88px 120px -70px rgba(0, 0, 0, 0.55);
+}
+
+/* Headline All-Caps on brand, 66px band. */
+.header {
+  display: flex;
+  align-items: center;
+  min-height: 66px;
+  margin: 0;
+  padding: 0 37px;
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-on-brand);
+  background-color: var(--site-surface-brand);
+}
+
+.list {
+  margin: 0;
+  padding: 0 var(--site-space-md);
+  list-style: none;
+}
+
+.item + .item {
+  border-top: 0.7px solid var(--site-border);
+}
+
+.list .item {
+  margin: 0;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: var(--site-space-lg) 15px;
+  color: var(--site-text-primary);
+  text-decoration: none;
+  border-radius: var(--site-radius-md);
+  transition: background-color var(--site-duration-base) var(--site-ease);
+}
+
+.step:hover {
+  color: var(--site-text-primary);
+  text-decoration: none;
+  background-color: var(--site-tint-weak);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+/* Headline 1 number in the accent color, 85px wide. */
+.number {
+  flex-shrink: 0;
+  width: 85px;
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Headline 4. */
+.title {
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: 1.25;
+}
+
+/* Body Small. */
+.text {
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+}
+
+.arrow {
+  flex-shrink: 0;
+  display: block;
+  width: 45.4419px;
+  height: 45.1028px;
+  transition: transform var(--site-duration-base) var(--site-ease);
+}
+
+.step:hover .arrow {
+  transform: translate(var(--site-nudge), calc(-1 * var(--site-nudge)));
+}
+
+/* Mobile / Card / Get Started List: hairline border, compact header and
+   rows, Headline 3 numbers, semibold Body Small titles, 28px arrows. */
+@media (max-width: 996px) {
+  .card.card {
+    border: 1px solid var(--site-border);
+    border-radius: 14px; /* Figma radius, no token */
+    box-shadow: none;
+  }
+
+  .card .header {
+    min-height: 0;
+    padding: var(--site-space-xs) 20px;
+    line-height: 1.4;
+  }
+
+  .card .list {
+    padding: 0;
+  }
+
+  .card .step {
+    gap: 14px;
+    padding: var(--site-space-sm) 20px;
+    border-radius: 0;
+  }
+
+  .card .number {
+    width: auto;
+    font-size: var(--site-fs-h3);
+    line-height: 1.15;
+  }
+
+  .card .body {
+    gap: 2px;
+  }
+
+  .card .title {
+    font-size: var(--site-fs-small);
+    font-weight: var(--site-fw-semibold);
+    line-height: var(--site-type-small-lh);
+    letter-spacing: 0.015em;
+  }
+
+  .card .arrow {
+    width: 28px;
+    height: 27.791px;
+  }
+}

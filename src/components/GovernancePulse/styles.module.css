@@ -1,5 +1,5 @@
 .pulseWrapper {
-  padding: 2rem 0;
+  padding: var(--site-space-lg) 0;
 }
 
 .statsRow {
@@ -10,13 +10,13 @@
 
 .pulseLine {
   text-align: center;
-  margin-top: 1rem;
+  margin-top: var(--site-space-sm);
   color: var(--ifm-color-emphasis-700);
   font-size: 0.95rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
 }
 
 .pulseDot {

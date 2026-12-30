@@ -9,7 +9,8 @@ import styles from "./styles.module.css";
 // while it is usually fine to have a <BoundaryBox as a child of a <BackgroundWrapper>
 
 /**
- * Keeps its children inside the page boundary with consistent horizontal padding.
+ * Keeps its children at the page width: up to `--site-content-max` (1280px)
+ * with `--site-page-margin` on each side, like the hero, navbar and footer.
  *
  * @param {object} props
  * @param {React.ReactNode} props.children Content to constrain.

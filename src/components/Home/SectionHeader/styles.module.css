@@ -1,0 +1,50 @@
+/* Heading row of "Results on Cardano." and "Latest from Cardano." (Figma
+   968:22871 and 960:16378): Headline 1 title on the left, Link on the right,
+   aligned to the bottom of the title. */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--site-space-lg);
+}
+
+/* News variant: a hairline 28px below the row. */
+.divider {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--site-border);
+}
+
+/* Headline 1 at the h2 level. The compound selector outranks the global
+   h1 to h6 rules. */
+.header .title {
+  margin: 0;
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-primary);
+}
+
+.link {
+  flex-shrink: 0;
+}
+
+.mobileLink {
+  display: none;
+  margin: 0;
+}
+
+@media (max-width: 996px) {
+  .header .link {
+    display: none;
+  }
+
+  .divider {
+    padding-bottom: var(--site-space-md);
+  }
+
+  .mobileLink {
+    display: block;
+    margin-top: var(--site-space-md);
+  }
+}

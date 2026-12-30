@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  Open Graph card for a page in src/data/ogCards.js, 1200x630, in the Web 2026 design: the
+  page hero's Cardano Blue band and artwork, the logo, an optional eyebrow in Photon, and the
+  title in Clarity, Chivo Light. Rendered by scripts/generate-og-cards.js with headless Chrome.
+  {{...}} placeholders are filled in by that script, file paths as file:// URLs, text
+  HTML-escaped. After a change here, bump TEMPLATE_VERSION in src/utils/ogCards.js.
+-->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Chivo; src: url({{FONT}}); font-weight: 100 900; }
+html, body { margin: 0; }
+.card {
+  position: relative; width: 1200px; height: 630px; overflow: hidden;
+  /* Cardano Blue, Clarity, Photon. The artwork moves right, and a fade of the blue keeps
+     the text side clear whatever the artwork. */
+  background:
+    linear-gradient(90deg, #0033ad 0%, #0033ad 46%, rgba(0, 51, 173, 0) 68%),
+    #0033ad url({{ART}}) right -160px center / auto 112% no-repeat;
+  font-family: Chivo, sans-serif; color: #fffaf3;
+}
+.logo { position: absolute; left: 80px; top: 72px; height: 44px; }
+.text {
+  position: absolute; left: 80px; bottom: 88px; width: 600px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.eyebrow { font-size: 30px; font-weight: 400; line-height: 1.2; color: #ffb122; }
+.title { font-size: 88px; font-weight: 300; line-height: 1.02; letter-spacing: -0.02em; overflow-wrap: break-word; }
+</style></head><body>
+<div class="card">
+  <img class="logo" src="{{LOGO}}" alt="">
+  <div class="text">
+    {{EYEBROW}}
+    <div class="title">{{TITLE}}</div>
+  </div>
+</div>
+<script>
+// Shrinks the title until it fits three lines and the column width.
+const title = document.querySelector('.title');
+document.fonts.ready.then(() => {
+  for (let size = 88; size >= 48; size -= 2) {
+    title.style.fontSize = size + 'px';
+    const lines = title.scrollHeight / parseFloat(getComputedStyle(title).lineHeight);
+    if (title.scrollWidth <= title.clientWidth && lines <= 3.2) break;
+  }
+});
+</script>
+</body></html>

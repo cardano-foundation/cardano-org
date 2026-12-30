@@ -117,7 +117,8 @@ export default function IntentChips({ ids, linkTo, headingId = "apps-intent-titl
       if (!isActive && intent.sort) {
         next.set(SortQueryStringKey, intent.sort);
       }
-      history.push({ ...location, search: next.toString() });
+      // Replace, not push: see AppFilterPanel.
+      history.replace({ ...location, search: next.toString(), state: undefined });
     },
     [activeId, location, history]
   );

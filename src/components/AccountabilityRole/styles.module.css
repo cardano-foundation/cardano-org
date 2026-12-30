@@ -3,9 +3,9 @@
   --role-accent-text: var(--role-accent);
   --role-accent-tile-alpha: 0.1;
   position: relative;
-  background-color: var(--ifm-background-surface-color, #fff);
+  background-color: var(--ifm-background-surface-color, var(--site-white));
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
 }
@@ -13,14 +13,14 @@
 .detailGrid {
   display: grid;
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-  gap: 2rem;
+  gap: var(--site-space-lg);
   padding: 1.75rem;
 }
 
 .detailMain {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   min-width: 0;
 }
 
@@ -32,7 +32,9 @@
 
 .head h2 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
   color: rgb(var(--role-accent));
 }
 
@@ -57,7 +59,7 @@
 }
 
 .role h3 {
-  margin: 0.5rem 0 0.4rem;
+  margin: var(--site-space-2xs) 0 0.4rem;
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -71,7 +73,7 @@
   padding-left: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   font-size: 0.95rem;
   line-height: 1.55;
   color: var(--ifm-font-color-base);
@@ -88,7 +90,7 @@
   flex-direction: column;
   gap: 0.9rem;
   padding: 1.25rem;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   background-color: rgb(var(--role-accent) / 0.05);
   border: 1px solid rgb(var(--role-accent) / 0.18);
   align-self: start;
@@ -110,7 +112,7 @@
 }
 
 .sidebarLabel {
-  font-size: 0.75rem;
+  font-size: var(--site-fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -137,53 +139,8 @@
 .sidebarButtons {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
-}
-
-.primaryBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 0.55rem 1.1rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #fff;
-  background-color: rgb(var(--role-accent));
-  border: 1px solid rgb(var(--role-accent));
-  border-radius: 999px;
-  text-decoration: none;
-  transition: opacity var(--site-duration-base) ease;
-}
-
-.primaryBtn:hover {
-  color: #fff;
-  opacity: 0.9;
-  text-decoration: none;
-}
-
-.secondaryBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 0.55rem 1.1rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: rgb(var(--role-accent-text));
-  background-color: transparent;
-  border: 1px solid rgb(var(--role-accent) / 0.45);
-  border-radius: 999px;
-  text-decoration: none;
-  transition: background-color var(--site-duration-base) ease, border-color var(--site-duration-base) ease;
-}
-
-.secondaryBtn:hover {
-  color: rgb(var(--role-accent-text));
-  background-color: rgb(var(--role-accent) / var(--role-accent-tile-alpha));
-  border-color: rgb(var(--role-accent) / 0.6);
-  text-decoration: none;
+  gap: var(--site-space-2xs);
+  margin-top: var(--site-space-3xs);
 }
 
 .sidebarFooter {
@@ -209,15 +166,6 @@
   border-color: rgb(var(--role-accent) / 0.28);
 }
 
-/* Keep the primary button text readable on the lighter dark-mode accents. */
-[data-theme='dark'] .primaryBtn {
-  color: #06122b;
-}
-
-[data-theme='dark'] .primaryBtn:hover {
-  color: #06122b;
-}
-
 [data-theme='dark'] .accent_blue   { --role-accent: 143 177 255; }
 [data-theme='dark'] .accent_teal   { --role-accent: 80 207 207; --role-accent-text: 80 207 207; }
 [data-theme='dark'] .accent_violet { --role-accent: 146 134 255; }
@@ -226,7 +174,7 @@
 @media (max-width: 996px) {
   .detailGrid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: var(--site-space-md);
   }
 }
 
@@ -236,7 +184,7 @@
   }
 
   .head h2 {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
   }
 
   .icon {

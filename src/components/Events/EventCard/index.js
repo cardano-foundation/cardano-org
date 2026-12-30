@@ -48,7 +48,7 @@ export default function EventCard({ event, registerLabel, onlineLabel, recurring
 
       {event.url && (
         <a
-          className={styles.cta}
+          className={`button button--outline button--primary button--sm ${styles.cta}`}
           href={event.url}
           target="_blank"
           rel="noopener noreferrer"

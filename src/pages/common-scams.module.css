@@ -1,0 +1,15 @@
+/* The background wrapper adds 20px above this. */
+.page {
+  padding-top: var(--site-space-xl);
+}
+
+/* The title starts on one line with the quiz card next to it. */
+.intro h2:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 996px) {
+  .page {
+    padding-top: var(--site-space-lg);
+  }
+}

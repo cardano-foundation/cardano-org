@@ -343,7 +343,7 @@ export default function StakePoolDelegate() {
         <div className={styles.voteCta}>
           <h3>{translate({ id: "stakePoolDelegation.delegate.vote.title", message: "One more step: delegate your vote" })}</h3>
           <p>{translate({ id: "stakePoolDelegation.delegate.vote.text", message: "Since the Plomin hard fork, staking rewards can only be withdrawn once your stake key also has an active vote delegation. Delegate to a DRep, or choose abstain or no confidence, in one more transaction." })}</p>
-          <Link to="/governance/delegate" className="button button--primary">
+          <Link to="/governance/delegate" className="button button--sm button--primary">
             {translate({ id: "stakePoolDelegation.delegate.vote.cta", message: "Delegate your vote" })}
           </Link>
         </div>
@@ -412,7 +412,7 @@ export default function StakePoolDelegate() {
             </div>
             <button
               type="button"
-              className={`button button--secondary ${styles.shuffleButton}`}
+              className={`button button--sm button--outline button--secondary ${styles.shuffleButton}`}
               disabled={sample.status !== "ready" || txBusy}
               onClick={sample.shuffle}
             >

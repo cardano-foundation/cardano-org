@@ -187,7 +187,11 @@ export default function CalendarView({ events }) {
               ›
             </button>
           </div>
-          <button type="button" className={styles.todayBtn} onClick={goToday}>
+          <button
+            type="button"
+            className="button button--outline button--secondary button--sm"
+            onClick={goToday}
+          >
             {translate({ id: 'events.calendar.today', message: 'Today' })}
           </button>
         </div>

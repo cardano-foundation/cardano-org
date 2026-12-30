@@ -1,0 +1,71 @@
+/* Box at the ratio of the Figma "Hero / Gradient Art" frame (859 x 459). The
+   caller sets its width and position, the layers scale with it. */
+.art {
+  position: relative;
+  aspect-ratio: 859 / 459.12;
+  overflow: hidden;
+  opacity: 0.96;
+  pointer-events: none;
+  user-select: none;
+}
+
+.group {
+  position: absolute;
+  inset: 0;
+}
+
+.layer {
+  position: absolute;
+  display: block;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Film grain over the shapes, as in Figma: soft light at 40% of 40%. */
+.noise {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  mix-blend-mode: soft-light;
+  opacity: 0.16;
+}
+
+/* The grain blends with the page color, as on the Figma frame. Without it
+   the grain blends with a transparent box and reads as a grey veil. */
+.art.onPage {
+  background-color: var(--site-surface-page);
+}
+
+/* clip={false}: the shapes and the grain run past the box, as in Figma
+   frames with "Clip content" off; the container crops them. The page color
+   behind the grain runs past the box with them, so the grain blends the same
+   everywhere instead of turning into a grey veil past the box edge. */
+.art.unclipped {
+  overflow: visible;
+}
+
+.art.unclipped.onPage {
+  background-color: transparent;
+}
+
+.art.unclipped.onPage::before {
+  content: "";
+  position: absolute;
+  inset: -200%;
+  background-color: var(--site-surface-page);
+}
+
+/* Shapes filled with the page color have a file per theme. The hide rules
+   outrank `.image`: the production bundle may reorder rules of equal
+   specificity. */
+html:not([data-theme="dark"]) .darkOnly,
+html[data-theme="dark"] .lightOnly {
+  display: none;
+}

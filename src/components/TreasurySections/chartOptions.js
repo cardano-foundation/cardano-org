@@ -11,6 +11,16 @@ function palette(isDark) {
   return isDark ? COLORS.dark : COLORS.light;
 }
 
+/**
+ * Color of the grid lines on the insights charts.
+ *
+ * @param {boolean} isDark Whether the dark theme is on.
+ * @returns {string} Hex color.
+ */
+export function gridColor(isDark) {
+  return palette(isDark).grid;
+}
+
 function axisColor(isDark) {
   return isDark ? "#fff" : "#000";
 }
@@ -27,15 +37,36 @@ const EPOCHS_PER_TICK = 2 * EPOCHS_PER_YEAR;
 // Room above the plot for the one-row legend plus the y axis name.
 const GRID_TOP = 64;
 
-// Single scrollable row so a narrow screen never wraps it over the axis names.
-function legend(color) {
-  return { type: "scroll", top: 0, textStyle: { color }, pageTextStyle: { color } };
+const LEGEND_ROW_HEIGHT = 24;
+
+/**
+ * Legend above a chart. One scrollable row, so it never wraps over the axis
+ * names. On a phone the row would cut an entry in half, so there every entry
+ * gets its own line and the plot starts lower.
+ *
+ * @param {object} args
+ * @param {string[]} args.names Series names.
+ * @param {string} args.color Text color.
+ * @param {number} [args.top=0] Distance from the top of the chart in pixels.
+ * @returns {{legend: object, extraTop: number}} The ECharts legend, and the pixels to add to the top of the grid.
+ */
+export function legendAbove({ names, color, top = 0 }) {
+  const isNarrow = typeof window !== "undefined" && window.matchMedia("(max-width: 576px)").matches;
+  const base = { data: names, top, textStyle: { color } };
+  if (isNarrow && names.length > 1) {
+    return {
+      legend: { ...base, type: "plain", orient: "vertical", left: "center", itemGap: 8 },
+      extraTop: (names.length - 1) * LEGEND_ROW_HEIGHT,
+    };
+  }
+  return { legend: { ...base, type: "scroll", left: "center", pageTextStyle: { color } }, extraTop: 0 };
 }
 
 // Stacked bars for the two sources, one axis in ada.
 export function incomeOption({ income, isDark, labels }) {
   const c = axisColor(isDark);
   const colors = palette(isDark);
+  const { legend, extraTop } = legendAbove({ names: [labels.reserves, labels.fees], color: c });
   return {
     tooltip: {
       trigger: "axis",
@@ -47,8 +78,8 @@ export function incomeOption({ income, isDark, labels }) {
         return [`${labels.epoch} ${epoch}`, ...lines].join("<br/>");
       },
     },
-    legend: legend(c),
-    grid: { left: "3%", right: "4%", bottom: "3%", top: GRID_TOP, containLabel: true },
+    legend,
+    grid: { left: "3%", right: "4%", bottom: "3%", top: GRID_TOP + extraTop, containLabel: true },
     xAxis: { type: "category", data: income.map((e) => e.epoch), axisLabel: { color: c } },
     yAxis: {
       type: "value",
@@ -103,6 +134,7 @@ export function feeShareOption({ income, isDark, labels }) {
 export function outlookOption({ points, projection, isDark, labels }) {
   const c = axisColor(isDark);
   const colors = palette(isDark);
+  const { legend, extraTop } = legendAbove({ names: [labels.history, labels.projection], color: c });
   return {
     tooltip: {
       trigger: "axis",
@@ -114,8 +146,8 @@ export function outlookOption({ points, projection, isDark, labels }) {
         return [`${labels.epoch} ${epoch} (${yearOf(epoch)})`, ...lines].join("<br/>");
       },
     },
-    legend: legend(c),
-    grid: { left: "3%", right: "4%", bottom: "3%", top: GRID_TOP, containLabel: true },
+    legend,
+    grid: { left: "3%", right: "4%", bottom: "3%", top: GRID_TOP + extraTop, containLabel: true },
     xAxis: {
       type: "value",
       min: points[0]?.epoch,
@@ -124,6 +156,7 @@ export function outlookOption({ points, projection, isDark, labels }) {
       // so it cannot collide with the one before it.
       interval: EPOCHS_PER_TICK,
       axisLabel: { color: c, formatter: (v) => String(yearOf(v)), showMaxLabel: false, hideOverlap: true },
+      splitLine: { show: false },
     },
     yAxis: {
       type: "value",

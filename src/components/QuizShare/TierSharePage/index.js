@@ -59,12 +59,12 @@ const TierSharePage = ({tier}) => {
         <link rel="canonical" href={QUIZ_URL} />
       </Head>
       <OpenGraphInfo pageName={content.ogPageName} title={content.title} description={content.lead} />
-      <SiteHero title={content.title} description={content.lead} bannerType="starburst" />
+      <SiteHero title={content.title} description={content.lead} bannerType="starburst" titleSize="h1" />
       <BackgroundWrapper backgroundType="zoom">
         <BoundaryBox>
           <div className={styles.tierPage}>
             <span className={clsx(styles.tierBadge, styles[`tier_${tier}`])}>{content.tierLabel}</span>
-            <Link to="/quiz" className={styles.cta}>
+            <Link to="/quiz" className="button button--primary">
               {translate({id: 'quiz.tierPage.cta', message: 'Take the Cardano quiz'})}
             </Link>
           </div>

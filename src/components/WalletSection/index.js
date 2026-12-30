@@ -1,13 +1,11 @@
-import clsx from "clsx";
-import styles from "./styles.module.css";
 import Divider from "@site/src/components/Layout/Divider";
 import TitleWithText from "@site/src/components/Layout/TitleWithText";
-import Link from "@docusaurus/Link";
+import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import {translate} from '@docusaurus/Translate';
 
 export default function WalletSection() {
   return (
-    <section className={styles.partnerSection}>
+    <section>
       <Divider text={translate({id: 'walletSection.divider', message: 'Cardano Wallets'})} id="wallets" />
       <TitleWithText headingLevel={2}
         title={translate({id: 'walletSection.cta.title', message: 'Find the Right Wallet for You'})}
@@ -16,12 +14,10 @@ export default function WalletSection() {
         ]}
         titleType="black"
         headingDot={true}
+        buttonLabel={translate({id: 'walletSection.cta.button', message: 'Find a Wallet'})}
+        buttonLink="/wallets"
       />
-      <div className={styles.ctaContainer}>
-        <Link className={clsx("button button--primary button--lg")} to="/wallets">
-          {translate({id: 'walletSection.cta.button', message: 'Find a Wallet'})}
-        </Link>
-      </div>
+      <SpacerBox size="medium" />
     </section>
   );
 }

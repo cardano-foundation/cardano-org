@@ -9,6 +9,7 @@ import SpacerBox from "@site/src/components/Layout/SpacerBox";
 import FollowCardanoSection from "@site/src/components/FollowCardanoSection";
 import OpenGraphInfo from "@site/src/components/Layout/OpenGraphInfo";
 import {translate} from '@docusaurus/Translate';
+import {useLocation} from '@docusaurus/router';
 
 function HomepageHeader() {
   return (
@@ -21,6 +22,8 @@ function HomepageHeader() {
 }
 
 export default function Home() {
+  // The Subscribe band on other pages passes the address in the router state.
+  const subscribeEmail = useLocation().state?.subscribeEmail;
 
   return (
     <Layout
@@ -38,7 +41,7 @@ export default function Home() {
               ]}
               headingDot={true}
           />
-          <MauticForm id={11} />
+          <MauticForm id={11} prefill={{ email_address: subscribeEmail }} />
         </BoundaryBox>
         <SpacerBox size="medium" />
 

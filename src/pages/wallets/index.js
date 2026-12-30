@@ -57,7 +57,7 @@ function buildSearch({ mode, beginnerPlatform, platforms, features, custody, typ
 
 function useWalletFilters() {
   const location = useLocation();
-  const { push } = useHistory();
+  const { replace } = useHistory();
 
   // Filter state is derived from the URL, the single source of truth.
   const state = useMemo(() => readParams(location.search), [location.search]);
@@ -65,9 +65,11 @@ function useWalletFilters() {
   const updateState = useCallback(
     (newState) => {
       const search = buildSearch(newState);
-      push({ ...location, search });
+      // Replace, not push: after a push, Docusaurus moves the focus to the top
+      // of the page, which scrolls away from the filters.
+      replace({ ...location, search });
     },
-    [location, push]
+    [location, replace]
   );
 
   const setMode = useCallback(
@@ -185,6 +187,7 @@ function BeginnerFilter({ selected, onSelect, onSwitchMode }) {
           className={`${styles.beginnerPill} ${selected === "mobile" ? styles.beginnerPillActive : ""}`}
           onClick={() => onSelect("mobile")}
           type="button"
+          aria-pressed={selected === "mobile"}
         >
           {translate({id: 'walletFinder.beginner.mobile', message: 'Mobile'})}
         </button>
@@ -192,6 +195,7 @@ function BeginnerFilter({ selected, onSelect, onSwitchMode }) {
           className={`${styles.beginnerPill} ${selected === "desktop" ? styles.beginnerPillActive : ""}`}
           onClick={() => onSelect("desktop")}
           type="button"
+          aria-pressed={selected === "desktop"}
         >
           {translate({id: 'walletFinder.beginner.desktop', message: 'Desktop'})}
         </button>
@@ -231,7 +235,7 @@ export default function WalletFinder() {
       <OpenGraphInfo />
       <WalletFinderHeader />
       <main>
-        <BackgroundWrapper backgroundType="adaLight">
+        <BackgroundWrapper backgroundType="adaLight" style={{ paddingTop: "clamp(var(--site-space-xl), 5.5vw, var(--site-space-2xl))" }}>
           <div className="container">
             {state.mode === null && (
               <ModeSelector onSelectMode={setMode} />
@@ -247,11 +251,9 @@ export default function WalletFinder() {
 
             {state.mode === "advanced" && (
               <>
-                <div style={{ paddingTop: "1rem" }}>
-                  <button className={styles.modeSwitch} onClick={() => setMode("beginner")} type="button">
-                    {translate({id: 'walletFinder.advanced.simplify', message: 'Simplify filters'})}
-                  </button>
-                </div>
+                <button className={styles.modeSwitch} onClick={() => setMode("beginner")} type="button">
+                  {translate({id: 'walletFinder.advanced.simplify', message: 'Simplify filters'})}
+                </button>
                 <WalletFinderFilters
                   selectedPlatforms={state.platforms}
                   selectedFeatures={state.features}

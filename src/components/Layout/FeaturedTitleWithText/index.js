@@ -7,18 +7,24 @@ import { getHeading } from "@site/src/utils/heading";
 
 //
 // This component:
-// shows a header on the left, with with some text on the right,
-// a quote below and a call to action button below the tagline
+// shows the Figma "Block / Intro" (594:2749): a large title on the left and,
+// on the right, an optional lead, the body text, an optional highlighted
+// line (quote) and a call to action button. Below 996px everything stacks
+// and the button spans the full width (Mobile / Block / Intro, 773:8449).
+// titleSize "h1" sets the title in Headline 1 (56px), as in the Figma
+// "Block / Worked Example" (1080:25825).
 
 /**
- * Large title on the left, text, quote, and button on the right.
+ * Large title on the left; lead, text, highlighted line, and button on the right.
  *
  * @param {object} props
  * @param {string} props.title Heading text.
  * @param {string|string[]} props.description Text, one string per paragraph.
- * @param {string} [props.quote] Highlighted quote below the text.
+ * @param {string} [props.lead] Larger lead paragraph above the text.
+ * @param {string|Array} [props.quote] Highlighted line below the text, in the lead style.
  * @param {string} [props.buttonLabel] Label of the optional button.
  * @param {string} [props.buttonLink] Target of the optional button.
+ * @param {string} [props.titleSize="intro"] "intro" for the 72px Block / Intro title, "h1" for the 56px Headline 1 title (as in Block / Worked Example).
  * @param {boolean} [props.headingDot] Shows the red dot above the title.
  * @param {number} [props.headingLevel=1] Heading level of the title. The look stays the same.
  * @param {string} [props.className] Extra class on the wrapper.
@@ -26,38 +32,38 @@ import { getHeading } from "@site/src/utils/heading";
 export default function FeaturedTitleWithText({
   title,
   description,
+  lead,
   quote,
   buttonLabel,
   buttonLink,
+  titleSize = "intro",
   headingDot,
   headingLevel,
   className,
 }) {
-  const { Tag, lookClassName } = getHeading(headingLevel, 1);
+  const { Tag } = getHeading(headingLevel, 1);
+  const paragraphs = Array.isArray(description) ? description : description ? [description] : [];
 
   return (
-    <div className={className}>
-      <div className="row">
-        <div className={clsx("col col--6", styles.leftColumn)}>
-          <Tag className={clsx({ headingDot: headingDot }, lookClassName)}>{title}</Tag>
-        </div>
-        <div className={clsx("col col--6", styles.rightColumn)}>
-          {Array.isArray(description) ? (
-            description.map((paragraph, index) => (
-              <p key={index} className="black-text">
-                {parseMarkdownLikeText(paragraph)}
-              </p>
-            ))
-          ) : (
-            <p className="black-text">{parseMarkdownLikeText(description)}</p>
+    <div className={clsx(styles.block, className)}>
+      <Tag className={clsx({ headingDot: headingDot }, styles.title, titleSize === "h1" && styles.titleH1)}>{title}</Tag>
+      <div className={styles.content}>
+        <div className={styles.copy}>
+          {lead && <p className={styles.lead}>{parseMarkdownLikeText(lead)}</p>}
+          {paragraphs.length > 0 && (
+            <div className={styles.body}>
+              {paragraphs.map((paragraph, index) => (
+                <p key={index}>{parseMarkdownLikeText(paragraph)}</p>
+              ))}
+            </div>
           )}
-          {quote && <h2 className={clsx("red-text", styles.quote)}>{quote}</h2>}
-          {buttonLabel && buttonLink && (
-            <Link className="button button--primary button--lg" to={buttonLink}>
-              {buttonLabel}
-            </Link>
-          )}
+          {quote && <p className={clsx(styles.lead, styles.quote)}>{quote}</p>}
         </div>
+        {buttonLabel && buttonLink && (
+          <Link className={clsx("button button--primary button--lg", styles.button)} to={buttonLink}>
+            {buttonLabel}
+          </Link>
+        )}
       </div>
     </div>
   );

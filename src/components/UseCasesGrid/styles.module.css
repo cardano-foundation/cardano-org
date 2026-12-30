@@ -1,11 +1,11 @@
 .useCasesSection {
-  padding: 1rem 0 2rem;
+  padding: var(--site-space-sm) 0 var(--site-space-lg);
 }
 
 .categoryBlock {
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
 }
 
 .grid {
-  margin-top: 1rem;
+  margin-top: var(--site-space-sm);
 }

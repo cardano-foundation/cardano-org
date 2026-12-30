@@ -2,8 +2,9 @@ import { useEffect } from "react";
 
 // Homepage instrumentation for the reorder experiment. Sends two GA4 events:
 // - home_scroll_depth: once per pageview for each 25% threshold reached
-// - home_cta_click: clicks on links inside a data-section wrapper (hero
-//   CTAs, intent chips, "Use Cardano Apps"), with section, text and href
+// - home_cta_click: clicks on links inside a data-section wrapper (hero,
+//   intro, stats, Why Cardano, audience blocks, case studies, news), with
+//   section, text and href
 // Renders nothing. Events are only sent once plugins/gtag-consent has loaded
 // analytics with the visitor's consent, so nothing is queued before a choice.
 

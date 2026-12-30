@@ -41,6 +41,7 @@ export default function Home() {
           message: 'Stay in the loop with occasional updates and communication around openBlockPerf.',
         })}
         bannerType="fluidBlue"
+        titleSize="h1"
       />
 
       <BackgroundWrapper backgroundType={"zoom"}>

@@ -404,7 +404,7 @@ export default function GlossaryTerm({ term }) {
                 </p>
                 {linkIsExternal ? (
                   <a
-                    className={styles.sideCtaBtn}
+                    className="button button--primary button--sm button--block"
                     href={term.link}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -421,7 +421,7 @@ export default function GlossaryTerm({ term }) {
                     </span>
                   </a>
                 ) : (
-                  <Link className={styles.sideCtaBtn} to={safeUrl(term.link)}>
+                  <Link className="button button--primary button--sm button--block" to={safeUrl(term.link)}>
                     {translate({
                       id: 'glossary.term.openPage',
                       message: 'Open the page',
@@ -473,7 +473,7 @@ export default function GlossaryTerm({ term }) {
               href="https://docs.cardano.org"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.cantFindSecondary}
+              className="button button--outline button--primary button--sm"
             >
               {translate({ id: 'glossary.term.exploreDocs', message: 'Explore docs' })}
               <span className={styles.visuallyHidden}>
@@ -487,7 +487,7 @@ export default function GlossaryTerm({ term }) {
               href="https://github.com/cardano-foundation/cardano-org/issues/new?labels=glossary&title=Suggest+glossary+term%3A+"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.cantFindPrimary}
+              className="button button--primary button--sm"
             >
               {translate({ id: 'glossary.term.suggestTerm', message: 'Suggest a term' })}
               <span className={styles.visuallyHidden}>

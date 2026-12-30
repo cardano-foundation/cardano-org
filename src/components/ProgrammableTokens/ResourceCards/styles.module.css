@@ -42,6 +42,11 @@
     border-color var(--site-duration-base) var(--site-ease);
 }
 
+/* In dark mode the card surface is the color of the raised band behind it. */
+html[data-theme="dark"] .card {
+  background: var(--site-surface-page);
+}
+
 .card:hover {
   transform: translateY(var(--site-lift));
   box-shadow: var(--site-shadow-lg);
@@ -57,7 +62,7 @@
 
 .title {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   line-height: 22px;
   color: var(--ifm-color-emphasis-900);
 }
@@ -65,7 +70,7 @@
 .arrow {
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--site-fs-xs);
   line-height: 1;
   color: var(--ifm-color-primary);
 }

@@ -32,27 +32,119 @@
 }
 
 .link:hover {
-  background-color: var(--ifm-color-emphasis-100);
+  background-color: var(--site-tint-weak);
   text-decoration: none;
 }
 
 .value {
   font-size: var(--stat-value-size, 2rem);
-  font-weight: bold;
+  font-weight: var(--site-fw-semibold);
   line-height: 1.2;
-  color: var(--ifm-color-primary);
+  letter-spacing: -0.02em;
+  color: var(--site-text-accent);
 }
 
 .label {
-  font-size: 0.9rem;
-  color: var(--ifm-color-emphasis-600);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  color: var(--site-text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .sub {
-  font-size: 0.85rem;
-  color: var(--ifm-color-emphasis-700);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  color: var(--site-text-secondary);
+}
+
+.eyebrow {
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-accent);
+}
+
+/* In dark mode the accent turns Photon, figures stay in the text color, as in
+   the Figma Card / Stat dark variant. */
+html[data-theme="dark"] .value,
+html[data-theme="dark"] .eyebrow {
+  color: var(--site-text-primary);
+}
+
+/* Card / Stat (Figma 594:2737): eyebrow at the top, value and caption at the
+   bottom of a tall card on the page surface. */
+.figure.card {
+  justify-content: space-between;
+  gap: var(--site-space-lg);
+  min-height: 444px;
+  padding: 40px 30px;
+  text-align: left;
+  background-color: var(--site-surface-page);
+  border-radius: 0;
+}
+
+.card .body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card .value {
+  font-size: var(--site-fs-stat);
+  line-height: var(--site-type-utility-lh);
+  letter-spacing: var(--site-type-utility-ls);
+}
+
+.card .label {
+  font-size: var(--site-fs-body);
+  line-height: var(--site-type-body-lh);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--site-text-primary);
+}
+
+/* Strip cell (Figma stablecoins stat strip 906:21762): eyebrow, Headline 1
+   value in the accent color and a secondary label, 32px by 40px of padding,
+   hairlines above and below and between the cells. The strip drops its gap,
+   so the hairlines of the cells join. */
+.strip:has(> .stripItem) {
+  --stat-gap: 0;
+}
+
+.figure.stripItem {
+  gap: var(--site-space-2xs);
+  padding: var(--site-space-lg) 40px;
+  text-align: left;
+  border-top: 1px solid var(--site-border);
+  border-bottom: 1px solid var(--site-border);
+  border-radius: 0;
+}
+
+.figure.stripItem + .figure.stripItem {
+  border-left: 1px solid var(--site-border);
+}
+
+.figure.stripItem:first-child {
+  padding-left: 0;
+}
+
+.stripItem .value {
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+}
+
+.stripItem .label {
+  font-size: var(--site-fs-body);
+  line-height: var(--site-type-body-lh);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--site-text-secondary);
 }
 
 @media (max-width: 768px) {
@@ -66,5 +158,94 @@
 
   .figure:not(.compact) {
     padding: var(--site-space-sm) var(--site-space-2xs);
+  }
+
+  .compact {
+    padding-inline: var(--site-space-2xs);
+  }
+
+  /* A long German label must not make its column wider than the phone. */
+  .label {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Mobile / Card / Stat (773:8544): a row with a hairline below, value and
+   label on one baseline. Stack several without gaps. */
+@media (max-width: 996px) {
+  .figure.card {
+    min-height: 0;
+    gap: var(--site-space-2xs);
+    padding: 20px 0;
+    border-bottom: 1px solid var(--site-border);
+  }
+
+  .card .body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--site-space-2xs);
+  }
+
+  .card .value {
+    font-weight: var(--site-fw-light);
+    white-space: nowrap;
+  }
+
+  .card .label {
+    flex: 1 1 0;
+    min-width: 8rem;
+    text-align: right;
+    color: var(--site-text-secondary);
+  }
+
+  html[data-theme="dark"] .card .value,
+  html[data-theme="dark"] .card .eyebrow {
+    color: var(--site-text-on-inverse-secondary);
+  }
+
+  html[data-theme="dark"] .card .label {
+    color: var(--site-text-primary);
+  }
+}
+
+/* Strip cells below 996px: stacked rows with a hairline below, the eyebrow
+   above and value and label on one baseline, like the mobile Card / Stat. */
+@media (max-width: 996px) {
+  .strip:has(> .stripItem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figure.stripItem.stripItem {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-top: 0;
+    border-left: 0;
+  }
+
+  .figure.stripItem + .figure.stripItem {
+    border-left: 0;
+  }
+
+  .stripItem .eyebrow {
+    flex-basis: 100%;
+  }
+
+  .stripItem .value {
+    font-size: var(--site-fs-stat);
+    line-height: var(--site-type-utility-lh);
+    letter-spacing: var(--site-type-utility-ls);
+    white-space: nowrap;
+  }
+
+  .stripItem .label {
+    flex: 1 1 0;
+    min-width: 8rem;
+    text-align: right;
   }
 }

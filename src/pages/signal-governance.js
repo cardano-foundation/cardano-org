@@ -36,6 +36,7 @@ const interestId = "governance";
         title={translate({id: 'signalGovernance.hero.title', message: 'Signal your interest in Governance'})}
         description={translate({id: 'signalGovernance.hero.description', message: "We'll keep you updated on DReps, proposals and how to get involved."})}
         bannerType={content.bannerType}
+        titleSize="h1"
       />
 
       <BackgroundWrapper backgroundType={"zoom"}>

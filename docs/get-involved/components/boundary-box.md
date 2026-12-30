@@ -40,3 +40,7 @@ Usually you put everything inside a [`<BoundaryBox>`](/docs/get-involved/compone
   text looks like<br />
   in a boundary box.
 </BoundaryBox>  
+
+### Page width
+
+The box is as wide as the hero, navbar, and footer: up to `--site-content-max` (1280px) with `--site-page-margin` on each side (20px on a phone, up to 80px on wide screens).

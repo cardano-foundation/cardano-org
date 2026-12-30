@@ -1,7 +1,7 @@
 .flowContainer {
   height: 600px;
   width: 100%;
-  border-radius: 6px;
+  border-radius: var(--site-radius-sm);
   background-color: #f9f9f9;
   position: relative;
   overflow: hidden;
@@ -21,8 +21,8 @@ html[data-theme='dark'] .flowContainer {
 }
 
 :global(.react-flow__node) {
-  padding: 12px;
-  font-size: 14px;
+  padding: var(--site-space-xs);
+  font-size: var(--site-fs-small);
   min-width: 150px;
   text-align: center;
   border-radius: 5px;
@@ -34,10 +34,10 @@ html[data-theme='dark'] .flowContainer {
 }
 
 :global(.react-flow__edge-text) {
-  font-size: 12px;
+  font-size: var(--site-fs-xs);
   font-weight: 500;
   fill: #666;
-  text-shadow: 0px 0px 3px white, 0px 0px 2px white;
+  text-shadow: 0px 0px 3px var(--site-white), 0px 0px 2px var(--site-white);
   background-color: rgba(255, 255, 255, 0.7);
   padding: 3px;
   border-radius: 3px;
@@ -49,13 +49,13 @@ html[data-theme='dark'] .flowContainer {
 
 :global(.react-flow__controls) {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
+  border-radius: var(--site-radius-md);
   overflow: hidden;
 }
 
 :global(.react-flow__controls-button) {
   border-bottom: 1px solid #eee !important;
-  background: white !important;
+  background: var(--site-white) !important;
 }
 
 html[data-theme='dark'] :global(.react-flow__controls-button) {
@@ -68,7 +68,7 @@ html[data-theme='dark'] :global(.react-flow__controls-button svg) {
 }
 
 :global(.react-flow__minimap) {
-  border-radius: 6px;
+  border-radius: var(--site-radius-sm);
   overflow: hidden;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
 }
@@ -77,7 +77,7 @@ html[data-theme='dark'] :global(.react-flow__controls-button svg) {
   width: 8px;
   height: 8px;
   background-color: #555;
-  border: 2px solid #fff;
+  border: 2px solid var(--site-white);
 }
 
 :global(.react-flow__handle-left) {
@@ -96,61 +96,13 @@ html[data-theme='dark'] :global(.react-flow__controls-button svg) {
   bottom: -4px;
 }
 
-
-.downloadButton {
-  background-color: var(--ifm-color-primary);
-  color: white;
-  border: none;
-  padding: 8px 15px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  transition: all var(--site-duration-slow) ease;
-}
-
-.downloadButton:hover {
-  background-color: #0c7cd5;
-}
-
-.downloadButton:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.downloadButton {
-  margin: 0;
-  font-family: Chivo, sans-serif;
-  transition: all var(--site-duration-slow) ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 500;
-}
-
-.downloadButton:hover {
-  transform: translateY(var(--site-lift));
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.downloadButton:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-  transform: none;
-  opacity: 0.7;
-}
-
 .darkMode {
-  background-color: #1b1b1d;
+  background-color: var(--site-surface-page);
 }
 
 .darkMode :global(.react-flow__edge-text) {
-  fill: #ffffff;
-  text-shadow: 0px 0px 3px #000, 0px 0px 2px #000;
+  fill: var(--site-white);
+  text-shadow: 0px 0px 3px var(--site-black), 0px 0px 2px var(--site-black);
   background-color: rgba(0, 0, 0, 0.6);
 }
 
@@ -160,29 +112,4 @@ html[data-theme='dark'] :global(.react-flow__controls-button svg) {
 
 .darkMode :global(.react-flow__node:hover) {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-}
-
-.darkMode .downloadButton {
-  background-color: var(--ifm-color-primary);
-  color: white;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-}
-
-.darkMode .downloadButton:hover {
-  background-color: var(--ifm-color-primary-dark);
-}
-
-.darkMode .downloadButton:disabled {
-  background-color: #555;
-  opacity: 0.7;
-}
-
-/* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
-   step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .downloadButton {
-  background-color: var(--ifm-color-primary-darker);
-}
-
-html[data-theme='dark'] .darkMode .downloadButton {
-  background-color: var(--ifm-color-primary-darker);
 }

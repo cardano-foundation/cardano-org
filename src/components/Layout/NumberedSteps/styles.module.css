@@ -1,0 +1,194 @@
+/*
+ * Step / Numbered (Figma 963:22316) and Mobile / Step / Numbered (1080:25623).
+ * Number: Body Base Bold in the accent color (inline) or on a 44px
+ * brand-blue badge (stacked). Title: Headline 5. Text: Body Base, secondary.
+ */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: var(--site-space-md);
+  min-width: 0;
+}
+
+.number {
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
+  line-height: var(--site-type-body-bold-lh);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-2xs);
+}
+
+/* Headline 5 for every heading level. */
+.step .title {
+  margin: 0;
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-regular);
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--site-text-primary);
+}
+
+.text {
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-secondary);
+}
+
+.text p {
+  margin: 0 0 var(--site-space-xs);
+}
+
+.text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- layout="inline": number left of the copy, steps stack ---- */
+.inline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-lg);
+  max-width: 560px;
+}
+
+.inline .marker {
+  flex-shrink: 0;
+  color: var(--site-text-accent);
+}
+
+/* Rendered for a stacked layout on the other screen size only. */
+.inline .connector {
+  display: none;
+}
+
+/* ---- layout="stacked": badge and connector above the copy, side by side ---- */
+/* Columns and gaps come from Layout/Grid. */
+.stacked .step {
+  flex-direction: column;
+}
+
+.stacked .marker {
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-sm);
+  width: 100%;
+}
+
+.stacked .number {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--site-radius-pill);
+  background-color: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
+}
+
+.connector {
+  flex: 1;
+  height: 1px;
+  background-color: var(--site-border);
+}
+
+/* The timeline ends at the last badge. */
+.stacked .step:last-child .connector {
+  display: none;
+}
+
+/* Headline 5 in semibold on the timeline. */
+.stacked .step .title {
+  font-weight: var(--site-fw-semibold);
+}
+
+/* Mobile: Headline 5 (Mobile) is 18px semibold; the Viewport collection has
+   no mobile value for --site-fs-h5 yet. */
+@media (max-width: 996px) {
+  .steps .step .title {
+    font-size: 1.125rem;
+    font-weight: var(--site-fw-semibold);
+  }
+
+  /* mobileLayout="inline" on a stacked list: undo the Grid and the badge. */
+  .steps.mobileInline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--site-space-lg);
+    max-width: 560px;
+  }
+
+  .mobileInline .step.step {
+    flex-direction: row;
+  }
+
+  .mobileInline .marker.marker {
+    display: block;
+    width: auto;
+    flex-shrink: 0;
+    color: var(--site-text-accent);
+  }
+
+  .mobileInline .number.number {
+    display: inline;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+  }
+
+  .mobileInline .connector.connector {
+    display: none;
+  }
+
+  /* mobileLayout="stacked" on an inline list: badge and connector above
+     the copy, one step per row. */
+  .steps.mobileStacked {
+    max-width: none;
+  }
+
+  .mobileStacked .step.step {
+    flex-direction: column;
+  }
+
+  .mobileStacked .marker.marker {
+    display: flex;
+    align-items: center;
+    gap: var(--site-space-sm);
+    width: 100%;
+  }
+
+  .mobileStacked .number.number {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--site-radius-pill);
+    background-color: var(--site-surface-brand);
+    color: var(--site-text-on-brand);
+  }
+
+  .mobileStacked .connector.connector {
+    display: block;
+  }
+
+  .mobileStacked .step:last-child .connector.connector {
+    display: none;
+  }
+}

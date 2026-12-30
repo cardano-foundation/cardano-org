@@ -1,0 +1,11 @@
+/* Space between the hero and the content, on top of the 20px of the zoom
+   background. */
+.content {
+  padding-top: var(--site-space-xl);
+}
+
+@media (max-width: 996px) {
+  .content {
+    padding-top: var(--site-space-md);
+  }
+}

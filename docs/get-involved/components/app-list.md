@@ -21,11 +21,15 @@ The [`<AppList>`](/docs/get-involved/components/app-list) component displays a c
 
 ## Result
 
+<div className="component-demo">
+
 <AppList 
   categories={['dex']} 
   limit={5} 
   categoryTitle="DEX" 
 />
+
+</div>
 
 ## Props
 
@@ -61,12 +65,16 @@ Apps are sorted in the following order:
 />
 ```
 
+<div className="component-demo">
+
 <AppList 
   categories={['dex']} 
   limit={5} 
   categoryTitle="Decentralized Exchanges" 
   showTxCount={true}
 />
+
+</div>
 
 ### Marketplaces
 
@@ -79,12 +87,16 @@ Apps are sorted in the following order:
 />
 ```
 
+<div className="component-demo">
+
 <AppList 
   categories={['marketplace']} 
   limit={5} 
   categoryTitle="Marketplaces" 
   showTxCount={true}
 />
+
+</div>
 
 ### Wallets (No Transaction Counts)
 
@@ -97,12 +109,16 @@ Apps are sorted in the following order:
 />
 ```
 
+<div className="component-demo">
+
 <AppList 
   categories={['wallet']} 
   limit={5} 
   categoryTitle="Wallets" 
   showTxCount={false}
 />
+
+</div>
 
 ### Multiple Tags
 
@@ -117,12 +133,16 @@ You can combine multiple tags to show apps from different categories:
 />
 ```
 
+<div className="component-demo">
+
 <AppList 
   categories={['dex', 'lending']} 
   limit={8} 
   categoryTitle="DeFi Protocols" 
   showTxCount={true}
 />
+
+</div>
 
 ### All Apps (No Filter)
 
@@ -135,12 +155,16 @@ You can combine multiple tags to show apps from different categories:
 />
 ```
 
+<div className="component-demo">
+
 <AppList 
   categories={[]} 
   limit={10} 
   categoryTitle="Popular Apps" 
   showTxCount={true}
 />
+
+</div>
 
 ## Available Tags
 

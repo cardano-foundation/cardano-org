@@ -4,65 +4,78 @@
 /* Layout primitives                                                   */
 /* ------------------------------------------------------------------ */
 
+/* The page width of BoundaryBox, the hero, navbar, and footer. */
 .wrap {
-  max-width: 1200px;
-  width: calc(100% - 2 * 60px);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media screen and (max-width: 576px) {
-  .wrap {
-    width: calc(100% - 2 * 30px);
-  }
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin-inline: auto;
+  padding-inline: var(--site-page-margin);
 }
 
 .section {
-  padding: 3rem 0;
+  padding: var(--site-space-2xl) 0;
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
 .eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ai-blue, #1132a8);
-  margin-bottom: 0.6rem;
+  color: var(--site-text-accent);
+  margin-bottom: 14px;
 }
 
 .sectionTitle {
-  font-size: 1.8rem;
-  margin-bottom: 0.5rem;
+  margin: 0 0 var(--site-space-sm);
+  text-wrap: balance;
 }
 
 .sectionSub {
   color: var(--ifm-color-emphasis-700);
   max-width: 70ch;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--site-space-md);
 }
 
 .ctaRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  gap: var(--site-space-xs);
+  margin-top: var(--site-space-md);
 }
 
 /* ------------------------------------------------------------------ */
 /* HERO                                                                */
 /* ------------------------------------------------------------------ */
 
+/* The pixel field and the copy widget are this page's own art direction.
+   Surface, type and page width match SiteHero (Cardano Blue in the light
+   theme, Obsidian in the dark one). */
 .hero {
   position: relative;
-  background: var(--ai-blue, #1132a8);
-  color: #ffffff;
-  overflow: hidden;
-  isolation: isolate;
-  min-height: calc(100vh - var(--ifm-navbar-height, 60px));
   display: flex;
   align-items: center;
+  min-height: 864px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--site-text-on-brand);
+  background-color: var(--site-surface-brand);
 }
+
+:global(html[data-theme="dark"]) .hero {
+  color: var(--site-text-on-inverse);
+  background-color: var(--site-surface-inverse);
+}
+
+.heroWrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin: 0 auto;
+  padding: 0 var(--site-page-margin);
+}
+
 .pixelCanvas {
   position: absolute;
   inset: 0;
@@ -77,20 +90,20 @@
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: clamp(var(--site-space-lg), 5vw, var(--site-space-2xl));
   align-items: center;
-  padding: 3rem 0 3.5rem;
+  padding: var(--site-space-xl) 0 3.5rem;
 }
 
 .heroEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: inherit;
 }
 .heroEyebrow::before {
   content: "";
@@ -102,24 +115,22 @@
   margin-right: 28px;
 }
 
-.heroTitle {
-  font-size: clamp(2.4rem, 5.2vw, 3.7rem);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  margin: 1.1rem 0 0;
-  color: #ffffff;
-  text-wrap: balance;
+/* Display Hero, scaled to the half-width column */
+.hero .heroTitle {
+  max-width: 100%;
+  margin: var(--site-space-lg) 0 0;
+  color: inherit;
+  font-size: min(var(--site-fs-display), 7vw);
+  overflow-wrap: anywhere;
 }
 
 .heroSub {
-  font-size: 1.1rem;
-  line-height: 1.65;
-  color: rgba(230, 238, 255, 0.78);
   max-width: 54ch;
-  margin: 1.25rem 0 0;
+  margin: var(--site-space-lg) 0 0;
+  font-weight: var(--site-fw-light);
 }
 .heroSub strong {
-  color: #ffffff;
+  font-weight: var(--site-fw-semibold);
 }
 
 .heroLinks {
@@ -130,12 +141,12 @@
 }
 .heroLink {
   color: rgba(255, 255, 255, 0.85);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   font-size: 0.85rem;
   text-decoration: none;
 }
 .heroLink:hover {
-  color: #ffffff;
+  color: var(--site-white);
   text-decoration: none;
 }
 
@@ -146,59 +157,62 @@
 }
 
 .ctaLabel {
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
   margin: 0 0 0.9rem;
 }
 
 .snipBox {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
-  background: var(--ai-blue, #1132a8);
+  background: var(--site-obsidian);
 }
 
 .snipHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1rem;
-  flex-wrap: wrap;
+  gap: var(--site-space-xs);
   padding: 0.65rem 1.1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* When the tabs do not fit one line they wrap in their own column, and the
+   copy button stays beside them. */
 .snipTabs {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
-  gap: 0.5rem 1.1rem;
+  min-width: 0;
+  gap: var(--site-space-2xs) 1.1rem;
   margin: 0;
   padding: 0;
 }
 
 .snipTab {
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.85rem;
   line-height: normal;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   padding: 0;
   border: none;
   background: none;
-  color: rgba(255, 255, 255, 0.72); /* 0.4 was 2.9:1 on the snippet blue */
   cursor: pointer;
 }
 .snipTab:hover {
   color: rgba(255, 255, 255, 0.8);
 }
-.snipTabActive {
-  color: #ffffff;
+.snipTab.snipTabActive {
+  color: var(--site-white);
 }
 
 .snipCopy {
+  flex-shrink: 0;
   font-family: inherit;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   padding: 0;
   border: none;
   background: none;
@@ -206,10 +220,10 @@
   cursor: pointer;
 }
 .snipCopy:hover {
-  color: #ffffff;
+  color: var(--site-white);
 }
-.snipCopyDone {
-  color: #ffffff;
+.snipCopy.snipCopyDone {
+  color: var(--site-white);
 }
 
 /* both snippets occupy the same grid cell so the box height
@@ -223,7 +237,7 @@
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.85rem;
   line-height: 1.9;
-  padding: 1rem 1.1rem;
+  padding: var(--site-space-sm) 1.1rem;
 }
 
 .snipLine {
@@ -254,9 +268,9 @@
 .whyRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(var(--site-space-lg), 5vw, 4.5rem);
   align-items: center;
-  padding: 3rem 0;
+  padding: var(--site-space-xl) 0;
 }
 
 .whyRow + .whyRow {
@@ -291,24 +305,22 @@
   align-items: center;
   gap: 0.6rem;
   font-family: var(--ifm-font-family-monospace);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.18em;
-  color: var(--ai-blue, #1132a8);
+  color: var(--site-text-accent);
   margin: 0 0 0.7rem;
 }
 .whyNum::before {
   content: "";
   width: 9px;
   height: 9px;
-  background: var(--ai-blue, #1132a8);
+  background: var(--site-text-accent);
 }
 
 .whyTitle {
   font-size: 1.45rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  margin: 0 0 1rem;
+  margin: 0 0 var(--site-space-sm);
 }
 
 .whyList {
@@ -333,12 +345,12 @@
   top: 0.52em;
   width: 8px;
   height: 8px;
-  background: var(--ai-blue, #1132a8);
+  background: var(--site-text-accent);
   opacity: 0.35;
 }
 
 .whyCares {
-  border-left: 2px solid var(--ai-blue, #1132a8);
+  border-left: 2px solid var(--site-text-accent);
   padding: 0.15rem 0 0.15rem 1.1rem;
   margin: 0;
   font-size: 1rem;
@@ -348,8 +360,8 @@
 
 .whyCares strong {
   display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ifm-color-emphasis-600);
@@ -359,13 +371,13 @@
 /* ---------------- illustrations ---------------- */
 
 .ill {
-  --ill-accent: var(--ai-blue, #1132a8);
-  --ill-soft: rgba(17, 50, 168, 0.14);
+  --ill-accent: var(--site-cardano-blue);
+  --ill-soft: rgba(var(--ifm-color-primary-rgb), 0.14);
   --ill-line: var(--ifm-color-emphasis-300);
 }
 
 :global(html[data-theme="dark"]) .ill {
-  --ill-accent: #8fb1ff;
+  --ill-accent: var(--site-role-drep);
   --ill-soft: rgba(143, 177, 255, 0.16);
 }
 
@@ -400,7 +412,7 @@
 
 /* 02: identity: scan beam sweeps the passport, badge confirms */
 .idCard {
-  fill: var(--ifm-background-surface-color, #fff);
+  fill: var(--ifm-background-surface-color, var(--site-white));
   stroke: var(--ill-line);
 }
 
@@ -530,7 +542,7 @@
   .whyRow,
   .whyRowFlip {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: var(--site-space-md);
   }
   .whyRowFlip .illPanel {
     order: 0;
@@ -558,18 +570,18 @@
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 2rem;
+  gap: var(--site-space-lg);
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
-  padding: 1.6rem 2rem;
+  border-radius: var(--site-radius-lg);
+  padding: 1.6rem var(--site-space-lg);
   margin: 2.75rem 0 1.4rem;
 }
 
 .x402Logos {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding-right: 2rem;
+  gap: var(--site-space-sm);
+  padding-right: var(--site-space-lg);
   border-right: 1px solid var(--ifm-color-emphasis-200);
 }
 
@@ -591,35 +603,35 @@
 }
 
 .logoPlus {
-  color: var(--ai-blue, #1132a8);
-  font-weight: 600;
+  color: var(--site-text-accent);
+  font-weight: var(--site-fw-semibold);
   font-size: 1.1rem;
 }
 
 .x402BannerLine {
   font-size: 1.15rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   margin: 0.15rem 0 0;
   line-height: 1.45;
 }
 
 /* x402 Foundation membership note */
 .memberNote {
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
+  position: relative;
+  padding-left: 1.2rem;
   font-size: 0.85rem;
   line-height: 1.6;
   color: var(--ifm-color-emphasis-700);
-  margin: 0 0 3rem;
+  margin: 0 0 var(--site-space-xl);
 }
 .memberNote::before {
   content: "";
   width: 9px;
   height: 9px;
-  background: var(--ai-blue, #1132a8);
-  flex-shrink: 0;
-  transform: translateY(1px);
+  background: var(--site-text-accent);
+  position: absolute;
+  top: 0.45em;
+  left: 0;
 }
 
 /* comparison table */
@@ -651,7 +663,7 @@
   top: 0.5em;
   width: 9px;
   height: 9px;
-  background: var(--ai-blue, #1132a8);
+  background: var(--site-text-accent);
 }
 
 .methodsList strong {
@@ -673,8 +685,8 @@
 
 .cmpTable th {
   text-align: center;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--site-fs-xs);
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ifm-color-emphasis-600);
@@ -686,10 +698,11 @@
 .cmpTable th:first-child {
   text-align: left;
   width: 42%;
+  min-width: 12rem; /* the table scrolls sideways before the labels get this narrow */
 }
 
-.thHl {
-  color: var(--ai-blue, #1132a8);
+.cmpTable .thHl {
+  color: var(--site-text-accent);
 }
 
 .cmpTable td {
@@ -704,16 +717,12 @@
 }
 
 .hlCol {
-  background: rgba(17, 50, 168, 0.045);
-}
-
-:global(html[data-theme="dark"]) .hlCol {
-  background: rgba(143, 177, 255, 0.07);
+  background: var(--site-tint-weak);
 }
 
 .featName {
   display: block;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   font-size: 1rem;
 }
 
@@ -732,18 +741,18 @@
   width: 22px;
   height: 22px;
   background: var(--ifm-color-emphasis-700);
-  color: var(--ifm-background-surface-color, #fff);
+  color: var(--ifm-background-surface-color, var(--site-white));
   font-size: 0.78rem;
   font-weight: 700;
 }
 
 .ckYesHl {
-  background: var(--ai-blue, #1132a8);
-  color: #ffffff;
+  background: var(--site-cardano-blue);
+  color: var(--site-white);
 }
 
 :global(html[data-theme="dark"]) .ckYesHl {
-  background: #8fb1ff;
+  background: var(--site-role-drep);
   color: #081536;
 }
 
@@ -758,18 +767,18 @@
   text-align: center;
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ai-blue, #1132a8);
+  color: var(--site-text-accent);
   background: var(--ifm-color-emphasis-100);
-  padding: 0.7rem 1rem;
+  padding: 0.7rem var(--site-space-sm);
 }
 
 .specsLink {
   display: inline-block;
   margin-top: 1.75rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   font-size: 0.85rem;
 }
 
@@ -792,20 +801,20 @@
 .mCards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: var(--site-space-sm);
+  margin-top: var(--site-space-lg);
 }
 
 .mCard {
   display: block;
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 12px;
-  padding: 1.5rem 1.6rem;
+  border-radius: var(--site-radius-lg);
+  padding: var(--site-space-md) 1.6rem;
   color: inherit;
   transition: border-color var(--site-duration-fast) ease, transform var(--site-duration-fast) ease;
 }
 .mCard:hover {
-  border-color: var(--ai-blue, #1132a8);
+  border-color: var(--site-text-accent);
   transform: translateY(var(--site-lift));
   text-decoration: none;
   color: inherit;
@@ -813,7 +822,7 @@
 
 .mCardTitle {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
   color: var(--ifm-heading-color);
   margin: 0 0 0.45rem;
 }
@@ -828,15 +837,15 @@
 .mNote {
   font-size: 0.9rem;
   color: var(--ifm-color-emphasis-700);
-  margin: 1.5rem 0 0;
+  margin: var(--site-space-md) 0 0;
 }
 
 /* ---------------- closing CTA band ---------------- */
 
 .closing {
   position: relative;
-  background: var(--ai-blue, #1132a8);
-  color: #ffffff;
+  background: var(--site-surface-brand);
+  color: var(--site-text-on-brand);
   padding: clamp(5rem, 12vh, 7.5rem) 0;
   overflow: hidden;
   isolation: isolate;
@@ -849,55 +858,18 @@
 }
 
 .closingTitle {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: #ffffff;
-  margin: 0 0 0.9rem;
+  margin: 0 0 var(--site-space-sm);
   text-wrap: balance;
 }
 
 .closingSub {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 1.1rem;
   max-width: 54ch;
   margin: 0 auto 2.4rem;
+  text-wrap: balance;
 }
 
 .ctaCenter {
   justify-content: center;
-}
-
-.btnLight {
-  display: inline-block;
-  background: #ffffff;
-  color: var(--ai-blue, #1132a8);
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.85rem 1.6rem;
-  border-radius: 10px;
-  transition: transform var(--site-duration-fast) ease;
-}
-.btnLight:hover {
-  transform: translateY(var(--site-lift-xs));
-  color: var(--ai-blue, #1132a8);
-  text-decoration: none;
-}
-
-.btnOutline {
-  display: inline-block;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.85rem 1.5rem;
-  border-radius: 10px;
-  transition: border-color var(--site-duration-fast) ease;
-}
-.btnOutline:hover {
-  border-color: #ffffff;
-  color: #ffffff;
-  text-decoration: none;
 }
 
 @media (max-width: 700px) {
@@ -910,20 +882,30 @@
 /* Responsive & motion                                                 */
 /* ------------------------------------------------------------------ */
 
-@media (max-width: 940px) {
-  .heroInner {
-    grid-template-columns: 1fr;
-    padding-top: 3rem;
-    padding-bottom: 4.5rem;
+/* The code box is half the page on small desktops: smaller tabs stay on one
+   line with the copy button. */
+@media (min-width: 997px) and (max-width: 1199px) {
+  .snipHead .snipTab,
+  .snipHead .snipCopy {
+    font-size: 0.8rem;
   }
 }
 
-/* Dark mode: the AI blue (#1132a8) as text reaches only 1.7:1 on the dark page,
-   a light tint of the same blue keeps the accent at 8:1. */
-:global(html[data-theme="dark"]) .eyebrow,
-:global(html[data-theme="dark"]) .whyNum,
-:global(html[data-theme="dark"]) .logoPlus,
-:global(html[data-theme="dark"]) .thHl,
-:global(html[data-theme="dark"]) .rowDivider td {
-  color: #9db3ec;
+@media (max-width: 996px) {
+  .section {
+    padding: var(--site-space-xl) 0;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 40px 0 var(--site-space-xl);
+  }
+
+  .hero .heroTitle {
+    font-size: min(var(--site-fs-display), 14vw);
+  }
 }

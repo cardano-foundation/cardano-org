@@ -152,10 +152,12 @@ export default function EcosystemMap() {
                   "Generated from the apps directory. Where on-chain transactions can be attributed, a category lists its most active apps first (last 30 days, epoch {epoch}). Everywhere else maintainer picks come first, then the alphabet.",
               },
               { epoch: EPOCH }
-            )}{" "}
+            )}
+          </p>
+          <p className={styles.noteLinks}>
             <Link to="/apps/leaderboard">
               {translate({ id: "apps.map.note.leaderboard", message: "See the transaction leaderboard" })}
-            </Link>{" "}
+            </Link>
             <Link to="/apps">
               {translate({ id: "apps.map.note.directory", message: "Browse the apps directory" })}
             </Link>

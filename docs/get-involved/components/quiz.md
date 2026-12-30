@@ -21,7 +21,11 @@ import quizData from '@site/src/data/quiz-demo.json';
 import Quiz from '@site/src/components/Quiz';
 import quizData from '@site/src/data/quiz-demo.json';
 
+<div className="component-demo">
+
 <Quiz quizData={quizData} questionCount={5} allowRetry={false}/>
+
+</div>
 
 ---
 
@@ -134,7 +138,11 @@ Disable the retry button for incorrect answers:
 <Quiz quizData={quizData} allowRetry={false} />
 ```
 
+<div className="component-demo">
+
 <Quiz quizData={quizData} questionCount={3} allowRetry={false} />
+
+</div>
 
 ---
 
@@ -146,7 +154,11 @@ Set a higher passing threshold (e.g., 80%):
 <Quiz quizData={quizData} passingScore={80} />
 ```
 
+<div className="component-demo">
+
 <Quiz quizData={quizData} questionCount={3} passingScore={80} />
+
+</div>
 
 ---
 
@@ -158,7 +170,11 @@ Combine no retry with a high passing score:
 <Quiz quizData={quizData} allowRetry={false} passingScore={80} />
 ```
 
+<div className="component-demo">
+
 <Quiz quizData={quizData} questionCount={3} allowRetry={false} passingScore={80} />
+
+</div>
 
 ---
 
@@ -174,7 +190,11 @@ import scamQuiz from '@site/src/data/quiz-scams.json';
 
 import scamQuiz from '@site/src/data/quiz-scams.json';
 
+<div className="component-demo">
+
 <Quiz quizData={scamQuiz} questionCount={5} passingScore={80} />
+
+</div>
 
 ---
 

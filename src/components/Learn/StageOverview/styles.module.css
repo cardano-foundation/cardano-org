@@ -1,0 +1,121 @@
+/* Learning path stepper on /learn: "Stage Step (WIP)" (677:1195) on desktop,
+   "Mobile / Stage Step (WIP)" (811:5079) in a scrolling row on phones. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px; /* Figma gap, between the md and lg spacing tokens */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  min-width: 0;
+}
+
+.steps .step {
+  margin: 0;
+}
+
+.link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 2px solid var(--site-text-primary);
+  color: var(--site-text-primary);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--site-text-primary);
+  text-decoration: none;
+}
+
+.link:hover .title {
+  color: var(--site-text-accent);
+}
+
+/* Headline All-Caps */
+.number {
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Headline 5 */
+.title {
+  font-size: var(--site-fs-h5);
+  font-weight: var(--site-fw-regular);
+  line-height: 1.4;
+  transition: color var(--site-duration-fast) var(--site-ease);
+}
+
+/* Tag, outline variant: a label here, not a link of its own. */
+.level {
+  display: inline-flex;
+  align-items: center;
+  min-height: 35px;
+  padding: 0 14px;
+  border: 1px solid var(--site-text-accent);
+  border-radius: var(--site-radius-pill);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  color: var(--site-text-accent);
+}
+
+@media (max-width: 996px) {
+  .overview {
+    margin-inline: calc(var(--site-page-margin) * -1);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .overview::-webkit-scrollbar {
+    display: none;
+  }
+
+  .steps {
+    display: flex;
+    gap: var(--site-space-xs);
+    width: max-content;
+    padding-inline: var(--site-page-margin);
+  }
+
+  .step {
+    width: 168px;
+    scroll-snap-align: start;
+    scroll-margin-inline-start: var(--site-page-margin);
+  }
+
+  .link {
+    gap: var(--site-space-2xs);
+    padding: 14px 0 4px;
+    border-top-color: var(--site-text-secondary);
+  }
+
+  /* Utility caps, 12px */
+  .number {
+    font-size: var(--site-fs-xs);
+    font-weight: var(--site-fw-regular);
+    line-height: var(--site-type-xs-lh);
+    letter-spacing: 0.02em;
+  }
+
+  /* Body Small Bold */
+  .title {
+    font-size: var(--site-fs-small);
+    font-weight: var(--site-fw-semibold);
+    line-height: var(--site-type-small-bold-lh);
+    letter-spacing: 0.015em;
+  }
+}

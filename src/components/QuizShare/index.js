@@ -161,7 +161,7 @@ const QuizShare = ({ quizTitle, results, score, total, tierKey, tierLabel, url =
 
   return (
     <div className={styles.share}>
-      <button onClick={handleShare} disabled={status === 'pending'} className={styles.shareButton} aria-live="polite">
+      <button onClick={handleShare} disabled={status === 'pending'} className="button button--outline button--primary" aria-live="polite">
         {STATUS_LABEL[status]()}
       </button>
     </div>

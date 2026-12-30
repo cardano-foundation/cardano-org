@@ -6,13 +6,22 @@ import Link from "@docusaurus/Link"; // Import the Link component
 import { getHeading } from "@site/src/utils/heading";
 
 // This component shows a simple header with some text below.
-// title, text, slight text, and an optional button
+// title, text, slight text, and an optional button.
+// variant="block" gives the Figma "Block / Two Column" look (594:2752): an
+// eyebrow, a Headline 3 title in the accent color, Body Base text capped at
+// 628px, and the button 30px below. tone "primary" sets the title in the
+// primary text color; tone "neutral" also sets the text in the secondary
+// color; tone "inverse"
+// is for the Cardano Blue band (Photon eyebrow, light title and text).
 
 /**
  * Section title with body text, an optional list, and an optional call to action.
  *
  * @param {object} props
  * @param {string} [props.title] Heading text.
+ * @param {string} [props.eyebrow] Small all-caps line above the title, in the accent color.
+ * @param {string} [props.variant="default"] "block" for the compact Block / Two Column look: Headline 3 title in the accent color and text capped at 628px.
+ * @param {string} [props.tone="accent"] Colors of the block variant: "accent" (accent title, primary text), "primary" (primary title and text), "neutral" (primary title, secondary text), or "inverse" (Photon eyebrow, light title and text, for the Cardano Blue band).
  * @param {string|Array|object} [props.description] Body text as a string, an array of paragraphs, or `{ list: [...] }`.
  * @param {string} [props.titleType] Title color: "red", "green", or default.
  * @param {boolean} [props.headingDot] Shows the red dot above the title.
@@ -24,6 +33,9 @@ import { getHeading } from "@site/src/utils/heading";
  */
 export default function TitleWithText({
   title,
+  eyebrow,
+  variant = "default",
+  tone = "accent",
   description,
   titleType,
   headingDot,
@@ -33,19 +45,23 @@ export default function TitleWithText({
   headingLevel,
   className,
 }) {
+  const isBlock = variant === "block";
+  // The block variant sets its own text colors, so it leaves out the global
+  // black-text class.
+  const textClassName = isBlock ? undefined : "black-text";
   const { Tag, lookClassName } = getHeading(headingLevel, 1);
   // Function to render description content
   const renderDescriptionContent = (content) => {
     // If it's a string, render it as a paragraph
     if (typeof content === 'string') {
-      return <p className="black-text">{parseMarkdownLikeText(content)}</p>;
+      return <p className={textClassName}>{parseMarkdownLikeText(content)}</p>;
     }
 
     // If it's an object and has a 'list' key, render it as a list
     if (content && typeof content === 'object' && content.list) {
       return (
         <div className={styles.titleWithTextWrap}>
-          <ul className="black-text">
+          <ul className={textClassName}>
             {content.list.map((item, index) => (
               <li key={index}>{parseMarkdownLikeText(item)}</li>
             ))}
@@ -83,9 +99,26 @@ export default function TitleWithText({
 
   // clsx allows for conditional className inclusion based on the headingDot flag
   return (
-    <div className={className}>
+    <div
+      className={clsx(
+        isBlock && styles.block,
+        isBlock && tone === "primary" && styles.primary,
+        isBlock && tone === "neutral" && styles.neutral,
+        isBlock && tone === "inverse" && styles.inverse,
+        className
+      )}
+    >
+      {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
       {title && (
-        <Tag className={clsx({ headingDot: headingDot }, titleClassName, lookClassName)}>
+        <Tag
+          className={clsx(
+            styles.title,
+            { headingDot: headingDot },
+            titleClassName,
+            isBlock ? styles.blockTitle : lookClassName,
+            eyebrow && styles.titleAfterEyebrow
+          )}
+        >
           {title}
         </Tag>
       )}
@@ -105,7 +138,7 @@ export default function TitleWithText({
       )}
       {/* Render the button if both buttonLabel and buttonLink are provided */}
       {buttonLabel && buttonLink && (
-        <Link className="button button--primary button--lg" to={buttonLink}>
+        <Link className={clsx("button button--primary button--lg", isBlock && styles.blockButton)} to={buttonLink}>
           {buttonLabel}
         </Link>
       )}

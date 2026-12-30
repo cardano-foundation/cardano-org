@@ -1,13 +1,14 @@
 .wrapper {
   width: 100%;
-  padding-top: 1rem;
-  padding-bottom: 2rem;
+  padding-top: var(--site-space-sm);
+  padding-bottom: var(--site-space-lg);
 }
 
 .tabs {
-  background-color: rgba(5, 56, 175, 0.03);
-  border-radius: 16px;
-  padding: 2.5rem 2rem;
+  background-color: var(--site-surface-card);
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-xl);
+  padding: 2.5rem var(--site-space-lg);
   position: relative;
   overflow: hidden;
 }
@@ -16,7 +17,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(5, 56, 175, 0.22) 1px, transparent 1.5px);
+  background-image: radial-gradient(circle, rgba(var(--ifm-color-primary-rgb), 0.22) 1px, transparent 1.5px);
   background-size: 18px 18px;
   background-position: right center;
   -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.65) 0%, transparent 55%);
@@ -46,7 +47,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--site-space-3xs);
 }
 
 .stepperLine {
@@ -63,20 +64,20 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 1rem 1.25rem;
+  padding: var(--site-space-sm) 1.25rem;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--site-radius-lg);
   transition: background-color var(--site-duration-base) ease;
   position: relative;
   z-index: 1;
 }
 
 .tab:hover:not(.tabSelected) {
-  background-color: rgba(5, 56, 175, 0.04);
+  background-color: var(--site-tint-weak);
 }
 
-.tabSelected {
-  background-color: rgba(5, 56, 175, 0.08) !important;
+.tab.tabSelected {
+  background-color: var(--site-tint-strong);
 }
 
 .stepCircle {
@@ -95,9 +96,9 @@
   transition: background-color var(--site-duration-base) ease, color var(--site-duration-base) ease;
 }
 
-.stepCircleActive {
+.stepCircle.stepCircleActive {
   background-color: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--site-white);
 }
 
 
@@ -121,13 +122,13 @@
 }
 
 .tabSubtitle {
-  font-size: 0.875rem;
+  font-size: var(--site-fs-small);
   color: var(--ifm-color-emphasis-700);
   line-height: 1.35;
 }
 
 .panelContent {
-  padding: 0 1.5rem;
+  padding: 0 var(--site-space-md);
   width: 100%;
 }
 
@@ -136,35 +137,32 @@
 }
 
 .panelTitle {
-  font-size: 2rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
+  margin-bottom: var(--site-space-sm);
   color: var(--ifm-color-emphasis-900);
-  line-height: 1.15;
 }
 
 .panelBody {
   font-size: 1rem;
   line-height: 1.6;
   color: var(--ifm-color-emphasis-800);
-  margin-bottom: 2rem;
+  margin-bottom: var(--site-space-lg);
 }
 
 .buttonWrap {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--site-space-xs);
   flex-wrap: wrap;
 }
 
 @media (max-width: 996px) {
   .tabs {
-    padding: 1.5rem;
+    padding: var(--site-space-md);
   }
   .tabs::after {
     display: none;
   }
   .rightColumn {
-    margin-top: 1.5rem;
+    margin-top: var(--site-space-md);
   }
   .panelContent {
     padding: 0;
@@ -174,13 +172,10 @@
 @media (max-width: 768px) {
   .tabs {
     padding: 1.25rem;
-    border-radius: 12px;
-  }
-  .panelTitle {
-    font-size: 1.5rem;
+    border-radius: var(--site-radius-lg);
   }
   .tab {
-    padding: 0.75rem 1rem;
+    padding: var(--site-space-xs) var(--site-space-sm);
   }
   .stepperLine {
     left: calc(1rem + 19px - 0.75px);
@@ -189,6 +184,11 @@
 
 /* White text on the dark-mode primary (#6684ce) reaches only 3.6:1, the darker
    step of the ramp keeps it at 6.8:1. */
-html[data-theme='dark'] .stepCircleActive {
+html[data-theme='dark'] .stepCircle.stepCircleActive {
   background-color: var(--ifm-color-primary-darker);
+}
+
+/* The tint is too faint on the dark card, so the selected step gets a stronger one. */
+[data-theme='dark'] .tab.tabSelected {
+  background-color: rgba(var(--ifm-color-primary-rgb), 0.24);
 }

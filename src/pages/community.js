@@ -184,7 +184,7 @@ function ForumCard({ stats, locale }) {
           <span>{translate({ id: "community.channels.forum.posts", message: "{count}+ posts" }, { count: number.format(posts) })}</span>
         </p>
       )}
-      <Link className="button button--primary" to={FORUM_URL}>
+      <Link className="button button--sm button--primary" to={FORUM_URL}>
         {translate({ id: "community.hero.forumButton", message: "Visit the forum" })}
       </Link>
     </RoleCard>
@@ -285,7 +285,7 @@ export default function Community() {
           <Link className="button button--pill-white" to={FORUM_URL}>
             {translate({ id: "community.hero.forumButton", message: "Visit the forum" })}
           </Link>
-          <Link className="button button--pill-white" to="#events">
+          <Link className="button button--pill-outline" to="#events">
             {translate({ id: "community.hero.eventsButton", message: "Find an event" })}
           </Link>
         </div>
@@ -293,7 +293,7 @@ export default function Community() {
       <main>
         <BackgroundWrapper backgroundType="zoom">
           <BoundaryBox>
-            <Divider id="channels" headingLevel={2} text={translate({ id: "community.channels.title", message: "Where the community talks" })} />
+            <Divider id="channels" className={styles.firstDivider} headingLevel={2} text={translate({ id: "community.channels.title", message: "Where the community talks" })} />
             <ForumCard stats={forumSnapshot.stats} locale={currentLocale} />
             <Grid fit minItemWidth="340px" className={styles.platformGrid}>
               {platformCards().map((card) => (
@@ -314,11 +314,10 @@ export default function Community() {
             <p className={styles.rowLabel}>{translate({ id: "community.forum.browse", message: "Browse by topic" })}</p>
             <LinkCardRow items={forumCategoryLinks(currentLocale)} />
             <p className={styles.moreLink}>
-              <Link className="button button--secondary" to={`${FORUM_URL}/top?period=monthly`}>
+              <Link className="button button--outline button--primary" to={`${FORUM_URL}/top?period=monthly`}>
                 {translate({ id: "community.forum.more", message: "More on the forum" })}
               </Link>
             </p>
-            <SpacerBox size="small" />
           </BoundaryBox>
         </BackgroundWrapper>
 
@@ -344,7 +343,7 @@ export default function Community() {
             </div>
           )}
           <p className={styles.moreLink}>
-            <Link className="button button--secondary" to="/events">
+            <Link className="button button--outline button--primary" to="/events">
               {translate({ id: "community.events.all", message: "See all events" })}
             </Link>
           </p>
@@ -372,7 +371,7 @@ export default function Community() {
           <SpacerBox size="small" />
         </BoundaryBox>
 
-        <BackgroundWrapper backgroundType="solidGrey">
+        <BackgroundWrapper backgroundType="solidGrey" className={styles.involved}>
           <BoundaryBox>
             <Divider id="get-involved" headingLevel={2} text={translate({ id: "community.involved.title", message: "Ways to get involved" })} />
             <Grid fit minItemWidth="340px" className={styles.involvedGrid}>
@@ -382,31 +381,30 @@ export default function Community() {
                 </RoleCard>
               ))}
             </Grid>
-
-            <Divider id="safety" headingLevel={2} text={translate({ id: "community.safety.title", message: "Stay safe in community channels" })} />
-            <HighlightCallout icon={<FaShieldHalved />}>
-              <ul className={styles.safetyList}>
-                <li>{translate({ id: "community.safety.point1", message: "Admins and moderators will never send you a private message first." })}</li>
-                <li>{translate({ id: "community.safety.point2", message: "No one legitimate will ever ask for your recovery phrase, password or private keys." })}</li>
-                <li>
-                  {parseMarkdownLikeText(
-                    translate(
-                      { id: "community.safety.point3", message: "Problems with users or moderation in the Telegram channels? Tell [Cardano Report to Admin]({url})." },
-                      { url: reportToAdmin.url },
-                    ),
-                  )}
-                </li>
-              </ul>
-              <p className={styles.safetyLinks}>
-                <Link to="/common-scams">{translate({ id: "community.safety.scams", message: "Learn to spot common scams" })}</Link>
-                <Link to="/community-code-of-conduct">{translate({ id: "community.safety.conduct", message: "Read the Community Code of Conduct" })}</Link>
-              </p>
-            </HighlightCallout>
-            <SpacerBox size="medium" />
           </BoundaryBox>
         </BackgroundWrapper>
 
         <BoundaryBox>
+          <Divider id="safety" headingLevel={2} text={translate({ id: "community.safety.title", message: "Stay safe in community channels" })} />
+          <HighlightCallout icon={<FaShieldHalved />}>
+            <ul className={styles.safetyList}>
+              <li>{translate({ id: "community.safety.point1", message: "Admins and moderators will never send you a private message first." })}</li>
+              <li>{translate({ id: "community.safety.point2", message: "No one legitimate will ever ask for your recovery phrase, password or private keys." })}</li>
+              <li>
+                {parseMarkdownLikeText(
+                  translate(
+                    { id: "community.safety.point3", message: "Problems with users or moderation in the Telegram channels? Tell [Cardano Report to Admin]({url})." },
+                    { url: reportToAdmin.url },
+                  ),
+                )}
+              </li>
+            </ul>
+            <p className={styles.safetyLinks}>
+              <Link to="/common-scams">{translate({ id: "community.safety.scams", message: "Learn to spot common scams" })}</Link>
+              <Link to="/community-code-of-conduct">{translate({ id: "community.safety.conduct", message: "Read the Community Code of Conduct" })}</Link>
+            </p>
+          </HighlightCallout>
+          <SpacerBox size="large" />
           <Divider id="add" />
           <TitleWithText
             headingLevel={2}

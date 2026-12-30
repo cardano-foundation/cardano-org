@@ -1,43 +1,43 @@
+/* Follows Card / Feature (Figma 594:2740): page surface, hairline border,
+   Headline 4 title, and Body text. */
 .solutionCard {
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
-  border-radius: 12px;
-  background: var(--ifm-card-background-color);
-  border: 1px solid var(--ifm-color-emphasis-200);
+  min-width: 0;
+  padding: var(--site-space-lg);
+  border-radius: 14px; /* Figma card radius */
+  background-color: var(--site-surface-page);
+  border: 1px solid var(--site-border);
   text-decoration: none;
-  color: inherit;
-  transition: transform var(--site-duration-base) ease, box-shadow var(--site-duration-base) ease, border-color var(--site-duration-base) ease;
-}
-
-.solutionCard:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
-  outline-offset: 2px;
+  color: var(--site-text-primary);
+  transition: transform var(--site-duration-base) var(--site-ease), box-shadow var(--site-duration-base) var(--site-ease), border-color var(--site-duration-base) var(--site-ease);
 }
 
 .solutionCard:hover {
-  transform: translateY(var(--site-lift-lg));
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-  border-color: var(--ifm-color-primary);
+  transform: translateY(var(--site-lift));
+  box-shadow: var(--site-shadow-sm);
+  border-color: var(--site-text-accent);
   text-decoration: none;
-  color: inherit;
+  color: var(--site-text-primary);
 }
 
 .cardHeader {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 1rem;
+  gap: var(--site-space-xs);
+  margin-bottom: var(--site-space-md);
 }
 
 .iconWrapper {
+  flex-shrink: 0;
   width: 48px;
   height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f0f4ff;
-  border-radius: 10px;
+  background-color: var(--site-tint-strong);
+  border-radius: var(--site-radius-lg);
 }
 
 .icon {
@@ -49,64 +49,74 @@ html[data-theme='dark'] .icon {
   filter: invert(1) brightness(2);
 }
 
+/* Outline tag. A long label wraps instead of pushing against the icon. */
 .categoryBadge {
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 0.25rem 0.75rem;
-  background: var(--ifm-color-emphasis-100);
-  border-radius: 999px;
-  color: var(--ifm-color-emphasis-700);
+  min-width: 0;
+  text-align: center;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  padding: var(--site-space-3xs) var(--site-space-xs);
+  border: 1px solid var(--site-text-accent);
+  border-radius: var(--site-radius-pill);
+  color: var(--site-text-accent);
 }
 
 .cardBody {
   flex: 1;
 }
 
-.cardTitle {
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin: 0 0 0.5rem 0;
-  color: var(--ifm-heading-color);
+/* Headline 4 at the h3 level; the compound selector outranks the global rule. */
+.solutionCard .cardTitle {
+  margin: 0 0 var(--site-space-2xs) 0;
+  font-size: var(--site-fs-h4);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h4-lh);
+  letter-spacing: 0;
+  color: var(--site-text-primary);
 }
 
 .cardDescription {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--ifm-color-emphasis-700);
   margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-primary);
+}
+
+/* A German compound can be wider than the card on the smallest phones. */
+@media (max-width: 360px) {
+  .cardDescription {
+    hyphens: auto;
+    hyphenate-limit-chars: 20 8 8;
+    -webkit-hyphenate-limit-before: 8;
+    -webkit-hyphenate-limit-after: 8;
+  }
+}
+
+html[data-theme='dark'] .cardDescription {
+  color: var(--site-text-secondary);
 }
 
 .cardFooter {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+  margin-top: var(--site-space-md);
+  padding-top: var(--site-space-sm);
+  border-top: 1px solid var(--site-border);
 }
 
 .learnMore {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--ifm-color-primary);
+  gap: var(--site-space-2xs);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-semibold);
+  letter-spacing: 0.015em;
+  color: var(--site-text-accent);
 }
 
 .externalIcon {
   width: 14px;
   height: 14px;
   fill: currentColor;
-}
-
-/* Dark mode adjustments */
-html[data-theme='dark'] .iconWrapper {
-  background: rgba(var(--ifm-color-primary-rgb), 0.15);
-}
-
-html[data-theme='dark'] .categoryBadge {
-  background: var(--ifm-color-emphasis-200);
-  color: var(--ifm-color-emphasis-600);
-}
-
-html[data-theme='dark'] .solutionCard:hover {
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
 }

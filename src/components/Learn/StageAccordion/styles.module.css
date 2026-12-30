@@ -1,0 +1,177 @@
+/* Stage accordion on /learn: "Accordion / Stage Header" (683:1785) and
+   "Mobile / Stage Accordion Header (WIP)" (811:5102). A 1px divider
+   closes every stage, the page draws the one above the first. */
+.stage {
+  border-bottom: 1px solid var(--site-border);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--site-space-md));
+}
+
+/* Text column on the left, topic count and icon on the right, both
+   centered on the whole text block. */
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "eyebrow meta icon"
+    "title   meta icon"
+    "summary meta icon";
+  align-items: center;
+  column-gap: var(--site-space-xl);
+  row-gap: 14px; /* Figma gap, no token */
+  padding: 40px 0; /* Figma padding, no token */
+}
+
+.header .eyebrow,
+.header .heading,
+.header .summary,
+.header .meta {
+  margin: 0;
+}
+
+/* Headline All-Caps */
+.eyebrow {
+  grid-area: eyebrow;
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-accent);
+}
+
+/* Headline 3, at any heading level. */
+.header .heading {
+  grid-area: title;
+  font-size: var(--site-fs-h3);
+  font-weight: var(--site-fw-light);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--site-text-accent);
+}
+
+.toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* The button covers the whole header, so the summary, the count and the
+   icon are part of the click target too. */
+.toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--site-radius-md);
+}
+
+.header .toggle:focus-visible {
+  outline: none;
+}
+
+.header .toggle:focus-visible::after {
+  outline: 2px solid var(--site-text-accent);
+  outline-offset: 2px;
+}
+
+/* Body Base */
+.summary {
+  grid-area: summary;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-primary);
+}
+
+/* Body Small */
+.meta {
+  grid-area: meta;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  color: var(--site-text-secondary);
+}
+
+.mobileMeta {
+  display: none;
+}
+
+/* Icon / Plus and Icon / Minus, colored through a mask. The hover scale
+   lifts the icon above the button's click area, so clicks pass through it
+   to the button. */
+.icon {
+  grid-area: icon;
+  pointer-events: none;
+  width: 48px;
+  height: 48px;
+  background-color: var(--site-text-accent);
+  -webkit-mask: url("/img/web2026/learn/icon-plus.svg") center / contain no-repeat;
+  mask: url("/img/web2026/learn/icon-plus.svg") center / contain no-repeat;
+  transition: transform var(--site-duration-base) var(--site-ease);
+}
+
+.open .icon {
+  -webkit-mask-image: url("/img/web2026/learn/icon-minus.svg");
+  mask-image: url("/img/web2026/learn/icon-minus.svg");
+}
+
+.header:hover .icon {
+  transform: scale(1.06);
+}
+
+.panel {
+  padding: var(--site-space-2xs) 0 var(--site-space-2xl);
+}
+
+@media (max-width: 996px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "eyebrow icon"
+      "title   title"
+      "summary summary"
+      "meta    meta";
+    /* A narrow gap next to the icon leaves the eyebrow room for a long
+       level name, such as the German "Fortgeschritten", at 320px. */
+    column-gap: var(--site-space-sm);
+    row-gap: var(--site-space-2xs);
+    padding: var(--site-space-md) 0;
+  }
+
+  /* Headline All-Caps (Mobile) */
+  .eyebrow {
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  /* Headline 2 (Mobile) */
+  .header .heading {
+    font-size: var(--site-fs-h2);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .meta {
+    white-space: normal;
+  }
+
+  .mobileMeta {
+    display: inline;
+  }
+
+  .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .panel {
+    padding: 0 0 var(--site-space-lg);
+  }
+}

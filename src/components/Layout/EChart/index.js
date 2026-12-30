@@ -3,6 +3,10 @@ import clsx from "clsx";
 import * as echarts from "echarts";
 import styles from "./styles.module.css";
 
+// The site font by name, since a canvas cannot inherit it. ECharts measures
+// labels with this value, so it has to be the font they are drawn in.
+const FONT_FAMILY = "Chivo, sans-serif";
+
 /**
  * ECharts chart that follows its option. Creates the chart once, resizes it
  * with the window, and disposes of it on unmount. The caller builds the
@@ -40,7 +44,9 @@ export default function EChart({ option, notMerge = true, lazyUpdate = false, on
   }, []);
 
   useEffect(() => {
-    if (chart.current && option) chart.current.setOption(option, { notMerge, lazyUpdate });
+    if (!chart.current || !option) return;
+    const textStyle = { fontFamily: FONT_FAMILY, ...option.textStyle };
+    chart.current.setOption({ ...option, textStyle }, { notMerge, lazyUpdate });
   }, [option, notMerge, lazyUpdate]);
 
   // One stable listener per event name that calls the latest handler, so a

@@ -1,11 +1,10 @@
 .boxWrap {
   width: 100%;
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-block: var(--site-section-space-md);
   display: flex;
   flex-direction: column; /* Stack children vertically */
   justify-content: center; /* Center children vertically within the container */
-  color: #ffffff;
+  color: var(--site-text-on-brand);
 }
 
 .upperRow,
@@ -15,20 +14,42 @@
   justify-content: center; /* Center children horizontally within the container */
 }
 
-/* white style cta button */
-
-.buttonWhite {
-  margin-top: 20px;
-  background-color: #fdfdfb;
-  color: #1c1e21;
-  border: none;
-  font-weight: normal;
+/* The text sits below the title, not beside it. */
+.upperRow {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.buttonWhite:hover,
-.buttonWhite:focus-visible {
-  background-color: #cbcbc9;
-  color: #1c1e21;
-  border: none;
-  font-weight: normal;
+/* Headline 2 at every heading level: the title is often a full sentence,
+   which runs to three or four lines at the Headline 1 size. */
+.boxWrap .title {
+  margin-top: 0;
+  font-size: var(--site-fs-h2);
+  line-height: var(--site-type-h2-lh);
+  letter-spacing: var(--site-type-h2-ls);
+  text-wrap: balance;
+}
+
+/* Cream button for colored bands, the Figma "Banner / CTA" Brand button:
+   Clarity with Obsidian text in both themes. Size, hover and pressed states
+   come from the global button. */
+html .boxWrap :global(.button).buttonOnBand {
+  --ifm-button-background-color: var(--site-clarity);
+  --ifm-button-border-color: var(--site-clarity);
+  --ifm-button-color: var(--site-obsidian);
+  margin-top: 20px;
+  color: var(--site-obsidian);
+}
+
+/* The global focus ring is brand blue, which disappears on blue bands. */
+.boxWrap .buttonOnBand:focus-visible {
+  outline: 2px solid var(--site-clarity);
+  outline-offset: 2px;
+}
+
+@media (max-width: 996px) {
+  .boxWrap.boxWrap {
+    padding-block: var(--site-space-xl);
+  }
 }

@@ -32,12 +32,12 @@ const SurveyCard = ({
           surveyData={surveyData}
           buttonText={buttonText}
           questionCount={questionCount}
-          buttonClassName={clsx("button button--primary button--lg", styles.primaryButton)}
+          buttonClassName="button button--primary button--lg"
         />
         {secondaryButtonText && secondaryButtonHref && (
           <Link
             to={secondaryButtonHref}
-            className={clsx("button button--outline button--primary button--lg", styles.secondaryButton)}
+            className="button button--outline button--primary button--lg"
           >
             {secondaryButtonText}
           </Link>

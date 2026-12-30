@@ -1,13 +1,13 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import clsx from "clsx";
-import { FaMinus, FaPlus } from "react-icons/fa";
 import { renderAnswerArray } from "@site/src/utils/textUtils";
 import { getHeading } from "@site/src/utils/heading";
 import styles from "./styles.module.css";
 
 // Accordion. A plain list of expandable question and answer rows separated by
-// hairlines: no card background, a semibold question on the left and a
-// plus / minus icon on the right. Each row is a real <button> inside a heading
+// hairlines (Figma "Accordion / Item"): no card background, a Headline 4
+// question on the left and a plus / close icon on the right. Each row is a
+// real <button> inside a heading
 // (an <h3> unless headingLevel says otherwise)
 // with aria-expanded / aria-controls, and each answer is a labeled region that
 // opens and closes with a height transition (instant with reduced motion).
@@ -45,9 +45,7 @@ function AccordionItem({ id, question, answer, isOpen, onToggle, headingTag: Hea
           aria-controls={panelId}
         >
           <span className={styles.question}>{question}</span>
-          <span className={styles.icon} aria-hidden="true">
-            {isOpen ? <FaMinus /> : <FaPlus />}
-          </span>
+          <span className={styles.icon} aria-hidden="true" />
         </button>
       </Heading>
       {/* Always rendered so the height can animate (and the answers are in

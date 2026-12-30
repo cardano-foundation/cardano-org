@@ -1,0 +1,36 @@
+/*
+ * Block / FAQ (Figma 607:3253) and Mobile / Block / FAQ (774:931): a
+ * Headline 1 title on the left and an 845px accordion on the right. Below
+ * 996px the title sits above the list. A top padding keeps the large title
+ * clear of the content above; the page sets any further spacing.
+ */
+.faq {
+  display: grid;
+  /* The title column never gets narrower than its longest word, so between
+     997px and about 1100px the accordion gives way instead of the title
+     breaking one letter per line. */
+  grid-template-columns: minmax(min-content, 1fr) minmax(0, 845px);
+  gap: var(--site-space-lg);
+  align-items: start;
+  padding-top: var(--site-space-xl);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--site-space-sm));
+}
+
+/* Headline 1, for every heading level. The compound selector keeps it above
+   the global h1 to h6 margins. */
+.faq .title {
+  margin: 0;
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-primary);
+}
+
+@media (max-width: 996px) {
+  .faq.faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--site-space-md);
+    padding-top: var(--site-space-lg);
+  }
+}

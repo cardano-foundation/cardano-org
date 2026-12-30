@@ -1,18 +1,15 @@
+/* Directory list of bridge rows: a hairline above the first row, each row
+   has its own hairline below. */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.2rem;
-  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--site-border);
 }
 
+/* Phones: separate cards with gaps between them. */
 @media (max-width: 996px) {
   .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .grid {
-    grid-template-columns: 1fr;
+    gap: var(--site-space-sm);
+    border-top: 0;
   }
 }

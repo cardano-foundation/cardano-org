@@ -34,12 +34,16 @@ import quizData from '@site/src/data/quiz-demo.json';
 import QuizCard from '@site/src/components/QuizCard';
 import quizData from '@site/src/data/quiz-demo.json';
 
+<div className="component-demo">
+
 <QuizCard
   quizData={quizData}
   title="Test Your Knowledge"
   description="Take the 5-question quiz to see how well you understand the topic."
   questionCount={5}
 />
+
+</div>
 
 ---
 
@@ -69,12 +73,16 @@ import quizData from '@site/src/data/quiz-demo.json';
 />
 ```
 
+<div className="component-demo">
+
 <QuizCard
   quizData={quizData}
   title="Quick Knowledge Check"
   description="Test what you've learned in just 3 questions."
   questionCount={3}
 />
+
+</div>
 
 ### Quiz Card with Animated Dot
 
@@ -91,6 +99,8 @@ Perfect for drawing attention in sidebars:
 />
 ```
 
+<div className="component-demo">
+
 <QuizCard
   quizData={quizData}
   title="Security Awareness Quiz"
@@ -99,6 +109,8 @@ Perfect for drawing attention in sidebars:
   passingScore={80}
   showDot={true}
 />
+
+</div>
 
 ### Strict Quiz Mode
 
@@ -116,6 +128,8 @@ No retries allowed, high passing score:
 />
 ```
 
+<div className="component-demo">
+
 <QuizCard
   quizData={quizData}
   title="Certification Exam"
@@ -125,6 +139,8 @@ No retries allowed, high passing score:
   allowRetry={false}
   buttonText="Begin Exam"
 />
+
+</div>
 
 ### Custom Button Text
 
@@ -137,12 +153,16 @@ No retries allowed, high passing score:
 />
 ```
 
+<div className="component-demo">
+
 <QuizCard
   quizData={quizData}
   title="Weekly Challenge"
   description="Take on this week's challenge quiz!"
   buttonText="Accept Challenge"
 />
+
+</div>
 
 ### In a Two-Column Layout
 

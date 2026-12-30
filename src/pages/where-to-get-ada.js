@@ -36,10 +36,11 @@ export default function Home() {
       <HomepageHeader />
       <main>
 
-      <BackgroundWrapper backgroundType={"zoom"}>
+      {/* The anchor sits on the section, because a Divider with an id adds space above itself. */}
+      <BackgroundWrapper backgroundType={"zoom"} id="exchanges" style={{ paddingTop: 0, scrollMarginTop: "var(--ifm-navbar-height)" }}>
 
         <BoundaryBox>
-            <Divider text={translate({id: 'whereToGetAda.divider.exchanges', message: 'Buy ada using Exchanges'})} id="exchanges"/>
+            <Divider text={translate({id: 'whereToGetAda.divider.exchanges', message: 'Buy ada using Exchanges'})} />
             <TitleWithText headingLevel={2}
 
                 title={translate({id: 'whereToGetAda.cex.title', message: 'Centralized Exchanges'})}

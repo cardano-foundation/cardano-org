@@ -16,6 +16,10 @@ import {
 
 import styles from "./styles.module.css";
 
+// Filter changes replace the history entry. After a push, Docusaurus moves the
+// focus to the top of the page, which scrolls away from the panel. The state is
+// dropped because the search field takes the focus back when it finds its own.
+//
 // Expandable inline filter panel. Open/closed is local component state so toggling the
 // panel does not push a URL change that re-runs every page-level location effect.
 export default function AppFilterPanel() {
@@ -47,7 +51,7 @@ export default function AppFilterPanel() {
       const nextTags =
         activeCategory === cat ? others : [cat, ...others];
       const search = replaceSearchTags(location.search, nextTags);
-      history.push({ ...location, search });
+      history.replace({ ...location, search, state: undefined });
     },
     [selectedTags, activeCategory, location, history]
   );
@@ -59,14 +63,14 @@ export default function AppFilterPanel() {
         ? selectedTags.filter((t) => t !== prop)
         : [...selectedTags, prop];
       const search = replaceSearchTags(location.search, nextTags);
-      history.push({ ...location, search });
+      history.replace({ ...location, search, state: undefined });
     },
     [selectedTags, location, history]
   );
 
   const clearAll = useCallback(() => {
     const search = replaceSearchTags(location.search, []);
-    history.push({ ...location, search });
+    history.replace({ ...location, search, state: undefined });
   }, [location, history]);
 
   const buttonLabel = activeCount
@@ -112,11 +116,6 @@ export default function AppFilterPanel() {
                         styles.pill,
                         isActive && styles.pillActive
                       )}
-                      style={
-                        isActive
-                          ? { backgroundColor: def.color, borderColor: def.color }
-                          : undefined
-                      }
                       aria-pressed={isActive}
                     >
                       {def.label}

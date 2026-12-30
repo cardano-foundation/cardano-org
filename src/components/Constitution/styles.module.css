@@ -7,15 +7,15 @@
 
 .toc {
   position: sticky;
-  top: 90px;
-  max-height: calc(100vh - 110px);
+  top: calc(var(--ifm-navbar-height) + 1rem);
+  max-height: calc(100vh - var(--ifm-navbar-height) - 2rem);
   overflow-y: auto;
   font-size: 0.9rem;
 }
 
 .tocTitle {
   font-weight: 700;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--site-space-xs);
 }
 
 .tocList {
@@ -31,7 +31,7 @@
 
 .tocLink {
   display: block;
-  padding: 0.25rem 0.75rem;
+  padding: var(--site-space-3xs) var(--site-space-xs);
   color: var(--ifm-color-emphasis-700);
   text-decoration: none;
   border-left: 2px solid transparent;
@@ -43,14 +43,14 @@
 }
 
 .tocLinkSection {
-  padding-left: 1.5rem;
+  padding-left: var(--site-space-md);
   font-size: 0.85rem;
 }
 
 .tocLinkActive {
   color: var(--ifm-color-primary);
   border-left-color: var(--ifm-color-primary);
-  font-weight: 600;
+  font-weight: var(--site-fw-semibold);
 }
 
 .tocToggle {
@@ -61,10 +61,32 @@
   min-width: 0;
 }
 
+/* The Markdown source wraps every heading in bold. */
+.document :is(h2, h3, h4, h5, h6) strong {
+  font-weight: inherit;
+}
+
+/* The site sizes for h2 and h3 are too close to show the levels of this long
+   text, so the levels below the articles step down. */
+.document h3 {
+  font-size: var(--site-fs-h5);
+  line-height: var(--site-type-h5-lh);
+  letter-spacing: 0;
+}
+
+.document :is(h4, h5, h6) {
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-semibold);
+}
+
+.document :is(h5, h6) {
+  font-size: var(--site-fs-small);
+}
+
 @media (max-width: 996px) {
   .layout {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: var(--site-space-sm);
   }
   .toc {
     position: static;
@@ -74,14 +96,28 @@
     display: none;
   }
   .tocToggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
     text-align: left;
     font-weight: 700;
-    padding: 0.5rem 0;
+    padding: var(--site-space-2xs) 0;
     background: none;
     border: none;
     cursor: pointer;
+  }
+  .tocToggle::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-right: var(--site-space-3xs);
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(2px) rotate(225deg);
+  }
+  .tocCollapsed .tocToggle::after {
+    transform: translateY(-2px) rotate(45deg);
   }
   .tocCollapsed .tocList {
     display: none;

@@ -1,0 +1,174 @@
+/* Card / Stat Highlight (Figma 902:3299) and Mobile / Card / Stat Highlight
+   (959:4658). The value sizes (Medium 170 and 90) are not text styles in
+   Figma yet, so they live here. */
+.card {
+  --card-radius: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-xs);
+  min-width: 0;
+  padding: 30px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--site-text-primary);
+  background-color: var(--site-surface-page);
+  border: 1px solid var(--site-border);
+  border-radius: var(--card-radius);
+}
+
+/* theme="dark": the Obsidian card of the Figma Theme=Dark variant on any
+   page. The dark-mode values of the semantic tokens are set on the card, so
+   the art, tag, and text inside follow them. */
+.card.dark {
+  --site-surface-page: var(--site-obsidian);
+  --site-text-primary: var(--site-clarity);
+  --site-text-secondary: var(--site-muted-on-dark);
+  --site-border: color-mix(in srgb, var(--site-clarity) 20%, transparent);
+  /* Dark --site-tint-strong: the dark primary (#6684ce) at 12%. */
+  --site-tint-strong: rgba(102, 132, 206, 0.12);
+  color: var(--site-text-primary);
+  background-color: var(--site-surface-page);
+  border-color: var(--site-border);
+}
+
+.large {
+  min-height: 552px;
+}
+
+.small {
+  min-height: 264px;
+}
+
+/* The art runs past its frame and the card crops it, as in Figma ("Clip
+   content" off on the art). On wide screens it keeps its Figma size and
+   stays anchored to the right edge of the card, so the composition looks the
+   same when the card is narrower than the 765px and 535px of the design. */
+.art {
+  position: absolute;
+  z-index: -1;
+}
+
+.large .art {
+  top: 1px;
+  right: -515.8px; /* 765 - 250 - 1030.8 */
+  width: 1030.8px;
+}
+
+.small .art {
+  top: -60px;
+  right: -359.25px; /* 535 - 250 - 644.25 */
+  width: 644.25px;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.small .top {
+  gap: 10px;
+}
+
+/* Ghost tag: tinted pill with an outline in the text color. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 35px;
+  padding: 0 14px;
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-small-lh);
+  letter-spacing: 0.015em;
+  color: var(--site-text-primary);
+  background-color: var(--site-tint-strong);
+  border: 1px solid var(--site-text-primary);
+  border-radius: var(--site-radius-pill);
+}
+
+.description {
+  margin: 0;
+  font-weight: var(--site-fw-light);
+}
+
+.large .description {
+  max-width: 364px;
+  font-size: var(--site-fs-h3);
+  line-height: var(--site-type-h3-lh);
+  letter-spacing: var(--site-type-h3-ls);
+}
+
+.small .description {
+  max-width: 420px;
+  font-size: var(--site-fs-h4);
+  line-height: var(--site-type-h4-lh);
+}
+
+.value {
+  margin: auto 0 0;
+  font-weight: 500; /* Chivo Medium, no weight token yet */
+  line-height: var(--site-type-utility-lh);
+  overflow-wrap: anywhere;
+}
+
+.large .value {
+  padding: 10px;
+  font-size: 170px;
+  letter-spacing: var(--site-type-utility-ls);
+}
+
+.small .value {
+  font-size: 90px;
+  letter-spacing: -0.06em;
+}
+
+/* Between desktop and phone the large figures shrink with the card. */
+@media (max-width: 1280px) {
+  .large .value {
+    font-size: clamp(96px, 11vw, 170px);
+  }
+
+  .small .value {
+    font-size: clamp(60px, 6vw, 90px);
+  }
+}
+
+@media (max-width: 996px) {
+  .card.large,
+  .card.small {
+    min-height: 216px;
+    justify-content: space-between;
+    padding: var(--site-space-md);
+  }
+
+  /* Mobile / Card / Stat Highlight: 515.4px of art at x 154, y -30 on a
+     350 x 216 card, scaled with the card width. */
+  .card.large .art,
+  .card.small .art {
+    top: 50%;
+    right: -91.54%;
+    left: auto;
+    width: 147.26%;
+    transform: translateY(-50%);
+  }
+
+  .card .top {
+    gap: 10px;
+  }
+
+  .card .description {
+    max-width: none;
+    font-size: var(--site-fs-small);
+    line-height: var(--site-type-small-lh);
+    letter-spacing: 0.015em;
+  }
+
+  .card .value {
+    padding: 0;
+    font-size: var(--site-fs-stat);
+    font-weight: var(--site-fw-light);
+    letter-spacing: var(--site-type-utility-ls);
+  }
+}

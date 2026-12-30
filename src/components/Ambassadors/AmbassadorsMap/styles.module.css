@@ -80,7 +80,7 @@
 .pinCount {
   font-size: 10px;
   font-weight: 700;
-  fill: #ffffff;
+  fill: var(--site-white);
   pointer-events: none;
   paint-order: stroke;
   stroke: rgba(0, 0, 0, 0.3);
@@ -104,8 +104,8 @@
   min-width: 220px;
   max-width: 280px;
   padding: 0.65rem 0.8rem 0.55rem;
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--site-white);
+  border-radius: var(--site-radius-lg);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
   color: #0f172a;
   pointer-events: auto;
@@ -125,7 +125,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   margin-bottom: 0.4rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid #e2e8f0;
@@ -157,9 +157,9 @@
 .tooltipItem:hover {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--site-space-2xs);
   padding: 0.3rem 0.35rem;
-  border-radius: 6px;
+  border-radius: var(--site-radius-sm);
   text-decoration: none;
   color: #0f172a;
   font-size: 0.82rem;
@@ -196,7 +196,7 @@
   color: #e2e8f0;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
-[data-theme="dark"] .tooltipCountry { color: #ffffff; }
+[data-theme="dark"] .tooltipCountry { color: var(--site-white); }
 [data-theme="dark"] .tooltipCount   { color: rgba(220, 230, 255, 0.6); }
 [data-theme="dark"] .tooltipHead    { border-bottom-color: rgba(255, 255, 255, 0.12); }
 [data-theme="dark"] .tooltipItem,

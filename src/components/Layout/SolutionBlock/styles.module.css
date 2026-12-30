@@ -1,0 +1,236 @@
+/*
+ * Block / Solution (Figma 594:2787), 1440 x 704 at full width: copy in a
+ * 535px column, a 650px photo that fills the block height, and an 83px round
+ * arrow centered on the photo's left edge, 78px from the top. Blocks that
+ * follow each other share one hairline.
+ */
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 535fr) minmax(0, 650fr);
+  grid-template-areas: "content media";
+  column-gap: 155px;
+  min-height: 704px;
+  border-top: 1px solid var(--site-border);
+  border-bottom: 1px solid var(--site-border);
+  /* The hairlines run edge to edge across the viewport, past the page
+     margins. The border image repeats the border color and its outset only
+     paints, so it adds no horizontal scroll. Width "1" follows the border
+     widths, so a removed border stays removed. */
+  border-image: linear-gradient(var(--site-border), var(--site-border)) 1 / 1 / 0 100vw;
+  background-color: var(--site-surface-page);
+}
+
+.block + .block {
+  border-top: none;
+}
+
+/* ---- Copy column ---- */
+.content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--site-space-xl);
+  min-width: 0;
+  padding: 78px 0 var(--site-space-3xl);
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Headline 1 for every heading level; the compound selector keeps it above
+   the global h1 to h6 margins. */
+.block .title {
+  margin: 0 0 31px;
+  font-size: var(--site-fs-h1);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-h1-lh);
+  letter-spacing: var(--site-type-h1-ls);
+  color: var(--site-text-primary);
+}
+
+.text {
+  margin: 0 0 var(--site-space-xs);
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-primary);
+}
+
+.text a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* 40px from the text: 12px paragraph margin plus 28px. */
+.block .button {
+  margin-top: 28px;
+}
+
+.builtFor {
+  padding-top: 21px;
+  border-top: 1px solid var(--site-border);
+}
+
+/* Headline All-Caps label. */
+.builtForLabel {
+  margin: 0 0 17px;
+  font-size: var(--site-fs-eyebrow);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-eyebrow-lh);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-text-secondary);
+}
+
+.builtForList {
+  margin: 0;
+  font-size: var(--site-fs-body);
+  font-weight: var(--site-fw-light);
+  line-height: var(--site-type-body-lh);
+  color: var(--site-text-primary);
+}
+
+/* ---- Photo column ---- */
+.media {
+  grid-area: media;
+  position: relative;
+  min-height: 280px;
+  background-color: var(--site-surface-brand);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--solution-photo-position, center);
+}
+
+.arrow {
+  position: absolute;
+  top: 78px;
+  left: 0;
+  z-index: 1;
+  display: block;
+  transform: translateX(-50%);
+  transition: transform var(--site-duration-base) var(--site-ease);
+}
+
+.arrow img {
+  display: block;
+}
+
+.arrow:hover {
+  transform: translate(calc(-50% + var(--site-nudge)), calc(var(--site-nudge) * -1));
+}
+
+/* ---- Mobile / Block / Solution: photo on top, 20px rhythm ---- */
+@media (max-width: 996px) {
+  .block.block {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "media"
+      "content";
+    row-gap: 20px;
+    min-height: 0;
+    padding: 48px 0;
+  }
+
+  .block.block .content {
+    gap: 20px;
+    padding: 0;
+  }
+
+  .block.block .media {
+    height: 280px;
+  }
+
+  .block.block .title {
+    margin-bottom: 20px;
+  }
+
+  .block.block .text {
+    margin-bottom: 20px;
+  }
+
+  .block.block .button {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .block.block .builtFor {
+    padding-top: 20px;
+    border-top-color: var(--site-border);
+  }
+
+  .block.block .builtForLabel {
+    margin-bottom: 20px;
+  }
+
+  /* 50px arrow in the lower right corner of the photo. */
+  .block.block .arrow {
+    top: auto;
+    right: 16px;
+    bottom: 16px;
+    left: auto;
+    transform: none;
+  }
+
+  .block.block .photo {
+    object-position: var(--solution-photo-position-mobile, center);
+  }
+
+  .block.block .arrow img {
+    width: 49.73px;
+    height: 49.36px;
+  }
+
+  /* mobileImage="fullBleed" (Landing Home mobile, Figma 963:16800): a
+     300px photo across the whole viewport, a 64px arrow 20px from the left
+     that straddles the photo's lower edge, the copy 56px below the photo,
+     and a button at its own width. No hairlines between the blocks. */
+  .block.block.fullBleed {
+    row-gap: 0;
+    padding: 0 0 56px;
+    border: 0;
+  }
+
+  .block.block.fullBleed .media {
+    width: 100vw;
+    height: 300px;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .block.block.fullBleed .content {
+    padding-top: 56px;
+  }
+
+  .block.block.fullBleed .button {
+    width: auto;
+  }
+
+  .block.block.fullBleed .builtFor {
+    margin-top: var(--site-space-sm);
+    padding-top: 10px;
+  }
+
+  .block.block.fullBleed .builtForLabel {
+    margin-bottom: 10px;
+  }
+
+  .block.block.fullBleed .arrow {
+    right: auto;
+    bottom: -31.52px; /* 300px photo, arrow top at 268px */
+    left: 20px;
+  }
+
+  .block.block.fullBleed .arrow img {
+    width: 64px;
+    height: 63.52px;
+  }
+}

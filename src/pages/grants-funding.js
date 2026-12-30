@@ -86,8 +86,9 @@ export default function GrantsFunding() {
       <main>
         <BackgroundWrapper backgroundType="zoom">
           <BoundaryBox>
-            <SpacerBox size="small" />
-            <FundingStats />
+            <div className={styles.start}>
+              <FundingStats />
+            </div>
             <ProgramsSection />
             <ApplySection />
             <FAQSection data={faq} />
@@ -101,7 +102,6 @@ export default function GrantsFunding() {
               buttonLabel={translate({ id: "funding.cta.button", message: "Go to the developer portal" })}
               buttonLink="https://developers.cardano.org"
             />
-            <SpacerBox size="small" />
           </BoundaryBox>
         </BackgroundWrapper>
       </main>

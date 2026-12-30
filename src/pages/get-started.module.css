@@ -1,15 +1,46 @@
-/* Page-level layout for /get-started, component styles live in GetStarted/styles.module.css */
-/* The stations sit on the site's dark "zoom" background, so they get their own surface card. */
-.journey {
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-font-color-base);
-  border-radius: var(--site-radius-lg);
-  box-shadow: var(--site-shadow-md);
-  padding: var(--site-space-md) var(--site-space-lg);
+/* Page layout for /get-started. Component styles live in GetStarted/styles.module.css. */
+
+.page {
+  background: var(--site-surface-page);
 }
-.journey > section:first-child { border-top: 0; padding-top: var(--site-space-sm); }
-@media (max-width: 767px) { .journey { padding: var(--site-space-sm) var(--site-space-md); } }
-.continueLink { margin-top: var(--site-space-xs); }
-.continueLink a { color: inherit; text-decoration: underline; }
-.overviewLink { margin-top: var(--site-space-xl); color: var(--ifm-color-emphasis-700); }
-.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* The five steps in the 1280px content column, divided by hairlines. */
+.journey {
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin: 0 auto;
+  padding: var(--site-space-xl) var(--site-page-margin) var(--site-section-space-md);
+}
+
+.done {
+  max-width: calc(var(--site-content-max) + 2 * var(--site-page-margin));
+  margin: 0 auto;
+  padding: 0 var(--site-page-margin) var(--site-section-space-lg);
+  outline: none;
+}
+
+.done:focus-visible > div {
+  box-shadow: var(--site-focus-ring);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 996px) {
+  .journey {
+    padding-top: 0;
+    padding-bottom: var(--site-space-lg);
+  }
+
+  .done {
+    padding-bottom: var(--site-space-2xl);
+  }
+}

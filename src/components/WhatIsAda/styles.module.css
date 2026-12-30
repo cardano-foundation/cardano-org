@@ -1,17 +1,19 @@
-/* Header.module.css */
-
-/* Responsive styles */
-@media (max-width: 599px) {
-  .mobileNotVisible {
-    display: none;
-  }
-  .mobileVisible {
-    display: flex;
-  }
+/* The portrait sits in the middle of the text height. */
+.row {
+  align-items: center;
 }
 
 .rightColumn {
-  padding: 30px;
+  padding-block: 30px;
+}
+
+.rightColumn h2 {
+  margin-top: 0;
+  text-wrap: balance;
+}
+
+.rightColumn .quote {
+  margin: var(--site-space-md) 0 var(--site-space-2xs);
 }
 
 .adaRoundWrap picture,
@@ -19,16 +21,23 @@
   max-width: 20rem;
 }
 
+/* The light file has a white background; multiply drops it onto the page
+   color. The dark file has its own background. */
+html:not([data-theme="dark"]) .adaRoundWrap img {
+  mix-blend-mode: multiply;
+}
+
 .mobileNotVisible {
   display: flex;
 }
 
-.mobileVisible {
-  display: none;
+.actionButton {
+  width: 280px;
 }
 
-.actionButton {
-  display: inline-block;
-  width: 280px;
-  text-align: center;
+/* After the base rule: both have the same specificity, so the order decides. */
+@media (max-width: 599px) {
+  .mobileNotVisible {
+    display: none;
+  }
 }

@@ -4,6 +4,7 @@ import { useLocation } from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useColorMode } from '@docusaurus/theme-common';
 import EChart from '@site/src/components/Layout/EChart';
+import { gridColor, legendAbove } from '@site/src/components/TreasurySections/chartOptions';
 import Link from "@docusaurus/Link";
 import Heading from '@theme/Heading';
 import Divider from "@site/src/components/Layout/Divider";
@@ -57,12 +58,18 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
     const leftAxisColor = chartData.series.find(s => s.yAxisIndex === 0 || !s.yAxisIndex)?.color || (isDark ? '#fff' : '#000');
     const rightAxisColor = chartData.series.find(s => s.yAxisIndex === 1)?.color || (isDark ? '#fff' : '#000');
     
+    const { legend, extraTop } = legendAbove({ names: chartData.series.map(s => s.name), color: isDark ? '#fff' : '#000', top: 10 });
+
+    // Quiet grid lines, so the data line stays the strongest mark.
+    const splitLine = { lineStyle: { color: gridColor(isDark) } };
+
     const yAxisConfig = needsDualAxis ? [
       {
         type: 'value',
         name: yAxisName,
         nameTextStyle: { color: leftAxisColor },
         position: 'left',
+        splitLine,
         axisLine: { lineStyle: { color: leftAxisColor } },
         axisLabel: { 
           color: leftAxisColor,
@@ -74,6 +81,8 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
         name: '%',
         nameTextStyle: { color: rightAxisColor },
         position: 'right',
+        // The left axis draws the grid, a second set would not line up with it.
+        splitLine: { show: false },
         min: 0,
         max: 100,
         axisLine: { lineStyle: { color: rightAxisColor } },
@@ -86,6 +95,7 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
       type: 'value',
       name: yAxisName,
       nameTextStyle: { color: leftAxisColor },
+      splitLine,
       axisLine: { lineStyle: { color: leftAxisColor } },
       axisLabel: { 
         color: leftAxisColor,
@@ -98,6 +108,8 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
     return {
       tooltip: {
         trigger: 'axis',
+        // Keep the box inside the chart so it is never cut off on narrow screens.
+        confine: true,
         formatter: (params) => {
           const epoch = params[0].axisValue;
           const epochDate = getEpochDate(epoch);
@@ -112,15 +124,14 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
           return result;
         }
       },
-      legend: {
-        data: chartData.series.map(s => s.name),
-        textStyle: { color: isDark ? '#fff' : '#000' },
-        top: 10
-      },
+      legend,
       grid: {
+        top: 60 + extraTop,
         left: '3%',
-        right: needsDualAxis ? '8%' : '4%',
-        bottom: '3%',
+        // Half a date label wide, so the last label is not cut off.
+        right: needsDualAxis ? '8%' : 40,
+        // Room for the axis name below the two-line epoch labels.
+        bottom: 32,
         containLabel: true
       },
       xAxis: {
@@ -128,6 +139,8 @@ function LineChartEcharts({ chartData, title, yAxisName = 'ada', hasSecondYAxis 
         boundaryGap: false,
         data: chartData.epochs,
         name: 'Epoch',
+        nameLocation: 'middle',
+        nameGap: 40,
         nameTextStyle: { color: isDark ? '#fff' : '#000' },
         axisLabel: { 
           color: isDark ? '#fff' : '#000',
@@ -200,6 +213,7 @@ function PageContent() {
         setCurrentEpochNo(tipEpoch);
       } catch (err) {
         console.warn('Failed to fetch current epoch:', err);
+        setErrorInfo(parseApiError(err));
       }
     };
     fetchCurrentEpoch();
@@ -549,9 +563,12 @@ function PageContent() {
         <Head>
           <meta name="robots" content="noindex" />
         </Head>
-        <div role="alert" style={{ border: '1px solid var(--ifm-color-emphasis-300)', padding: '1rem', borderRadius: 8 }}>
-          <h3 style={{ marginTop: 0 }}>{errorInfo.title}</h3>
+        <div role="alert" style={{ border: '1px solid var(--ifm-color-emphasis-300)', padding: 'var(--site-space-sm)', borderRadius: 8 }}>
+          <h3 className="heading-look-h6" style={{ marginTop: 0 }}>{errorInfo.title}</h3>
           <p>{errorInfo.message}</p>
+          <button type="button" className="button button--primary button--sm" onClick={() => window.location.reload()}>
+            {translate({id: 'insightsSupply.error.retry', message: 'Retry'})}
+          </button>
         </div>
       </>
     );
@@ -586,12 +603,12 @@ function PageContent() {
         {currentEpochNo && (
           <>
             {isLoading && (
-              <p style={{ margin: 0, color: '#666' }}>
+              <p style={{ margin: 0, color: 'var(--ifm-color-emphasis-600)' }}>
                 {isInitialLoad ? translate({id: 'insightsSupplySummary.loading.initial', message: 'Loading all epoch data (this may take a moment)...'}) : translate({id: 'insightsSupplySummary.loading.data', message: 'Loading data...'})}
               </p>
             )}
             {!isLoading && Object.keys(allEpochData).length > 0 && (
-              <p style={{ margin: 0, fontSize: '0.85rem', color: '#666', marginTop: '0.5rem' }}>
+              <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ifm-color-emphasis-600)', marginTop: 'var(--site-space-2xs)' }}>
                 {translate({id: 'insightsSupplySummary.loading.loaded', message: 'Loaded {count} epochs. Adjust the slider to filter the range.'}, {count: Object.keys(allEpochData).length})}
               </p>
             )}
@@ -602,7 +619,7 @@ function PageContent() {
 
       {/* Table of Contents */}
       {epochData.length > 0 && (
-        <div style={{ margin: '2rem 0' }}>
+        <div style={{ margin: 'var(--site-space-lg) 0' }}>
           <Heading as="h2">{translate({id: 'insightsSupplySummary.toc.title', message: 'Contents'})}</Heading>
           <ul>
             <li><Link href="#reserves">{translate({id: 'insightsSupplySummary.toc.reserves', message: 'Reserves Evolution'})}</Link></li>
@@ -615,7 +632,7 @@ function PageContent() {
 
       {/* Reserves Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({id: 'insightsSupplySummary.reserves.divider', message: 'Reserves Evolution'})} id="reserves" />
           <p>
             The Cardano reserves represent the difference between the maximum supply (45 billion ada) and the total supply in circulation. 
@@ -627,7 +644,7 @@ function PageContent() {
           </p>
           {reservesChartData && <LineChartEcharts chartData={reservesChartData} title="Reserves" />}
           {reservesStats && epochData.length > 0 && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}){' '}
                 Reserves {reservesStats.delta < 0 ? 'decreased' : 'increased'} from <strong>{convertLovelacesToAda(reservesStats.first).toLocaleString()} ada</strong>{' '}
@@ -635,7 +652,7 @@ function PageContent() {
                 a change of <strong>{convertLovelacesToAda(Math.abs(reservesStats.delta)).toLocaleString()} ada</strong>{' '}
                 ({reservesStats.delta < 0 ? '-' : '+'}{Math.abs(parseFloat(reservesStats.percentChange))}%).
               </p>
-              <p style={{ marginTop: '1rem' }}>
+              <p style={{ marginTop: 'var(--site-space-sm)' }}>
                 <strong>Epoch 606:</strong> In January 2026 the Cardano Mainnet has distributed 50% of the reserves.
               </p>
             </div>
@@ -645,7 +662,7 @@ function PageContent() {
 
       {/* Rewards Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({id: 'insightsSupplySummary.rewards.divider', message: 'Distributed Rewards'})} id="rewards" />
           <p>
             Distributed rewards are composed of two sources: ada taken from the reserves and transaction fees paid by users. 
@@ -658,7 +675,7 @@ function PageContent() {
             <li><strong>c)</strong> A taxation portion that goes to the common treasury to support ecosystem development</li>
           </ul>
           {rewardsChartData && <LineChartEcharts chartData={rewardsChartData} title="Distributed Rewards" yAxisMin={0} yAxisMax={25000000} />}
-          <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: '#666' }}>
+          <p style={{ marginTop: 'var(--site-space-sm)', fontSize: '0.9rem', color: 'var(--ifm-color-emphasis-600)' }}>
             <em>Note: Detailed breakdown of rewards distribution to users, SPOs, and treasury requires additional data queries.</em>
           </p>
         </div>
@@ -666,7 +683,7 @@ function PageContent() {
 
       {/* Treasury Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({id: 'insightsSupplySummary.treasury.divider', message: 'Treasury Evolution'})} id="treasury" />
           <p>
             The Cardano treasury grows from the taxation portion of each epoch's reward distribution. This cut ensures ongoing 
@@ -678,7 +695,7 @@ function PageContent() {
           </p>
           {treasuryChartData && <LineChartEcharts chartData={treasuryChartData} title="Treasury" hasSecondYAxis={true} />}
           {treasuryStats && epochData.length > 0 && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Summary:</strong> Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}){' '}
                 Treasury {treasuryStats.delta < 0 ? 'decreased' : 'increased'} from <strong>{convertLovelacesToAda(treasuryStats.first).toLocaleString()} ada</strong>{' '}
@@ -695,32 +712,32 @@ function PageContent() {
 
           {/* Treasury Withdrawals List */}
           {filteredWithdrawals.length > 0 && (
-            <div style={{ marginTop: '2rem' }}>
+            <div style={{ marginTop: 'var(--site-space-lg)' }}>
               <Divider text={translate({id: 'insightsSupplySummary.treasuryWithdrawals.divider', message: 'Treasury Withdrawals in Selected Range'})} id="treasury-withdrawals" />
-              <p style={{ marginBottom: '1rem' }}>
+              <p style={{ marginBottom: 'var(--site-space-sm)' }}>
                 Between Epoch <strong>{startEpoch}</strong> ({getEpochDate(startEpoch)}) and Epoch <strong>{endEpoch}</strong> ({getEpochDate(endEpoch)}),{' '}
                 <strong>{filteredWithdrawals.length}</strong> Treasury Withdrawal{filteredWithdrawals.length !== 1 ? 's were' : ' was'} enacted and{' '}
                 <strong>{convertLovelacesToAda(filteredWithdrawals.reduce((sum, w) => sum + w.amount, 0)).toLocaleString()} ada</strong> was withdrawn.
               </p>
-              <div style={{ maxHeight: '400px', overflowY: 'auto', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <div style={{ maxHeight: '400px', overflowY: 'auto', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: 'var(--site-radius-md)' }}>
+                <table style={{ display: 'table', width: '100%', margin: 0, borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', position: 'sticky', top: 0 }}>
-                      <th style={{ padding: '0.75rem', textAlign: 'left', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.epoch', message: 'Epoch'})}</th>
-                      <th style={{ padding: '0.75rem', textAlign: 'left', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.title', message: 'Title'})}</th>
-                      <th style={{ padding: '0.75rem', textAlign: 'right', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.amount', message: 'Amount (ada)'})}</th>
-                      <th style={{ padding: '0.75rem', textAlign: 'center', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.explorer', message: 'Explorer'})}</th>
+                      <th style={{ padding: 'var(--site-space-xs)', textAlign: 'left', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.epoch', message: 'Epoch'})}</th>
+                      <th style={{ padding: 'var(--site-space-xs)', textAlign: 'left', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.title', message: 'Title'})}</th>
+                      <th style={{ padding: 'var(--site-space-xs)', textAlign: 'right', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.amount', message: 'Amount (ada)'})}</th>
+                      <th style={{ padding: 'var(--site-space-xs)', textAlign: 'center', borderBottom: '1px solid var(--ifm-color-emphasis-300)' }}>{translate({id: 'insightsSupplySummary.treasuryWithdrawals.table.explorer', message: 'Explorer'})}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredWithdrawals.map((w, idx) => (
                       <tr key={`${w.proposal_id}-${idx}`} style={{ borderBottom: '1px solid var(--ifm-color-emphasis-200)' }}>
-                        <td style={{ padding: '0.75rem' }}>
+                        <td style={{ padding: 'var(--site-space-xs)' }}>
                           <Link to={`/insights/supply?epoch=${w.epoch}`}>{w.epoch}</Link>
                         </td>
-                        <td style={{ padding: '0.75rem' }}>{w.title}</td>
-                        <td style={{ padding: '0.75rem', textAlign: 'right' }}>{convertLovelacesToAda(w.amount).toLocaleString()}</td>
-                        <td style={{ padding: '0.75rem', textAlign: 'center' }}>
+                        <td style={{ padding: 'var(--site-space-xs)' }}>{w.title}</td>
+                        <td style={{ padding: 'var(--site-space-xs)', textAlign: 'right' }}>{convertLovelacesToAda(w.amount).toLocaleString()}</td>
+                        <td style={{ padding: 'var(--site-space-xs)', textAlign: 'center' }}>
                           <a
                             href={`https://explorer.cardano.org/governance-action/${w.proposal_id}`}
                             target="_blank"
@@ -741,7 +758,7 @@ function PageContent() {
 
       {/* Deposits Section */}
       {epochData.length > 0 && (
-        <div style={{ marginTop: '3rem' }}>
+        <div style={{ marginTop: 'var(--site-space-xl)' }}>
           <Divider text={translate({id: 'insightsSupplySummary.deposits.divider', message: 'Deposits'})} id="deposits" />
           <p>
             Cardano requires various types of deposits to ensure network security and governance participation. Users register 
@@ -758,7 +775,7 @@ function PageContent() {
           </p>
           {depositsChartData && <LineChartEcharts chartData={depositsChartData} title="Deposits" />}
           {depositsStats && (
-            <div style={{ marginTop: '1rem' }}>
+            <div style={{ marginTop: 'var(--site-space-sm)' }}>
               <p>
                 <strong>Current Total Deposits:</strong> <strong>{convertLovelacesToAda(depositsStats.total).toLocaleString()} ada</strong>
               </p>

@@ -4,15 +4,15 @@
   grid-template-columns: auto 1fr auto;
   grid-template-rows: 1fr auto;
   align-items: stretch;
-  column-gap: 0.5rem;
+  column-gap: var(--site-space-2xs);
 }
 
 .scroller {
   list-style: none;
   margin: 0;
-  padding: 0.25rem 0.5rem;
+  padding: var(--site-space-3xs) var(--site-space-2xs);
   display: flex;
-  gap: var(--hs-gap, 1.5rem);
+  gap: var(--hs-gap, var(--site-space-md));
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
@@ -91,8 +91,9 @@
   .scroller {
     margin-left: -1rem;
     margin-right: -1rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: var(--site-space-sm);
+    scroll-padding-inline: var(--site-space-sm);
+    padding-right: var(--site-space-sm);
     -webkit-mask-image: linear-gradient(
       to right,
       black 0,
@@ -144,7 +145,7 @@
     grid-column: 1 / -1;
     justify-content: center;
     gap: 6px;
-    margin-top: 0.75rem;
+    margin-top: var(--site-space-xs);
   }
 
   .dot {

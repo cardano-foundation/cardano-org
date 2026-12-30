@@ -13,6 +13,7 @@ function HomepageHeader() {
       title={translate({id: 'entities.hero.title', message: 'Entities building on Cardano'})}
       description={translate({id: 'entities.hero.description', message: 'Numerous independent entities, including companies actively building on Cardano, collaborate to advance the platform and ensure it remains aligned with its mission.'})}
       bannerType="zoomBlueRed"
+      titleSize="h1"
     />
   );
 }
@@ -27,8 +28,10 @@ export default function Home() {
       <HomepageHeader />
       <main>
         <BoundaryBox>
-          <Divider headingLevel={2} text={translate({id: 'entities.entitiesSection.divider', message: 'Entities building on Cardano'})} id="entities" />
-          <span id="companies" />
+          {/* Plain anchors: the id prop of Divider adds a spacer, which is too much right below the hero. */}
+          <span id="entities" style={{ display: 'block', scrollMarginTop: 'var(--ifm-navbar-height)' }} />
+          <span id="companies" style={{ display: 'block', scrollMarginTop: 'var(--ifm-navbar-height)' }} />
+          <Divider headingLevel={2} text={translate({id: 'entities.entitiesSection.divider', message: 'Entities building on Cardano'})} />
           <TitleWithText headingLevel={2}
             description={translate({id: 'entities.companiesSection.description', message: 'There is a growing number of entities that build on Cardano. Below are a few of them:'})}
             titleType="none"

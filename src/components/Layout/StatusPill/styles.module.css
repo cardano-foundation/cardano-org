@@ -1,53 +1,77 @@
+/* Figma "Tag / Status", "Tag / Vote" and "Tag / Role": a pill on the page
+   surface with a hairline border. Only the dot changes with the tone. */
 .pill {
+  --pill-dot: var(--ifm-color-emphasis-500);
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.65rem;
+  gap: var(--site-space-2xs);
+  padding: var(--site-space-2xs) 14px var(--site-space-2xs) var(--site-space-xs);
+  border: 1px solid var(--site-border);
   border-radius: var(--site-radius-pill);
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.2;
+  background-color: var(--site-surface-page);
+  color: var(--site-text-primary);
+  font-size: var(--site-fs-small);
+  font-weight: var(--site-fw-regular);
+  line-height: normal;
+  letter-spacing: 0.015em;
   white-space: nowrap;
 }
 
 .dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: currentColor;
+  background-color: var(--pill-dot);
   flex-shrink: 0;
 }
 
-/* Tints are mixed from the semantic tokens so no new colors are introduced.
-   Light-mode text is darkened for contrast on the pale tint; the dark-mode
-   token values are already light enough to use as-is. */
-
+/* Status */
 .info {
-  color: var(--ifm-color-primary);
-  background: var(--site-tint-strong);
+  --pill-dot: var(--site-info);
 }
 
 .success {
-  color: color-mix(in srgb, var(--site-success) 72%, black);
-  background: color-mix(in srgb, var(--site-success) 14%, transparent);
+  --pill-dot: var(--site-success);
 }
 
 .warning {
-  color: color-mix(in srgb, var(--site-warning) 72%, black);
-  background: color-mix(in srgb, var(--site-warning) 14%, transparent);
+  --pill-dot: var(--site-warning);
+}
+
+.danger {
+  --pill-dot: var(--site-danger);
 }
 
 .neutral {
-  color: var(--ifm-color-emphasis-700);
-  background: var(--ifm-color-emphasis-100);
+  --pill-dot: var(--ifm-color-emphasis-500);
 }
 
-[data-theme="dark"] .success {
-  color: var(--site-success);
-  background: color-mix(in srgb, var(--site-success) 18%, transparent);
+/* Vote */
+.yes {
+  --pill-dot: var(--site-vote-yes);
 }
 
-[data-theme="dark"] .warning {
-  color: var(--site-warning);
-  background: color-mix(in srgb, var(--site-warning) 18%, transparent);
+.no {
+  --pill-dot: var(--site-vote-no);
+}
+
+.abstain {
+  --pill-dot: var(--site-vote-abstain);
+}
+
+/* Governance role */
+.drep {
+  --pill-dot: var(--site-role-drep);
+}
+
+.committee {
+  --pill-dot: var(--site-role-committee);
+}
+
+.pool {
+  --pill-dot: var(--site-role-pool);
+}
+
+.funding {
+  --pill-dot: var(--site-role-funding);
 }

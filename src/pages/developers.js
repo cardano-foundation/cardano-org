@@ -14,6 +14,10 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 import { translate } from "@docusaurus/Translate";
 import styles from "./developers.module.css";
 
+// Space between the hero and the first callout: 64px on desktop, 32px on phones,
+// plus the 20px padding of the BackgroundWrapper.
+const INTRO_STYLE = { paddingTop: "clamp(var(--site-space-lg), 4.5vw, var(--site-space-2xl))" };
+
 function HomepageHeader() {
   return (
     <SiteHero
@@ -332,7 +336,7 @@ export default function Home() {
 
       <BackgroundWrapper backgroundType={"zoom"}>
         <BoundaryBox>
-          <SpacerBox size="small" />
+          <div style={INTRO_STYLE} />
           <HighlightCallout icon={<FaCompass />}>
             {translate({
               id: "developers.whyBuild.text",
@@ -371,7 +375,6 @@ export default function Home() {
             })}
             buttonLink={"https://developers.cardano.org"}
           />
-          <SpacerBox size="small" />
         </BoundaryBox>
       </BackgroundWrapper>
     </Layout>
