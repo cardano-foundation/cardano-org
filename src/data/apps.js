@@ -2098,6 +2098,27 @@ export const Showcases = [
     ],
     maintainerPick: false,
   },
+  {
+    title: "PING",
+    description:
+      "Real-time paddle game in your browser with free solo, Head-to-Head and tournament modes, plus a nine-boss campaign. Optional paid matches on Cardano settle through smart contracts.",
+    tagline: "A free, real-time paddle game in your browser",
+    preview: require("./app-screenshots/ping.webp"),
+    extraPreviews: [
+      require("./app-screenshots/ping-modes.webp"),
+      require("./app-screenshots/ping-parquet.webp"),
+      require("./app-screenshots/ping-pitch.webp"),
+      require("./app-screenshots/ping-gauntlet.webp"),
+      require("./app-screenshots/ping-breakout.webp"),
+    ],
+    icon: "/img/app-icons/ping.svg",
+    website: "https://playping.app",
+    source: null,
+    category: "game",
+    properties: [],
+    maintainerPick: false,
+    x: "pingthegame",
+  },
 ];
 
 export const TagList = Object.keys(Tags);
