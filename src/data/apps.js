@@ -2098,6 +2098,19 @@ export const Showcases = [
     ],
     maintainerPick: false,
   },
+  {
+    title: "Apex Atlas",
+    description:
+      "Interactive Crypto World Map visualizing 3,424 non-memecoin crypto assets, Cardano ecosystem connections, and verified cross-network interoperability links.",
+    tagline: "Interactive Crypto World Map of 3,424+ live assets",
+    preview: require("./app-screenshots/apex-atlas.webp"),
+    icon: "/img/app-icons/apex-atlas.png",
+    website: "https://apexcapital.finance/apex-atlas",
+    source: null,
+    category: "ecosystem",
+    properties: [],
+    maintainerPick: false,
+  },
 ];
 
 export const TagList = Object.keys(Tags);
