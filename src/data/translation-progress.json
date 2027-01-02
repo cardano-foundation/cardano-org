@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T06:00:40.383Z",
+  "lastUpdated": "2027-01-02T06:00:39.616Z",
   "languages": [
     {
       "id": "de",
@@ -8,13 +8,13 @@
       "approvalProgress": 78,
       "words": {
         "total": 58483,
-        "translated": 46119,
+        "translated": 46136,
         "preTranslateAppliedTo": 561,
         "approved": 46116
       },
       "phrases": {
         "total": 5004,
-        "translated": 4152,
+        "translated": 4157,
         "preTranslateAppliedTo": 156,
         "approved": 4151
       }
